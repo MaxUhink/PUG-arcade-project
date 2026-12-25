@@ -29,3 +29,5 @@ Keine Namen, identifizierenden Bilder oder personenbezogenen Leistungsdaten von 
 [Regelprüfung zu Goldfolie, Atom-Peilung und Schalenwerft mit sechs Übungsfragen für Kernarchiv](2026-12-25_pruefung-goldfolie-kernarchiv.md) · Entwurf · Version 1 · 25.12.2026 · 15:37 Uhr (Europe/Berlin) · ChatGPT
 
 [Prüfung der Atomwerft und Rückmeldung zum Elementrennen](2026-12-25_atomwerft-und-elementrennen.md) · Entwurf · Version 1 · 25.12.2026 · 17:10 Uhr (Europe/Berlin) · ChatGPT
+
+[Periodensystem und Schalendreher im Vergleich mit Dock 18](2026-12-26_periodensystem-schalendreher.md) · Buchabgleich und Chromium-Test zu PR #16 · ChatGPT · 26.12.2026 · 00:20 Uhr
