@@ -73,7 +73,7 @@ Das Programm prüft nur die Form. Ob eine Frage fachlich stimmt, muss ein Mensch
 | Spiel | Wann kommt die Frage? | Was bringt die richtige Antwort? | Lernziele |
 |---|---|---|---|
 | [Elementrennen v4](../07_Design/Mockups/Elementrennen.html) (**eingebaut**) | Boxenstopp nach jedem zweiten Atom, die Uhr steht | fünf Sekunden Turbo | 01, 02, 04, 12–17, 19–23 |
-| Schalendreher | wenn eine Schale voll ist | zehn Sekunden Zeitlupe für die nächste | 01, 19–21 |
+| [Schalendreher](../07_Design/Mockups/Schalendreher.html) (eingebaut) | wenn eine Schale voll ist, sonst zwischen zwei Aufträgen | zehn Sekunden Zeitlupe | 01, 15, 19–22 |
 | Kernradar | „Messgerät eichen“ vor jedem Level | ein zusätzlicher Schuss | 09–11 |
 | Elementlinge | bevor ein Ei schlüpft | ein Hinweis auf den fehlenden Elementling | 03–08, 22 |
 | Elementhotel | Zimmertelefon zwischen zwei Schichten | die Warteschlange beruhigt sich | 02–04, 21 |

@@ -1,4 +1,4 @@
-"""Atomwerft und Elementrennen mit dem Übungsteil synchronisieren. ChatGPT, 25.12.2026."""
+"""Atomwerft, Elementrennen und Schalendreher mit dem Übungsteil synchronisieren. ChatGPT, 25.12.2026."""
 from pathlib import Path
 import json
 import re
@@ -54,7 +54,7 @@ def build():
     # Nur die IDs der verfügbaren Basisübungen, keine Aufgaben, Reihenfolge oder Lösungen der Kontrolle.
     block = BEGIN+'\nconst POOL=[\n'+',\n'.join(map(js,questions))+'];\nconst BASIS='+js(sorted(refs.values()))+';\n'+END
     updates = {}
-    for name in ('Atomwerft.html','Elementrennen.html'):
+    for name in ('Atomwerft.html','Elementrennen.html','Schalendreher.html'):
         dest = APPS / name
         old = dest.read_text(encoding='utf-8')
         require(old.count(BEGIN)==old.count(END)==1 and old.index(BEGIN)<old.index(END), f'{name} Markierungen prüfen')
@@ -72,4 +72,4 @@ if __name__ == '__main__':
     else:
         for path, content in pending.items():
             path.write_text(content, encoding='utf-8')
-    print('Beide Spiele sind mit dem Übungsteil synchron.')
+    print('Alle drei Spiele sind mit dem Übungsteil synchron.')
