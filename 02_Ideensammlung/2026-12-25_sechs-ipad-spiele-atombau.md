@@ -2,7 +2,7 @@
 
 - Datum: 25.12.2026, 15:54 Uhr (Europe/Berlin)
 - Urheber: Claude, im Auftrag von Max. Die Grundidee des Autorennens stammt von Max.
-- Bearbeitungsstand: Version 1
+- Bearbeitungsstand: Version 2, 17:16 Uhr (Quizfragen ergänzt)
 - Status: Idee. Elementrennen liegt zusätzlich als spielbarer Entwurf vor.
 - Zielgruppe/Fach: Chemie, Ende Klasse 8 ([E-003](../08_Entscheidungen/E-003-themenfolge-und-ipad-rahmen.md))
 
@@ -39,7 +39,7 @@ Ionen kommen erst zu Beginn der Klasse 9. Im Elementrennen ist schon zu sehen, d
 
 ![Spielbild Elementrennen: gelbes Auto mit Atom in der Glaskuppel auf einer Straße mit Teilchen](../07_Design/Mockups/2026-12-25_elementrennen-v01.png)
 
-**Spielbarer Entwurf:** [HTML-Datei](../07_Design/Mockups/2026-12-25_elementrennen-v01.html). Herunterladen und im Browser öffnen, GitHub selbst zeigt nur den Quelltext.
+**Spielbarer Entwurf:** [HTML-Datei, Version 2 mit Boxenstopps](../07_Design/Mockups/2026-12-25_elementrennen-v02.html). Herunterladen und im Browser öffnen, GitHub selbst zeigt nur den Quelltext.
 
 **Ablauf.** Drei Spuren, Lenken durch Tippen, Wischen oder Pfeiltasten. Neun Aufträge von Helium bis Argon. Über dem Auto schwebt das eigene Atom im Schalenmodell, auf dem Nummernschild steht das Element.
 
@@ -59,6 +59,8 @@ Ionen kommen erst zu Beginn der Klasse 9. Im Elementrennen ist schon zu sehen, d
 | He, Li, C | drei Zahlen | Teilchen unterscheiden |
 | O, Ne, Na | Symbol mit Massenzahl und Ordnungszahl | Neutronen = Massenzahl − Ordnungszahl |
 | Al, S, Ar | Periode, Hauptgruppe, Massenzahl | vom Platz auf den Atombau schließen |
+
+**Boxenstopp:** Nach jedem zweiten Atom hält das Auto für eine Frage mit vier Antworten. Die Uhr steht. Richtig bringt fünf Sekunden Turbo, falsch eine Erklärung und später eine ähnliche Frage.
 
 **Geht es ohne Verstehen?** In den ersten drei Aufträgen reicht Zahlenvergleich. Danach nicht mehr, außer man nutzt „Tipp“, der mitgezählt wird. Zufälliges Fahren reicht nicht: In sechs simulierten Fahrten von je vier Minuten wurden höchstens drei der neun Atome fertig. Ein simulierter fehlerfreier Fahrer braucht etwa 40 bis 65 Sekunden. Menschen werden länger brauchen.
 
@@ -159,13 +161,13 @@ Ionen kommen erst zu Beginn der Klasse 9. Im Elementrennen ist schon zu sehen, d
 | Thema | Was gilt |
 |---|---|
 | Safari, Firefox, Chrome | Auf dem iPad nutzen bisher alle drei Apples Browsertechnik ([Mozilla, November 2026](https://blog.mozilla.org/en/mozilla/internet-policy/apple-ios-browser-engine-rules/)). Ein Test in Safari deckt deshalb das Wichtigste ab. Spielstände gelten trotzdem je Browser getrennt. |
-| Speichern | Nur im Browser des iPads, beim Elementrennen nur die Bestzeit. Löschbar im Spiel. |
+| Speichern | Nur im Browser des iPads, beim Elementrennen nur die Bestzeit und die Nummern geschaffter Lernziele. Löschbar im Spiel. |
 | **Wichtige Einschränkung** | Safari löscht solche Daten, wenn man es sieben Tage nutzt, ohne die Seite zu besuchen ([WebKit](https://webkit.org/blog/10218/full-third-party-cookie-blocking-and-more/)). Seiten auf dem Home-Bildschirm sind davon praktisch ausgenommen. Für das Album der Elementlinge braucht es deshalb einen kurzen Code zum Aufschreiben. |
 | Webserver | Auch eine Seite ohne Speicherung überträgt beim Aufruf die IP-Adresse an den Anbieter. „Datenschutzkonform“ hängt also auch vom Hosting ab. Das muss die Schule mit ihrer Datenschutzbeauftragung klären. |
 
 ## Vorbereitung auf die Lernzielkontrolle
 
-Vier Antworten, eine richtig, freiwillig und wiederholbar im Menü ([E-002](../08_Entscheidungen/E-002-lernzielkontrolle.md)). Im Elementrennen sind sechs solche Fragen schon eingebaut.
+Vier Antworten, eine richtig, freiwillig und wiederholbar im Menü ([E-002](../08_Entscheidungen/E-002-lernzielkontrolle.md)). Im Elementrennen ist der ganze [Fragenpool](../09_Quizfragen/README.md) mit 88 Fragen eingebaut. Wo Fragen in den anderen Spielen vorkommen, steht ebenfalls dort.
 
 | Lernziel | Rennen | Schalen | Radar | Linge | Hotel | Falsches |
 |---|---|---|---|---|---|---|
@@ -178,7 +180,7 @@ Vier Antworten, eine richtig, freiwillig und wiederholbar im Menü ([E-002](../0
 | Elementfamilien | – | – | – | ja | ja | teils |
 | Atommodelle im Vergleich | – | – | teils | – | – | – |
 
-**Lücken:** Isotope, die Geschichte der Atommodelle und die Eigenschaften einzelner Elementfamilien. Für Isotope passt [Kernarchiv](../03_Spielkonzepte/Kernarchiv.md). Die 22 Fragen sind noch nicht zugeordnet.
+**Lücken:** In der Spielhandlung selbst fehlen Isotope und die Geschichte der Atommodelle. Für Isotope passt [Kernarchiv](../03_Spielkonzepte/Kernarchiv.md). Im Übungsmenü des Rennens sind alle 22 Lernziele vorhanden.
 
 ## Empfehlung
 

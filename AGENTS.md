@@ -57,6 +57,8 @@ Plane bei jeder neuen oder überarbeiteten Lernspielidee und jedem Spielkonzept 
 2. **Vorher üben.** Biete zu jeder der 22 Fragen vor der Kontrolle dieselbe Frage oder eine fachlich gleichwertige Variante im selben Format und auf vergleichbarem Niveau an. Lege konkret fest, wo und wann die Lernenden üben können, etwa im Spiel, in einem Miniquiz zwischen Runden oder in einer freiwilligen Zusatzübung. Mehrere Spiele dürfen sich die Vorbereitung auf ein Thema teilen.
 3. **Vollständigkeit prüfen.** Benenne pro Spiel die geübten Lernziele und den Zugang zu den Fragen. Prüfe vor Abschluss der Themenplanung für alle 22 Fragen, ob es eine passende Übung gibt. Weise auf Lücken hin und ergänze fehlende Übungen. Halte die konkrete Prüfungszusammenstellung und den Lösungsschlüssel der Kontrolle aus dem öffentlichen Repository heraus.
 
+4. **Fragenpool pflegen.** Poolfragen und Kontrollfragen stehen pro Thema in [09_Quizfragen](09_Quizfragen/README.md). Lege bei jedem Spiel fest, an welcher Stelle Poolfragen vorkommen und was eine richtige Antwort bewirkt. Ergänze den Pool, wenn ein Spiel neue Inhalte übt. Kontrollfragen kommen nie in ein Spiel. Sie dürfen im Repository liegen, solange es privat ist. (Ergänzt am 25.12.2026 auf Vorgabe von Max.)
+
 [Entscheidung E-002 mit Beispiel und Prüfkriterien](08_Entscheidungen/E-002-lernzielkontrolle.md)
 
 ## Prüfrunden und Spielplanung

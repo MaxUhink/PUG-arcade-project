@@ -16,6 +16,7 @@ Zentrale Wissensbasis für Planung, Ideen, Konzepte, Design und dokumentierte Pr
 | [06_Projektergebnisse](06_Projektergebnisse/README.md) | Erprobungen, Tests und Erkenntnisse |
 | [07_Design](07_Design/README.md) | Gestaltung, Referenzbilder, Mockups und Assets |
 | [08_Entscheidungen](08_Entscheidungen/README.md) | Nachvollziehbare Projektentscheidungen |
+| [09_Quizfragen](09_Quizfragen/README.md) | Fragenpool und Lernzielkontrolle je Thema |
 | [Vorlagen](Vorlagen/README.md) | Wiederverwendbare Dokumentationsvorlagen |
 | [AGENTS.md](AGENTS.md) | Arbeitsregeln für KI-Agenten |
 

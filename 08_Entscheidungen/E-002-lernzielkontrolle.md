@@ -44,3 +44,11 @@ Im öffentlichen Repository können Übungsbeispiele und der Stand der Vorbereit
 ## Grundlage
 
 Direkter Auftrag von Max am 25.12.2026. Die [Rollenanweisung](../AGENTS.md#lernzielkontrolle-und-übungsfragen) und die Vorlagen für [Spielideen](../Vorlagen/Spielidee.md) und [Spielkonzepte](../Vorlagen/Spielkonzept.md) greifen die Vorgabe auf.
+
+## Ergänzung vom 25.12.2026, 17:16 Uhr
+
+Vorgabe: Max · Dokumentation: Claude
+
+- Pro Thema gibt es **eine Datei** mit einem größeren Fragenpool und den 22 Fragen der Lernzielkontrolle. Sie wird laufend an die Spiele angepasst: [09_Quizfragen](../09_Quizfragen/README.md).
+- Jedes Spiel bekommt passende Stellen für diese Fragen, zum Beispiel einen Boxenstopp im Autorennen.
+- Das Repository ist seit dem 25.12.2026 privat. Deshalb dürfen Kontrollfragen und Lösungen jetzt darin liegen. Vor einer erneuten Veröffentlichung müssen sie auch aus dem Verlauf entfernt oder durch neue ersetzt werden.
