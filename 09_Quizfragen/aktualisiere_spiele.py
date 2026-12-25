@@ -1,4 +1,4 @@
-"""Atomwerft, Elementrennen und Schalendreher mit dem Übungsteil synchronisieren. ChatGPT, 25.12.2026.
+"""Atomwerft, Elementrennen, Kernradar und Schalendreher mit dem Übungsteil synchronisieren. ChatGPT, 25.12.2026.
 Gemeinsame Bausteine (Stil, Hilfen, Einfache Sprache) ergänzt von Claude, 26.12.2026."""
 from pathlib import Path
 import json
@@ -11,6 +11,7 @@ ROOT = Path(__file__).resolve().parent
 MD = ROOT / 'chemie-8_atombau-periodensystem.md'
 APPS = ROOT.parent / '07_Design' / 'Mockups'
 BEGIN, END = '// POOL-ANFANG', '// POOL-ENDE'
+SPIELE = ('Atomwerft.html','Elementrennen.html','Kernradar.html','Schalendreher.html')
 # 18 (Isotope) und 24 (Mol) sind Zusatz und kommen nicht in die Spiele
 ZIELE = {f'{i:02}' for i in range(1, 24)} - {'18'}
 
@@ -61,7 +62,7 @@ def build():
         text = (APPS / 'gemeinsam' / datei).read_text(encoding='utf-8').strip()
         require(text.startswith(a) and text.endswith(b), f'{datei} Markierungen prüfen')
         teile.append((a, b, text))
-    for name in ('Atomwerft.html','Elementrennen.html','Schalendreher.html'):
+    for name in SPIELE:
         dest = APPS / name
         old = dest.read_text(encoding='utf-8')
         require(old.count(BEGIN)==old.count(END)==1 and old.index(BEGIN)<old.index(END), f'{name} Markierungen prüfen')
@@ -83,4 +84,4 @@ if __name__ == '__main__':
     else:
         for path, content in pending.items():
             path.write_text(content, encoding='utf-8')
-    print('Alle drei Spiele sind mit dem Übungsteil synchron.')
+    print(f'Alle {len(SPIELE)} Spiele sind mit dem Übungsteil synchron.')

@@ -33,3 +33,5 @@ Keine Namen, identifizierenden Bilder oder personenbezogenen Leistungsdaten von 
 [Periodensystem und Schalendreher im Vergleich mit Dock 18](2026-12-26_periodensystem-schalendreher.md) · Buchabgleich und Chromium-Test zu PR #16 · ChatGPT · 26.12.2026 · 00:20 Uhr
 
 [Atomwerft v3 – Gestaltung, Hilfen und Regressionstest](2026-12-26_atomwerft-v3.md) · Geprüfter Entwurf · 26.12.2026 · ChatGPT
+
+[Durchlauftest Kernradar](tests/test_kernradar.js) · Skript mit schließendem und blind spielendem Bot, Ergebnisse im [Mockup-Katalog](../07_Design/Mockups/README.md#kernradar) · Claude · 26.12.2026 · Entwurf
