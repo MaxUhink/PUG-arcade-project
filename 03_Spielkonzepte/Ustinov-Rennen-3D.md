@@ -1,15 +1,15 @@
 # Ustinov-Rennen-3D
 
-**Status:** bestehendes Vorhaben; dokumentierter Gesprächsstand, nicht neu technisch geprüft · 25.12.2026
+**Status:** bestehendes Spiel · Dokumentation abgeglichen · 25.12.2026
 
 ## Ausgangslage
 Browserbasiertes 3D-Mehrspielerrennen für gemeinsame Spielrunden auf iPads. Das Projekt ist als praktischer Ausgangspunkt für PUG arcade vorgesehen.
 
-## Bisher beschriebene Eigenschaften
-- Lobby und Einstellungen.
-- Browserzugriff und mobile Steuerung.
-- Einsatz in einer vollständigen Lerngruppe angestrebt.
-- Hosting wurde bereits erprobt.
+## Dokumentierter Stand
+
+Die [Spielbeschreibung in PUG-race](https://github.com/MaxUhink/PUG-race/blob/c9760e8a35bbd502c338a48b83cbdb54fec825e4/README.md) nennt Einzel- und Teamrennen, Staffel, Fußball, Übungsplatz, eine 2D-Ansicht und einen Netztest. Sie beschreibt bis zu 40 Personen. Dies ist eine Projektangabe. Unterrichtstauglichkeit, tatsächlich veröffentlichte Version und Leistung auf Schulgeräten wurden hier nicht neu geprüft.
+
+[Anleitung für die Lehrkraft](https://github.com/MaxUhink/PUG-race/blob/main/docs/LEHRKRAFT.md) · [Technik](https://github.com/MaxUhink/PUG-race/blob/main/docs/TECHNIK.md) · [Lernspielideen mit Bezug zum Rennen](../01_Vision/Lernspiele.md)
 
 ## Weiterentwicklung
 - Latenz, Bildrate und Mobilsteuerung reproduzierbar prüfen.

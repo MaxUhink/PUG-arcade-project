@@ -17,3 +17,7 @@ PUG arcade soll eine browserbasierte Sammlung spielerischer Lernangebote für de
 - Wie soll die Lehrkraft Spielrunden, Differenzierung und Ergebnisse steuern?
 
 Diese Punkte sind Arbeitsziele, keine bereits verifizierten Produkteigenschaften.
+
+## Vorschlag für die Spielentwicklung
+
+[Was entscheidet ein Kind anders, weil es fachlich etwas verstanden hat?](Lernspiele.md) Drei Spielideen im Vergleich und Kriterien für die erste Erprobung.
