@@ -85,3 +85,7 @@ Entscheidung: Max · Dokumentation: Claude · Status: beschlossen, Notenschlüss
 | Punkte | 20–22 | 17–19 | 13–16 | 10–12 | 4–9 | 0–3 |
 
 **Hilfsmittel:** In der Kontrolle ist das [Periodensystem ohne Elementnamen](../09_Quizfragen/periodensystem-kontrolle.pdf) erlaubt.
+
+## Ergänzung: Quizfragen ohne Einfache Sprache
+
+**Beschlossen von Max am 26.12.2026, 00:12 Uhr (Europe/Berlin), eingetragen von Claude.** Die Quizfragen bekommen keine Fassung in Einfacher Sprache. Der Schalter in den Spielen vereinfacht Anleitung, Aufträge, Rückmeldungen und Hilfen.
