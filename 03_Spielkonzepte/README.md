@@ -18,7 +18,12 @@ Freigabe und Umsetzung erfolgen erst nach abgestimmter Priorisierung.
 - [Schalenwerft](Schalenwerft.md) · Drei neutrale Atome aus einem Vorrat bauen
 - [Kernarchiv](Kernarchiv.md) · Kerne mit gleicher Massenzahl unterscheiden
 - [Einspruch](Einspruch.md) · Eine PSE-Regel widerlegen und verbessern
-- [Ionenweiche](Ionenweiche.md) · Teilchen nach ihrer Ladung sortieren
+
+### Atomwerft · drei iPad-Spiele und 22 Übungsfragen
+
+**Entwurf · Version 1 · 25.12.2026 · 17:10 Uhr (Europe/Berlin) · ChatGPT**
+
+[Spielkonzept](Atomwerft.md) · [HTML-Entwurf](../07_Design/Mockups/Atomwerft.html) · [Vorschau](../07_Design/Mockups/Atomwerft-Vorschau.svg) · [Prüfung](../06_Projektergebnisse/2026-12-25_atomwerft-und-elementrennen.md)
 
 ## Chemie 8 · Papiertests
 
@@ -27,6 +32,10 @@ Freigabe und Umsetzung erfolgen erst nach abgestimmter Priorisierung.
 - [Atom-Peilung](Atom-Peilung.md) · Ein verstecktes Atom über Schalen und Außenelektronen finden
 - [Goldfolie](Goldfolie.md) · Mit Schüssen herausfinden, welches Atommodell verdeckt liegt
 - [Druckset für beide (PDF)](2026-12-25_papiertest-druckset.pdf)
+
+## Chemie 9 · Ionenbildung zu Beginn des Schuljahres
+
+- [Ionenweiche](Ionenweiche.md) · Teilchen nach ihrer Ladung sortieren. Zuordnung nach [E-003](../08_Entscheidungen/E-003-themenfolge-und-ipad-rahmen.md).
 
 ## Stand der Erprobung
 

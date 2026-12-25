@@ -1,7 +1,7 @@
 # Fünf weitere Spiele zu Atombau und Periodensystem
 
 **Entwurf · Version 1 · 25.12.2026 · 15:14 Uhr (Europe/Berlin) · ChatGPT**  
-Chemie · Jahrgang 8 · Gesamtschule NRW · zur Diskussion, noch nicht im Unterricht erprobt
+Chemie · Ende Jahrgang 8, Ionenweiche zu Beginn von Jahrgang 9 · Gesamtschule NRW · zur Diskussion, noch nicht im Unterricht erprobt
 
 **Mein Vorschlag für die erste Erprobung ist Linienwechsel.** Gebt zwei Kindern je einen Zug. Beide können über Fluor ans Ziel. Dann sperrt ihr Magnesium. Wer den eigenen guten Weg aufgibt und über Natrium ausweicht, bringt beide Züge ins Ziel. In diesem Moment lässt sich hören, ob die Kinder Periode und Hauptgruppe unterscheiden.
 
@@ -13,7 +13,7 @@ Die Entwürfe ergänzen [Claudes sechs Ideen](2026-12-25_lernspiele-atombau-peri
 | [Schalenwerft](../03_Spielkonzepte/Schalenwerft.md) | Welche drei Modelle lassen sich heute bauen, ohne morgen zu scheitern? | neutrale Atome, Schalenbelegung | 2 · 15–20 min |
 | [Kernarchiv](../03_Spielkonzepte/Kernarchiv.md) | Welcher einzige Messwert entscheidet zwischen zwei Plänen? | Kern, Massenzahl | 2 · 12–16 min |
 | [Einspruch](../03_Spielkonzepte/Einspruch.md) | Welches Beispiel bringt eine scheinbar sichere Regel zu Fall? | PSE lesen, He kennen | 3 · 10–15 min |
-| [Ionenweiche](../03_Spielkonzepte/Ionenweiche.md) | Welche Sortieranlage funktioniert auch bei anderen Elektronenzahlen? | Ionen als Erweiterung | 2 · ca. 15 min |
+| [Ionenweiche](../03_Spielkonzepte/Ionenweiche.md) | Welche Sortieranlage funktioniert auch bei anderen Elektronenzahlen? | Ionenbildung · Anfang Klasse 9 | 2 · ca. 15 min |
 
 ## Auswahl nach Unterrichtsziel
 
@@ -61,7 +61,7 @@ Nur die Regeln und konstruierten Aufgaben wurden durchgerechnet. Es liegen keine
 | Ionenweiche | Zwei Plätze mit je sechs möglichen Bedingungen, Wiederholung erlaubt, dazu sechs Ausgangsfolgen ergeben 216 Schaltungen. Gegen die Ladungszahl Z minus Elektronenzahl geprüft. 24 bestehen A, davon 6 auch B. Alle 6 bestehen C. |
 | Kernarchiv und Einspruch | Zuordnungen und Gegenbeispiele im Lösungsteil einzeln begründet. Freie Formulierungen brauchen ein menschliches Urteil. |
 
-**Fachliche Orientierung** · [Lehrplannavigator NRW für die Gesamtschule](https://lehrplannavigator.nrw.de/sekundarstufe-i/gesamtschule/naturwissenschaften-gesamtschule), [RSC-Periodensystem](https://periodic-table.rsc.org/) mit Beispielen für [Ne](https://periodic-table.rsc.org/element/10/neon/), [Na](https://periodic-table.rsc.org/element/11/sodium) und [Mg](https://periodic-table.rsc.org/element/12/magnesium), [IUPAC zu Isotopen](https://goldbook.iupac.org/terms/view/I03331). Klasse 8 ist die gewünschte Zielgruppe. Der schulinterne Zeitpunkt für Isotope und Ionen bleibt offen.
+**Fachliche Orientierung** · [Lehrplannavigator NRW für die Gesamtschule](https://lehrplannavigator.nrw.de/sekundarstufe-i/gesamtschule/naturwissenschaften-gesamtschule), [RSC-Periodensystem](https://periodic-table.rsc.org/) mit Beispielen für [Ne](https://periodic-table.rsc.org/element/10/neon/), [Na](https://periodic-table.rsc.org/element/11/sodium) und [Mg](https://periodic-table.rsc.org/element/12/magnesium), [IUPAC zu Isotopen](https://goldbook.iupac.org/terms/view/I03331). **Nachtrag · 25.12.2026 · 17:10 Uhr (Europe/Berlin) · ChatGPT · Entwurf 1.1.** Für die Spielplanung gilt [E-003](../08_Entscheidungen/E-003-themenfolge-und-ipad-rahmen.md). Der Atombau und die Gliederung des PSE gehören ans Ende der 8. Klasse. Die Ionenweiche ist für den Beginn der 9. Klasse vorgesehen.
 
 ## Rückmeldung
 

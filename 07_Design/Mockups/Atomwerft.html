@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Atomwerft · PUG arcade</title>
+<style>
+*{box-sizing:border-box} :root{--ink:#071429;--soft:#aabfdb;--mint:#68ffce;--line:#304563;--gold:#ffda74;--rose:#ff98b4;--sky:#7bddff;color-scheme:dark}
+body{margin:0;color:#f5fbff;font:500 clamp(16px,1.8vw,19px)/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:radial-gradient(ellipse at 70% 0,#163363,transparent 58%),#060f22;min-height:100vh}
+main{width:min(1060px,96%);margin:auto;padding:12px 0 30px}
+button{color:inherit;font:inherit;font-weight:720;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;background:#152947;border:1px solid #3b587b;border-radius:14px;min-height:46px;padding:10px 16px;transition:background .16s,transform .15s}
+button:active:not(:disabled){transform:scale(.97)}button:focus-visible{outline:3px solid white;outline-offset:2px}button:disabled{cursor:default;opacity:1}button[hidden]{display:none}
+@media(hover:hover){button:hover:not(:disabled){background:#244466;border-color:var(--sky)}.go:hover:not(:disabled){background:#96ffe0}}
+nav,.bar,.row,.end,.spread{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+nav,.spread{justify-content:space-between}nav{margin-bottom:14px}.bar{justify-content:center}.end{justify-content:flex-end}
+.brand{font-size:19px;letter-spacing:-.7px;font-weight:900}.brand i{font-style:normal;color:var(--mint)}.mark{display:inline-block;width:26px;height:20px;vertical-align:-3px;margin-right:8px;transform:skew(-22deg);background:repeating-linear-gradient(90deg,var(--mint) 0 6px,transparent 6px 9px)}
+.go{background:var(--mint);border:0;color:var(--ink)}.mini{font-size:15px;padding:9px 13px}.soft,small{color:var(--soft)}.caption{font-size:13px;font-weight:820;text-transform:uppercase;letter-spacing:1.55px;color:var(--mint)}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(44px,7vw,80px);letter-spacing:-.055em;line-height:1.07;font-weight:950}h2{font-size:clamp(23px,3vw,34px);line-height:1.16;letter-spacing:-.035em}h3{font-size:22px;line-height:1.18}
+.hero,.stage,.box,.card{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:24px;background:#0d203b}
+.hero{min-height:clamp(224px,31vh,340px);display:flex;align-items:center;padding:clamp(22px,4vw,48px)}
+.art{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#08162dfc,#09172bbf 31%,transparent 73%)}
+.cover{position:relative;z-index:1;max-width:58%}.cover p{margin-top:12px;max-width:380px;color:#dcf4ff}.cover h1{margin-top:5px}
+.ship{position:absolute;width:34%;right:5%;top:19%;transform:rotate(-9deg);animation:float 5s ease-in-out infinite;z-index:1}
+@keyframes float{50%{transform:translateY(-7px) rotate(-6deg)}}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:16px 0}
+.card{padding:0;text-align:left;display:flex;flex-direction:column;align-items:stretch}
+.card .info{padding:16px;display:grid;gap:7px;flex:1;grid-template-rows:auto auto 1fr auto}.card .soft{font-size:16px;font-weight:500}.card .spread{color:var(--tone);font-size:15px;margin-top:8px}
+.banner{height:clamp(78px,11vh,124px);position:relative;background:radial-gradient(ellipse at 46% 100%,var(--glow),#152948 90%);overflow:hidden}
+.banner svg{height:100%;width:100%}.box{padding:clamp(14px,2.4vw,26px)}.space{margin-top:14px}.head{margin:14px 0}.head h2{margin-bottom:5px}
+.meter{height:6px;border-radius:8px;background:#263a58;margin:10px 0}.meter div{height:100%;border-radius:8px;background:var(--mint)}
+.hud{border:1px solid var(--line);border-radius:16px;padding:12px 16px;background:#102441}.tag{padding:6px 11px;border-radius:9px;color:var(--gold);background:#473720;font-size:15px;font-weight:bold}
+.message{margin:12px 0;min-height:48px;color:#deefff;border-left:3px solid var(--sky);padding:10px 14px;background:#122745;border-radius:0 12px 12px 0}.good{color:var(--mint);border-color:var(--mint)}.bad{color:#ffb8bc;border-color:#ff8c9c}
+.stage{height:clamp(237px,37vh,350px);isolation:isolate}.stage .art{opacity:.68}
+.lane{position:absolute;left:0;width:100%;height:33.33%;border:0;border-bottom:1px dashed #bfebff66;border-radius:0;padding:0;background:linear-gradient(90deg,#051d3a55,transparent);text-align:right}
+.lane:not(:disabled):hover{background:#45d7d91c}.lane.active{background:#79ffee26;box-shadow:inset 4px 0 var(--mint)}
+.cargo{position:absolute;top:50%;transform:translate(-50%,-50%);border:2px solid currentColor;padding:6px 12px;border-radius:13px;background:#0b1c34;box-shadow:0 0 14px #87dbf950;min-width:76px;text-align:center;font-size:21px;white-space:nowrap;pointer-events:none}
+.jet{position:absolute;width:20%;left:2%;pointer-events:none;transform:translateY(-50%);transition:top .14s;z-index:1}.jet svg,.ship svg{display:block;width:100%}@keyframes turbo{0%{left:2%}60%{left:71%}100%{left:60%}}.boost .jet{animation:turbo .8s ease-out both;filter:drop-shadow(-12px 0 8px #48ffdb)}
+.stats{display:flex;gap:8px}.stats b{font-size:20px}.p{color:var(--rose)}.n{color:var(--gold)}.e{color:var(--sky)}
+.split{display:grid;grid-template-columns:31% 1fr;gap:16px;align-items:center}.atom{width:100%;max-height:254px;display:block;margin:auto}.center{text-align:center}
+.pse{display:grid;grid-template-columns:24px repeat(8,1fr);grid-template-rows:24px repeat(3,minmax(54px,1fr));gap:5px;text-align:center;align-items:stretch;margin-top:10px}
+.pse button{padding:2px;border-radius:10px;line-height:1.12;font-size:20px;min-width:0}.pse small{display:block;font-size:12px}.pse .open{background:#122c49;border:1px dashed #5c7f9e;color:#a6cde7}.pse .lit,.ok{background:#164a45!important;border:2px solid var(--mint)!important;color:var(--mint)}.pse label{align-self:center;color:#b9d1eb;font-size:15px}
+.chosen{box-shadow:0 0 0 2px var(--gold) inset;color:var(--gold)}.fail{border:2px solid var(--rose)!important;background:#53283c!important}
+.pairs{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.pair{padding:4px;position:relative;height:clamp(84px,15vh,145px);display:flex;align-items:center;justify-content:center;gap:5px}.pair svg{max-width:60%;height:96%}.pair .number{font-size:24px;color:var(--sky);letter-spacing:2px}.pair strong{font-size:24px}.pair small{display:block;font-size:15px}.pair.matched{background:#123d3d;color:#81fdd7;border-color:#338477}.pair:disabled:not(.matched){border-color:#ffe48b}
+.answers{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}.answers button{text-align:left;display:flex;align-items:center;gap:12px;min-height:76px}
+.letter{font-weight:bold;font-size:15px;color:var(--sky);padding:5px 10px;border:1px solid #47749a;border-radius:10px}.quiz{width:min(100%,800px);margin:32px auto 0}.quiz h2{margin-top:24px}
+.select{display:grid;grid-template-columns:repeat(8,1fr);gap:8px;margin:20px 0}.select button{padding:6px}
+.note{font-size:14px;color:var(--soft);margin-top:16px;text-align:center}.win{text-align:center;max-width:660px;margin:36px auto}.win h2,.win p{margin:14px auto}.win .bar{margin-top:20px}details{font-size:16px;color:#bdd2e9}summary{cursor:pointer;padding:12px 0;font-weight:700}
+@media(max-width:850px){.split{grid-template-columns:27% 1fr;gap:10px}.tiles{gap:9px}.card .info{padding:12px}.pse{gap:4px}.pair strong{font-size:20px}.pair small{font-size:13px}}
+@media(max-width:690px){main{width:94%}.tiles,.answers,.split{grid-template-columns:1fr}.card{display:grid;grid-template-columns:30% 1fr}.banner{height:100%}.cover{max-width:94%}.cover p{max-width:66%;font-size:15px}.ship{width:41%;top:48%;right:0}.hero{padding:16px;min-height:195px}.hero:after{background:linear-gradient(90deg,#07152efc,transparent)}.card .spread{margin-top:0}.pse{grid-template-columns:17px repeat(8,1fr);gap:2px}.pse button{font-size:16px}.atom{max-height:150px}.pair{height:101px;flex-direction:column;gap:0}.pair svg{height:60%;max-width:100%}.pair small{font-size:12px}.pair strong{font-size:16px}.pairs{gap:6px}.select{grid-template-columns:repeat(5,1fr)}.cargo{font-size:17px;min-width:58px;padding:5px}.mini{font-size:14px;padding:6px 9px}.brand{font-size:16px}.stats{gap:6px}.hud{padding:9px}nav{gap:6px}.answers button{min-height:56px}.quiz{margin-top:10px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body><main id="root"></main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),root=$('root'),range=n=>Array.from({length:n},(_,i)=>i);
+const mix=a=>{let b=a.slice();for(let i=b.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b};
+const sy='– H He Li Be B C N O F Ne Na Mg Al Si P S Cl Ar'.split(' '),names='– Wasserstoff Helium Lithium Beryllium Bor Kohlenstoff Stickstoff Sauerstoff Fluor Neon Natrium Magnesium Aluminium Silicium Phosphor Schwefel Chlor Argon'.split(' '),roman='– I II III IV V VI VII VIII'.split(' ');
+const shells=z=>[Math.min(z,2),Math.min(8,z-2),z-10].filter(x=>x>0),outer=z=>shells(z).slice(-1)[0],group=z=>z===2?8:outer(z),place=z=>shells(z).length+'. Periode · Hauptgruppe '+roman[group(z)];
+const svg=(v,s,cls='')=>'<svg class="'+cls+'" viewBox="0 0 '+v+'" aria-hidden="true">'+s+'</svg>';
+function scene(){
+let ridge=(seed,y,col)=>'<path fill="'+col+'" d="M0 400 '+range(45).map(i=>'L'+i*27+' '+(y+Math.sin(i*seed)*22-38*Math.cos(i*.47))).join(' ')+'V400Z"/>';
+return '<svg class="art" viewBox="0 0 1100 390" preserveAspectRatio="xMidYMid slice" aria-hidden="true">'+
+'<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#181c58"/><stop offset=".48" stop-color="#5055a6"/><stop offset=".78" stop-color="#ff998c"/><stop offset="1" stop-color="#f8e2a2"/></linearGradient><linearGradient id="sun" x2=".2" y2="1"><stop stop-color="#fffab4"/><stop offset="1" stop-color="#ff766e"/></linearGradient></defs><rect width="1100" height="390" fill="url(#sky)"/>'+
+range(94).map(i=>'<circle cx="'+i*359%1100+'" cy="'+i*i*31%245+'" r="'+(i%9===1?2:1)+'" fill="#d2edff" opacity=".8"/>').join('')+
+'<circle cx="828" cy="210" r="151" fill="#ffb28a" opacity=".13"/><circle cx="828" cy="210" r="128" fill="url(#sun)"/><path stroke="#ffdbaa" stroke-width="2" opacity=".5" d="M525 155l112-45m300-13 185-59M400 206l54-22"/>'+
+ridge(.81,264,'#5d5187')+ridge(.43,303,'#393b75')+
+range(68).map(i=>{let x=i*17,y=322-((i*73)%52)-(i%13===0?94:0);return '<g fill="#152849"><rect x="'+x+'" y="'+y+'" width="18" height="190"/><path stroke="#1b2649" stroke-width="3" d="M'+(x+9)+' '+y+'v-14"/><circle cx="'+(x+9)+'" cy="'+(y-14)+'" r="2" fill="#ff9d88"/>'+range(i%5).map(j=>'<rect x="'+(x+3)+'" y="'+(y+6+j*7)+'" width="8" height="3" fill="#6ecee1"/>').join('')+'</g>'}).join('')+
+'<path fill="#081834" d="M0 306Q430 260 780 356L1100 309V400H0Z"/><path stroke="#7cfbda" stroke-width="4" fill="none" d="M0 315Q430 269 780 365L1100 318"/></svg>'}
+function jet(label='8'){return svg('360 160','<path fill="#49ffed" d="M124 60 8 89l120 1L0 117l145-9Z"/><path fill="#fff6ad" d="M135 72 46 85h94l-84 18 105-7Z"/><g stroke="#0a1a39" stroke-width="5" stroke-linejoin="round"><path fill="#ff765b" d="m160 72-40-55-41-6 28 72Z"/><path fill="#809dbb" d="M150 59 95 69v39l86 9 101-26Z"/><path fill="#f3f5e6" d="M103 89 163 57l68-7 92 31 25 16-61 16H127Z"/><path fill="#8df7f0" d="M157 61q45-65 109 1l-68 5Z"/><path fill="#227695" d="M198 65q3-24 23-32 21 5 45 29Z"/><path fill="#ff765b" d="M126 89h108l-78 50-54-4 44-31Z"/><path fill="#ffb757" d="m122 112-66 16 42 13 39-8Z"/><path fill="#0c3150" d="M266 101h42l-12 9h-30Z"/></g><text x="169" y="106" fill="#121e38" font-family="sans-serif" font-weight="900" font-size="21" text-anchor="middle">'+label+'</text>')}
+function atom(z,count=z){
+let rings=shells(count),r=[32,57,82];return svg('190 190',rings.map((n,k)=>'<circle cx="95" cy="95" r="'+r[k]+'" fill="none" stroke="#709bd1" stroke-width="1.8"/>'+range(n).map(i=>{let a=i*2*Math.PI/n-k*.5;return '<circle cx="'+(95+r[k]*Math.sin(a))+'" cy="'+(95-r[k]*Math.cos(a))+'" r="6" fill="'+(k===rings.length-1?'#70ffd0':'#a3c6ff')+'" stroke="#0a1d3b" stroke-width="2"/>'}).join('')).join('')+'<circle cx="95" cy="95" r="21" fill="#ff94a0"/><text x="95" y="101" text-anchor="middle" fill="#20162b" font-size="17" font-weight="900">'+sy[z]+'</text>','atom')}
+let frame=0,mode='home',state={},memory={},saved={},actions=[];
+function button(txt,fn,cls='',attrs=''){let i=actions.push(fn)-1;return '<button class="'+cls+'" data-act="'+i+'" '+attrs+'>'+txt+'</button>'}
+root.addEventListener('click',e=>{let b=e.target.closest('button[data-act]');if(b&&!b.disabled)actions[+b.dataset.act]()});
+function startPage(m){cancelAnimationFrame(frame);mode=m;actions=[];return '<nav><div class="brand"><span class="mark"></span>PUG <i>arcade</i></div><div class="row">'+(m!=='home'?button('‹ Übersicht',home,'mini'):'')+(m!=='quiz'?button('22 Fragen üben',quizMenu,'mini'):'')+'</div></nav>'}
+function render(s){root.innerHTML=s}
+function title(t,desc,mark){return '<div class="head"><div class="spread"><h2>'+t+'</h2><span class="tag">'+mark+'</span></div><p class="soft">'+desc+'</p></div>'}
+function msg(t,style=''){return '<div role="status" class="message '+style+'">'+t+'</div>'}
+const namesG=['Frachtflug','Dock 18','Funkschatten'];
+function home(){
+let s=startPage('home');saved={};state={};
+let pics=[jet('O'),svg('300 110',range(8).map(i=>'<g transform="translate('+(24+32*i)+' '+(i===0?12:37)+')"><rect width="28" height="30" rx="6" fill="'+(i===0?'#64ffd2':'#305c79')+'"/><text x="14" y="21" fill="'+(i===0?'#06172e':'#d6f5ff')+'" font-size="16" font-weight="800" text-anchor="middle">'+sy[i+3]+'</text><rect y="34" width="28" height="30" rx="6" fill="'+(i===0?'#ffd27e':'#407c92')+'"/><text x="14" y="55" font-size="16" font-weight="800" fill="#091e35" text-anchor="middle">'+sy[i+11]+'</text></g>').join('')),svg('300 110','<g transform="translate(88,54) rotate(-12)"><rect x="-32" y="-41" width="64" height="82" rx="10" fill="#f3b4e6"/><text text-anchor="middle" font-size="35" y="12" font-weight="900" fill="#31143f">F</text></g><path stroke="#ffd696" stroke-width="5" fill="none" d="M128 55h9l6-14 9 29 7-15h14"/><g transform="translate(213,54) rotate(12)"><rect x="-32" y="-41" width="64" height="82" rx="10" fill="#ffdc8a"/><text text-anchor="middle" font-size="35" y="12" font-weight="900" fill="#181938">Cl</text></g>')];
+s+='<div class="hero">'+scene()+'<div class="ship">'+jet('08')+'</div><div class="cover"><div class="caption">Chemie &nbsp; / &nbsp; Klasse 8</div><h1>Atomwerft</h1><p>Baue Atome, finde ihren Platz im Periodensystem und knacke den Code der Familien.</p></div></div><div class="tiles">';
+let desc=['Steuere deinen Frachter durch drei Flugbahnen. Welche Ladung fehlt noch?','Setze das letzte Elektron ein und lenke das Atom an seinen Liegeplatz.','Decke Funkkarten auf und finde die Geschwister aus derselben Hauptgruppe.'];
+for(let i=0;i<3;i++)s+=button('<div class="banner">'+pics[i]+'</div><div class="info"><h3>'+namesG[i]+'</h3><span class="soft">'+desc[i]+'</span><span class="spread">'+['Solo · 6 Flüge','Solo · 8 Landungen','Solo oder zu zweit'][i]+'<b>Spielen ↗</b></span></div>',[chooseFlight,()=>dockStart(false),pairMenu][i],'card','style="--tone:'+['#7ee3ff','#68ffce','#ffd382'][i]+';--glow:'+['#15629c','#157263','#74458c'][i]+'"');
+render(s+'</div><div class="spread hud"><div><b>Training</b><div class="soft">22 Übungsfragen mit Erklärungen</div></div>'+button('Los geht’s →',quizMenu,'go')+'</div><p class="note">Ohne Anmeldung · Kein Spielstand nach dem Neuladen</p><details><summary>Was zeigt das Modell?</summary>Wir betrachten neutrale Atome im Grundzustand von Wasserstoff bis Argon und die acht Hauptgruppen. Die Ringe zeigen die Besetzung der Schalen. Sie sind keine festen Bahnen. Die Abstände sind nicht maßstäblich. Die dritte Schale kann insgesamt mehr als acht Elektronen aufnehmen. Die Flugmanöver und der Schub sind Spielregeln.</details>');
+}
+function finish(t,score,reason,replay,other=''){
+render(startPage('end')+'<section class="win box"><div style="max-width:210px;margin:auto">'+jet('★')+'</div><div class="caption">'+t+'</div><h2>'+score+'</h2><p>'+reason+'</p><div class="bar">'+button('Noch einmal',replay,'go')+button('22 Fragen üben',quizMenu)+button('Übersicht',home)+'</div>'+other+'</section>')}
+const flights=[[2,4,0],[3,7,1],[6,12,2],[8,18,0],[11,23,1],[17,35,2]];
+const particles=['Proton','Neutron','Elektron'],codes=['p⁺','n⁰','e⁻'];
+function chooseFlight(){
+render(startPage('hangar')+'<div class="box win"><div class="caption">Frachtflug · 1 Person</div><div style="max-width:290px;margin:auto">'+jet('He')+'</div><h2>Fülle die letzte Lücke</h2><p>Für jedes Atom fehlt genau eine Teilchensorte. Tippe auf die Flugbahn mit der passenden Lieferung. Ein Paket kann mehrere gleiche Teilchen enthalten. Z bezeichnet die Ordnungszahl, A die Massenzahl.</p><p class="soft">Im Sprint lenkst du vor dem Kontakt. Ohne Zeitdruck bestimmst du mit einem Tipp, wann du die Ladung aufnimmst. Du kannst jeden Flug wiederholen.</p><div class="bar">'+button('Ohne Zeitdruck',()=>flyStart(false),'go')+button('Sprint · 8 s',()=>flyStart(true))+'</div><p class="note">Du transportierst Bauteile für Modelle. Die Teile im Frachtraum bilden noch kein fertiges Atom.</p></div>')}
+function flyStart(timed){state={timed,i:0,stars:0,streak:0};newFlight()}
+function newFlight(){
+const f=state,[z,a,base]=flights[f.i],target=[z,a-z,z];
+let missing=f.i<2?base:f.i===4?2:f.i===5?1:Math.floor(Math.random()*3),qty=Math.min(target[missing],1+Math.floor(Math.random()*Math.min(3,f.i+1)));
+let have=target.slice();have[missing]-=qty;
+let options=mix([[missing,qty],f.i>=4?[missing,qty+1]:[(missing+1)%3,qty],f.i>=2?[missing,qty===1?(f.i>=4?3:2):qty-1]:[(missing+2)%3,qty]]);
+Object.assign(f,{z,a,target,have,missing,qty,options,lane:-1,time:8,paused:false,done:false,clean:true,help:false,note:'',wrong:false});flightView()}
+function flightView(){
+let s=startPage('flight'),f=state,{i,z,a,target,have,timed,options,done}=f;
+const task=i===0?'2 Protonen · 2 Neutronen · 2 Elektronen':i<4?'Ordnungszahl '+z+' · Massenzahl '+a:place(z)+' · A = '+a;
+s+=title('Frachtflug','Tippe auf die Bahn mit der fehlenden Lieferung.','Flug '+(i+1)+' / 6 · ★ '+f.stars);
+s+='<div class="hud spread"><div><div class="caption">Ziel · '+names[z]+' ('+sy[z]+')</div><b>'+task+'</b></div><div><small>Frachtraum</small><div class="stats">'+have.map((x,j)=>'<b class="'+'pne'[j]+'">'+(i===4&&j===0&&!done?'?':x)+' '+codes[j]+'</b>').join('')+'</div></div></div>';
+s+='<div class="stage space '+(done?'boost':'')+'">'+scene()+'<div id="jet" class="jet" style="top:'+((f.lane<0?1:f.lane)*100/3+100/6)+'%">'+jet(done?sy[z]:'?')+'</div>';
+options.forEach(([kind,count],j)=>{s+=button(done?'':'<span class="cargo '+'pne'[kind]+'" id="load'+j+'" style="left:76%">'+count+' × '+codes[kind]+'</span>',()=>steer(j),'lane '+(j===f.lane?'active':''),'aria-label="Bahn '+(j+1)+', '+count+' mal '+particles[kind]+'" id="lane'+j+'" style="top:'+j*100/3+'%" '+(done||f.paused?'disabled':''))});
+s+='</div><div class="meter"><div id="clock" style="width:'+100*f.time/8+'%"></div></div>';
+let hint=(i>=4?'Zähle die Elektronen aller Schalen zusammen. Innen liegen 2 und 8, außen so viele wie die Hauptgruppennummer. ':'')+['Die Ordnungszahl Z gibt an, wie viele Protonen du brauchst.','Ziehe die Ordnungszahl Z von der Massenzahl A ab. So viele Neutronen brauchst du insgesamt.','Im neutralen Atom sind Elektronenzahl und Protonenzahl gleich.'][f.missing];
+s+=msg(done?'<b>Schub! '+names[z]+' ist fertig.</b> '+z+' Protonen und '+(a-z)+' Neutronen ergeben '+a+' Kernteilchen. Die '+z+' Elektronen verteilen sich so: '+shells(z).join(' · ')+'. '+place(z)+'.':f.paused?((f.note||'Flug angehalten.')+(f.help?' '+hint:'')):(f.note|| (i===4?'Die Protonen sind komplett. Nutze Periode und Hauptgruppe für die Zahl der Elektronen.':timed?'Wähle die Bahn vor dem Kontakt. Du kannst noch wechseln.':'p⁺ Proton · n⁰ Neutron · e⁻ Elektron'))+(f.help?' '+hint:''),done?'good':f.wrong?'bad':'');
+s+='<div class="spread"><b>Serie '+f.streak+' ×</b><div class="row">';
+if(done)s+=button(i<5?'Nächster Flug →':'Auswertung →',()=>{if(++f.i<6)newFlight();else finish('Frachtflug',f.stars+' von 6 Sternen','Ein Stern für jeden Flug, bei dem die erste Lieferung stimmt. Die Protonenzahl legt das Element fest. Die Neutronenzahl kann sich bei gleichem Element unterscheiden.',chooseFlight)},'go');
+else{s+=button('Denkhilfe',()=>{f.help=true;if(timed)f.paused=true;flightView()},'mini');if(timed)s+=button(f.paused?'Weiter':'Pause',()=>{f.paused=!f.paused;flightView()},'mini')}
+render(s+'</div></div>');
+if(timed&&!done&&!f.paused){let prev=0;function tick(now){if(mode!=='flight'||f.paused||f.done)return;if(prev)f.time=Math.max(0,f.time-Math.min(.12,(now-prev)/1000));prev=now;
+$('clock').style.width=f.time*12.5+'%';for(let j=0;j<3;j++)$('load'+j).style.left=(22+f.time/8*58)+'%';
+if(!f.time)collect();else frame=requestAnimationFrame(tick)}frame=requestAnimationFrame(tick)}
+}
+function steer(j){let f=state;if(f.done||f.paused)return;f.lane=j;if(!f.timed){collect();return}
+$('jet').style.top=(j*100/3+100/6)+'%';range(3).forEach(i=>$('lane'+i).classList.toggle('active',i===j))}
+function collect(){let f=state,[k,q]=f.options[f.lane]||[-1,0];
+if(k===f.missing&&q===f.qty){f.done=true;f.have=f.target.slice();if(f.clean){f.stars++;f.streak++}}
+else{f.note=k===-1?'Keine Bahn gewählt. Tippe rechtzeitig auf ein Paket.':k!==f.missing?'Davon ist schon genug geladen. Prüfe eine andere Teilchensorte.':'Die Teilchensorte stimmt. Mit diesem Paket hättest du '+(f.have[k]+q)+' '+codes[k]+'. Prüfe die Menge.';f.clean=false;f.streak=0;f.wrong=true;f.lane=-1;f.time=8;f.paused=f.timed}
+flightView()}
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&mode==='flight'&&state.timed&&!state.done){state.paused=true;flightView()}});
+document.addEventListener('keydown',e=>{if(mode==='flight'&&['1','2','3'].includes(e.key))steer(+e.key-1)});
+const tour=[2,3,8,10,11,12,17,18];
+function dockStart(extra){state={seq:extra?mix(range(18).map(i=>i+1)).slice(0,8):tour.slice(),i:0,stars:0,extra};dockNext()}
+function dockNext(){let f=state;if(f.i===8){finish('Dock 18',f.stars+' von 8 perfekten Landungen','Bei Lithium und Natrium beginnt eine neue Periode. Erstmals ist die nächste Schale besetzt. Beide haben wieder ein Außenelektron. So wiederholt sich das Muster der Hauptgruppen.',()=>dockStart(false),'<p>'+button('Zufällige Route',()=>dockStart(true))+'</p>');return}
+Object.assign(f,{z:f.seq[f.i],phase:0,clean:true,note:'',wrong:false,link:false});dockView()}
+function dockShell(k){let f=state;if(f.phase!==0)return;let n=shells(f.z).length;
+if(k===n){f.phase=1;f.wrong=false;f.note=(f.z===3||f.z===11?'Eine neue Schale ist besetzt! Welche Zeile beginnt?':f.z===2?'Die erste Schale ist voll. Suche den Platz bei den Edelgasen.':'Die Hülle ist komplett. Wähle jetzt den Platz im Periodensystem.')}
+else{f.clean=false;f.wrong=true;f.note=k<n?'Diese Schale ist schon voll. Wähle die nächste freie Schale.':'Weiter innen ist noch Platz. Fülle zuerst die innere Schale.'}dockView()}
+function dockLand(row,col){
+let f=state,z=f.z,n=shells(z).length,g=group(z);
+if(f.phase!==1)return;
+if(row===n&&col===g&&[11,17].includes(z)&&!f.link){
+f.phase=3;f.wrong=false;f.note='Die Position stimmt. Wähle den Funkpartner aus der zweiten Periode mit gleich vielen Außenelektronen.';
+f.partner=mix(z===11?[3,10,4]:[7,8,9]);dockView();return}
+if(row!==n||col!==g){f.clean=false;f.wrong=true;
+f.note=row!==n?'Zähle die besetzten Schalen. Diese Zahl bestimmt die Periode.':z===2?'Helium hat eine volle erste Schale und gehört zu den Edelgasen ganz rechts.':'Die Zeile stimmt. Zähle nur die Elektronen auf der äußersten Schale.'}
+else{f.phase=2;f.wrong=false;if(f.clean)f.stars++;
+f.note=names[z]+' · '+place(z)+'. '+({1:'Wasserstoff steht in Gruppe I, gehört aber nicht zu den Alkalimetallen.',2:'Heliums K-Schale ist mit zwei Elektronen voll. Darum steht es bei den Edelgasen.',3:'Nach Helium beginnt die zweite Zeile. Lithium hat erstmals ein Elektron auf L.',10:'Die L-Schale ist voll. Beim nächsten Element beginnt eine neue Periode.',11:'Nach Neon beginnt M. Wie Lithium hat Natrium genau ein Außenelektron.',12:'Beryllium und Magnesium haben beide zwei Außenelektronen.',17:'Fluor und Chlor haben sieben Außenelektronen und sind Halogene.',18:'Argon gehört zu den Edelgasen. Die dritte Schale kann bei anderen Atomen mehr als acht Elektronen enthalten.'}[z]||'Die Zahl der Außenelektronen gibt hier die Hauptgruppe an.')}dockView()}
+function dockView(){
+let s=startPage('dock'),f=state,{z,phase,seq,i}=f,now=phase?z:z-1,counts=shells(now);
+s+=title('Dock 18',phase===0?'Ein Elektron fehlt im Modell. Tippe auf die passende Schale.':phase===3?'Stelle den Funkkontakt zur passenden Familie her.':phase===1?'Tippe im Periodensystem auf das richtige freie Feld.':'Andockmanöver abgeschlossen.','Landung '+(i+1)+' / 8 · ★ '+f.stars);
+s+='<div class="box split"><div class="center"><h3>'+names[z]+'</h3><div class="soft">'+z+' p⁺ · '+now+' von '+z+' e⁻</div>'+atom(z,now)+'<b>'+(counts.join(' · ')||'Noch leer')+'</b></div><div><div class="spread"><div class="caption">Hauptgruppen I – VIII</div><small>Zeilen = Perioden</small></div><div class="pse"><div></div>'+roman.slice(1).map(x=>'<label>'+x+'</label>').join('');
+for(let row=1;row<=3;row++){
+s+='<label>'+row+'</label>';
+for(let col=1;col<=8;col++){
+if(row===1&&col>1&&col<8){s+='<div></div>';continue}
+let id=row===1?(col===1?1:2):col+(row===2?2:10),done=seq.slice(0,i+(phase>=2?1:0)).includes(id)||(!seq.includes(id)&&[1,4,6,9,13,16].includes(id));
+s+=button(done?'<small>'+id+'</small>'+sy[id]:'·',()=>dockLand(row,col),done?(z===id?'lit':''):'open','aria-label="Periode '+row+', Hauptgruppe '+roman[col]+(done?', '+names[id]:'')+'" '+(phase!==1||done?'disabled':''));
+}}
+s+='</div><div class="note">Die Zahlen über den Symbolen sind Ordnungszahlen.</div></div></div>';
+s+=msg(f.note||'Das Modell soll neutral sein. Verteile insgesamt '+z+' Elektronen von innen nach außen. Türkis markiert die momentan äußerste besetzte Schale.',f.wrong?'bad':phase===2?'good':'');
+s+='<div class="bar">';
+if(phase===0)s+=['K','L','M'].map((l,k)=>button(l+'-Schale',()=>dockShell(k+1))).join('');
+if(phase===1)s+=button('Hinweis',()=>{f.note=z===2?'Helium steht trotz zwei Außenelektronen bei den Edelgasen.':'Besetzte Schalen → Zeile. Außenelektronen → Hauptgruppe.';f.wrong=false;dockView()});
+if(phase===3)s+=f.partner.map(t=>button(sy[t]+' · '+shells(t).join('·'),()=>{
+ if(group(t)!==group(z)){f.clean=false;f.wrong=true;f.note='Vergleiche die letzte Zahl. '+sy[t]+' hat außen '+outer(t)+' Elektronen. Wie viele hat '+sy[z]+'?';dockView();return}
+ f.link=true;f.phase=1;dockLand(shells(z).length,group(z))})).join('');
+if(phase===2)s+=button(i===7?'Auswertung →':'Weiter →',()=>{f.i++;dockNext()},'go');
+render(s+'</div>')}
+function pairMenu(){render(startPage('pairMenu')+'<section class="win box"><div class="caption">Funkschatten</div><h2>Wer sendet auf derselben Frequenz?</h2><p>Jede Karte zeigt ein Atom der zweiten oder dritten Periode. Decke zwei auf. Haben sie gleich viele Außenelektronen, gehören sie zur selben Hauptgruppe.</p><p class="soft">Für den Punkt musst du auch die gemeinsame Hauptgruppe bestimmen. Zu zweit wechselt ihr nach jedem Versuch. Alle spielen an einem iPad.</p><div class="bar">'+button('Alleine',()=>pairStart(false),'go')+button('Zu zweit',()=>pairStart(true))+'</div></section>')}
+function pairStart(duo){let base=[1,2,7,8,...mix([3,4,5,6]).slice(0,2)];state={duo,cards:mix([...base.map(g=>g+2),...base.map(g=>g+10)]),picked:[],paired:[],turn:0,points:[0,0],steps:0,note:'',phase:0,style:''};pairView()}
+function flip(k){let f=state;if(f.phase||f.picked.includes(k)||f.paired.includes(k))return;f.picked.push(k);
+if(f.picked.length===2){f.steps++;let [a,b]=f.picked.map(i=>f.cards[i]);
+if(group(a)===group(b)){f.phase=1;f.note='Gleich viele Außenelektronen! Zu welcher Hauptgruppe gehören beide?';f.options=mix([group(a),...mix(range(8).map(i=>i+1).filter(g=>g!==group(a))).slice(0,3)])}
+else{f.phase=2;f.note=sy[a]+' hat außen '+outer(a)+', '+sy[b]+' hat außen '+outer(b)+' Elektronen. Merke dir die Plätze.';f.style='bad'}}pairView()}
+function tune(g){let f=state;if(f.phase!==1)return;let [a,b]=f.picked.map(i=>f.cards[i]),ok=group(a)===g;
+if(ok){f.points[f.turn]++;f.paired.push(...f.picked)}
+f.phase=2;f.style=ok?'good':'bad';f.note=(ok?'Treffer! ':'Noch kein Punkt. ')+sy[a]+' und '+sy[b]+' haben je '+outer(a)+' Außenelektronen. Hauptgruppe '+roman[group(a)]+'. '+({1:'Beide sind Alkalimetalle.',2:'Beide sind Erdalkalimetalle.',7:'Beide sind Halogene.',8:'Beide sind reaktionsträge Edelgase.'}[group(a)]||'Sie haben unterschiedlich viele besetzte Schalen.');pairView()}
+function pairNext(){let f=state;
+if(f.paired.length===12){finish('Funkschatten',f.duo?'Blau '+f.points[0]+' · Gold '+f.points[1]:'6 Paare in '+f.steps+' Versuchen','Gleiche Hauptgruppe, unterschiedliche Periode. In der zweiten und dritten Periode haben die Partner gleich viele Außenelektronen. Deshalb ähneln sich viele ihrer chemischen Eigenschaften.',pairMenu);return}
+if(f.duo)f.turn=1-f.turn;f.picked=[];f.phase=0;f.note=f.style='';pairView()}
+function pairView(){let f=state,s=startPage('pairs')+title('Funkschatten',f.duo?'Blau '+f.points[0]+' · Gold '+f.points[1]+' · Am Zug ist '+(f.turn?'Gold':'Blau'):'Suche Paare mit gleich vielen Außenelektronen.',f.paired.length/2+' / 6 Paare · Versuche '+f.steps);
+s+='<div class="pairs">'+f.cards.map((z,k)=>{let hit=f.paired.includes(k),up=f.picked.includes(k)||hit;return button(up?atom(z)+'<div><strong>'+sy[z]+'</strong><small>'+shells(z).join('·')+'</small></div>':'<span class="number">'+String(k+1).padStart(2,'0')+'</span>',()=>flip(k),'pair '+(hit?'matched':''),'aria-label="'+(up?names[z]+', Schalen '+shells(z).join(', '):'Karte '+(k+1))+'" '+(up||f.phase?'disabled':''))}).join('')+'</div>';
+s+=msg(f.note||'Tippe auf '+(f.picked.length?'eine zweite Karte.':'zwei Karten.')+' Die letzte Zahl steht für die Außenelektronen.',f.style);
+if(f.phase===1)s+='<div class="bar">'+f.options.map(g=>button('Gruppe '+roman[g],()=>tune(g))).join('')+'</div>';
+if(f.phase===2)s+='<div class="bar">'+button(f.paired.length===12?'Auswertung →':f.duo?'Wechseln →':'Weiter →',pairNext,'go')+'</div>';
+render(s)}
+// Übungsbeispiele. Der erste Eintrag jeder Antwortliste ist richtig. Die Anzeige mischt alle vier.
+const bank=[
+['Welches Teilchen im Atom ist positiv geladen?','Proton|Elektron|Neutron|Proton und Neutron','Protonen sind positiv, Elektronen negativ und Neutronen ungeladen.'],
+['Welche Teilchen bilden die Hülle eines Atoms?','Elektronen|Protonen|Neutronen|Protonen und Neutronen','Elektronen bilden die Hülle. Protonen und Neutronen gehören zum Kern.'],
+['Was trifft auf ein Neutron zu?','Es ist ungeladen.|Es ist positiv geladen.|Es ist negativ geladen.|Es bildet die Atomhülle.','Neutronen sind elektrisch neutral. Sie tragen zur Masse des Kerns bei.'],
+['Welche Zahl legt das Element eindeutig fest?','Protonenzahl|Neutronenzahl|Massenzahl|Zahl der besetzten Schalen','Die Protonenzahl ist die Ordnungszahl. Jedes Element hat eine eigene.'],
+['Ein neutrales Atom hat 8 Protonen und 10 Neutronen. Wie viele Elektronen hat es?','8|2|10|18','Acht negative Elektronen gleichen die Ladung der acht Protonen aus.'],
+['Ein Kern hat 6 Protonen und 8 Neutronen. Welche Massenzahl hat er?','14|2|6|8','Die Massenzahl zählt alle Protonen und Neutronen. 6 + 8 = 14.'],
+['Die Massenzahl ist 23, die Ordnungszahl 11. Wie viele Neutronen gibt es?','12|11|23|34','Von 23 Kernteilchen sind 11 Protonen. 23 − 11 = 12 Neutronen.'],
+['Zwei Atome haben je 6 Protonen, aber unterschiedlich viele Neutronen. Was stimmt?','Gleiches Element, andere Massenzahl|Verschiedene Elemente, gleiche Massenzahl|Gleiche Massenzahl und Ordnungszahl|Verschiedene Ordnungszahlen','Es sind Isotope desselben Elements. Die unterschiedliche Neutronenzahl erklärt die abweichende Massenzahl.'],
+['Welche Beobachtung passt zu Rutherfords Streuversuch?','Viele Teilchen geradeaus, wenige stark abgelenkt|Alle Teilchen kehren um|Alle Teilchen bleiben in der Folie|Alle Teilchen werden gleich stark abgelenkt','Die meisten passieren die Folie nahezu ungehindert. Starke Ablenkungen sind selten.'],
+['Was erklärt die seltenen starken Ablenkungen positiver Teilchen im Kern-Hülle-Modell?','Ein kleiner positiver Kern|Eine negative Kugel im Zentrum|Gleichmäßig verteilte Masse ohne Kern|Elektronen im Kern','In der Nähe des kleinen positiven Kerns ist die Abstoßung besonders stark.'],
+['Was kam in Bohrs Schalenmodell gegenüber dem einfachen Kern-Hülle-Modell hinzu?','Die Gliederung der Hülle in Schalen|Der Wegfall des Kerns|Ein zweiter Kern|Eine Hülle ohne Elektronen','Das Schalenmodell ordnet die Elektronen unterschiedlichen Schalen zu. Es beschreibt keine festen Sitzplätze.'],
+['Wie viele Elektronen passen höchstens in die K-Schale?','2|1|8|18','Die innerste Schale ist mit zwei Elektronen voll.'],
+['Wie verteilen sich die 8 Elektronen von Sauerstoff im Grundzustand?','2 · 6|6 · 2|2 · 4 · 2|8','Zuerst sind zwei auf K. Die übrigen sechs gehören zu L.'],
+['Was bedeutet im Schalenmodell „Valenzelektronen“ bei den ersten 18 Elementen?','Elektronen der äußersten besetzten Schale|Alle Neutronen|Alle Elektronen der inneren Schalen|Protonen im Kern','Valenzelektronen sind hier die Außenelektronen. Sie prägen die chemischen Eigenschaften.'],
+['Wonach sind die Elemente im heutigen Periodensystem geordnet?','Steigende Ordnungszahl|Alphabet der Symbole|Steigende Neutronenzahl|Alphabet der Namen','Die Protonenzahl nimmt von einem Element zum nächsten um eins zu.'],
+['Was verrät die Periode eines neutralen Atoms im Grundzustand?','Anzahl der besetzten Schalen|Anzahl der Neutronen|Massenzahl|Zahl der freien Plätze','Die waagerechte Zeile heißt Periode. In Periode 3 sind drei Schalen besetzt.'],
+['Neon hat 2 · 8 Elektronen. Warum beginnt mit Natrium eine neue Zeile?','Die dritte Schale wird erstmals besetzt.|Natrium hat weniger Protonen.|Die erste Schale wird leer.|Die zweite Schale enthält neun Elektronen.','Natrium hat 11 Elektronen. 2 · 8 · 1 bedeutet drei besetzte Schalen und wieder ein Außenelektron.'],
+['Wo steht ein Element mit der Elektronenverteilung 2 · 8 · 6?','3. Periode, VI. Hauptgruppe|2. Periode, VI. Hauptgruppe|3. Periode, II. Hauptgruppe|6. Periode, III. Hauptgruppe','Drei besetzte Schalen und sechs Außenelektronen kennzeichnen Schwefel.'],
+['Warum stehen Lithium und Natrium untereinander?','Beide haben ein Außenelektron.|Beide haben nur eine Schale.|Beide haben drei Protonen.|Beide haben dieselbe Massenzahl.','Li hat 2 · 1 und Na hat 2 · 8 · 1. Beide gehören zu den Alkalimetallen.'],
+['Welches Element steht unter Fluor (2 · 7) in derselben Hauptgruppe?','Chlor (2 · 8 · 7)|Sauerstoff (2 · 6)|Neon (2 · 8)|Natrium (2 · 8 · 1)','Chlor und Fluor haben je sieben Außenelektronen. Beide sind Halogene.'],
+['Warum gehört Helium trotz nur zweier Elektronen zu den Edelgasen?','Seine einzige Schale ist voll.|Es hat acht Protonen.|Es hat zwei besetzte Schalen.|Es hat keine Hülle.','Die K-Schale ist mit zwei Elektronen vollständig besetzt. Helium ist wie Neon sehr reaktionsträge.'],
+['Ein neutrales Atom der 3. Periode hat zwei Außenelektronen. Wie viele Protonen hat es?','12|2|10|18','Die Verteilung lautet 2 · 8 · 2. Zu zwölf Elektronen gehören im neutralen Atom zwölf Protonen. Das ist Magnesium.']
+];
+function quizMenu(){
+let s=startPage('quiz'),ids=Object.keys(memory).map(Number),retry=ids.filter(i=>!memory[i]);
+s+='<section class="quiz box"><div class="caption">Freiwillig · unbegrenzt wiederholbar</div><h2>Übungsfunk</h2><p class="space soft">Wähle eine Frage oder starte die ganze Runde. Grün bedeutet richtig, Rosa bedeutet noch einmal üben.</p><div class="select">'+bank.map((q,i)=>button((i+1)+(i in memory?(memory[i]?' ✓':' ×'):''),()=>quizBegin([i]),i in memory?(memory[i]?'ok':'fail'):'')).join('')+'</div><div class="bar">'+button('Alle 22 starten',()=>quizBegin(range(22)),'go')+(retry.length?button('Fehler üben ('+retry.length+')',()=>quizBegin(retry)):'')+'</div><p class="note">'+ids.length+' von 22 bearbeitet · Nur die letzte Antwort pro Frage zählt hier. Keine Note.</p></section>';
+render(s)}
+function quizBegin(list){saved={list,i:0,hits:0};quizShow()}
+function quizShow(){
+let f=saved,id=f.list[f.i],q=bank[id],ans=q[1].split('|'),order=mix(range(4));let s=startPage('quiz');
+s+='<section class="quiz box"><div class="spread"><div class="caption">Übungsfrage '+(id+1)+'</div>'+button('Fragenliste',quizMenu,'mini')+'</div><div class="meter"><div style="width:'+100*(f.i+1)/f.list.length+'%"></div></div><h2>'+q[0]+'</h2><div class="answers">';
+let done=false;
+s+=order.map((v,k)=>button('<span class="letter">'+'ABCD'[k]+'</span>'+ans[v],()=>{if(done)return;done=true;memory[id]=v===0;if(v===0)f.hits++;order.forEach((value,i)=>{let b=$('opt'+i);b.disabled=true;if(value===0)b.classList.add('ok');else if(i===k)b.classList.add('fail')});
+$('feedback').innerHTML=msg((v===0?'Richtig. ':'Richtig ist '+'ABCD'[order.indexOf(0)]+'. ')+q[2],v===0?'good':'bad')+'<div class="end">'+button(f.i+1===f.list.length?'Abschließen':'Weiter →',()=>{if(++f.i<f.list.length)quizShow();else{let retry=f.list.filter(i=>!memory[i]);render(startPage('quiz')+'<section class="win box"><div class="caption">Übungsrunde</div><h2>'+f.hits+' von '+f.list.length+' richtig</h2><div class="bar">'+(retry.length?button('Fehler wiederholen',()=>quizBegin(retry),'go'):'')+button('Fragenliste',quizMenu)+button('Übersicht',home)+'</div></section>')}},'go')+'</div>'},'','id="opt'+k+'"')).join('');
+render(s+'</div><div id="feedback" aria-live="polite"></div></section>')}
+home();
+</script>
+</body></html>
