@@ -49,3 +49,11 @@ Eigene schematische SVG-Ansichten zur Diskussion, ohne externe Bildelemente. [Zu
 | Elementlinge | [2026-12-25_elementlinge-v01.svg](2026-12-25_elementlinge-v01.svg) | Idee |
 | Elementhotel | [2026-12-25_elementhotel-v01.svg](2026-12-25_elementhotel-v01.svg) | Idee |
 | Das falsche Atom | [2026-12-25_falsches-atom-v01.svg](2026-12-25_falsches-atom-v01.svg) | Idee |
+
+## Atomwerft · Ende Klasse 8
+
+**Entwurf · Version 1 · 25.12.2026 · 17:10 Uhr (Europe/Berlin) · ChatGPT**
+
+[Spielbarer HTML-Entwurf](Atomwerft.html) · [Titelillustration](Atomwerft-Vorschau.svg) · [Spielkonzept](../../03_Spielkonzepte/Atomwerft.md)
+
+Eigene Vektorgrafiken für PUG arcade, keine externen Medien. Die Illustration zeigt die drei Spielmechaniken. Die Gestaltung ist ein Vorschlag. Das HTML enthält keine externen Abhängigkeiten.

@@ -1,7 +1,7 @@
 # Ionenweiche
 
-**Entwurf · Version 1 · 25.12.2026 · 15:14 Uhr (Europe/Berlin) · ChatGPT**  
-Chemie · Jahrgang 8 · Gesamtschule NRW · zur Diskussion, noch nicht im Unterricht erprobt  
+**Entwurf · Version 1.1 · 25.12.2026 · 17:10 Uhr (Europe/Berlin) · ChatGPT**  
+Chemie · Anfang Jahrgang 9 · Gesamtschule NRW · zur Diskussion, noch nicht im Unterricht erprobt  
 [Vergleich, Klassenorganisation und Rückmeldung](../02_Ideensammlung/2026-12-25_chemie-8-fuenf-spielentwuerfe.md) · [Bild groß öffnen](../07_Design/Mockups/2026-12-25_ionenweiche-v01.svg)
 
 **„Alle fünf Teilchen zeigen dieselbe Hülle. Warum landen sie in drei verschiedenen Ausgängen?“** Das Team programmiert mit zwei Vergleichen eine Weiche für Teilchenkarten. Dann läuft eine neue Lieferung ohne Eingriff durch. Das Nachbarteam versucht, eine fehlerhafte Sortierung aufzudecken.
@@ -54,4 +54,4 @@ Die Karten liegen links als Stapel, die zwei Weichen stehen untereinander, die Z
 
 **Hilfe** · Nur die drei relativen Vergleiche anbieten. **Vertiefung** · Eine eigene Karte bauen, die eine vorgegebene fehlerhafte Weiche entlarvt. Die Lehrkraft prüft dafür die fachliche Plausibilität des Beispiels. **Einzelprobe** · 17 Protonen, Verteilung 2·8·7. Welcher Ausgang und welcher Unterschied zu B? Neutrales Chloratom, ein Elektron weniger als beim Chlorid-Ion.
 
-**Grenze** · Sortieren nach Zahlen kann gelingen, ohne die Elementidentität zu verstehen. Deshalb im Schlusszug zwei Karten desselben Elements und unterschiedlicher Ladung verlangen. Prüfen, ob beide Partner den Vergleich begründen und ob die App bei einem Neustart auch den bisher übergangenen Nein-Zweig korrekt ausführt. Aufwand mittel. Offen ist, ob der Einsatz erst in der Reihe zu Salzen sinnvoll ist.
+**Grenze** · Sortieren nach Zahlen kann gelingen, ohne die Elementidentität zu verstehen. Deshalb im Schlusszug zwei Karten desselben Elements und unterschiedlicher Ladung verlangen. Prüfen, ob beide Partner den Vergleich begründen und ob die App bei einem Neustart auch den bisher übergangenen Nein-Zweig korrekt ausführt. Aufwand mittel. Die Zuordnung zum Beginn von Klasse 9 folgt [E-003](../08_Entscheidungen/E-003-themenfolge-und-ipad-rahmen.md).

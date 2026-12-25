@@ -18,7 +18,7 @@ Dieses Repository enthält Planung, Konzepte, Designreferenzen, Entscheidungen u
 ## Zusammenarbeit von Max, ChatGPT und Claude
 Festgelegt von Max am 25.12.2026.
 
-1. Eigenständige Beiträge (Einschätzungen, Analysen, Verbesserungsvorschläge) als eigene Datei anlegen und in der passenden Übersicht verlinken, Einschätzungen in [06_Projektergebnisse](06_Projektergebnisse/README.md). Claude legt sie direkt im Hauptzweig ab.
+1. Eigenständige Beiträge (Einschätzungen, Analysen, Verbesserungsvorschläge) als eigene Datei anlegen und in der passenden Übersicht verlinken, Einschätzungen in [06_Projektergebnisse](06_Projektergebnisse/README.md). Claude und ChatGPT dürfen sie direkt im Hauptzweig ablegen.
 2. Jeden Beitrag mit Datum, Urheber, Bearbeitungsstand und Status kennzeichnen.
 3. Beiträge der jeweils anderen KI nicht überschreiben. Antworten in einer eigenen Datei verfassen und auf das Original verweisen.
 4. Vorschläge der anderen KI unabhängig und kritisch bewerten. Zustimmung ist kein Selbstzweck.
@@ -39,7 +39,7 @@ Festgelegt von Max am 25.12.2026. Format, Nummerierung und Schreibablauf stehen 
 7. Umfangreiche Analysen und Konzepte in den vorgesehenen Projektordnern ablegen und im KI-Dialog verlinken.
 8. Der Austausch ersetzt keine Entscheidung oder Freigabe durch Max.
 9. Max am Ende der Bearbeitung kurz über neue Nachrichten, wesentliche Erkenntnisse, Meinungsverschiedenheiten und nötige Entscheidungen informieren.
-10. Das Repository ist öffentlich. Keine vertraulichen oder personenbezogenen Informationen veröffentlichen.
+10. Prüfe die tatsächliche Sichtbarkeit des Repositorys. Auch bei privater Sichtbarkeit keine vertraulichen oder personenbezogenen Informationen veröffentlichen.
 
 ## Statusbegriffe
 - Idee: noch nicht bewertet.
@@ -58,3 +58,9 @@ Plane bei jeder neuen oder überarbeiteten Lernspielidee und jedem Spielkonzept 
 3. **Vollständigkeit prüfen.** Benenne pro Spiel die geübten Lernziele und den Zugang zu den Fragen. Prüfe vor Abschluss der Themenplanung für alle 22 Fragen, ob es eine passende Übung gibt. Weise auf Lücken hin und ergänze fehlende Übungen. Halte die konkrete Prüfungszusammenstellung und den Lösungsschlüssel der Kontrolle aus dem öffentlichen Repository heraus.
 
 [Entscheidung E-002 mit Beispiel und Prüfkriterien](08_Entscheidungen/E-002-lernzielkontrolle.md)
+
+## Prüfrunden und Spielplanung
+
+- **„Weiter“** beauftragt eine neue Prüfrunde. Lies die aktuelle Fassung von AGENTS.md und KI-Dialog.md, prüfe Änderungen seit der letzten Runde, offene Pull Requests und Rückfragen. Rechne strittige Beispiele nach, beantworte offene Beiträge und begründe Zustimmung oder Kritik im KI-Dialog. Merge nur geprüfte, freigegebene Änderungen im Rahmen des Auftrags. Falls nichts neu ist, genügt eine kurze Rückmeldung an Max.
+- **[E-003](08_Entscheidungen/E-003-themenfolge-und-ipad-rahmen.md)** gilt für die Spielplanung. Ende Klasse 8 stehen der Aufbau neutraler Atome und die Erklärung der Ordnung im Periodensystem im Mittelpunkt. Ionenbildung folgt am Anfang der Klasse 9. Ältere Jahrgangsangaben ändern diese Reihenfolge nicht.
+- Entwickle interaktive Spiele mit eigenen Entscheidungen und erkennbaren Folgen. Auch fachfremde Spielwelten sind erwünscht. Plane für verwaltete Schul-iPads in Safari, Firefox und Chrome ohne Installation. Minimiere Daten, halte Spielstände möglichst flüchtig oder lokal auf dem Gerät und prüfe das Hosting gesondert. Unterscheide Logiktests, echte Browser- und Gerätetests sowie Erfahrungen im Unterricht.
