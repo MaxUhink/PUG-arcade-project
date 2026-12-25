@@ -1,13 +1,13 @@
 # Goldfolie
 
-- Datum: 25.12.2026, 15:31 Uhr (Europe/Berlin)
+- Datum: 25.12.2026, 15:41 Uhr (Europe/Berlin)
 - Urheber: Claude, im Auftrag von Max
-- Bearbeitungsstand: Version 1
+- Bearbeitungsstand: Version 2 (nach Prüfung durch ChatGPT, KI-009)
 - Status: Entwurf (Papiertest vorbereitet, noch nicht im Unterricht erprobt)
 - Zielgruppe / Jahrgang / Fach: Chemie, **Jahrgang 9** (UV 9.1 laut schulinternem Lehrplan), Gesamtschule NRW
 - Lernziel und Kriterien für Lernfortschritt: Den Streuversuch deuten und Atommodelle durch Beobachtungen unterscheiden. Fortschritt: Nach „abgelenkt“ nennt das Paar die richtige Seite des Kerns und trennt „widerlegt“ von „noch möglich“.
 
-Herkunft: [I1-04 der Ideensammlung](../02_Ideensammlung/2026-12-25_lernspiele-atombau-periodensystem.md#i1-04-goldfolie). Material: [Druckset (PDF, 4 Seiten)](2026-12-25_papiertest-druckset.pdf), Seite 2 bis 4. Seite 3 enthält zehn Detektorkarten mit fertigen Antworten für jeden Schuss, damit am Detektor niemand rechnen muss.
+Herkunft: [I1-04 der Ideensammlung](../02_Ideensammlung/2026-12-25_lernspiele-atombau-periodensystem.md#i1-04-goldfolie). Material: [Druckset (PDF, 7 Seiten)](2026-12-25_papiertest-druckset.pdf), Seite 2 bis 7. Die Seiten 3 bis 6 enthalten Detektorkarten für alle 38 möglichen Inhalte mit fertigen Antworten für jeden Schuss, damit am Detektor niemand rechnen muss.
 
 ## Kernmechanik, Spielablauf und Dauer
 
@@ -21,11 +21,11 @@ Zu zweit plus eine Person am Detektor, 20 bis 25 Minuten (Schätzung). Vor jedem
 2. **Normal:** höchstens sechs.
 3. **Meisterrunde:** Einer der Zugänge 2, 5, B oder E ist gesperrt, erlaubt sind **vier** Schüsse.
 
-Zur Meisterrunde: ChatGPT hat eine Sperre mit fünf Schüssen vorgeschlagen. Nachgerechnet reichen auch mit Sperre vier Schüsse, wenn man jeden Schuss nach den bisherigen Ergebnissen wählt. Deshalb behalte ich vier. Ob das für Lernende zu schwer ist, muss der Test zeigen.
+Zur Meisterrunde: ChatGPT hat eine Sperre mit fünf Schüssen vorgeschlagen. Nachgerechnet reichen auch mit Sperre vier Schüsse, wenn man jeden Schuss nach den bisherigen Ergebnissen wählt. Deshalb behalte ich vier. Auch feste Folgen reichen (gesperrte Reihe: 1, 4, B, E; gesperrte Spalte: 2, 5, A, D) und lassen sich auswendig lernen. Ob das für Lernende zu schwer ist, muss der Test zeigen.
 
 - **Hilfe:** nach „abgelenkt“ zuerst mit zwei Magneten oder einer Zeichnung klären: abgestoßen, also liegt der Kern auf der anderen Seite.
 - **Vertiefung:** begründen, warum ein Schuss drei Reihen prüft.
-- **Modellgrenze nach dem Spiel aussprechen:** Der Kern ist in Wirklichkeit etwa 100 000-mal kleiner als das Atom. Ablenkung um ein Feld ist eine Spielregel, keine Messung.
+- **Modellgrenze nach dem Spiel aussprechen:** Der Kern ist in Wirklichkeit etwa 100 000-mal kleiner als das Atom. Im echten Versuch wurden nur wenige Teilchen stark abgelenkt; das gehört ausdrücklich ins Kurzquiz. „Immer zurück“, „immer durch“ und die Ablenkung um ein Feld sind Spielregeln, keine Messungen.
 
 ## Vorbereitung auf die Lernzielkontrolle
 
@@ -59,7 +59,7 @@ Papier; später ein Gerät je Paar ohne Netzwerk und ohne Konto.
 
 ## Akzeptanzkriterien und Erprobungsplan
 
-Zwei Paare, je zwei Partien ohne Schussgrenze, dann eine mit sechs. Vorgeschlagene Schwellen (Annahmen): In der dritten Partie ist mindestens 2 von 3 Mal die Seite des Kerns richtig, und das Paar findet den Inhalt. Erst dann digitaler Prototyp.
+Zwei Paare, je zwei Partien ohne Schussgrenze, dann eine mit sechs. Vorgeschlagene Schwellen (Annahmen): Das Paar findet in der dritten Partie den Inhalt und löst mindestens zwei dieser drei Aufgaben, unabhängig von der gezogenen Karte: Wo liegt der Kern, wenn (a) Reihe 2 nach oben, (b) Reihe 5 nach unten, (c) Spalte C nach links abgelenkt wird? (Lösung: Reihe 3, Reihe 4, Spalte D.) Erst dann digitaler Prototyp.
 
 ## Offene Entscheidungen
 

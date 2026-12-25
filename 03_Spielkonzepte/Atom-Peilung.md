@@ -1,13 +1,13 @@
 # Atom-Peilung
 
-- Datum: 25.12.2026, 15:31 Uhr (Europe/Berlin)
+- Datum: 25.12.2026, 15:41 Uhr (Europe/Berlin)
 - Urheber: Claude, im Auftrag von Max
-- Bearbeitungsstand: Version 1
+- Bearbeitungsstand: Version 2 (nach Prüfung durch ChatGPT, KI-009)
 - Status: Entwurf (Papiertest vorbereitet, noch nicht im Unterricht erprobt)
 - Zielgruppe / Jahrgang / Fach: Chemie, **Jahrgang 9** (UV 9.1 laut schulinternem Lehrplan), Gesamtschule NRW
 - Lernziel und Kriterien für Lernfortschritt: Aus Schalenzahl und Außenelektronen den Platz im Periodensystem ableiten und umgekehrt. Fortschritt: Das Team sagt vor der Antwort richtig voraus, welche Felder bei Ja bleiben.
 
-Herkunft: [I1-02 der Ideensammlung](../02_Ideensammlung/2026-12-25_lernspiele-atombau-periodensystem.md#i1-02-atom-peilung). Material: [Druckset (PDF, 4 Seiten)](2026-12-25_papiertest-druckset.pdf), Seite 1 und 4.
+Herkunft: [I1-02 der Ideensammlung](../02_Ideensammlung/2026-12-25_lernspiele-atombau-periodensystem.md#i1-02-atom-peilung). Material: [Druckset (PDF, 7 Seiten)](2026-12-25_papiertest-druckset.pdf), Seite 1 und 7.
 
 ## Kernmechanik, Spielablauf und Dauer
 
@@ -18,6 +18,7 @@ Herkunft: [I1-02 der Ideensammlung](../02_Ideensammlung/2026-12-25_lernspiele-at
 ## Regeln, Feedback und Differenzierung
 
 - Fragen nach Name, Symbol, Protonenzahl, Gruppe, Periode oder Lage sind verboten.
+- Gefragt wird nach **besetzten** Schalen; auf dem Blatt sind immer drei Ringe vorgedruckt.
 - Helium ist eine Falle: 2 Außenelektronen, Platz bei den Edelgasen.
 - **Hilfe:** ein beschriftetes Schalenbild von Natrium als Muster; nur Atome 3 bis 18.
 - **Vertiefung:** nach der Auflösung begründen, welche andere erste Frage besser gewesen wäre.
@@ -43,7 +44,7 @@ Die Lernziele sind hier in eigenen Worten zusammengefasst:
 
 ## Mehrspieler-/Lehrkraftfunktionen
 
-Keine auf Papier. Die Lehrkraft beobachtet mit dem Bogen (Seite 4).
+Keine auf Papier. Die Lehrkraft beobachtet mit dem Bogen (Seite 7).
 
 ## UI und Bedienung
 
