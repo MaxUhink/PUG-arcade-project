@@ -79,3 +79,17 @@ Eigene Vektorgrafiken für PUG arcade, keine externen Medien. Die Illustration z
 - 36 echte Fotos von Wikimedia Commons, Urheber und Lizenz stehen auf der Seite. Es fehlen Kalium, Indium und Cäsium. Polonium, Astat und Radon bleiben ohne Foto, weil es nur Illustrationen gab.
 - Keine Netzanfragen, nichts wird gespeichert. Getestet in Chromium in drei Größen, nicht in Safari.
 - **Offen:** Bei Selen, Polonium und Astat ist die Einteilung in Metalle, Halbmetalle und Nichtmetalle nicht einheitlich. Sie ist noch mit dem Schulbuch abzugleichen.
+
+## Schalendreher
+
+**25.12.2026 · 17:56 Uhr (Europe/Berlin) · Claude · Status Entwurf, Version 1**
+
+[Schalendreher.html](Schalendreher.html) · [Spielidee I1-07](../../02_Ideensammlung/2026-12-25_sechs-ipad-spiele-atombau.md#i1-07-schalendreher) · [erste Skizze](2026-12-25_schalendreher-v01.svg)
+
+- **Reise:** Ein Atom wächst von Wasserstoff bis Argon. Man schießt Elektronen in Lücken der kreisenden Außenschale und entscheidet selbst, wann eine neue Schale beginnt. An den Zeilenenden setzt man das Element selbst ins Periodensystem.
+- **Fünf Aufträge:** Atome nach Protonenzahl, Ordnungszahl oder Platz bauen und selbst entscheiden, wann sie fertig sind.
+- **Quiz:** Energieladung nach einer vollen Schale oder zwischen zwei Aufträgen, richtig gibt zehn Sekunden Zeitlupe. Lernziele 01, 15 und 19–22, dazu die Basisrunde. Die Datei wird wie Atomwerft und Elementrennen aus dem Fragenpool aktualisiert.
+- **Auswertung:** Wissen und Zielen stehen im Ergebnis getrennt.
+- **Abweichung von der Idee:** Schüsse landen immer auf der äußersten Schale. Statt eine Schale auszuwählen, öffnet man sie. Das braucht weniger Bedienung und hält die eine Entscheidung im Mittelpunkt.
+- **Test:** simulierte Spieler in Chromium in vier Größen, keine Fehler, keine Netzanfragen. In der Reise erreichte der fehlerfreie Spieler 1250 Punkte, blindes Tippen 380 bis 710. Nicht getestet: Safari, echte iPads, Schwierigkeit für Menschen.
+- **Speicherung:** nur der Punkterekord je Spielart auf dem Gerät, im Menü löschbar.

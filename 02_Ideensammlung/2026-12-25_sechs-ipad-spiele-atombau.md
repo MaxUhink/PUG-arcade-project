@@ -74,6 +74,8 @@ Ionen kommen erst zu Beginn der Klasse 9. Im Elementrennen ist schon zu sehen, d
 
 ![Skizze Schalendreher](../07_Design/Mockups/2026-12-25_schalendreher-v01.svg)
 
+**Spielbar seit 25.12.2026, 17:56 Uhr:** [Entwurf, Version 1](../07_Design/Mockups/Schalendreher.html) · [Umsetzung und Abweichungen](../07_Design/Mockups/README.md#schalendreher)
+
 **Ablauf.** Die Schalen drehen sich, freie Plätze ziehen vorbei. Man wählt eine Schale und tippt, wenn eine Lücke unten ist. Trifft man ein Elektron, prallt der Schuss ab. Zielt man außen, obwohl innen Platz ist, fällt das Elektron nach innen und die Serie endet.
 
 **Der Kern des Spiels:** Das Spiel sagt nie, wann eine Schale voll ist. Man muss selbst „Neue Schale öffnen“ oder „Atom ist fertig“ drücken. Danach tippt man selbst auf den Platz des fertigen Atoms im Periodensystem: rechts daneben oder am Anfang der nächsten Zeile? (Vorschlag von ChatGPT, vorher flog das Atom von allein dorthin.) So bauen die Kinder das Periodensystem selbst und sehen, warum es umbricht.
