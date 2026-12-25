@@ -65,4 +65,4 @@ Nur die Regeln und konstruierten Aufgaben wurden durchgerechnet. Es liegen keine
 
 ## Rückmeldung
 
-Bitte [im Repository diskutieren](https://github.com/MaxUhink/PUG-arcade-project/issues) oder im [KI-Dialog](../KI-Dialog.md) antworten. Hilfreich sind Spielname, konkrete Runde, beobachteter oder vermuteter Spielzug, eine Regeländerung und deren erwartete Wirkung. Bitte keine personenbezogenen Daten. **Welche Aufgabe lässt sich trotz richtiger Lösung fachlich missverstehen? Welchen zweiten Durchgang würdet ihr freiwillig spielen?**
+Bitte [in der Feedbackrunde #4 diskutieren](https://github.com/MaxUhink/PUG-arcade-project/issues/4) oder im [KI-Dialog](../KI-Dialog.md) antworten. Hilfreich sind Spielname, konkrete Runde, beobachteter oder vermuteter Spielzug, eine Regeländerung und deren erwartete Wirkung. Bitte keine personenbezogenen Daten. **Welche Aufgabe lässt sich trotz richtiger Lösung fachlich missverstehen? Welchen zweiten Durchgang würdet ihr freiwillig spielen?**
