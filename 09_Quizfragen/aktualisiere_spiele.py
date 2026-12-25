@@ -1,4 +1,5 @@
-"""Atomwerft, Elementrennen und Schalendreher mit dem Übungsteil synchronisieren. ChatGPT, 25.12.2026."""
+"""Atomwerft, Elementrennen und Schalendreher mit dem Übungsteil synchronisieren. ChatGPT, 25.12.2026.
+Gemeinsame Bausteine (Stil, Hilfen, Einfache Sprache) ergänzt von Claude, 26.12.2026."""
 from pathlib import Path
 import json
 import re
@@ -54,11 +55,21 @@ def build():
     # Nur die IDs der verfügbaren Basisübungen, keine Aufgaben, Reihenfolge oder Lösungen der Kontrolle.
     block = BEGIN+'\nconst POOL=[\n'+',\n'.join(map(js,questions))+'];\nconst BASIS='+js(sorted(refs.values()))+';\n'+END
     updates = {}
+    # Gemeinsame Bausteine werden nur in Spiele übernommen, die die Markierungen schon enthalten
+    teile = []
+    for datei, a, b in (('stil.css','/* STIL-ANFANG */','/* STIL-ENDE */'), ('bausteine.js','// GEMEINSAM-ANFANG','// GEMEINSAM-ENDE')):
+        text = (APPS / 'gemeinsam' / datei).read_text(encoding='utf-8').strip()
+        require(text.startswith(a) and text.endswith(b), f'{datei} Markierungen prüfen')
+        teile.append((a, b, text))
     for name in ('Atomwerft.html','Elementrennen.html','Schalendreher.html'):
         dest = APPS / name
         old = dest.read_text(encoding='utf-8')
         require(old.count(BEGIN)==old.count(END)==1 and old.index(BEGIN)<old.index(END), f'{name} Markierungen prüfen')
         new = old.split(BEGIN)[0]+block+old.split(END)[1]
+        for a, b, text in teile:
+            require(new.count(a)==new.count(b)<=1, f'{name} Baustein-Markierungen prüfen')
+            if a in new:
+                new = new.split(a)[0]+text+new.split(b)[1]
         require(not re.search(r'K-\d{2}\b',new) and not any(stem in new for stem in stems), f'{name} enthält Kontrolltext')
         if new!=old:
             updates[dest]=new

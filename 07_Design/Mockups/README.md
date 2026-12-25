@@ -105,3 +105,16 @@ Eigene Vektorgrafiken für PUG arcade, keine externen Medien. Die Illustration z
 - **Touch:** gleitende Reiter, Schalter mit Verformung, Halten zum Beenden mit Bestätigung als Alternative, aufspringende Steine. Bei „Bewegung reduzieren“ entfallen die Effekte. Nur die Anzeige beim Halten bleibt.
 - **Test:** Chromium in vier Größen, fehlerfreier Spieler 1250 Punkte in der Reise, blindes Tippen 340 und 360. Keine Netzanfragen, alle Knöpfe mindestens 44 px hoch. Nicht getestet: Safari, echte iPads, Verständlichkeit für Lernende.
 - **Speicherung:** Punkterekord und Schalter „Einfache Sprache“, nur auf dem Gerät. „Löschen“ im Menü entfernt beides.
+
+### Elementrennen, Version 5
+
+**26.12.2026 · 00:17 Uhr (Europe/Berlin) · Claude · Status Entwurf** · [Elementrennen.html](Elementrennen.html), Umstellung auf die [AGENTS.md](../../AGENTS.md). Rennablauf, Boxenstopps und Fragen aus Version 4 bleiben.
+
+- **Hilfe in drei Stufen** ersetzt den bisherigen Tipp und passt sich der Art des Auftrags an. „Zahlen zeigen“ bleibt möglich. Benutzte Hilfen werden im Ziel nicht mehr gezählt.
+- **Einfache Sprache** für Anleitung, Aufträge, Rückmeldungen und Hilfen. Der Schalter gilt auch im Schalendreher, wenn beide unter derselben Adresse liegen.
+- **Profi-Wissen:** mehr Neutronen als Protonen, Herkunft der Elemente.
+- **Design:** Voll-Logo auf Start- und Abschlussseiten, acht PUG-Steine für neun Atome (gerundet). Protonen und Elektronen in kontrastfesten PUG-Farben.
+- **Touch:** gleitende Reiter, Schalter mit Verformung, Halten zum Beenden mit Bestätigung als Alternative, aufspringende Steine. Bei „Bewegung reduzieren“ entfallen die Effekte.
+- **Test:** Chromium in vier Größen. Ein gezielt lenkender Spieler kam ins Ziel, blindes Lenken schaffte in zehn Spielminuten höchstens drei der neun Atome. Basisrunde 22 von 22, keine Netzanfragen. Nicht getestet: Safari, echte iPads.
+
+Im Schalendreher steht das Voll-Logo jetzt auch nach der Übungsrunde (Hinweis aus der Codex-Prüfung zu PR #14).

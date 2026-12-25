@@ -68,11 +68,12 @@ Das Programm prüft nur die Form. Ob eine Frage fachlich stimmt, muss ein Mensch
 - **Das Periodensystem ist bei jeder Frage aufklappbar**, ohne Elementnamen, wie in der Kontrolle.
 - **Zusatzfragen** (18 Isotope, 24 Mol) kommen nicht in die Spiele.
 - **Alle 22 Lernziele sind im Übungsmenü erreichbar**, auch ohne gut zu spielen.
-- **Speicherung** · In der Atomwerft bleibt alles im Arbeitsspeicher. Das Elementrennen merkt sich bei verfügbarem Browserspeicher die Bestzeit und Nummern zuletzt richtig beantworteter Lernziele auf dem Gerät. Im Menü löschbar. Kein Export von Lerndaten.
+- **Speicherung** · In der Atomwerft bleibt alles im Arbeitsspeicher. Das Elementrennen merkt sich bei verfügbarem Browserspeicher die Bestzeit und Nummern zuletzt richtig beantworteter Lernziele auf dem Gerät. Im Menü löschbar. Kein Export von Lerndaten. Elementrennen und Schalendreher merken sich außerdem den Schalter „Einfache Sprache“.
+- **Einfache Sprache** · Die Quizfragen behalten ihren Wortlaut (Entscheidung von Max, 26.12.2026). Vereinfacht sind nur die Texte darum herum, und die Hilfe öffnet sich von selbst.
 
 | Spiel | Wann kommt die Frage? | Was bringt die richtige Antwort? | Lernziele |
 |---|---|---|---|
-| [Elementrennen v4](../07_Design/Mockups/Elementrennen.html) (**eingebaut**) | Boxenstopp nach jedem zweiten Atom, die Uhr steht | fünf Sekunden Turbo | 01, 02, 04, 12–17, 19–23 |
+| [Elementrennen v5](../07_Design/Mockups/Elementrennen.html) (**eingebaut**) | Boxenstopp nach jedem zweiten Atom, die Uhr steht | fünf Sekunden Turbo | 01, 02, 04, 12–17, 19–23 |
 | [Schalendreher](../07_Design/Mockups/Schalendreher.html) (eingebaut) | wenn eine Schale voll ist, sonst zwischen zwei Aufträgen | zehn Sekunden Zeitlupe | 01, 15, 19–22 |
 | Kernradar | „Messgerät eichen“ vor jedem Level | ein zusätzlicher Schuss | 09–11 |
 | Elementlinge | bevor ein Ei schlüpft | ein Hinweis auf den fehlenden Elementling | 03–08, 22 |

@@ -1,0 +1,19 @@
+# Gemeinsame Bausteine der Spiele
+
+**26.12.2026 · 00:17 Uhr (Europe/Berlin) · Claude · Status Entwurf, Version 1**
+
+Damit Hilfen, Farben und Einfache Sprache in allen Spielen gleich bleiben, stehen sie nur hier. Jedes Spiel bleibt trotzdem eine einzelne HTML-Datei. Das Skript `09_Quizfragen/aktualisiere_spiele.py` kopiert die Bausteine hinein.
+
+| Datei | Inhalt |
+|---|---|
+| [stil.css](stil.css) | PUG-Farben, Schriften, Knöpfe, Schalter, Reiter, Hilfe- und Quizkarten |
+| [bausteine.js](bausteine.js) | Logos, Schalter „Einfache Sprache“, dreistufige Hilfe zu allen 22 Lernzielen, Zeichnungen, Quizfrage, Fortschritt mit PUG-Steinen, Halten zum Beenden |
+
+## In ein weiteres Spiel einbauen
+
+1. Im `<style>` die Zeilen `/* STIL-ANFANG */` und `/* STIL-ENDE */` setzen, im Skript `// GEMEINSAM-ANFANG` und `// GEMEINSAM-ENDE`. Danach das Skript ausführen. Spiele ohne diese Markierungen bleiben unberührt.
+2. Das HTML braucht `#steine` sowie `#dlg` mit `#dkopf`, `#logo`, einem `.schalter` und `#dc`. Vorlage ist der [Schalendreher](../Schalendreher.html).
+3. Das Spiel legt `zeigeDialog(html)` und `nachAntwort(ziel, richtig)` fest, ruft beim Öffnen eines Dialogs `kopfLogo()` und beim Start `sprache()` auf.
+4. Texte in zwei Fassungen: `T('normal', 'einfach')`. Start- und Abschlussseiten bekommen `<h1 class="voll">` für das vollständige Logo.
+
+**Bei neuen Hilfen:** Beispiele dürfen nicht die Zahlen oder Elemente der passenden Kontrollfrage verwenden. Das Skript findet nur wörtliche Übereinstimmungen, der Sinn muss von Hand geprüft werden.
