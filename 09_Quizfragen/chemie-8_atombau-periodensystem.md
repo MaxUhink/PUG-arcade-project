@@ -2,15 +2,9 @@
 
 - Datum: 25.12.2026, 17:15 Uhr (Europe/Berlin)
 - Urheber: Claude, im Auftrag von Max
-<<<<<<< Updated upstream
 - Bearbeitungsstand: Version 2 · ChatGPT · 17:20 Uhr (Europe/Berlin) · auf Grundlage von Claudes Version 1
 - Status: Entwurf. Fachlich von Max noch nicht geprüft, nicht mit Lernenden erprobt.
 - Umfang: **22 Lernziele**, **132 Poolfragen** zum Üben, **22 Kontrollfragen**
-=======
-- Bearbeitungsstand: Version 2, 17:27 Uhr
-- Status: Entwurf. Fachlich von Max noch nicht geprüft, nicht mit Lernenden erprobt.
-- Umfang: **22 Lernziele**, **91 Poolfragen** zum Üben, **22 Kontrollfragen**, dazu 8 Zusatzfragen
->>>>>>> Stashed changes
 
 > **Achtung, enthält die Lernzielkontrolle mit Lösungen.** Diese Datei nicht an Lernende weitergeben. Bevor das Repository wieder öffentlich wird, muss Teil 2 auch aus dem Verlauf entfernt oder ersetzt werden.
 
@@ -18,23 +12,10 @@
 
 ## So ist die Datei aufgebaut
 
-<<<<<<< Updated upstream
 - Zu jedem Lernziel gehören **sechs Poolfragen** (z. B. `P-01a` bis `P-01f`) und **eine Kontrollfrage** (`K-01`).
 - Die letzte Spalte der Kontrolle verweist auf eine Übung mit demselben Denkschritt und Niveau. In der Atomwerft führt „Basisrunde“ gezielt durch diese 22 Übungsvarianten. Ob ein Kind sie tatsächlich bearbeitet, wird nicht protokolliert.
-=======
-- Zu jedem Lernziel gehören **mindestens vier Poolfragen** (`P-01a`, `P-01b` und so weiter) und **eine Kontrollfrage** (`K-01`).
-- Eine Poolfrage ist der **Zwilling** der Kontrollfrage, meist die mit **a**. Die letzte Spalte in Teil 2 nennt ihn: gleiches Lernziel, gleicher Denkschritt, gleiches Niveau, meist mit anderem Beispiel. So hat jedes Kind jede Kontrollfrage vorher in ähnlicher Form geübt.
->>>>>>> Stashed changes
 - Spiele verwenden **nur Poolfragen** und mischen die Antworten bei jedem Aufruf.
 - Regeln zum Ergänzen und das Prüfprogramm stehen in der [Übersicht des Ordners](README.md).
-
-## Periodensystem in der Kontrolle
-
-Max tendiert dazu, ein Periodensystem zu erlauben, denn daraus Informationen abzulesen ist selbst ein Lernziel. Die Fragen sind darauf eingestellt:
-
-- **K-15 und K-17 verlangen das Nachschlagen.** Ohne Periodensystem sind sie nicht lösbar.
-- **K-23 prüft Grundwissen.** Das funktioniert nur mit einem Periodensystem **ohne Elementnamen**. Das passende [Blatt zum Ausdrucken](periodensystem-kontrolle.pdf) zeigt nur Ordnungszahl, Symbol, Perioden und Hauptgruppen.
-- Elementfamilien und die Einteilung in Metalle und Nichtmetalle stehen nicht auf dem Blatt. K-03 und K-04 bleiben dadurch Wissensfragen.
 
 ## Übersicht der Lernziele
 
@@ -61,19 +42,11 @@ Für Aufgaben zum Schalenmodell betrachten wir neutrale Atome im Grundzustand. D
 | 15 | Elektronenzahl im neutralen Atom bestimmen | elektrisch neutral | S. 220–221 | leicht | Rennen |
 | 16 | Massenzahl berechnen | Massenzahl | S. 220–221 | leicht | Rennen, Kernarchiv |
 | 17 | Neutronenzahl aus Massenzahl und Ordnungszahl berechnen | Symbolschreibweise | S. 221 | mittel | Rennen, Kernarchiv |
-<<<<<<< Updated upstream
 | 18 | Isotope erklären | Isotop | S. 221 | mittel | Kernarchiv |
 | 19 | Schalenbesetzung und Beginn einer neuen Periode erkennen | Elektronenschale, K-, L-, M-Schale, Periodenwechsel | S. 222, 226 | leicht | Schalendreher |
 | 20 | Außenelektronen bestimmen | Außenschale, Außenelektron, Valenzelektron | S. 222–223 | leicht | Schalendreher, Das falsche Atom |
-=======
-| 19 | Besetzung der Schalen kennen | Elektronenschale, K-, L-, M-Schale | S. 222 | leicht | Schalendreher |
-| 20 | Außenelektronen bestimmen | Außenschale, Außenelektron | S. 222–223 | leicht | Schalendreher, Das falsche Atom |
->>>>>>> Stashed changes
 | 21 | Platz im Periodensystem aus dem Atombau ableiten | Schalenzahl, Hauptgruppennummer | S. 226–227 | mittel | Rennen, Elementhotel, Schalendreher |
 | 22 | Ähnlichkeit in einer Elementfamilie mit Außenelektronen erklären | Edelgaskonfiguration, chemische Verwandtschaft | S. 223, 226 | anspruchsvoll | Elementlinge, Das falsche Atom |
-| 23 | Wichtige Elemente und ihre Symbole kennen | Elementsymbol | S. 206, 226 | leicht | alle Spiele |
-| *18* | *Zusatz: Isotope erklären* | *Isotop* | *S. 221* | *keine Kontrollfrage* | *Kernarchiv* |
-| *24* | *Zusatz: Stoffmenge und Mol kennenlernen* | *Stoffmenge, Mol* | *S. 219* | *keine Kontrollfrage* | *offen* |
 
 **Niveau:** *leicht* heißt wissen oder in einem Schritt anwenden, *mittel* heißt zwei Schritte oder einen Zusammenhang nutzen, *anspruchsvoll* heißt etwas begründen.
 
@@ -248,12 +221,8 @@ Die Erklärung erscheint im Spiel nach jeder Antwort, auch nach einer richtigen.
 | P-15b | leicht | Welche Bedingung garantiert, dass ein Atommodell insgesamt elektrisch neutral ist? | bei gleich vielen Protonen und Elektronen | bei gleich vielen Protonen und Neutronen | bei mehr Elektronen als Protonen | bei null Neutronen | A | Dann gleichen sich positive und negative Ladungen aus. |
 | P-15c | leicht | Aluminium hat die Ordnungszahl 13. Wie viele Elektronen hat ein neutrales Aluminium-Atom? | 3 | 13 | 14 | 26 | B | 13 Protonen brauchen 13 Elektronen zum Ausgleich. |
 | P-15d | mittel | Ein neutrales Atom hat 10 Elektronen und 12 Neutronen. Wie viele Protonen hat es? | 22 | 12 | 2 | 10 | D | Für die Ladung zählen nur Protonen und Elektronen. Neutronen sind ungeladen. |
-<<<<<<< Updated upstream
 | P-15e | leicht | Ein neutrales Atom hat 12 Elektronen. Wie viele Protonen hat es? | 6 | 12 | 24 | 0 | B | Die positive Ladung der zwölf Protonen gleicht die negative Ladung der zwölf Elektronen aus. |
 | P-15f | leicht | Ein neutrales Atom besitzt 3 Protonen und 4 Neutronen. Wie viele Elektronen gehören zur Hülle? | 7 | 4 | 1 | 3 | D | Neutronen sind ungeladen. Die drei Protonen werden durch drei Elektronen ausgeglichen. |
-=======
-| P-15e | mittel | Suche Calcium (Ca) im Periodensystem. Wie viele Elektronen hat ein neutrales Calcium-Atom? | 2 | 40 | 20 | 4 | C | Calcium hat die Ordnungszahl 20, also 20 Protonen. Im neutralen Atom sind es genauso viele Elektronen. |
->>>>>>> Stashed changes
 
 ### 16 Massenzahl berechnen
 
@@ -270,7 +239,6 @@ Die Erklärung erscheint im Spiel nach jeder Antwort, auch nach einer richtigen.
 
 | ID | Niveau | Frage | A | B | C | D | Richtig | Erklärung |
 |---|---|---|---|---|---|---|---|---|
-<<<<<<< Updated upstream
 | P-17a | mittel | Ein Fluoratom hat die Massenzahl 19 und die Ordnungszahl 9. Wie viele Neutronen enthält sein Kern? | 28 | 9 | 19 | 10 | D | Neutronen = Massenzahl − Ordnungszahl. 19 − 9 = 10. |
 | P-17b | mittel | Kohlenstoff hat die Ordnungszahl 6. Ein Atom hat die Massenzahl 14. Wie viele Neutronen sind es? | 8 | 20 | 14 | 6 | A | 14 − 6 = 8. |
 | P-17c | leicht | Welche Rechnung ergibt die Zahl der Neutronen? | Massenzahl plus Ordnungszahl | Ordnungszahl minus Schalenzahl | Massenzahl minus Ordnungszahl | Protonen minus Elektronen | C | Zieht man die Protonen von allen Kernteilchen ab, bleiben die Neutronen. |
@@ -288,13 +256,6 @@ Die Erklärung erscheint im Spiel nach jeder Antwort, auch nach einer richtigen.
 | P-18d | anspruchsvoll | Warum steht bei Chlor im Periodensystem eine Atommasse von etwa 35,5 u? | Die Masse der Atome wechselt mit der Temperatur. | Die Elektronen tragen genau 0,5 u bei. | Jeder Kern enthält ein halbes Neutron. | Es ist ein nach Häufigkeit gewichteter Mittelwert. | D | Natürliches Chlor enthält vor allem Chlor-35 und Chlor-37, ungefähr im Verhältnis 3 zu 1. Mit gerundeten Massen ergibt sich etwa 35,5 u. |
 | P-18e | mittel | Welches Paar zeigt zwei Isotope desselben Elements? p steht für Protonen, n für Neutronen. | 6 p und 6 n sowie 6 p und 8 n | 6 p und 6 n sowie 7 p und 6 n | 6 p und 8 n sowie 7 p und 7 n | 6 p und 6 n sowie 8 p und 8 n | A | Beide Kohlenstoffkerne haben sechs Protonen. Die Neutronenzahlen sechs und acht unterscheiden sie. |
 | P-18f | mittel | Sauerstoff-16 und Sauerstoff-18 stehen zusammen in einem PSE-Feld. Warum? | Sie haben dieselbe Massenzahl. | Sie besitzen gleich viele Neutronen. | Sie besitzen gleich viele Protonen. | Sie enthalten gleich viele Kernteilchen. | C | Beide besitzen acht Protonen. Die Zahl der Neutronen unterscheidet sich um zwei. |
-=======
-| P-17a | mittel | Fluor hat die Massenzahl 19 und die Ordnungszahl 9. Wie viele Neutronen hat der Kern? | 28 | 9 | 19 | 10 | D | Neutronen = Massenzahl − Ordnungszahl. 19 − 9 = 10. |
-| P-17b | mittel | Bor hat die Ordnungszahl 5. Ein Atom hat die Massenzahl 11. Wie viele Neutronen sind es? | 6 | 16 | 11 | 5 | A | 11 − 5 = 6. |
-| P-17c | leicht | Welche Rechnung ergibt die Zahl der Neutronen? | Massenzahl plus Ordnungszahl | Ordnungszahl minus Schalenzahl | Massenzahl minus Ordnungszahl | Protonen minus Elektronen | C | Zieht man die Protonen von allen Kernteilchen ab, bleiben die Neutronen. |
-| P-17d | mittel | Vor dem Symbol Al steht oben 27 und unten 13. Was bedeutet die 27? | Neutronenzahl | Massenzahl | Elektronenzahl | Ordnungszahl | B | Oben steht die Massenzahl, unten die Ordnungszahl. |
-| P-17e | mittel | Aluminium (Al) hat die Massenzahl 27. Suche die Ordnungszahl im Periodensystem. Wie viele Neutronen hat der Kern? | 13 | 14 | 40 | 27 | B | Aluminium hat die Ordnungszahl 13. 27 − 13 = 14. |
->>>>>>> Stashed changes
 
 ### 19 Schalenbesetzung und Beginn einer neuen Periode erkennen
 
@@ -325,14 +286,9 @@ Die Erklärung erscheint im Spiel nach jeder Antwort, auch nach einer richtigen.
 | P-21a | mittel | Ein Atom hat 3 besetzte Schalen und 6 Außenelektronen. Wo steht das Element? | 6. Periode, Hauptgruppe VI | 3. Periode, Hauptgruppe III | 6. Periode, Hauptgruppe III | 3. Periode, Hauptgruppe VI | D | Drei besetzte Schalen bedeuten Periode 3, sechs Außenelektronen die VI. Hauptgruppe. Bei Helium gilt die Sonderregel für die volle erste Schale. |
 | P-21b | leicht | Was verrät die Nummer der Periode über ein Atom? | die Zahl der Außenelektronen | die Zahl der besetzten Schalen | die Zahl der Neutronen | die Massenzahl | B | Atome der 3. Periode haben 3 besetzte Schalen. |
 | P-21c | leicht | Chlor steht in Hauptgruppe VII. Wie viele Außenelektronen hat ein Chlor-Atom? | 7 | 1 | 3 | 17 | A | Bei den Hauptgruppen gibt die Nummer die Außenelektronen an. Nur Helium ist eine Ausnahme. |
-<<<<<<< Updated upstream
 | P-21d | anspruchsvoll | Warum beginnt nach Neon eine neue Periode? | Die Protonenzahl springt zurück auf eins. | Die erste Schale wird wieder frei. | Nach der vollen L-Schale wird M besetzt. | Neon und Natrium haben gleich viele Schalen. | C | Das elfte Elektron von Natrium findet erst in der dritten Schale Platz. |
 | P-21e | mittel | Ein Atom hat die Belegung 2 · 7. Wo steht das Element? | 1. Periode, VII. Hauptgruppe | 2. Periode, II. Hauptgruppe | 3. Periode, VII. Hauptgruppe | 2. Periode, VII. Hauptgruppe | D | Zwei besetzte Schalen ergeben Periode 2. Die sieben Außenelektronen führen zur VII. Hauptgruppe. |
 | P-21f | mittel | Welches Schalenmodell passt zur 3. Periode und zur II. Hauptgruppe? | 2 · 2 | 2 · 8 · 2 | 2 · 8 · 3 | 2 · 8 | B | Das Modell braucht drei besetzte Schalen. Auf der äußersten müssen zwei Elektronen liegen. Das passt zu Magnesium. |
-=======
-| P-21d | anspruchsvoll | Warum beginnt nach Neon eine neue Periode? | Der Kern kann keine Protonen mehr aufnehmen. | Neon hat keine Elektronen mehr. | Die zweite Schale ist voll, die dritte beginnt. | Nach Neon folgen nur noch Gase. | C | Das elfte Elektron von Natrium findet erst in der dritten Schale Platz. |
-| P-21e | leicht | Suche im Periodensystem: Welches Element steht in der 3. Periode und in Hauptgruppe II? | Beryllium (Be) | Calcium (Ca) | Aluminium (Al) | Magnesium (Mg) | D | Dritte Zeile, zweite Spalte der Hauptgruppen: Magnesium. |
->>>>>>> Stashed changes
 
 ### 22 Ähnlichkeit in einer Elementfamilie mit Außenelektronen erklären
 
@@ -344,37 +300,6 @@ Die Erklärung erscheint im Spiel nach jeder Antwort, auch nach einer richtigen.
 | P-22d | anspruchsvoll | Helium hat nur 2 Außenelektronen. Warum steht es trotzdem bei den Edelgasen? | Es hat genauso viele Protonen wie Neon. | Es reagiert so heftig wie Natrium. | Seine erste Schale ist damit voll. | Es hat ebenfalls 8 Außenelektronen. | C | In die erste Schale passen nur 2 Elektronen. Helium ist deshalb so reaktionsträge wie Neon. |
 | P-22e | anspruchsvoll | Warum gehört Natrium (2 · 8 · 1) zur Familie von Lithium (2 · 1), obwohl es in der Reihenfolge direkt auf Neon (2 · 8) folgt? | Lithium und Natrium haben je ein Außenelektron. | Lithium und Natrium haben je zwei besetzte Schalen. | Neon und Natrium besitzen gleich viele Protonen. | Neon und Natrium haben beide eine volle Außenschale. | A | Die Protonenzahl legt die Reihenfolge fest. Für die chemische Ähnlichkeit ist die wiederkehrende Besetzung der Außenschale entscheidend. |
 | P-22f | anspruchsvoll | Warum ähnelt Sauerstoff (2 · 6) dem Schwefel (2 · 8 · 6) chemisch stärker als dem Fluor (2 · 7)? | Sauerstoff und Schwefel haben gleich viele Schalen. | Sauerstoff und Fluor haben gleich viele Protonen. | Sauerstoff und Schwefel haben gleich viele Außenelektronen. | Sauerstoff und Fluor haben dieselbe Ordnungszahl. | C | Die sechs Außenelektronen verbinden Sauerstoff und Schwefel. Die gemeinsame Periode von Sauerstoff und Fluor reicht dafür nicht. |
-
-### 23 Wichtige Elemente und ihre Symbole kennen
-
-| ID | Niveau | Frage | A | B | C | D | Richtig | Erklärung |
-|---|---|---|---|---|---|---|---|---|
-| P-23a | leicht | Welches Elementsymbol hat Wasserstoff? | H | W | Wa | O | A | H kommt vom lateinischen Namen Hydrogenium. |
-| P-23b | leicht | Welches Element hat das Symbol O? | Kohlenstoff | Stickstoff | Sauerstoff | Wasserstoff | C | O kommt vom lateinischen Namen Oxygenium. |
-| P-23c | leicht | Wofür steht das Symbol Na? | Neon | Natrium | Nickel | Stickstoff | B | Na steht für Natrium. Stickstoff hat das Symbol N, Neon Ne. |
-| P-23d | leicht | Aus welchen Elementen besteht Wasser, H₂O? | Helium und Sauerstoff | Kohlenstoff und Sauerstoff | Wasserstoff und Stickstoff | Wasserstoff und Sauerstoff | D | H steht für Wasserstoff, O für Sauerstoff. |
-
-### Zusatz, nicht Teil der Lernzielkontrolle
-
-Nur für den Fall, dass am Ende Zeit bleibt. Diese Fragen kommen weder in die Kontrolle noch in die normalen Spielrunden.
-
-#### 18 Isotope erklären (Zusatz)
-
-| ID | Niveau | Frage | A | B | C | D | Richtig | Erklärung |
-|---|---|---|---|---|---|---|---|---|
-| P-18a | mittel | Chlor-35 und Chlor-37 sind Isotope. Was ist bei ihnen verschieden? | der Name des Elements | die Neutronenzahl | die Ordnungszahl | die Protonenzahl | B | Isotope haben gleich viele Protonen, aber verschieden viele Neutronen. |
-| P-18b | mittel | Was ist bei allen Isotopen eines Elements gleich? | die Masse des Kerns | die Neutronenzahl | die Protonenzahl | die Massenzahl | C | Sonst wäre es nicht dasselbe Element. |
-| P-18c | mittel | Ein Atom hat 1 Proton und 1 Neutron. Was ist es? | ein Isotop des Wasserstoffs | ein neues Element | ein Isotop des Heliums | ein Neutron mit Hülle | A | Mit 1 Proton ist es immer Wasserstoff. Dieses Isotop heißt Deuterium. |
-| P-18d | anspruchsvoll | Warum steht bei Chlor im Periodensystem eine Atommasse von etwa 35,5 u? | Man kann Chlor nicht genau wiegen. | Die Elektronen wiegen 0,5 u. | Jedes Chlor-Atom hat ein halbes Neutron. | Es ist ein Mittelwert aus zwei Isotopen. | D | Etwa drei Viertel der Chlor-Atome haben die Masse 35 u, ein Viertel 37 u. |
-
-#### 24 Stoffmenge und Mol kennenlernen (Zusatz)
-
-| ID | Niveau | Frage | A | B | C | D | Richtig | Erklärung |
-|---|---|---|---|---|---|---|---|---|
-| P-24a | leicht | In welcher Einheit gibt man die Stoffmenge an? | Gramm | Mol | Liter | Volt | B | Die Stoffmenge hat die Einheit Mol, abgekürzt mol. |
-| P-24b | mittel | Was haben 1 mol Eisen und 1 mol Kohlenstoff gemeinsam? | die Masse | das Volumen | die Farbe | die Zahl der Atome | D | Ein Mol enthält immer gleich viele Teilchen. Eisen-Atome sind aber schwerer als Kohlenstoff-Atome. |
-| P-24c | mittel | Wozu benutzt man in der Chemie das Mol? | um sehr viele Teilchen zusammenzufassen | um Temperaturen zu messen | um Elemente zu benennen | um Säuren zu erkennen | A | Atome sind winzig. Ein Mol fasst etwa 602 Trilliarden davon zusammen. |
-| P-24d | mittel | 1 mol Kohlenstoff wiegt 12 g. Wie viel wiegen 2 mol? | 6 g | 14 g | 24 g | 12 g | C | Doppelte Stoffmenge bedeutet doppelte Masse. |
 
 ## Teil 2: Lernzielkontrolle
 
@@ -393,7 +318,6 @@ Auswahlentwurf für die Lehrkraft, Stand 17:20 Uhr. 22 Fragen, je Lernziel eine.
 | K-09 | leicht | In welchem Modell sind Atome massive, unteilbare Kugeln? | Rosinenkuchenmodell von Thomson | Kugelmodell von Dalton | Schalenmodell von Bohr | Kern-Hülle-Modell von Rutherford | B | P-09e |
 | K-10 | mittel | Viele Alpha-Teilchen fliegen fast gerade durch die Goldfolie. Nur wenige werden stark abgelenkt. Welche Deutung passt dazu? | Der Kern füllt fast das ganze Atom aus. | Die Masse verteilt sich gleichmäßig. | Die Hülle enthält die schweren Teilchen. | Der Kern nimmt nur wenig Platz ein. | D | P-10a |
 | K-11 | leicht | Wo befindet sich fast die ganze Masse eines Atoms? | im Atomkern | zwischen den Schalen | in den Elektronen | in der Atomhülle | A | P-11a |
-<<<<<<< Updated upstream
 | K-12 | leicht | Welche Ladung hat ein Elektron? | mal positiv, mal negativ | keine | negativ | positiv | C | P-12f |
 | K-13 | leicht | Welche Teilchensorten bilden den Kern eines Sauerstoff-16-Atoms? | Protonen und Elektronen | Neutronen und Elektronen | nur Elektronen | Protonen und Neutronen | D | P-13a |
 | K-14 | leicht | Welche Angabe legt fest, zu welchem Element ein Atom gehört? | die Zahl der besetzten Schalen | die Zahl der Protonen | die Zahl der Neutronen | die Summe aller Kernteilchen | B | P-14a |
@@ -412,26 +336,6 @@ Auswahlentwurf für die Lehrkraft, Stand 17:20 Uhr. 22 Fragen, je Lernziel eine.
 - **Nebengruppen, Ionisierungsenergie und Flammenfärbung** fehlen ebenfalls. Sie sind Vertiefung oder Expertenwissen.
 - **Schalenbilder** begleiten ausgewählte Textfragen in der Atomwerft. Alle Aufgaben bleiben auch als Text lösbar.
 - **Offen für Max:** Notenschlüssel, Quizplattform und ob ein Periodensystem in der Kontrolle erlaubt ist. Die Fragen sind so gestellt, dass beides geht. Mit Periodensystem werden die Lernziele 03, 04 und 14 leichter.
-=======
-| K-12 | leicht | Welche Ladung hat ein Elektron? | mal positiv, mal negativ | keine | negativ | positiv | C | P-12a |
-| K-13 | leicht | Welche Teilchen befinden sich im Atomkern? | Protonen und Elektronen | Neutronen und Elektronen | nur Elektronen | Protonen und Neutronen | D | P-13a |
-| K-14 | leicht | Wodurch wird festgelegt, zu welchem Element ein Atom gehört? | durch die Größe des Atoms | durch die Zahl der Protonen | durch die Zahl der Neutronen | durch die Farbe des Stoffs | B | P-14a |
-| K-15 | mittel | Suche Schwefel (S) im Periodensystem. Wie viele Elektronen hat ein neutrales Schwefel-Atom? | 16 | 6 | 3 | 32 | A | P-15e |
-| K-16 | leicht | Ein Kern enthält 4 Protonen und 5 Neutronen. Wie groß ist die Massenzahl? | 4 | 1 | 9 | 20 | C | P-16a |
-| K-17 | mittel | Phosphor (P) hat die Massenzahl 31. Suche die Ordnungszahl im Periodensystem. Wie viele Neutronen hat der Kern? | 16 | 15 | 31 | 46 | A | P-17e |
-| K-19 | leicht | Wie viele Elektronen passen höchstens in die erste Schale? | 18 | 8 | 2 | 1 | C | P-19a |
-| K-20 | leicht | Ein Atom hat die Elektronenverteilung 2, 8, 3. Wie viele Außenelektronen hat es? | 13 | 3 | 2 | 8 | B | P-20a |
-| K-21 | mittel | Ein Atom hat 2 Schalen und 5 Außenelektronen. Wo steht das Element? | 2. Periode, Hauptgruppe II | 2. Periode, Hauptgruppe V | 5. Periode, Hauptgruppe V | 5. Periode, Hauptgruppe II | B | P-21a |
-| K-22 | anspruchsvoll | Warum haben Lithium und Natrium ähnliche chemische Eigenschaften? | Sie haben gleich viele Schalen. | Sie haben die gleiche Massenzahl. | Sie haben gleich viele Protonen. | Sie haben gleich viele Außenelektronen. | D | P-22a |
-| K-23 | leicht | Welches Elementsymbol hat Kohlenstoff? | Ko | O | H | C | D | P-23a |
-
-## Offen und bewusst weggelassen
-
-- **Isotope, Stoffmenge und Mol** sind auf Wunsch von Max nur Zusatz. Er spricht Isotope an, vertieft sie aber nicht.
-- **Nebengruppen, Ionisierungsenergie und Flammenfärbung** fehlen. Sie sind Vertiefung oder Expertenwissen.
-- **Bildfragen** fehlen noch, zum Beispiel „Welches Atom zeigt dieses Schalenbild?“. Quiz Academy erlaubt Bilder in Fragen, der Tabellenimport hat dafür aber keine Spalte.
-- **Offen für Max:** Notenschlüssel.
->>>>>>> Stashed changes
 
 ## Änderungen
 
@@ -439,8 +343,4 @@ Auswahlentwurf für die Lehrkraft, Stand 17:20 Uhr. 22 Fragen, je Lernziel eine.
 |---|---|---|
 | 25.12.2026 | Claude | Version 1 angelegt |
 | 25.12.2026, 17:19 Uhr | Claude | K-17 auf Phosphor umgestellt, weil die Übungsfragen der Atomwerft dieselben Zahlen für Natrium verwenden |
-<<<<<<< Updated upstream
 | 25.12.2026 · 17:20 Uhr (Europe/Berlin) | ChatGPT | Version 2 · 44 Varianten e/f ergänzt. Aufgaben und Distraktoren präzisiert. Übungsbezüge für 22 Kontrollaufgaben geprüft. K-19 prüft den Periodenwechsel. |
-=======
-| 25.12.2026, 17:27 Uhr | Claude | Version 2 nach Rückmeldung von Max: Isotope und Mol nur noch Zusatz, K-18 durch K-23 ersetzt, K-15 und K-17 mit Periodensystem, K-16 und P-17b ohne seltene Isotope, neu P-15e, P-17e, P-21e, P-23a–d, P-24a–d |
->>>>>>> Stashed changes
