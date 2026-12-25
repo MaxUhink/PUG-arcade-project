@@ -39,7 +39,7 @@ Ionen kommen erst zu Beginn der Klasse 9. Im Elementrennen ist schon zu sehen, d
 
 ![Spielbild Elementrennen: gelbes Auto mit Atom in der Glaskuppel auf einer Straße mit Teilchen](../07_Design/Mockups/2026-12-25_elementrennen-v01.png)
 
-**Spielbarer Entwurf:** [HTML-Datei, Version 2 mit Boxenstopps](../07_Design/Mockups/2026-12-25_elementrennen-v02.html). Herunterladen und im Browser öffnen, GitHub selbst zeigt nur den Quelltext.
+**Spielbarer Entwurf:** [HTML-Datei, Version 4 mit Boxenstopps](../07_Design/Mockups/Elementrennen.html). Herunterladen und im Browser öffnen, GitHub selbst zeigt nur den Quelltext.
 
 **Ablauf.** Drei Spuren, Lenken durch Tippen, Wischen oder Pfeiltasten. Neun Aufträge von Helium bis Argon. Über dem Auto schwebt das eigene Atom im Schalenmodell, auf dem Nummernschild steht das Element.
 
@@ -167,7 +167,7 @@ Ionen kommen erst zu Beginn der Klasse 9. Im Elementrennen ist schon zu sehen, d
 
 ## Vorbereitung auf die Lernzielkontrolle
 
-Vier Antworten, eine richtig, freiwillig und wiederholbar im Menü ([E-002](../08_Entscheidungen/E-002-lernzielkontrolle.md)). Im Elementrennen ist der ganze [Fragenpool](../09_Quizfragen/README.md) mit 88 Fragen eingebaut. Wo Fragen in den anderen Spielen vorkommen, steht ebenfalls dort.
+Vier Antworten, eine richtig, freiwillig und wiederholbar im Menü ([E-002](../08_Entscheidungen/E-002-lernzielkontrolle.md)). Im Elementrennen ist der ganze [Fragenpool](../09_Quizfragen/README.md) mit 135 Fragen eingebaut. Wo Fragen in den anderen Spielen vorkommen, steht ebenfalls dort.
 
 | Lernziel | Rennen | Schalen | Radar | Linge | Hotel | Falsches |
 |---|---|---|---|---|---|---|
@@ -180,7 +180,7 @@ Vier Antworten, eine richtig, freiwillig und wiederholbar im Menü ([E-002](../0
 | Elementfamilien | – | – | – | ja | ja | teils |
 | Atommodelle im Vergleich | – | – | teils | – | – | – |
 
-**Lücken:** In der Spielhandlung selbst fehlen Isotope und die Geschichte der Atommodelle. Für Isotope passt [Kernarchiv](../03_Spielkonzepte/Kernarchiv.md). Im Übungsmenü des Rennens sind alle 22 Lernziele vorhanden.
+**Lücken:** In der Spielhandlung selbst fehlt die Geschichte der Atommodelle. Isotope sind nach Vorgabe von Max nur Zusatz, dafür passt [Kernarchiv](../03_Spielkonzepte/Kernarchiv.md). Im Übungsmenü des Rennens sind alle 22 Lernziele vorhanden.
 
 ## Empfehlung
 
