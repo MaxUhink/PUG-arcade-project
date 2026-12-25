@@ -8,6 +8,14 @@ Das Ustinov-Rennen dient als praktischer Ausgangspunkt. Frühere Gespräche weis
 ## Ablage
 Pro Bericht eine Datei `JJJJ-MM-TT_kurztitel.md`. Messbedingungen, Beobachtungen, Nachweise, Grenzen und nächste Schritte angeben.
 
+## Einschätzungen und Rückmeldungen
+Eigenständige Beiträge von Claude und ChatGPT. Sie enthalten Vorschläge, keine beschlossenen Änderungen.
+
+| Datum | Dokument | Urheber | Bearbeitungsstand | Status |
+|---|---|---|---|---|
+| 25.12.2026 | [Ersteinschätzung der Projektdokumentation](2026-12-25_ersteinschaetzung-projektdokumentation.md) | Claude | Version 1, 25.12.2026 | Entwurf |
+
+## Vorlage
 [Vorlage für Test- und Ergebnisberichte](../Vorlagen/Testergebnis.md)
 
 Keine Namen, identifizierenden Bilder oder personenbezogenen Leistungsdaten von Schülerinnen und Schülern aufnehmen.
