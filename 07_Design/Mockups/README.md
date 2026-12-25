@@ -93,3 +93,15 @@ Eigene Vektorgrafiken für PUG arcade, keine externen Medien. Die Illustration z
 - **Abweichung von der Idee:** Schüsse landen immer auf der äußersten Schale. Statt eine Schale auszuwählen, öffnet man sie. Das braucht weniger Bedienung und hält die eine Entscheidung im Mittelpunkt.
 - **Test:** simulierte Spieler in Chromium in vier Größen, keine Fehler, keine Netzanfragen. In der Reise erreichte der fehlerfreie Spieler 1250 Punkte, blindes Tippen 380 bis 710. Nicht getestet: Safari, echte iPads, Schwierigkeit für Menschen.
 - **Speicherung:** nur der Punkterekord je Spielart auf dem Gerät, im Menü löschbar.
+
+### Schalendreher, Version 2
+
+**25.12.2026 · 20:48 Uhr (Europe/Berlin) · Claude · Status Entwurf** · Umstellung auf die neue [AGENTS.md](../../AGENTS.md), dieselbe Datei. Angaben zu Spielablauf und Quiz aus Version 1 gelten weiter.
+
+- **Hilfe in drei Stufen** (Tipp, Bild, Beispiel) im Spiel, beim Platz im Periodensystem und bei allen 22 Lernzielen im Quiz. Die Beispiele meiden die Zahlen und Elemente der passenden Kontrollfrage.
+- **Einfache Sprache** ist überall umschaltbar, der Spielstand bleibt erhalten. Im Quiz öffnet sich dann zuerst der Tipp. Der Wortlaut der Quizfragen bleibt gleich, weil genau dieses Format geprüft wird.
+- **Profi-Wissen** im Ergebnis: Kalium und die vierte Schale, Brom mit 2 · 8 · 18 · 7.
+- **Design:** Voll-Logo auf Start- und Ergebnisseite, Farbkreis in den übrigen Ansichten. Die acht PUG-Steine zeigen den Fortschritt. Farben aus tokens.css, Menüs und Quiz hell, Spielszene dunkel. Bitter und Atkinson Hyperlegible fehlen noch, es greifen die Ersatzschriften.
+- **Touch:** gleitende Reiter, Schalter mit Verformung, Halten zum Beenden mit Bestätigung als Alternative, aufspringende Steine. Bei „Bewegung reduzieren“ entfallen die Effekte. Nur die Anzeige beim Halten bleibt.
+- **Test:** Chromium in vier Größen, fehlerfreier Spieler 1250 Punkte in der Reise, blindes Tippen 340 und 360. Keine Netzanfragen, alle Knöpfe mindestens 44 px hoch. Nicht getestet: Safari, echte iPads, Verständlichkeit für Lernende.
+- **Speicherung:** Punkterekord und Schalter „Einfache Sprache“, nur auf dem Gerät. „Löschen“ im Menü entfernt beides.
