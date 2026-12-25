@@ -78,7 +78,7 @@ Eigene Vektorgrafiken für PUG arcade, keine externen Medien. Die Illustration z
 - Antippen zeigt Foto, Verwendung und Platz. „Finde das Element“ stellt zehn Aufgaben zum Ablesen.
 - 36 echte Fotos von Wikimedia Commons, Urheber und Lizenz stehen auf der Seite. Es fehlen Kalium, Indium und Cäsium. Polonium, Astat und Radon bleiben ohne Foto, weil es nur Illustrationen gab.
 - Keine Netzanfragen, nichts wird gespeichert. Getestet in Chromium in drei Größen, nicht in Safari.
-- **Offen:** Bei Selen, Polonium und Astat ist die Einteilung in Metalle, Halbmetalle und Nichtmetalle nicht einheitlich. Sie ist noch mit dem Schulbuch abzugleichen.
+- **Stoffeinteilung:** Nach [E-004](../../08_Entscheidungen/E-004-stoffeinteilung-schulbuch.md) gilt die Einteilung im Schulbuch. Selen und Astat sind Halbmetalle, Polonium ist ein Metall. Hinweis auf abweichende Einteilungen bleibt. HTML und farbiges Druckblatt am 26.12.2026 abgeglichen.
 
 ## Schalendreher
 
@@ -121,4 +121,4 @@ Im Schalendreher steht das Voll-Logo jetzt auch nach der Übungsrunde (Hinweis a
 
 ### Prüfung von Periodensystem und Schalendreher
 
-26.12.2026 · 00:20 Uhr · ChatGPT · [Prüfbericht](../../06_Projektergebnisse/2026-12-26_periodensystem-schalendreher.md) · Selen und Astat weichen von S. 206 ab. [PR #16](https://github.com/MaxUhink/PUG-arcade-project/pull/16) enthält die getestete Version 2.1 mit pausierender Zeitlupe, größeren Feldern im Querformat und sichtbaren Modellgrenzen. Status bei Prüfung offen.
+26.12.2026 · 00:20 Uhr · ChatGPT · [Prüfbericht](../../06_Projektergebnisse/2026-12-26_periodensystem-schalendreher.md) · Selen und Astat weichen von S. 206 ab. [PR #16](https://github.com/MaxUhink/PUG-arcade-project/pull/16) enthält die getestete Version 2.1 mit pausierender Zeitlupe, größeren Feldern im Querformat und sichtbaren Modellgrenzen. Status bei Prüfung offen. Max gab den Merge anschließend frei, PR #16 wurde gemergt.

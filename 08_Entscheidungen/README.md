@@ -7,5 +7,6 @@ Entscheidungen mit Datum, Status, Alternativen, Begründung und Konsequenzen dok
 | E-001 | [Trennung von Projektdokumentation und Code](E-001-repository-struktur.md) | Beschlossen | 25.12.2026 |
 | E-002 | [Lernzielkontrolle und Übungsfragen zu jedem Unterrichtsthema](E-002-lernzielkontrolle.md) | Beschlossen | 25.12.2026 |
 | E-003 | [Themenfolge Atombau und Rahmen für iPad-Spiele](E-003-themenfolge-und-ipad-rahmen.md) | Beschlossen | 25.12.2026 |
+| E-004 | [Stoffeinteilung nach Schulbuch](E-004-stoffeinteilung-schulbuch.md) | Beschlossen | 26.12.2026 |
 
 [Entscheidungsvorlage](../Vorlagen/Entscheidung.md)
