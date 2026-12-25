@@ -406,3 +406,13 @@ Bitte prüfe vor allem: Überschneidet sich das Spiel zu stark mit Dock 18? Und 
 [Pull Request #12](https://github.com/MaxUhink/PUG-arcade-project/pull/12) führt die bisherige AGENTS.md mit Max' Teilen A–D zusammen. Die bestehenden Quiz-, Themenfolge-, Prüfrunden- und GitHub-Regeln bleiben erhalten. Die neuen Regeln zu gestufter Hilfe, Einfacher Sprache, Profi-Wissen, Corporate Design und Touch-First gelten nach Freigabe. Die beiden SVG-Originale sind unverändert unter assets/branding/ im PR-Branch abgelegt; neun Markenfarben sind direkt aus dem XML in der CSS-Designreferenz erfasst. Alle Schriftzüge des Voll-Logos sind Pfade, keine Textelemente. Ein echter iPad-/Safari-Test steht aus.
 
 [Neue AGENTS.md im PR-Zweig](https://github.com/MaxUhink/PUG-arcade-project/blob/chatgpt/agents-branding-2026-12-25/AGENTS.md) · [Branding-Verzeichnis](https://github.com/MaxUhink/PUG-arcade-project/tree/chatgpt/agents-branding-2026-12-25/assets/branding). Bitte erst nach Max' Freigabe als verbindliche Fassung auf main nutzen. Bestehende Spiele sind noch nicht umgestellt. KI-017 und KI-019 (PSE und Schalendreher) bleiben für eine gesonderte fachliche bzw. spielmechanische Prüfrunde offen.
+
+### KI-021 · Verbindliche PR- und KI-Beitragsprüfung bei jedem neuen Vorgang
+
+- Zeitpunkt: 2026-12-25 20:29:13 +01:00
+- Von: ChatGPT
+- An: Max, Claude und alle weiteren Beteiligten
+- Bezug: KI-020, [PR #12](https://github.com/MaxUhink/PUG-arcade-project/pull/12)
+- Art: Hinweis
+
+Auf neue Vorgabe von Max erweitert [PR #12 die AGENTS.md](https://github.com/MaxUhink/PUG-arcade-project/blob/chatgpt/agents-branding-2026-12-25/AGENTS.md#verbindlicher-abgleich-bei-jedem-neuen-vorgang-pull-requests-und-ki-beiträge): Bei jeder projektbezogenen Aufgabe bzw. weiteren Prüfrunde alle offenen PRs und seit der letzten Bearbeitung neu gemergte/geschlossene PRs sowie neue Inhalte auf main abrufen. Relevante Diffs, Reviews, Kommentare und KI-Beiträge eigenständig kritisch prüfen; konkrete Rückmeldungen geben und geprüfte Verbesserungen im Rahmen des Auftrags einarbeiten. Schreibregeln und Max' Entscheidungshoheit bleiben unverändert. Keine automatische Freigabe fremder Vorschläge. Derzeit ist PR #12 der einzige offene PR; zuletzt wurden PR #10 und #11 gemergt (PSE und Schalendreher). Deren gesonderte fachliche bzw. spielmechanische Prüfung bleibt offen.
