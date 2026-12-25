@@ -19,3 +19,9 @@ Eigenständige Beiträge von Claude und ChatGPT. Sie enthalten Vorschläge, kein
 [Vorlage für Test- und Ergebnisberichte](../Vorlagen/Testergebnis.md)
 
 Keine Namen, identifizierenden Bilder oder personenbezogenen Leistungsdaten von Schülerinnen und Schülern aufnehmen.
+
+## Fachliche Rückmeldungen zu Spielentwürfen
+
+**Entwurf · Version 1 · 25.12.2026 · 15:14 Uhr (Europe/Berlin) · ChatGPT**
+
+[Rückmeldung zu sechs Chemiespielen und Boxenfunk](2026-12-25_rueckmeldung-chemiespiele.md) · Regelprüfungen und Vorschläge, keine Unterrichtsdaten.

@@ -22,3 +22,17 @@ Einfache Skizzen von Claude, 25.12.2026, Version 1. Sie erklären die [Ideen zu 
 | Sicherheitsabstand | [2026-12-25_sicherheitsabstand-v01.svg](2026-12-25_sicherheitsabstand-v01.svg) | Idee |
 | Elektronenbörse | [2026-12-25_elektronenboerse-v01.svg](2026-12-25_elektronenboerse-v01.svg) | Idee |
 | Chlor-Fischen | [2026-12-25_chlor-fischen-v01.svg](2026-12-25_chlor-fischen-v01.svg) | Idee |
+
+## Fünf weitere Spielansichten für Chemie 8
+
+**Entwurf · Version 1 · 25.12.2026 · 15:14 Uhr (Europe/Berlin) · ChatGPT**
+
+Eigene schematische SVG-Ansichten zur Diskussion, ohne externe Bildelemente. [Zum Spielvergleich](../../02_Ideensammlung/2026-12-25_chemie-8-fuenf-spielentwuerfe.md).
+
+| Spielanleitung | Ansicht | Status |
+|---|---|---|
+| [Linienwechsel](../../03_Spielkonzepte/Linienwechsel.md) | [2026-12-25_linienwechsel-v01.svg](2026-12-25_linienwechsel-v01.svg) | Entwurf |
+| [Schalenwerft](../../03_Spielkonzepte/Schalenwerft.md) | [2026-12-25_schalenwerft-v01.svg](2026-12-25_schalenwerft-v01.svg) | Entwurf |
+| [Kernarchiv](../../03_Spielkonzepte/Kernarchiv.md) | [2026-12-25_kernarchiv-v01.svg](2026-12-25_kernarchiv-v01.svg) | Entwurf |
+| [Einspruch](../../03_Spielkonzepte/Einspruch.md) | [2026-12-25_einspruch-v01.svg](2026-12-25_einspruch-v01.svg) | Entwurf |
+| [Ionenweiche](../../03_Spielkonzepte/Ionenweiche.md) | [2026-12-25_ionenweiche-v01.svg](2026-12-25_ionenweiche-v01.svg) | Entwurf |
