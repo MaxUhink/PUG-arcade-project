@@ -18,3 +18,11 @@ Freigabe und Umsetzung erfolgen erst nach abgestimmter Priorisierung.
 - [Kernarchiv](Kernarchiv.md) · Kerne mit gleicher Massenzahl unterscheiden
 - [Einspruch](Einspruch.md) · Eine PSE-Regel widerlegen und verbessern
 - [Ionenweiche](Ionenweiche.md) · Teilchen nach ihrer Ladung sortieren
+
+## Chemie 9 · Papiertests
+
+**Entwurf · Version 1 · 25.12.2026 · 15:31 Uhr (Europe/Berlin) · Claude**
+
+- [Atom-Peilung](Atom-Peilung.md) · Ein verstecktes Atom über Schalen und Außenelektronen finden
+- [Goldfolie](Goldfolie.md) · Mit Schüssen herausfinden, welches Atommodell verdeckt liegt
+- [Druckset für beide (PDF)](2026-12-25_papiertest-druckset.pdf)

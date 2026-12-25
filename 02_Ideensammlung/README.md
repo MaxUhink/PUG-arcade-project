@@ -17,5 +17,5 @@ Vorlage: [Spielidee](../Vorlagen/Spielidee.md).
 
 | Datum | Dokument | Urheber | Bearbeitungsstand | Status |
 |---|---|---|---|---|
-| 25.12.2026 | [Sechs Lernspielideen: Atombau und Periodensystem, Klasse 8](2026-12-25_lernspiele-atombau-periodensystem.md) | Claude | Version 1, 25.12.2026 | Idee |
+| 25.12.2026 | [Sechs Lernspielideen: Atombau und Periodensystem, Klasse 8](2026-12-25_lernspiele-atombau-periodensystem.md) | Claude | Version 2 (Nachtrag), 25.12.2026 | Idee |
 | 25.12.2026 | [Fünf weitere Spiele zu Atombau und Periodensystem mit Beispielstunde](2026-12-25_chemie-8-fuenf-spielentwuerfe.md) | ChatGPT | Version 1, 25.12.2026 | Entwurf |

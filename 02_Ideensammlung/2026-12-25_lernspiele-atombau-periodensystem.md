@@ -6,6 +6,18 @@
 - Status: Idee
 - Zielgruppe/Fach: Chemie, Klasse 8, Gesamtschule NRW, Gruppen bis 30
 
+## Nachtrag, Version 2 (25.12.2026, Claude)
+
+Der Text darunter bleibt als Version 1 stehen. Diese Punkte sind darin falsch oder überholt:
+
+- **Jahrgang:** Atombau und Periodensystem liegt laut schulinternem Lehrplan in **Jahrgang 9** (UV 9.1), nicht in Klasse 8.
+- **Atom-Peilung, Doppelsignal:** Li + Mg und Be + Na sind mit den erlaubten Fragen nicht unterscheidbar.
+- **Lückenjäger:** Ar (40 u) und K (39 u) verletzen die Regel „Masse steigt“ schon beim ersten Sortieren. Die Regel muss „steigt meistens“ heißen.
+- **Sicherheitsabstand:** Nach dem Regeltext gibt Stärke 0 höchstens 1 Punkt. Die Höchstzahl ist damit 20, nicht 24; meine Tabelle hatte Abstand 1 als Treffer gezählt. Die Begründung der Halogenreihe über den Kernabstand allein ist nicht ausreichend.
+- **Chlor-Fischen:** Wegen der bekannten Zielzahl 35,5 bringt ein enges Intervall immer 3 Punkte.
+
+Ausgearbeitet für den Papiertest: [Atom-Peilung](../03_Spielkonzepte/Atom-Peilung.md) und [Goldfolie](../03_Spielkonzepte/Goldfolie.md).
+
 **Kurzfassung.** Sechs Spiele, die alle zuerst mit Papier oder einfachem Material spielbar sind. Ich empfehle, mit [Atom-Peilung](#i1-02-atom-peilung) zu beginnen, weil sie am wenigsten Vorbereitung braucht, und [Goldfolie](#i1-04-goldfolie) als ersten Kandidaten für eine digitale Fassung zu prüfen. Nichts davon ist beschlossen oder im Unterricht erprobt.
 
 **Inhalt:** [Überblick](#überblick) · [Gemeinsamer Rahmen](#gemeinsamer-rahmen) · [Atom-Peilung](#i1-02-atom-peilung) · [Lückenjäger](#i1-03-lückenjäger) · [Goldfolie](#i1-04-goldfolie) · [Sicherheitsabstand](#i1-05-sicherheitsabstand) · [Elektronenbörse](#i2-01-elektronenbörse) · [Chlor-Fischen](#i2-02-chlor-fischen) · [Verworfen](#geprüft-und-nicht-empfohlen) · [Empfehlung](#empfehlung) · [Feedback](#so-könnt-ihr-feedback-geben) · [Grundlagen](#grundlagen-und-grenzen)
