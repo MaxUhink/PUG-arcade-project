@@ -52,7 +52,7 @@ Jede Partie verteilt sechs Paare neu. Zu den Paaren Li/Na, Be/Mg, F/Cl und Ne/Ar
 
 | Ereignis | Lernzielnummern | Effekt |
 |---|---|---|
-| Frachtkontrolle nach Flug 2 und 4 | 12–15, danach 16–18 | Ein Schutzschild bewahrt beim nächsten Fehler den möglichen Stern. |
+| Frachtkontrolle nach Flug 2 und 4 | 12–15, danach 16, 17 und 23 | Ein Schutzschild bewahrt beim nächsten Fehler den möglichen Stern. |
 | Landefunk nach Landung 2, 5 und 7 | 19/20, dann 01/19/21, dann 04/20/22. Bei Zufallsroute 01/02/19–22. | Ein Schild schützt bei Schalenwahl, Funkspruch oder Platzwahl. |
 | Gemeinsamer Funkcheck nach Paar 2 und 4 | 04 und 22, bei passender Familie auch 05, 06 oder 07 | Die nächste Person sieht bis zum ersten Tipp eine zusätzliche Karte. Beide beraten zusammen. |
 

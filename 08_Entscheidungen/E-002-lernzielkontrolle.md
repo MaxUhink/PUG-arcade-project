@@ -52,3 +52,24 @@ Vorgabe: Max · Dokumentation: Claude
 - Pro Thema gibt es **eine Datei** mit einem größeren Fragenpool und den 22 Fragen der Lernzielkontrolle. Sie wird laufend an die Spiele angepasst: [09_Quizfragen](../09_Quizfragen/README.md).
 - Jedes Spiel bekommt passende Stellen für diese Fragen, zum Beispiel einen Boxenstopp im Autorennen.
 - Das Repository ist seit dem 25.12.2026 privat. Deshalb dürfen Kontrollfragen und Lösungen jetzt darin liegen. Vor einer erneuten Veröffentlichung müssen sie auch aus dem Verlauf entfernt oder durch neue ersetzt werden.
+
+## Ergänzung vom 25.12.2026, 17:31 Uhr
+
+Vorgabe: Max · Dokumentation: Claude
+
+- **Plattform:** Quiz Academy, Betriebsart Examen. Alle arbeiten im eigenen Tempo.
+- **Periodensystem:** Max tendiert dazu, es zu erlauben. Umgehen und Ablesen gehören zu den Lernzielen. Er verteilt ein vereinfachtes Blatt nur mit Hauptgruppen, ohne Schalen und Elektronegativität. Einige Symbole wie C, O und H sollen trotzdem auswendig bekannt sein. Vorschlag von Claude dazu: in der Kontrolle dasselbe Blatt ohne Elementnamen.
+- **Stoffmenge und Mol:** nur Zusatz, falls Zeit bleibt.
+- **Isotope:** werden angesprochen, aber nicht vertieft und nicht geprüft.
+
+### Notenschlüssel, noch nicht entschieden
+
+Der erste Entwurf von Max (3, 3, 4, 4, 4, 4 Punktwerte ab 0) reicht nur bis 21 Punkte. Von 0 bis 22 gibt es 23 Punktwerte. Außerdem gäbe es die 4 schon ab 6 Punkten (27 %). Bei vier Antworten erreicht man durch reines Raten im Mittel 5,5 Punkte und in 48 % der Fälle mindestens 6.
+
+**Vorschlag von Claude**, abgeleitet von den Prozentgrenzen der ZP10 (87, 73, 59, 45, 18 %):
+
+| Note | 1 | 2 | 3 | 4 | 5 | 6 |
+|---|---|---|---|---|---|---|
+| Punkte | 20–22 | 17–19 | 13–16 | 10–12 | 4–9 | 0–3 |
+
+Durch reines Raten erreicht man damit nur in 3 % der Fälle eine 4. Eine landesweit verbindliche Prozenttabelle für die Sekundarstufe I ist nach der [ausgewerteten Übersicht](https://notenschluesselrechner.de/ratgeber/verbindlicher-notenschluessel-bundeslaender/) nicht vorgegeben, zuständig ist die Fachkonferenz. Das [Leistungsbewertungskonzept der PUG](https://pug.monheim.de/fileadmin/user_upload/Media/PUG/Dokumente/Leistungsbewertungskonzept.pdf) enthält nur für die Sekundarstufe II eine Tabelle. Für kurze schriftliche Übungen nennt es höchstens 15 bis 20 Minuten. Die [ZP10-Grenzen](https://notenrechnerapp.de/notenschluessel-rechner/nrw/zp10/) stammen aus einer nicht amtlichen Quelle. Eine [Gesamtschule in Hemer](https://www.gehemer.de/wp-content/uploads/2015/03/Grundstze-der-Leistungsbewertung.pdf) nutzt fast dieselben Grenzen, die 6 aber unter 20 %.

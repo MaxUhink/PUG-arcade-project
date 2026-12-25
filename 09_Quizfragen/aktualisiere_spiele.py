@@ -10,7 +10,8 @@ ROOT = Path(__file__).resolve().parent
 MD = ROOT / 'chemie-8_atombau-periodensystem.md'
 APPS = ROOT.parent / '07_Design' / 'Mockups'
 BEGIN, END = '// POOL-ANFANG', '// POOL-ENDE'
-ZIELE = {f'{i:02}' for i in range(1, 23)}
+# 18 (Isotope) und 24 (Mol) sind Zusatz und kommen nicht in die Spiele
+ZIELE = {f'{i:02}' for i in range(1, 24)} - {'18'}
 
 def require(ok, msg):
     if not ok:
@@ -39,8 +40,8 @@ def build():
         require(key not in refs and row[2], 'Doppeltes Ziel oder leere Aufgabe')
         refs[key] = row[-1]
         stems.append(row[2])
-    require(set(refs)==ZIELE, 'Kontrolle muss die Ziele 01–22 genau einmal abdecken')
-    require(len(pool)==len(re.findall(r'^\s*\|\s*P-',training,re.M)), 'Nicht alle Poolzeilen erkannt')
+    require(set(refs)==ZIELE, 'Kontrolle muss die Ziele 01–17 und 19–23 genau einmal abdecken')
+    require(len(pool)==sum(z in ZIELE for z in re.findall(r'^\s*\|\s*P-(\d{2})',training,re.M)), 'Nicht alle Poolzeilen erkannt')
     questions = []
     for q in pool:
         require(re.fullmatch(r'P-\d{2}[a-z]+',q['id']) and q['ziel'] in ZIELE, 'Pool-ID prüfen')

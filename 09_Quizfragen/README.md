@@ -4,13 +4,37 @@
 
 **Version 2 · 25.12.2026 · 17:25 Uhr (Europe/Berlin) · ChatGPT · Entwurf**
 
+**Version 3 · 25.12.2026 · 17:31 Uhr (Europe/Berlin) · Claude · Entwurf** · Vorgaben von Max zu Periodensystem, Isotopen, Mol und Quiz Academy
+
 Pro Unterrichtsthema gibt es hier **eine Datei** mit dem Fragenpool für die Spiele und den 22 Fragen der Lernzielkontrolle. Sie wächst mit den Spielen mit.
 
 | Thema | Datei | Pool | Kontrolle | Status |
 |---|---|---|---|---|
-| Atombau und Periodensystem, Klasse 8 | [chemie-8_atombau-periodensystem.md](chemie-8_atombau-periodensystem.md) | 132 | 22 | Entwurf v2 |
+| Atombau und Periodensystem, Klasse 8 | [chemie-8_atombau-periodensystem.md](chemie-8_atombau-periodensystem.md) | 135, dazu 10 Zusatzfragen | 22 | Entwurf v3 |
 
 **Vertraulich:** Die Dateien enthalten Kontrollfragen mit Lösungen. Sie bleiben nur hier, solange das Repository privat ist ([E-002](../08_Entscheidungen/E-002-lernzielkontrolle.md)).
+
+## Kontrolle in Quiz Academy anlegen
+
+Max führt die Kontrolle in Quiz Academy als **Examen** durch, nicht als Live-Quiz. Fertige Importdateien liegen in [quizacademy_chemie-8_atombau](quizacademy_chemie-8_atombau):
+
+| Datei | Inhalt | Verwendung |
+|---|---|---|
+| `kontrolle.xlsx` / `.csv` | 22 Kontrollfragen | Examen |
+| `uebung.xlsx` / `.csv` | 135 Poolfragen mit Erklärungen | freiwillige Übung im Kurs |
+
+1. In Quiz Academy auf „+“ und „Aus CSV importieren“ gehen.
+2. Die Excel-Datei öffnen, alles kopieren und in die erste Zelle einfügen. Die Kopfzeile nicht ändern.
+3. Mischen der Fragen einschalten. Jede Frage zählt im Standard einen Punkt.
+4. Das [Periodensystem ohne Namen](periodensystem-kontrolle.pdf) austeilen.
+
+Die Spalten entsprechen der [offiziellen Vorlage](https://quizacademy.de/akademie/inhalte-importieren/). Ein echter Import wurde noch nicht getestet. Die Spalte „Source“ enthält die Kennung und wird Lernenden laut Anbieter nicht gezeigt.
+
+Nach jeder Änderung an den Fragen neu erzeugen:
+
+```
+python3 quizacademy_export.py chemie-8_atombau-periodensystem.md quizacademy_chemie-8_atombau
+```
 
 ## Fragen ergänzen oder ändern
 
@@ -36,18 +60,20 @@ Das Programm prüft nur die Form. Ob eine Frage fachlich stimmt, muss ein Mensch
 - **Antworten muss man, richtig antworten nicht.** Wer falsch liegt, liest eine kurze Erklärung und spielt weiter, nur ohne Bonus. Niemand bleibt hängen.
 - **Falsches kommt wieder**, später und mit einer anderen Frage zum selben Lernziel.
 - **Die Frage passt zu dem, was gerade geschah.** Beim Rennen geht es um Teilchen, beim Kernradar um den Streuversuch.
+- **Das Periodensystem ist bei jeder Frage aufklappbar**, ohne Elementnamen, wie in der Kontrolle.
+- **Zusatzfragen** (18 Isotope, 24 Mol) kommen nicht in die Spiele.
 - **Alle 22 Lernziele sind im Übungsmenü erreichbar**, auch ohne gut zu spielen.
 - **Speicherung** · In der Atomwerft bleibt alles im Arbeitsspeicher. Das Elementrennen merkt sich bei verfügbarem Browserspeicher die Bestzeit und Nummern zuletzt richtig beantworteter Lernziele auf dem Gerät. Im Menü löschbar. Kein Export von Lerndaten.
 
 | Spiel | Wann kommt die Frage? | Was bringt die richtige Antwort? | Lernziele |
 |---|---|---|---|
-| [Elementrennen v3](../07_Design/Mockups/Elementrennen.html) (**eingebaut**) | Boxenstopp nach jedem zweiten Atom, die Uhr steht | fünf Sekunden Turbo | 01, 02, 04, 12–22 |
+| [Elementrennen v4](../07_Design/Mockups/Elementrennen.html) (**eingebaut**) | Boxenstopp nach jedem zweiten Atom, die Uhr steht | fünf Sekunden Turbo | 01, 02, 04, 12–17, 19–23 |
 | Schalendreher | wenn eine Schale voll ist | zehn Sekunden Zeitlupe für die nächste | 01, 19–21 |
 | Kernradar | „Messgerät eichen“ vor jedem Level | ein zusätzlicher Schuss | 09–11 |
 | Elementlinge | bevor ein Ei schlüpft | ein Hinweis auf den fehlenden Elementling | 03–08, 22 |
 | Elementhotel | Zimmertelefon zwischen zwei Schichten | die Warteschlange beruhigt sich | 02–04, 21 |
-| Das falsche Atom | Gruppenfrage vor der Abstimmung, alle beraten gemeinsam | eine weitere wahre Aussage wird gezeigt | 18, 20, 22 |
-| [Frachtflug](../07_Design/Mockups/Atomwerft.html) (**eingebaut**) | nach Flug 2 und 4 | nächster Fehler kostet keinen Stern | 12–18 |
+| Das falsche Atom | Gruppenfrage vor der Abstimmung, alle beraten gemeinsam | eine weitere wahre Aussage wird gezeigt | 20, 22 |
+| [Frachtflug](../07_Design/Mockups/Atomwerft.html) (**eingebaut**) | nach Flug 2 und 4 | nächster Fehler kostet keinen Stern | 12–17, 23 |
 | Dock 18 (**eingebaut**) | nach Landung 2, 5 und 7 | Schutzschild für den nächsten Fehler | 01, 02, 04, 19–22 |
 | Funkschatten (**eingebaut**) | nach Paar 2 und 4, gemeinsam | eine weitere Karte bis zum ersten Tipp aufdecken | 04–07, 22 |
 | Karten- und Papierspiele | eine Frage nach jeder Runde | erster Zug in der nächsten Runde | je nach Spiel |
@@ -65,7 +91,7 @@ python3 aktualisiere_spiele.py
 python3 aktualisiere_spiele.py --check
 ```
 
-[Das Skript](aktualisiere_spiele.py) nutzt Claudes [Vorprüfung](pruefe_fragen.py). Es prüft außerdem die Ziele 01–22, Abschnittsgrenzen und die Zuordnung zur Basisrunde. Für beide Spiele übernimmt es nur die Übungsdatensätze und eine nach Ziel sortierte Liste der 22 Übungs-IDs. Keine Kontrolltexte oder Kontrolllösungen. Der Vergleich erkennt wörtliche Übereinstimmungen, keine sinngleichen Aufgaben oder fachlichen Fehler. Bei neuen Zielnummern auch die Spielanlässe und Menüs anpassen.
+[Das Skript](aktualisiere_spiele.py) nutzt Claudes [Vorprüfung](pruefe_fragen.py). Es prüft außerdem die Ziele 01–17 und 19–23, Abschnittsgrenzen und die Zuordnung zur Basisrunde. Für beide Spiele übernimmt es nur die Übungsdatensätze und eine nach Ziel sortierte Liste der 22 Übungs-IDs. Keine Kontrolltexte oder Kontrolllösungen. Der Vergleich erkennt wörtliche Übereinstimmungen, keine sinngleichen Aufgaben oder fachlichen Fehler. Bei neuen Zielnummern auch die Spielanlässe und Menüs anpassen.
 
 ## Warum diese Spielpausen?
 
@@ -76,3 +102,5 @@ In der [Atomwerft](../03_Spielkonzepte/Atomwerft.md) passt ein gemeinsamer Karte
 ## Stand der Prüfung
 
 ChatGPT hat die Logik der neuen Fassungen in Node.js mit simulierter Oberfläche geprüft. Pro Spiel der Atomwerft liefen 60 Serien, im Rennen 40 Fahrten mit je vier Boxenstopps. Geprüft wurden auch alle 132 Übungsaufgaben mit richtiger und falscher Antwort in der Atomwerft, beide Basisrunden, die Fehlerwiederholung im Ziel und der Turbo. Das sind keine Unterrichts- oder iPad-Tests. Für die neuen Versionen liegt kein echter Browsertest vor.
+
+**Browserprüfung, Claude, 25.12.2026, 17:31 Uhr:** Elementrennen v4 und Atomwerft liefen in Chromium bei 1180 × 820 und 390 × 800 vollständig durch, mit Quizpausen, Basisrunde und allen 22 Lernzielen. Keine Fehler, keine Netzanfragen. Safari und echte iPads sind ungeprüft.

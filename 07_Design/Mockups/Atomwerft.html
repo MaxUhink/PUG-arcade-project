@@ -51,6 +51,7 @@ h1,h2,h3,p{margin:0}h1{font-size:clamp(44px,7vw,80px);letter-spacing:-.055em;lin
 @media(max-width:850px){.split{grid-template-columns:27% 1fr;gap:10px}.tiles{gap:9px}.card .info{padding:12px}.pse{gap:4px}.pair strong{font-size:20px}.pair small{font-size:13px}}
 @media(max-width:690px){main{width:94%}.tiles,.answers,.split{grid-template-columns:1fr}.card{display:grid;grid-template-columns:30% 1fr}.banner{height:100%}.cover{max-width:94%}.cover p{max-width:66%;font-size:15px}.ship{width:41%;top:48%;right:0}.hero{padding:16px;min-height:195px}.hero:after{background:linear-gradient(90deg,#07152efc,transparent)}.card .spread{margin-top:0}.pse{grid-template-columns:17px repeat(8,1fr);gap:2px}.pse button{font-size:16px}.atom{max-height:150px}.pair{height:101px;flex-direction:column;gap:0}.pair svg{height:60%;max-width:100%}.pair small{font-size:12px}.pair strong{font-size:16px}.pairs{gap:6px}.select{grid-template-columns:repeat(5,1fr)}.cargo{font-size:17px;min-width:58px;padding:5px}.mini{font-size:14px;padding:6px 9px}.brand{font-size:16px}.stats{gap:6px}.hud{padding:9px}nav{gap:6px}.answers button{min-height:56px}.quiz{margin-top:10px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.ps{margin:14px 0}.ps summary{cursor:pointer;font-weight:700;padding:8px 0}.ps div{display:grid;grid-template-columns:18px repeat(8,minmax(0,1fr));gap:3px;max-width:520px;margin:auto;text-align:center;align-items:center}.ps span{background:#0c2142;border:1px solid #6d8fc4;border-radius:5px;font-weight:700;line-height:1.1;padding:3px 0}.ps small{display:block;font-size:12px;font-weight:400}
 </style>
 </head>
 <body><main id="root"></main>
@@ -115,7 +116,7 @@ let hint=(i>=4?'Zähle die Elektronen aller Schalen zusammen. Innen liegen 2 und
 s+=msg(done?'<b>Schub! '+names[z]+' ist fertig.</b> '+z+' Protonen und '+(a-z)+' Neutronen ergeben '+a+' Kernteilchen. Die '+z+' Elektronen verteilen sich so: '+shells(z).join(' · ')+'. '+place(z)+'.':f.paused?((f.note||'Flug angehalten.')+(f.help?' '+hint:'')):(f.note|| (i===4?'Kern vollständig. Nutze Periode und Hauptgruppe für die Elektronenzahl.':timed?'Wähle die Bahn vor dem Kontakt. Du kannst noch wechseln.':'p⁺ Proton · n⁰ Neutron · e⁻ Elektron'))+(f.help?' '+hint:''),done?'good':f.wrong?'bad':'');
 s+='<div class="spread"><b>Serie '+f.streak+' ×</b><div class="row">';
 if(done)s+=button(i<5?'Nächster Flug →':'Auswertung →',()=>{if(++f.i<6){
- if([2,4].includes(f.i))stopQuiz('Frachtkontrolle',f.i===2?[12,13,14,15]:[16,17,18],newFlight);
+ if([2,4].includes(f.i))stopQuiz('Frachtkontrolle',f.i===2?[12,13,14,15]:[16,17,23],newFlight);
  else newFlight()
 }else finish('Frachtflug',f.stars+' von 6 Sternen','Beim ersten Versuch oder mit Schutzschild gibt es einen Stern. Die Protonenzahl legt das Element fest. Die Neutronenzahl kann sich bei gleichem Element unterscheiden.',chooseFlight)},'go');
 else{s+=button('Denkhilfe',()=>{f.help=true;if(timed)f.paused=true;flightView()},'mini');if(timed)s+=button(f.paused?'Weiter':'Pause',()=>{f.paused=!f.paused;flightView()},'mini')}
@@ -281,11 +282,11 @@ const POOL=[
 ["P-13c", "Wie schwer sind Proton und Neutron im Vergleich?", ["Das Neutron ist zehnmal so schwer.", "Das Proton ist doppelt so schwer.", "Das Neutron wiegt nichts.", "fast gleich schwer"], 3, "Beide haben etwa die Masse 1 u."],
 ["P-13d", "Welches Atom hat im Kern nur ein Proton und normalerweise kein Neutron?", ["Kohlenstoff", "Helium", "Wasserstoff", "Lithium"], 2, "Der Kern des gewöhnlichen Wasserstoffs besteht nur aus einem Proton."],
 ["P-13e", "Welche beiden Teilchen haben jeweils ungefähr die Masse 1 u?", ["Elektron und Proton", "Elektron und Neutron", "Elektron und Heliumkern", "Proton und Neutron"], 3, "Die Einheit u ist die atomare Masseneinheit. Proton und Neutron haben jeweils ungefähr die Masse 1 u."],
-["P-13f", "Ein Modell zeigt Kohlenstoff-12. Welche beiden Teilchensorten gehören in die Mitte?", ["Elektronen und Neutronen", "Protonen und Neutronen", "Protonen und Elektronen", "nur Elektronen"], 1, "Der Kern von Kohlenstoff-12 besteht aus sechs Protonen und sechs Neutronen."],
+["P-13f", "Ein Modell zeigt ein Kohlenstoffatom. Welche beiden Teilchensorten gehören in die Mitte?", ["Elektronen und Neutronen", "Protonen und Neutronen", "Protonen und Elektronen", "nur Elektronen"], 1, "Der Kern eines gewöhnlichen Kohlenstoffatoms besteht aus sechs Protonen und sechs Neutronen."],
 ["P-14a", "Welche Angabe bestimmt eindeutig, ob ein Atom zu Kohlenstoff gehört?", ["die Massenzahl", "die Protonenzahl", "die Zahl der Schalen", "die Neutronenzahl"], 1, "Jedes Element hat seine eigene Protonenzahl."],
 ["P-14b", "Magnesium hat die Ordnungszahl 12. Wie viele Protonen hat ein Magnesium-Atom?", ["6", "2", "12", "24"], 2, "Ordnungszahl und Protonenzahl sind gleich."],
 ["P-14c", "Ein Kern hat 8 Protonen. Welche Ordnungszahl hat das Element?", ["8", "4", "2", "16"], 0, "Die Ordnungszahl gibt die Protonen an. Das Element ist Sauerstoff."],
-["P-14d", "Modell A hat drei Protonen, Modell B vier. Was gilt für B im Vergleich zu A?", ["Es ist dasselbe Element mit mehr Neutronen.", "Es ist dasselbe Element mit anderer Hülle.", "Es ist ein anderes Isotop von Lithium.", "Es gehört zu einem anderen Element."], 3, "Mit drei Protonen ist es Lithium, mit vier Beryllium. Die Modelle zeigen zwei verschiedene Elemente."],
+["P-14d", "Modell A hat drei Protonen, Modell B vier. Was gilt für B im Vergleich zu A?", ["Es ist dasselbe Element mit mehr Neutronen.", "Es ist dasselbe Element mit anderer Hülle.", "Es ist Lithium mit größerer Masse.", "Es gehört zu einem anderen Element."], 3, "Mit drei Protonen ist es Lithium, mit vier Beryllium. Die Modelle zeigen zwei verschiedene Elemente."],
 ["P-14e", "Welche Angabe reicht allein aus, um den Namen eines Elements im Periodensystem zu finden?", ["seine Kernladungszahl", "seine Neutronenzahl", "seine Massenzahl", "die Zahl seiner Schalen"], 0, "Kernladungszahl und Ordnungszahl bezeichnen die Protonenzahl. Sie legt das Element fest."],
 ["P-14f", "Zwei Kerne haben beide die Massenzahl 14. Was musst du vergleichen, um zu klären, ob sie zum selben Element gehören?", ["die Anzahl ihrer Schalen", "ihre Gesamtzahl an Kernteilchen", "ihre Protonenzahlen", "ihre Atomdurchmesser"], 2, "Bei gleicher Massenzahl kann die Zahl der Protonen verschieden sein. Erst dieselbe Protonenzahl bedeutet dasselbe Element."],
 ["P-15a", "Ein neutrales Atom hat 7 Protonen. Wie viele Elektronen hat es?", ["5", "14", "7", "0"], 2, "Im neutralen Atom gibt es gleich viele Protonen und Elektronen."],
@@ -294,24 +295,20 @@ const POOL=[
 ["P-15d", "Ein neutrales Atom hat 10 Elektronen und 12 Neutronen. Wie viele Protonen hat es?", ["22", "12", "2", "10"], 3, "Für die Ladung zählen nur Protonen und Elektronen. Neutronen sind ungeladen."],
 ["P-15e", "Ein neutrales Atom hat 12 Elektronen. Wie viele Protonen hat es?", ["6", "12", "24", "0"], 1, "Die positive Ladung der zwölf Protonen gleicht die negative Ladung der zwölf Elektronen aus."],
 ["P-15f", "Ein neutrales Atom besitzt 3 Protonen und 4 Neutronen. Wie viele Elektronen gehören zur Hülle?", ["7", "4", "1", "3"], 3, "Neutronen sind ungeladen. Die drei Protonen werden durch drei Elektronen ausgeglichen."],
+["P-15g", "Suche Calcium (Ca) im Periodensystem. Wie viele Elektronen hat ein neutrales Calcium-Atom?", ["2", "40", "20", "4"], 2, "Calcium hat die Ordnungszahl 20, also 20 Protonen. Im neutralen Atom sind es genauso viele Elektronen."],
 ["P-16a", "Ein Kern enthält 5 Protonen und 6 Neutronen. Wie groß ist die Massenzahl?", ["30", "5", "11", "1"], 2, "Massenzahl = Protonen + Neutronen. 5 + 6 = 11."],
 ["P-16b", "Wie berechnet man die Massenzahl?", ["Protonen plus Neutronen", "Neutronen minus Protonen", "Protonen mal Neutronen", "Protonen plus Elektronen"], 0, "Die Massenzahl zählt alle Teilchen im Kern."],
 ["P-16c", "Ein Lithiumkern enthält 3 Protonen und 4 Neutronen. Wie groß ist seine Massenzahl?", ["1", "7", "12", "3"], 1, "3 + 4 = 7."],
 ["P-16d", "Warum werden Elektronen bei der Massenzahl nicht mitgezählt?", ["Sie haben überhaupt keine Masse.", "Sie haben eine negative Ladung.", "Ihre Anzahl ist immer null.", "Sie sind keine Kernteilchen."], 3, "Die Massenzahl zählt Protonen und Neutronen. Elektronen haben eine kleine Masse, gehören aber zur Hülle."],
-["P-16e", "Im Kern von Sauerstoff-18 sitzen 8 Protonen und 10 Neutronen. Welche Rechnung liefert die Massenzahl?", ["10 − 8", "8 + 8", "8 + 10", "8 × 10"], 2, "Die Massenzahl ist die Gesamtzahl der Protonen und Neutronen im Kern."],
+["P-16e", "Im Kern eines Sauerstoffatoms sitzen 8 Protonen und 8 Neutronen. Welche Rechnung liefert die Massenzahl?", ["8 − 8", "8 × 8", "8 + 8", "8 + 8 + 8"], 2, "Die Massenzahl ist die Gesamtzahl der Protonen und Neutronen im Kern."],
 ["P-16f", "Ein Kern hat 4 Protonen und 5 Neutronen. Welche Massenzahl gehört auf sein Etikett?", ["9", "4", "5", "1"], 0, "Vier Protonen und fünf Neutronen ergeben neun Kernteilchen."],
 ["P-17a", "Ein Fluoratom hat die Massenzahl 19 und die Ordnungszahl 9. Wie viele Neutronen enthält sein Kern?", ["28", "9", "19", "10"], 3, "Neutronen = Massenzahl − Ordnungszahl. 19 − 9 = 10."],
-["P-17b", "Kohlenstoff hat die Ordnungszahl 6. Ein Atom hat die Massenzahl 14. Wie viele Neutronen sind es?", ["8", "20", "14", "6"], 0, "14 − 6 = 8."],
+["P-17b", "Natrium hat die Ordnungszahl 11. Ein Atom hat die Massenzahl 23. Wie viele Neutronen sind es?", ["12", "34", "23", "11"], 0, "23 − 11 = 12."],
 ["P-17c", "Welche Rechnung ergibt die Zahl der Neutronen?", ["Massenzahl plus Ordnungszahl", "Ordnungszahl minus Schalenzahl", "Massenzahl minus Ordnungszahl", "Protonen minus Elektronen"], 2, "Zieht man die Protonen von allen Kernteilchen ab, bleiben die Neutronen."],
 ["P-17d", "Vor dem Symbol Al steht oben 27 und unten 13. Was bedeutet die 27?", ["Neutronenzahl", "Massenzahl", "Elektronenzahl", "Ordnungszahl"], 1, "Oben steht die Massenzahl, unten die Ordnungszahl."],
-["P-17e", "Ein Atom von Magnesium-26 hat die Ordnungszahl 12. Wie viele Neutronen sind im Kern?", ["12", "38", "26", "14"], 3, "Die 26 ist die Massenzahl. Ziehe die zwölf Protonen ab. Es bleiben 14 Neutronen."],
+["P-17e", "Ein Kaliumatom hat die Massenzahl 39 und die Ordnungszahl 19. Wie viele Neutronen sind im Kern?", ["19", "58", "39", "20"], 3, "Ziehe die 19 Protonen von den 39 Kernteilchen ab. Es bleiben 20 Neutronen."],
 ["P-17f", "Ein Atomkern hat die Massenzahl 11 und trägt fünf positive Elementarladungen. Wie viele Neutronen enthält er?", ["5", "6", "11", "16"], 1, "Die Kernladung verrät fünf Protonen. Von elf Kernteilchen bleiben sechs Neutronen."],
-["P-18a", "Chlor-35 und Chlor-37 sind Isotope. Was ist bei ihnen verschieden?", ["die Ladung des Kerns", "die Neutronenzahl", "die Ordnungszahl", "die Protonenzahl"], 1, "Isotope haben gleich viele Protonen, aber verschieden viele Neutronen."],
-["P-18b", "Was ist bei allen Isotopen eines Elements gleich?", ["die Masse des Kerns", "die Neutronenzahl", "die Protonenzahl", "die Massenzahl"], 2, "Sonst wäre es nicht dasselbe Element."],
-["P-18c", "Ein Atom hat 1 Proton und 1 Neutron. Was ist es?", ["ein Isotop des Wasserstoffs", "ein neues Element", "ein Isotop des Heliums", "ein Neutron mit Hülle"], 0, "Mit 1 Proton ist es immer Wasserstoff. Dieses Isotop heißt Deuterium."],
-["P-18d", "Warum steht bei Chlor im Periodensystem eine Atommasse von etwa 35,5 u?", ["Die Masse der Atome wechselt mit der Temperatur.", "Die Elektronen tragen genau 0,5 u bei.", "Jeder Kern enthält ein halbes Neutron.", "Es ist ein nach Häufigkeit gewichteter Mittelwert."], 3, "Natürliches Chlor enthält vor allem Chlor-35 und Chlor-37, ungefähr im Verhältnis 3 zu 1. Mit gerundeten Massen ergibt sich etwa 35,5 u."],
-["P-18e", "Welches Paar zeigt zwei Isotope desselben Elements? p steht für Protonen, n für Neutronen.", ["6 p und 6 n sowie 6 p und 8 n", "6 p und 6 n sowie 7 p und 6 n", "6 p und 8 n sowie 7 p und 7 n", "6 p und 6 n sowie 8 p und 8 n"], 0, "Beide Kohlenstoffkerne haben sechs Protonen. Die Neutronenzahlen sechs und acht unterscheiden sie."],
-["P-18f", "Sauerstoff-16 und Sauerstoff-18 stehen zusammen in einem PSE-Feld. Warum?", ["Sie haben dieselbe Massenzahl.", "Sie besitzen gleich viele Neutronen.", "Sie besitzen gleich viele Protonen.", "Sie enthalten gleich viele Kernteilchen."], 2, "Beide besitzen acht Protonen. Die Zahl der Neutronen unterscheidet sich um zwei."],
+["P-17g", "Aluminium (Al) hat die Massenzahl 27. Suche die Ordnungszahl im Periodensystem. Wie viele Neutronen hat der Kern?", ["13", "14", "40", "27"], 1, "Aluminium hat die Ordnungszahl 13. 27 − 13 = 14."],
 ["P-19a", "Wie viele Elektronen passen höchstens in die innerste Schale, die K-Schale?", ["10", "2", "6", "8"], 1, "Die erste Schale ist mit 2 Elektronen voll."],
 ["P-19b", "Wie viele Elektronen passen höchstens in die zweite Schale?", ["2", "32", "8", "4"], 2, "Die zweite Schale, die L-Schale, ist mit 8 Elektronen voll."],
 ["P-19c", "In welcher Reihenfolge werden die Schalen bei den ersten 18 Elementen besetzt?", ["von innen nach außen", "von außen nach innen", "in zufälliger Reihenfolge", "immer alle gleichzeitig"], 0, "Bei den ersten 18 neutralen Atomen im Grundzustand werden zunächst K und dann L gefüllt. Auf M finden sich hier höchstens acht Elektronen. M kann insgesamt mehr aufnehmen."],
@@ -330,15 +327,26 @@ const POOL=[
 ["P-21d", "Warum beginnt nach Neon eine neue Periode?", ["Die Protonenzahl springt zurück auf eins.", "Die erste Schale wird wieder frei.", "Nach der vollen L-Schale wird M besetzt.", "Neon und Natrium haben gleich viele Schalen."], 2, "Das elfte Elektron von Natrium findet erst in der dritten Schale Platz."],
 ["P-21e", "Ein Atom hat die Belegung 2 · 7. Wo steht das Element?", ["1. Periode, VII. Hauptgruppe", "2. Periode, II. Hauptgruppe", "3. Periode, VII. Hauptgruppe", "2. Periode, VII. Hauptgruppe"], 3, "Zwei besetzte Schalen ergeben Periode 2. Die sieben Außenelektronen führen zur VII. Hauptgruppe."],
 ["P-21f", "Welches Schalenmodell passt zur 3. Periode und zur II. Hauptgruppe?", ["2 · 2", "2 · 8 · 2", "2 · 8 · 3", "2 · 8"], 1, "Das Modell braucht drei besetzte Schalen. Auf der äußersten müssen zwei Elektronen liegen. Das passt zu Magnesium."],
+["P-21g", "Suche im Periodensystem: Welches Element steht in der 3. Periode und in Hauptgruppe II?", ["Beryllium (Be)", "Calcium (Ca)", "Aluminium (Al)", "Magnesium (Mg)"], 3, "Dritte Zeile, zweite Spalte der Hauptgruppen: Magnesium."],
 ["P-22a", "Warum haben Fluor und Chlor ähnliche chemische Eigenschaften?", ["Sie haben dieselbe Ordnungszahl.", "Sie haben je sieben Außenelektronen.", "Sie haben dieselbe Zahl an Schalen.", "Sie enthalten gleich viele Neutronen."], 1, "Das chemische Verhalten hängt vor allem von den Außenelektronen ab."],
 ["P-22b", "Welches Element ähnelt Magnesium chemisch am meisten?", ["Calcium", "Argon", "Natrium", "Aluminium"], 0, "Calcium steht in derselben Hauptgruppe und hat ebenfalls 2 Außenelektronen."],
 ["P-22c", "Neon und Argon reagieren kaum. Was haben ihre Außenschalen gemeinsam?", ["Sie sind mit 1 Elektron besetzt.", "Sie sind völlig leer.", "Sie sind mit 7 Elektronen besetzt.", "Sie sind mit 8 Elektronen besetzt."], 3, "Diese besonders stabile Verteilung heißt Edelgaskonfiguration."],
 ["P-22d", "Helium hat nur 2 Außenelektronen. Warum steht es trotzdem bei den Edelgasen?", ["Es hat genauso viele Protonen wie Neon.", "Es reagiert so heftig wie Natrium.", "Seine erste Schale ist damit voll.", "Es hat ebenfalls 8 Außenelektronen."], 2, "In die erste Schale passen nur 2 Elektronen. Helium ist deshalb so reaktionsträge wie Neon."],
 ["P-22e", "Warum gehört Natrium (2 · 8 · 1) zur Familie von Lithium (2 · 1), obwohl es in der Reihenfolge direkt auf Neon (2 · 8) folgt?", ["Lithium und Natrium haben je ein Außenelektron.", "Lithium und Natrium haben je zwei besetzte Schalen.", "Neon und Natrium besitzen gleich viele Protonen.", "Neon und Natrium haben beide eine volle Außenschale."], 0, "Die Protonenzahl legt die Reihenfolge fest. Für die chemische Ähnlichkeit ist die wiederkehrende Besetzung der Außenschale entscheidend."],
-["P-22f", "Warum ähnelt Sauerstoff (2 · 6) dem Schwefel (2 · 8 · 6) chemisch stärker als dem Fluor (2 · 7)?", ["Sauerstoff und Schwefel haben gleich viele Schalen.", "Sauerstoff und Fluor haben gleich viele Protonen.", "Sauerstoff und Schwefel haben gleich viele Außenelektronen.", "Sauerstoff und Fluor haben dieselbe Ordnungszahl."], 2, "Die sechs Außenelektronen verbinden Sauerstoff und Schwefel. Die gemeinsame Periode von Sauerstoff und Fluor reicht dafür nicht."]];
-const BASIS=["P-01a", "P-02e", "P-03f", "P-04a", "P-05f", "P-06f", "P-07e", "P-08e", "P-09e", "P-10a", "P-11a", "P-12f", "P-13a", "P-14a", "P-15a", "P-16a", "P-17a", "P-18a", "P-19e", "P-20a", "P-21a", "P-22a"];
+["P-22f", "Warum ähnelt Sauerstoff (2 · 6) dem Schwefel (2 · 8 · 6) chemisch stärker als dem Fluor (2 · 7)?", ["Sauerstoff und Schwefel haben gleich viele Schalen.", "Sauerstoff und Fluor haben gleich viele Protonen.", "Sauerstoff und Schwefel haben gleich viele Außenelektronen.", "Sauerstoff und Fluor haben dieselbe Ordnungszahl."], 2, "Die sechs Außenelektronen verbinden Sauerstoff und Schwefel. Die gemeinsame Periode von Sauerstoff und Fluor reicht dafür nicht."],
+["P-23a", "Welches Elementsymbol hat Wasserstoff?", ["H", "W", "Wa", "O"], 0, "H kommt vom lateinischen Namen Hydrogenium."],
+["P-23b", "Welches Element hat das Symbol O?", ["Kohlenstoff", "Stickstoff", "Sauerstoff", "Wasserstoff"], 2, "O kommt vom lateinischen Namen Oxygenium."],
+["P-23c", "Wofür steht das Symbol Na?", ["Neon", "Natrium", "Nickel", "Stickstoff"], 1, "Na steht für Natrium. Stickstoff hat das Symbol N, Neon Ne."],
+["P-23d", "Aus welchen Elementen besteht Wasser, H₂O?", ["Helium und Sauerstoff", "Kohlenstoff und Sauerstoff", "Wasserstoff und Stickstoff", "Wasserstoff und Sauerstoff"], 3, "H steht für Wasserstoff, O für Sauerstoff."],
+["P-23e", "Welches Element hat das Symbol N?", ["Stickstoff", "Natrium", "Neon", "Nickel"], 0, "N kommt vom lateinischen Namen Nitrogenium."],
+["P-23f", "Welches Elementsymbol gehört zu Chlor?", ["Ch", "C", "Cl", "Cr"], 2, "Cl steht für Chlor. C ist Kohlenstoff, Cr ist Chrom."]];
+const BASIS=["P-01a", "P-02e", "P-03f", "P-04a", "P-05f", "P-06f", "P-07e", "P-08e", "P-09e", "P-10a", "P-11a", "P-12f", "P-13a", "P-14a", "P-15g", "P-16a", "P-17g", "P-19e", "P-20a", "P-21a", "P-22a", "P-23a"];
 // POOL-ENDE
-const subjects=['Ordnungszahl','Zeilen und Spalten','Stoffklassen','Elementfamilien','Alkalimetalle','Halogene','Edelgase','Lücken im PSE','Atommodelle','Streuversuch','Kern und Hülle','Ladungen','Teilchen und Masse','Element bestimmen','Neutrale Atome','Massenzahl','Neutronen berechnen','Isotope','Schalen besetzen','Außenelektronen','Platz im PSE','Verwandtschaft'];
+const subjects=['Ordnungszahl','Zeilen und Spalten','Stoffklassen','Elementfamilien','Alkalimetalle','Halogene','Edelgase','Lücken im PSE','Atommodelle','Streuversuch','Kern und Hülle','Ladungen','Teilchen und Masse','Element bestimmen','Neutrale Atome','Massenzahl','Neutronen berechnen','','Schalen besetzen','Außenelektronen','Platz im PSE','Verwandtschaft','Elementsymbole'];
+const goals=[...new Set(POOL.map(q=>Number(q[0].slice(2,4))))].sort((a,b)=>a-b);
+// Periodensystem zum Nachschlagen, bewusst ohne Elementnamen (wie das Blatt zur Lernzielkontrolle)
+const HG=[['H',1],0,0,0,0,0,0,['He',2],...'Li Be B C N O F Ne Na Mg Al Si P S Cl Ar'.split(' ').map((x,i)=>[x,i+3]),['K',19],['Ca',20],...'Ga Ge As Se Br Kr'.split(' ').map((x,i)=>[x,i+31])];
+const psBlatt=auf=>`<details class="ps"${auf?' open':''}><summary>Periodensystem (Hauptgruppen, Perioden 1–4)</summary><div>${['','I','II','III','IV','V','VI','VII','VIII'].map(x=>`<b>${x}</b>`).join('')}${HG.map((e,i)=>(i%8?'':`<b>${i/8+1}</b>`)+(e?`<span><small>${e[1]}</small>${e[0]}</span>`:'<i></i>')).join('')}</div></details>`;
 const goal=q=>Number(q[0].slice(2,4)), lookup=id=>POOL.find(q=>q[0]===id);
 let lastQ={},opened={},need={};
 function variant(g){
@@ -347,10 +355,10 @@ function variant(g){
 }
 function quizMenu(){
  let s=startPage('quiz'),wrong=Object.keys(need).map(Number);
- s+='<section class="quiz box"><div class="caption">Übungsfunk · '+POOL.length+' Fragen · keine Note</div><h2>Training wählen</h2><p class="space soft">Die Basisrunde enthält eine Aufgabe pro Lernziel. Für neue Beispiele wähle die gemischte Runde. Alle Aufgaben sind auch einzeln erreichbar.</p><div class="bar space">'+button('Basisrunde · 22',()=>quizBegin(mix(BASIS.map(lookup))),'go')+button('Neue Runde · 22',()=>quizBegin(mix(range(22).map(i=>variant(i+1)))))+(wrong.length?button('Fehler üben ('+wrong.length+')',()=>quizBegin(mix(wrong.map(variant)))):'')+'</div>';
+ s+='<section class="quiz box"><div class="caption">Übungsfunk · '+POOL.length+' Fragen · keine Note</div><h2>Training wählen</h2><p class="space soft">Die Basisrunde enthält eine Aufgabe pro Lernziel. Für neue Beispiele wähle die gemischte Runde. Alle Aufgaben sind auch einzeln erreichbar.</p><div class="bar space">'+button('Basisrunde · 22',()=>quizBegin(mix(BASIS.map(lookup))),'go')+button('Neue Runde · 22',()=>quizBegin(mix(goals.map(variant))))+(wrong.length?button('Fehler üben ('+wrong.length+')',()=>quizBegin(mix(wrong.map(variant)))):'')+'</div>';
  s+='<p class="note">'+Object.keys(opened).length+' von '+POOL.length+' Aufgaben gesehen · ✓ richtig · × noch üben</p>';
- subjects.forEach((name,i)=>{
- let g=i+1,rows=POOL.filter(q=>goal(q)===g);
+ goals.forEach(g=>{
+ let name=subjects[g-1],rows=POOL.filter(q=>goal(q)===g);
  s+='<details class="space"><summary>'+String(g).padStart(2,'0')+' · '+name+(need[g]?' · noch üben':'')+'</summary><div class="row">'+rows.map(q=>button(q[0].slice(2)+(q[0] in memory?(memory[q[0]]?' ✓':' ×'):''),()=>quizBegin([q]),q[0] in memory?(memory[q[0]]?'ok':'fail'):'')).join('')+button('Alle Varianten',()=>quizBegin(mix(rows)),'mini')+'</div></details>'
  });
  render(s+'</section>')
@@ -375,7 +383,7 @@ function ask(q,header,bonus,advance,playing=false){
   $('feedback').innerHTML=msg((ok?'Richtig! ':'Richtig ist '+'ABCD'[order.indexOf(correct)]+'. ')+feedback,ok?'good':'bad')+(playing?'<p class="soft">'+(ok?bonus:'Du spielst weiter. Unter „Fehler üben“ wartet ein anderes Beispiel.')+'</p>':'')+'<div class="end space">'+button(playing?'Zurück ins Spiel →':'Weiter →',()=>advance(ok),'go')+'</div>';
   $('feedback').scrollIntoView?.({block:'nearest'});
  },'','id="opt'+k+'"')).join('');
- render(s+'</div><div id="feedback" aria-live="polite"></div></section>');
+ render(s+'</div><div id="feedback" aria-live="polite"></div>'+psBlatt(/^Suche|Suche die/.test(stem))+'</section>');
  window.scrollTo(0,0)
 }
 function stopQuiz(label,goals,next,team=false){
