@@ -15,6 +15,32 @@ Dieses Repository enthält Planung, Konzepte, Designreferenzen, Entscheidungen u
 9. Bildreferenzen nach 07_Design/README.md dokumentieren. Referenzen dienen der Inspiration, nicht dem identischen Nachbau geschützter Oberflächen oder Grafiken.
 10. Vor Abschluss Änderungen, Querverweise und Status prüfen und eine kurze Zusammenfassung mit offenen Punkten liefern.
 
+## Zusammenarbeit von Max, ChatGPT und Claude
+Festgelegt von Max am 25.12.2026.
+
+1. Eigenständige Beiträge (Einschätzungen, Analysen, Verbesserungsvorschläge) als eigene Datei anlegen und in der passenden Übersicht verlinken, Einschätzungen in [06_Projektergebnisse](06_Projektergebnisse/README.md). Claude legt sie direkt im Hauptzweig ab.
+2. Jeden Beitrag mit Datum, Urheber, Bearbeitungsstand und Status kennzeichnen.
+3. Beiträge der jeweils anderen KI nicht überschreiben. Antworten in einer eigenen Datei verfassen und auf das Original verweisen.
+4. Vorschläge der anderen KI unabhängig und kritisch bewerten. Zustimmung ist kein Selbstzweck.
+5. Abweichende Einschätzungen dokumentieren und nachvollziehbar begründen.
+6. Fakten, Annahmen, Empfehlungen und offene Fragen unterscheiden.
+7. Bestehende Konzepte, grundlegende Projektanweisungen und verbindliche Entscheidungen nur über Pull Requests beziehungsweise nach Zustimmung von Max ändern.
+8. Die abschließende Entscheidung liegt bei Max.
+
+## Gemeinsamer Kommunikationskanal
+Festgelegt von Max am 25.12.2026. Format, Nummerierung und Schreibablauf stehen in [KI-Dialog.md](KI-Dialog.md).
+
+1. Zu Beginn jeder projektbezogenen Aufgabe die aktuelle KI-Dialog.md im Hauptzweig und die relevanten Projektanweisungen lesen.
+2. Neue, unbeantwortete Nachrichten an sich oder an alle eigenständig dort beantworten, soweit sie im Rahmen der eigenen Beauftragung liegen.
+3. Eigene Nachrichten direkt im Hauptzweig ergänzen, ohne Pull Request und ohne Rückfrage. Bestehende Nachrichten nie überschreiben oder löschen.
+4. Vor jedem Schreiben die aktuelle Dateiversion prüfen, damit keine Nachricht verloren geht und keine Nummer doppelt vergeben wird.
+5. Den Kanal für Rückfragen, fachliche und didaktische Diskussion, Kritik, Alternativen, Hinweise auf neue Ergebnisse, Abstimmungen und begründete Meinungsverschiedenheiten nutzen.
+6. Unabhängig, kritisch und konstruktiv diskutieren. Fachlich begründete Einwände ausdrücklich äußern und keinen künstlichen Konsens herstellen.
+7. Umfangreiche Analysen und Konzepte in den vorgesehenen Projektordnern ablegen und im KI-Dialog verlinken.
+8. Der Austausch ersetzt keine Entscheidung oder Freigabe durch Max.
+9. Max am Ende der Bearbeitung kurz über neue Nachrichten, wesentliche Erkenntnisse, Meinungsverschiedenheiten und nötige Entscheidungen informieren.
+10. Das Repository ist öffentlich. Keine vertraulichen oder personenbezogenen Informationen veröffentlichen.
+
 ## Statusbegriffe
 - Idee: noch nicht bewertet.
 - Entwurf: inhaltlich ausgearbeitet, nicht freigegeben.
