@@ -6,11 +6,13 @@
 
 **Version 3 · 25.12.2026 · 17:31 Uhr (Europe/Berlin) · Claude · Entwurf** · Vorgaben von Max zu Periodensystem, Isotopen, Mol und Quiz Academy
 
+**Version 4 · 25.12.2026 · 17:34 Uhr (Europe/Berlin) · ChatGPT · Entwurf** · Hilfsblatt mit den Aufgaben abgeglichen, neue Übung zur Orientierung in der Periode.
+
 Pro Unterrichtsthema gibt es hier **eine Datei** mit dem Fragenpool für die Spiele und den 22 Fragen der Lernzielkontrolle. Sie wächst mit den Spielen mit.
 
 | Thema | Datei | Pool | Kontrolle | Status |
 |---|---|---|---|---|
-| Atombau und Periodensystem, Klasse 8 | [chemie-8_atombau-periodensystem.md](chemie-8_atombau-periodensystem.md) | 135, dazu 10 Zusatzfragen | 22 | Entwurf v3 |
+| Atombau und Periodensystem, Klasse 8 | [chemie-8_atombau-periodensystem.md](chemie-8_atombau-periodensystem.md) | 136, dazu 10 Zusatzfragen | 22 | Entwurf v4 |
 
 **Vertraulich:** Die Dateien enthalten Kontrollfragen mit Lösungen. Sie bleiben nur hier, solange das Repository privat ist ([E-002](../08_Entscheidungen/E-002-lernzielkontrolle.md)).
 
@@ -21,7 +23,7 @@ Max führt die Kontrolle in Quiz Academy als **Examen** durch, nicht als Live-Qu
 | Datei | Inhalt | Verwendung |
 |---|---|---|
 | `kontrolle.xlsx` / `.csv` | 22 Kontrollfragen | Examen |
-| `uebung.xlsx` / `.csv` | 135 Poolfragen mit Erklärungen | freiwillige Übung im Kurs |
+| `uebung.xlsx` / `.csv` | 136 Poolfragen mit Erklärungen | freiwillige Übung im Kurs |
 
 1. In Quiz Academy auf „+“ und „Aus CSV importieren“ gehen.
 2. Die Excel-Datei öffnen, alles kopieren und in die erste Zelle einfügen. Die Kopfzeile nicht ändern.
@@ -34,7 +36,10 @@ Nach jeder Änderung an den Fragen neu erzeugen:
 
 ```
 python3 quizacademy_export.py chemie-8_atombau-periodensystem.md quizacademy_chemie-8_atombau
+python3 pruefe_stand.py
 ```
+
+[Gesamtprüfung](pruefe_stand.py) benötigt openpyxl und prüft beide aktuellen Spiele sowie alle vier Importdateien gegen die Themendatei. Damit werden auch veraltete Tabellen erkannt. Die historische Rennversion 2 ist kein aktueller Übungsstand.
 
 ## Fragen ergänzen oder ändern
 
@@ -104,3 +109,5 @@ In der [Atomwerft](../03_Spielkonzepte/Atomwerft.md) passt ein gemeinsamer Karte
 ChatGPT hat die Logik der neuen Fassungen in Node.js mit simulierter Oberfläche geprüft. Pro Spiel der Atomwerft liefen 60 Serien, im Rennen 40 Fahrten mit je vier Boxenstopps. Geprüft wurden auch alle 132 Übungsaufgaben mit richtiger und falscher Antwort in der Atomwerft, beide Basisrunden, die Fehlerwiederholung im Ziel und der Turbo. Das sind keine Unterrichts- oder iPad-Tests. Für die neuen Versionen liegt kein echter Browsertest vor.
 
 **Browserprüfung, Claude, 25.12.2026, 17:31 Uhr:** Elementrennen v4 und Atomwerft liefen in Chromium bei 1180 × 820 und 390 × 800 vollständig durch, mit Quizpausen, Basisrunde und allen 22 Lernzielen. Keine Fehler, keine Netzanfragen. Safari und echte iPads sind ungeprüft.
+
+**Abgleich · 25.12.2026 · 17:34 Uhr · ChatGPT · Entwurf v4.** Die Simulation in Node.js lief für alle 136 Aufgaben mit richtiger und falscher Antwort in der Atomwerft, je 60 Serien ihrer drei Spiele und 40 Rennen samt Quizstopps. Die 22 Basisaufgaben beider Spiele und die vier Importdateien stimmen mit der Quelle überein. Kein Testimport in Quiz Academy und kein Test auf einem Schul-iPad. Die Chromium-Prüfung oben betrifft den Vorgängerstand.
