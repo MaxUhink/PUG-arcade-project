@@ -1,0 +1,36 @@
+# PUG arcade – Projektdokumentation
+
+Zentrale Wissensbasis für Planung, Ideen, Konzepte, Design und dokumentierte Projektergebnisse. Der produktive Spielcode gehört nicht in dieses Repository.
+
+**Stand:** 25.12.2026 · Aufbauphase
+
+## Einstieg
+
+| Bereich | Inhalt |
+|---|---|
+| [01_Vision](01_Vision/README.md) | Projektziele und pädagogischer Rahmen |
+| [02_Ideensammlung](02_Ideensammlung/README.md) | Spielideen und Vorschläge |
+| [03_Spielkonzepte](03_Spielkonzepte/README.md) | Ausgearbeitete Konzepte |
+| [04_Technik](04_Technik/README.md) | Anforderungen, Architektur und Hosting |
+| [05_Projektplanung](05_Projektplanung/README.md) | Roadmap und nächste Schritte |
+| [06_Projektergebnisse](06_Projektergebnisse/README.md) | Erprobungen, Tests und Erkenntnisse |
+| [07_Design](07_Design/README.md) | Gestaltung, Referenzbilder, Mockups und Assets |
+| [08_Entscheidungen](08_Entscheidungen/README.md) | Nachvollziehbare Projektentscheidungen |
+| [Vorlagen](Vorlagen/README.md) | Wiederverwendbare Dokumentationsvorlagen |
+| [AGENTS.md](AGENTS.md) | Arbeitsregeln für KI-Agenten |
+
+## Zusammenarbeit
+
+- Ideen und offene Aufgaben als [GitHub Issues](https://github.com/MaxUhink/PUG-arcade-project/issues) sammeln; ausgearbeitete Ergebnisse als Markdown-Dateien dokumentieren.
+- Entscheidungen mit Datum, Begründung und Status festhalten.
+- Technische Umsetzung im separaten [PUG-arcade-Repository](https://github.com/MaxUhink/PUG-arcade).
+- Projektwissen vor Beginn einer neuen Aufgabe lesen und am Ende bei Bedarf gezielt aktualisieren.
+- Referenzbilder über die [Design-Bildablage](07_Design/README.md) organisieren.
+
+## Datenschutz und Rechte
+
+Dieses Repository ist bei Einrichtung öffentlich. Keine personenbezogenen Schülerdaten, Zugangsdaten, internen Schulunterlagen oder nicht zur Veröffentlichung freigegebenen Bilder ablegen. Fremde Designreferenzen möglichst verlinken; nur eigene oder entsprechend lizenzierte Bilder hochladen. Für interne Planung wird ein privates Repository empfohlen.
+
+## Projektstatus
+
+Die vorhandenen Inhalte sind ein erster Arbeitsstand. Entwürfe und offene Vorschläge sind keine verbindlich beschlossenen Anforderungen.
