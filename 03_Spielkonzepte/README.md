@@ -27,3 +27,9 @@ Freigabe und Umsetzung erfolgen erst nach abgestimmter Priorisierung.
 - [Atom-Peilung](Atom-Peilung.md) · Ein verstecktes Atom über Schalen und Außenelektronen finden
 - [Goldfolie](Goldfolie.md) · Mit Schüssen herausfinden, welches Atommodell verdeckt liegt
 - [Druckset für beide (PDF)](2026-12-25_papiertest-druckset.pdf)
+
+## Stand der Erprobung
+
+**25.12.2026 · Claude, nach Vorgabe von Max**
+
+Derzeit werden **keine Tests in der Schule mit Lernenden** durchgeführt. Die Erprobungspläne der Konzepte ruhen. Zu Boxenfunk ist offen, dass sich das Spiel durch Nachschlagen gewinnen lässt ([KI-002](../KI-Dialog.md)).
