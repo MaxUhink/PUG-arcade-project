@@ -1,0 +1,73 @@
+"""Atomwerft und Elementrennen mit dem Übungsteil synchronisieren. ChatGPT, 25.12.2026."""
+from pathlib import Path
+import json
+import re
+import sys
+import subprocess
+import tempfile
+
+ROOT = Path(__file__).resolve().parent
+MD = ROOT / 'chemie-8_atombau-periodensystem.md'
+APPS = ROOT.parent / '07_Design' / 'Mockups'
+BEGIN, END = '// POOL-ANFANG', '// POOL-ENDE'
+ZIELE = {f'{i:02}' for i in range(1, 23)}
+
+def require(ok, msg):
+    if not ok:
+        raise SystemExit(msg)
+
+def js(obj):
+    return json.dumps(obj, ensure_ascii=False).replace('<', r'\u003c')
+
+def build():
+    source = MD.read_text(encoding='utf-8')
+    require(source.count('## Teil 2: Lernzielkontrolle') == 1, 'Kontrollteil nicht eindeutig')
+    training, exam = source.split('## Teil 2: Lernzielkontrolle')
+    require(not re.search(r'^\s*\|\s*K-', training, re.M) and not re.search(r'^\s*\|\s*P-', exam, re.M), 'Falscher Abschnitt')
+    with tempfile.TemporaryDirectory() as d:
+        path = Path(d) / 'pool.json'
+        subprocess.run([sys.executable, str(ROOT / 'pruefe_fragen.py'), str(MD), str(path)], check=True)
+        pool = json.loads(path.read_text(encoding='utf-8'))
+    refs = {}
+    stems = []
+    for line in exam.splitlines():
+        if not re.match(r'^\s*\|\s*K-',line):
+            continue
+        row = [v.strip() for v in line.strip().strip('|').split('|')]
+        require(len(row)==9 and re.fullmatch(r'K-\d{2}',row[0]), 'Kontrollzeile prüfen')
+        key = row[0][2:]
+        require(key not in refs and row[2], 'Doppeltes Ziel oder leere Aufgabe')
+        refs[key] = row[-1]
+        stems.append(row[2])
+    require(set(refs)==ZIELE, 'Kontrolle muss die Ziele 01–22 genau einmal abdecken')
+    require(len(pool)==len(re.findall(r'^\s*\|\s*P-',training,re.M)), 'Nicht alle Poolzeilen erkannt')
+    questions = []
+    for q in pool:
+        require(re.fullmatch(r'P-\d{2}[a-z]+',q['id']) and q['ziel'] in ZIELE, 'Pool-ID prüfen')
+        require(q['frage'] and not any('<' in v or re.search(r'K-[0-9][0-9]',v) for v in [q['frage'], *q['antworten'], q['text']]), 'Unzulässiger Spieltext')
+        questions.append([q['id'],q['frage'],q['antworten'],'ABCD'.index(q['richtig']),q['text']])
+    for key in ZIELE:
+        require(sum(q['ziel']==key for q in pool)>=3, f'Zu wenige Varianten für {key}')
+    require(set(refs.values()).issubset({q[0] for q in questions}), 'Übungsbezug fehlt')
+    # Nur die IDs der verfügbaren Basisübungen, keine Aufgaben, Reihenfolge oder Lösungen der Kontrolle.
+    block = BEGIN+'\nconst POOL=[\n'+',\n'.join(map(js,questions))+'];\nconst BASIS='+js(sorted(refs.values()))+';\n'+END
+    updates = {}
+    for name in ('Atomwerft.html','Elementrennen.html'):
+        dest = APPS / name
+        old = dest.read_text(encoding='utf-8')
+        require(old.count(BEGIN)==old.count(END)==1 and old.index(BEGIN)<old.index(END), f'{name} Markierungen prüfen')
+        new = old.split(BEGIN)[0]+block+old.split(END)[1]
+        require(not re.search(r'K-\d{2}\b',new) and not any(stem in new for stem in stems), f'{name} enthält Kontrolltext')
+        if new!=old:
+            updates[dest]=new
+    return updates
+
+if __name__ == '__main__':
+    require(sys.argv[1:] in ([],['--check']), 'Aufruf ohne Argumente oder mit --check')
+    pending = build()
+    if '--check' in sys.argv:
+        require(not pending, 'Veraltet: '+', '.join(p.name for p in pending))
+    else:
+        for path, content in pending.items():
+            path.write_text(content, encoding='utf-8')
+    print('Beide Spiele sind mit dem Übungsteil synchron.')

@@ -4,7 +4,7 @@
 - Status: Idee
 - Zielgruppe/Fach:
 - Lernziel:
-- [Vorbereitung auf die Lernzielkontrolle](../08_Entscheidungen/E-002-lernzielkontrolle.md): Welche Inhalte der 22 Themenfragen lassen sich wann und wo im Spiel mit vier Antworten und einer richtigen Lösung üben?
+- [Vorbereitung auf die Lernzielkontrolle](../08_Entscheidungen/E-002-lernzielkontrolle.md): Welche [Pool-IDs](../09_Quizfragen/README.md) passen zu welchem Spielzug? Wie pausiert das Spiel, welche Belohnung passt und wann folgt nach einem Fehler eine Variante mit vier Antworten und einer richtigen Lösung?
 - Spielidee:
 - Nutzen:
 - Aufwand/Risiken:
