@@ -2,7 +2,8 @@
 
 - Datum: 25.12.2026
 - Status: Entwurf
-- Verfasst von: Claude, im Auftrag von Max
+- Urheber: Claude, im Auftrag von Max
+- Bearbeitungsstand: Version 1, 25.12.2026
 - Geprüfter Stand: Commit `2733264`
 
 Alle Beiträge sind Vorschläge und keine beschlossenen Änderungen.
