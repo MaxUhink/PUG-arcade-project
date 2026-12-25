@@ -96,7 +96,7 @@ Eigene Vektorgrafiken für PUG arcade, keine externen Medien. Die Illustration z
 
 ### Schalendreher, Version 2
 
-**25.12.2026 · 20:48 Uhr (Europe/Berlin) · Claude · Status Entwurf** · Umstellung auf die neue [AGENTS.md](../../AGENTS.md), dieselbe Datei. Angaben zu Spielablauf und Quiz aus Version 1 gelten weiter.
+**25.12.2026 · 20:41 Uhr (Europe/Berlin) · Claude · Status Entwurf** · Umstellung auf die neue [AGENTS.md](../../AGENTS.md), dieselbe Datei. Angaben zu Spielablauf und Quiz aus Version 1 gelten weiter.
 
 - **Hilfe in drei Stufen** (Tipp, Bild, Beispiel) im Spiel, beim Platz im Periodensystem und bei allen 22 Lernzielen im Quiz. Die Beispiele meiden die Zahlen und Elemente der passenden Kontrollfrage.
 - **Einfache Sprache** ist überall umschaltbar, der Spielstand bleibt erhalten. Im Quiz öffnet sich dann zuerst der Tipp. Der Wortlaut der Quizfragen bleibt gleich, weil genau dieses Format geprüft wird.
