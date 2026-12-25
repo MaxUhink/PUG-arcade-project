@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 768" font-family="Helvetica, Arial, sans-serif" role="img"><title>Lückenjäger</title>
+<rect width="1024" height="768" fill="#f5f7fa"/>
+<rect width="1024" height="72" fill="#16263a"/>
+<text x="32" y="47" font-size="28" fill="#fff" text-anchor="start" font-weight="700">Lückenjäger</text>
+<text x="992" y="46" font-size="19" fill="#fff" text-anchor="end">Runde 1 · Welches Element fehlt?</text>
+<text x="32" y="752" font-size="15" fill="#51606f" text-anchor="start">Ideenskizze, kein beschlossenes Design · I1-03 · Claude, 25.12.2026</text>
+<text x="32" y="112" font-size="23" fill="#16263a" text-anchor="start" font-weight="700">Eure Ordnung: nach Masse, Ähnliches untereinander</text>
+<rect x="32" y="170" width="182" height="126" rx="10" fill="#fff" stroke="#d5dde6" stroke-width="2"/>
+<text x="48" y="210" font-size="28" fill="#0f766e" text-anchor="start" font-weight="700">X4</text>
+<text x="198" y="208" font-size="21" fill="#16263a" text-anchor="end" font-weight="700">7 u</text>
+<text x="48" y="246" font-size="18" fill="#16263a" text-anchor="start">schmilzt 180 °C</text>
+<text x="48" y="276" font-size="17" fill="#51606f" text-anchor="start">weiches Metall</text>
+<rect x="32" y="308" width="182" height="126" rx="12" fill="#fde68a" stroke="#c2410c" stroke-width="4" stroke-dasharray="10 7"/>
+<text x="123" y="390" font-size="60" fill="#c2410c" text-anchor="middle" font-weight="700">?</text>
+<rect x="32" y="446" width="182" height="126" rx="10" fill="#fff" stroke="#d5dde6" stroke-width="2"/>
+<text x="48" y="486" font-size="28" fill="#0f766e" text-anchor="start" font-weight="700">X9</text>
+<text x="198" y="484" font-size="21" fill="#16263a" text-anchor="end" font-weight="700">39 u</text>
+<text x="48" y="522" font-size="18" fill="#16263a" text-anchor="start">schmilzt 64 °C</text>
+<text x="48" y="552" font-size="17" fill="#51606f" text-anchor="start">weiches Metall</text>
+<rect x="32" y="584" width="182" height="126" rx="10" fill="#fff" stroke="#d5dde6" stroke-width="2"/>
+<text x="48" y="624" font-size="28" fill="#0f766e" text-anchor="start" font-weight="700">X2</text>
+<text x="198" y="622" font-size="21" fill="#16263a" text-anchor="end" font-weight="700">85 u</text>
+<text x="48" y="660" font-size="18" fill="#16263a" text-anchor="start">schmilzt 39 °C</text>
+<text x="48" y="690" font-size="17" fill="#51606f" text-anchor="start">weiches Metall</text>
+<rect x="228" y="170" width="182" height="126" rx="10" fill="#fff" stroke="#d5dde6" stroke-width="2"/>
+<text x="244" y="210" font-size="28" fill="#0f766e" text-anchor="start" font-weight="700">X7</text>
+<text x="394" y="208" font-size="21" fill="#16263a" text-anchor="end" font-weight="700">19 u</text>
+<text x="244" y="246" font-size="18" fill="#16263a" text-anchor="start">siedet −188 °C</text>
+<text x="244" y="276" font-size="17" fill="#51606f" text-anchor="start">reagiert mit Metall</text>
+<rect x="228" y="308" width="182" height="126" rx="10" fill="#fff" stroke="#d5dde6" stroke-width="2"/>
+<text x="244" y="348" font-size="28" fill="#0f766e" text-anchor="start" font-weight="700">X1</text>
+<text x="394" y="346" font-size="21" fill="#16263a" text-anchor="end" font-weight="700">35 u</text>
+<text x="244" y="384" font-size="18" fill="#16263a" text-anchor="start">siedet −34 °C</text>
+<text x="244" y="414" font-size="17" fill="#51606f" text-anchor="start">reagiert mit Metall</text>
+<rect x="228" y="446" width="182" height="126" rx="10" fill="#fff" stroke="#d5dde6" stroke-width="2"/>
+<text x="244" y="486" font-size="28" fill="#0f766e" text-anchor="start" font-weight="700">X11</text>
+<text x="394" y="484" font-size="21" fill="#16263a" text-anchor="end" font-weight="700">80 u</text>
+<text x="244" y="522" font-size="18" fill="#16263a" text-anchor="start">siedet 59 °C</text>
+<text x="244" y="552" font-size="17" fill="#51606f" text-anchor="start">reagiert mit Metall</text>
+<rect x="228" y="584" width="182" height="126" rx="10" fill="#fff" stroke="#d5dde6" stroke-width="2"/>
+<text x="244" y="624" font-size="28" fill="#0f766e" text-anchor="start" font-weight="700">X5</text>
+<text x="394" y="622" font-size="21" fill="#16263a" text-anchor="end" font-weight="700">127 u</text>
+<text x="244" y="660" font-size="18" fill="#16263a" text-anchor="start">siedet 184 °C</text>
+<text x="244" y="690" font-size="17" fill="#51606f" text-anchor="start">reagiert mit Metall</text>
+<rect x="424" y="170" width="182" height="126" rx="10" fill="#fff" stroke="#d5dde6" stroke-width="2"/>
+<text x="440" y="210" font-size="28" fill="#0f766e" text-anchor="start" font-weight="700">X3</text>
+<text x="590" y="208" font-size="21" fill="#16263a" text-anchor="end" font-weight="700">20 u</text>
+<text x="440" y="246" font-size="18" fill="#16263a" text-anchor="start">siedet −246 °C</text>
+<text x="440" y="276" font-size="17" fill="#51606f" text-anchor="start">reagiert fast nie</text>
+<rect x="424" y="308" width="182" height="126" rx="10" fill="#fff" stroke="#d5dde6" stroke-width="2"/>
+<text x="440" y="348" font-size="28" fill="#0f766e" text-anchor="start" font-weight="700">X8</text>
+<text x="590" y="346" font-size="21" fill="#16263a" text-anchor="end" font-weight="700">40 u</text>
+<text x="440" y="384" font-size="18" fill="#16263a" text-anchor="start">siedet −186 °C</text>
+<text x="440" y="414" font-size="17" fill="#51606f" text-anchor="start">reagiert fast nie</text>
+<rect x="424" y="446" width="182" height="126" rx="10" fill="#fff" stroke="#d5dde6" stroke-width="2"/>
+<text x="440" y="486" font-size="28" fill="#0f766e" text-anchor="start" font-weight="700">X10</text>
+<text x="590" y="484" font-size="21" fill="#16263a" text-anchor="end" font-weight="700">84 u</text>
+<text x="440" y="522" font-size="18" fill="#16263a" text-anchor="start">siedet −153 °C</text>
+<text x="440" y="552" font-size="17" fill="#51606f" text-anchor="start">reagiert fast nie</text>
+<rect x="424" y="584" width="182" height="126" rx="10" fill="#fff" stroke="#d5dde6" stroke-width="2"/>
+<text x="440" y="624" font-size="28" fill="#0f766e" text-anchor="start" font-weight="700">X6</text>
+<text x="590" y="622" font-size="21" fill="#16263a" text-anchor="end" font-weight="700">131 u</text>
+<text x="440" y="660" font-size="18" fill="#16263a" text-anchor="start">siedet −108 °C</text>
+<text x="440" y="690" font-size="17" fill="#51606f" text-anchor="start">reagiert fast nie</text>
+<text x="123" y="156" font-size="18" fill="#51606f" text-anchor="middle">Familie 1</text>
+<text x="319" y="156" font-size="18" fill="#51606f" text-anchor="middle">Familie 2</text>
+<text x="515" y="156" font-size="18" fill="#51606f" text-anchor="middle">Familie 3</text>
+<rect x="640" y="100" width="352" height="624" rx="10" fill="#fff" stroke="#d5dde6" stroke-width="2"/>
+<text x="662" y="140" font-size="23" fill="#16263a" text-anchor="start" font-weight="700">Prognose für die Lücke</text>
+<text x="662" y="190" font-size="20" fill="#16263a" text-anchor="start">Atommasse</text>
+<text x="970" y="190" font-size="20" fill="#0f766e" text-anchor="end" font-weight="700">20 bis 24 u</text>
+<line x1="662" y1="222" x2="970" y2="222" stroke="#d5dde6" stroke-width="8" stroke-linecap="round"/>
+<line x1="785.2" y1="222" x2="828.32" y2="222" stroke="#0f766e" stroke-width="8" stroke-linecap="round"/>
+<circle cx="785.2" cy="222" r="15" fill="#fff" stroke="#0f766e" stroke-width="4"/>
+<circle cx="828.32" cy="222" r="15" fill="#fff" stroke="#0f766e" stroke-width="4"/>
+<text x="662" y="258" font-size="15" fill="#51606f" text-anchor="start">7 u</text>
+<text x="970" y="258" font-size="15" fill="#51606f" text-anchor="end">39 u</text>
+<text x="662" y="290" font-size="20" fill="#16263a" text-anchor="start">Schmelztemperatur</text>
+<text x="970" y="290" font-size="20" fill="#0f766e" text-anchor="end" font-weight="700">87 bis 134 °C</text>
+<line x1="662" y1="322" x2="970" y2="322" stroke="#d5dde6" stroke-width="8" stroke-linecap="round"/>
+<line x1="723.6" y1="322" x2="846.8" y2="322" stroke="#0f766e" stroke-width="8" stroke-linecap="round"/>
+<circle cx="723.6" cy="322" r="15" fill="#fff" stroke="#0f766e" stroke-width="4"/>
+<circle cx="846.8" cy="322" r="15" fill="#fff" stroke="#0f766e" stroke-width="4"/>
+<text x="662" y="358" font-size="15" fill="#51606f" text-anchor="start">64 °C</text>
+<text x="970" y="358" font-size="15" fill="#51606f" text-anchor="end">180 °C</text>
+<text x="662" y="404" font-size="20" fill="#16263a" text-anchor="start">Verhalten</text>
+<rect x="662" y="418" width="308" height="52" rx="12" fill="#0f766e" stroke="#0f766e" stroke-width="3"/>
+<text x="816.0" y="451.0" font-size="20" fill="#fff" text-anchor="middle" font-weight="700">weiches Metall</text>
+<rect x="662" y="480" width="308" height="52" rx="12" fill="#fff" stroke="#0f766e" stroke-width="3"/>
+<text x="816.0" y="513.0" font-size="20" fill="#0f766e" text-anchor="middle" font-weight="700">reagiert fast nie</text>
+<text x="662" y="570" font-size="18" fill="#51606f" text-anchor="start">Schmaler Bereich: 3 Punkte</text>
+<text x="662" y="596" font-size="18" fill="#51606f" text-anchor="start">Breiter Bereich: 1 Punkt</text>
+<rect x="662" y="636" width="308" height="62" rx="12" fill="#0f766e" stroke="#0f766e" stroke-width="3"/>
+<text x="816.0" y="675.05" font-size="23" fill="#fff" text-anchor="middle" font-weight="700">Prognose festlegen</text>
+</svg>

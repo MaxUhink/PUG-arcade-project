@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 768" font-family="Helvetica, Arial, sans-serif" role="img"><title>Chlor-Fischen</title>
+<rect width="1024" height="768" fill="#f5f7fa"/>
+<rect width="1024" height="72" fill="#16263a"/>
+<text x="32" y="47" font-size="28" fill="#fff" text-anchor="start" font-weight="700">Chlor-Fischen</text>
+<text x="992" y="46" font-size="19" fill="#fff" text-anchor="end">15 Paare fischen, die Klasse legt zusammen</text>
+<text x="32" y="752" font-size="15" fill="#51606f" text-anchor="start">Ideenskizze, kein beschlossenes Design · I2-02 · Claude, 25.12.2026</text>
+<rect x="32" y="100" width="440" height="620" rx="10" fill="#fff" stroke="#d5dde6" stroke-width="2"/>
+<text x="54" y="140" font-size="23" fill="#16263a" text-anchor="start" font-weight="700">Unser Beutel</text>
+<text x="54" y="172" font-size="18" fill="#51606f" text-anchor="start">10 Züge, jedes Mal zurücklegen</text>
+<circle cx="92" cy="226" r="31" fill="#a7d8d2" stroke="#16263a" stroke-width="2"/>
+<text x="92" y="234" font-size="21" fill="#16263a" text-anchor="middle" font-weight="700">35</text>
+<circle cx="172" cy="226" r="31" fill="#a7d8d2" stroke="#16263a" stroke-width="2"/>
+<text x="172" y="234" font-size="21" fill="#16263a" text-anchor="middle" font-weight="700">35</text>
+<circle cx="252" cy="226" r="31" fill="#c2410c" stroke="#16263a" stroke-width="2"/>
+<text x="252" y="234" font-size="21" fill="#fff" text-anchor="middle" font-weight="700">37</text>
+<circle cx="332" cy="226" r="31" fill="#a7d8d2" stroke="#16263a" stroke-width="2"/>
+<text x="332" y="234" font-size="21" fill="#16263a" text-anchor="middle" font-weight="700">35</text>
+<circle cx="412" cy="226" r="31" fill="#a7d8d2" stroke="#16263a" stroke-width="2"/>
+<text x="412" y="234" font-size="21" fill="#16263a" text-anchor="middle" font-weight="700">35</text>
+<circle cx="92" cy="310" r="31" fill="#a7d8d2" stroke="#16263a" stroke-width="2"/>
+<text x="92" y="318" font-size="21" fill="#16263a" text-anchor="middle" font-weight="700">35</text>
+<circle cx="172" cy="310" r="31" fill="#c2410c" stroke="#16263a" stroke-width="2"/>
+<text x="172" y="318" font-size="21" fill="#fff" text-anchor="middle" font-weight="700">37</text>
+<circle cx="252" cy="310" r="31" fill="#a7d8d2" stroke="#16263a" stroke-width="2"/>
+<text x="252" y="318" font-size="21" fill="#16263a" text-anchor="middle" font-weight="700">35</text>
+<circle cx="332" cy="310" r="31" fill="#c2410c" stroke="#16263a" stroke-width="2"/>
+<text x="332" y="318" font-size="21" fill="#fff" text-anchor="middle" font-weight="700">37</text>
+<circle cx="412" cy="310" r="31" fill="#a7d8d2" stroke="#16263a" stroke-width="2"/>
+<text x="412" y="318" font-size="21" fill="#16263a" text-anchor="middle" font-weight="700">35</text>
+<text x="54" y="390" font-size="21" fill="#16263a" text-anchor="start">7-mal 35 u, 3-mal 37 u</text>
+<text x="54" y="424" font-size="25" fill="#0f766e" text-anchor="start" font-weight="700">Mittelwert 35,6 u</text>
+<text x="54" y="484" font-size="20" fill="#16263a" text-anchor="start" font-weight="700">Tipp für den ganzen Beutel</text>
+<rect x="54" y="500" width="190" height="56" rx="12" fill="#fff" stroke="#0f766e" stroke-width="3"/>
+<text x="149.0" y="534.65" font-size="19" fill="#0f766e" text-anchor="middle" font-weight="700">breit: 1 Punkt</text>
+<rect x="258" y="500" width="190" height="56" rx="12" fill="#0f766e" stroke="#0f766e" stroke-width="3"/>
+<text x="353.0" y="534.65" font-size="19" fill="#fff" text-anchor="middle" font-weight="700">schmal: 3 P.</text>
+<rect x="54" y="590" width="190" height="66" rx="12" fill="#fff" stroke="#0f766e" stroke-width="3"/>
+<text x="149.0" y="630.0" font-size="20" fill="#0f766e" text-anchor="middle" font-weight="700">5 mehr (−1)</text>
+<rect x="258" y="590" width="190" height="66" rx="12" fill="#0f766e" stroke="#0f766e" stroke-width="3"/>
+<text x="353.0" y="630.7" font-size="22" fill="#fff" text-anchor="middle" font-weight="700">Aufhören</text>
+<rect x="496" y="100" width="496" height="620" rx="10" fill="#fff" stroke="#d5dde6" stroke-width="2"/>
+<text x="518" y="140" font-size="23" fill="#16263a" text-anchor="start" font-weight="700">Klassenbild</text>
+<text x="518" y="172" font-size="18" fill="#51606f" text-anchor="start">Ein Punkt je Paar (Beispielwerte)</text>
+<line x1="530" y1="520" x2="958" y2="520" stroke="#16263a" stroke-width="3" stroke-linecap="round"/>
+<line x1="530" y1="520" x2="530" y2="530" stroke="#16263a" stroke-width="2" stroke-linecap="round"/>
+<text x="530" y="556" font-size="18" fill="#16263a" text-anchor="middle">35</text>
+<line x1="615.6000000000013" y1="520" x2="615.6000000000013" y2="530" stroke="#16263a" stroke-width="2" stroke-linecap="round"/>
+<text x="615.6000000000013" y="556" font-size="18" fill="#16263a" text-anchor="middle">35,2</text>
+<line x1="701.1999999999994" y1="520" x2="701.1999999999994" y2="530" stroke="#16263a" stroke-width="2" stroke-linecap="round"/>
+<text x="701.1999999999994" y="556" font-size="18" fill="#16263a" text-anchor="middle">35,4</text>
+<line x1="786.8000000000006" y1="520" x2="786.8000000000006" y2="530" stroke="#16263a" stroke-width="2" stroke-linecap="round"/>
+<text x="786.8000000000006" y="556" font-size="18" fill="#16263a" text-anchor="middle">35,6</text>
+<line x1="872.3999999999987" y1="520" x2="872.3999999999987" y2="530" stroke="#16263a" stroke-width="2" stroke-linecap="round"/>
+<text x="872.3999999999987" y="556" font-size="18" fill="#16263a" text-anchor="middle">35,8</text>
+<line x1="958" y1="520" x2="958" y2="530" stroke="#16263a" stroke-width="2" stroke-linecap="round"/>
+<text x="958" y="556" font-size="18" fill="#16263a" text-anchor="middle">36</text>
+<circle cx="615.6000000000013" cy="500" r="14" fill="#a7d8d2" stroke="#0f766e" stroke-width="3"/>
+<circle cx="615.6000000000013" cy="464" r="14" fill="#a7d8d2" stroke="#0f766e" stroke-width="3"/>
+<circle cx="658.3999999999987" cy="500" r="14" fill="#a7d8d2" stroke="#0f766e" stroke-width="3"/>
+<circle cx="701.1999999999994" cy="500" r="14" fill="#a7d8d2" stroke="#0f766e" stroke-width="3"/>
+<circle cx="701.1999999999994" cy="464" r="14" fill="#a7d8d2" stroke="#0f766e" stroke-width="3"/>
+<circle cx="701.1999999999994" cy="428" r="14" fill="#a7d8d2" stroke="#0f766e" stroke-width="3"/>
+<circle cx="744.0" cy="500" r="14" fill="#a7d8d2" stroke="#0f766e" stroke-width="3"/>
+<circle cx="744.0" cy="464" r="14" fill="#a7d8d2" stroke="#0f766e" stroke-width="3"/>
+<circle cx="744.0" cy="428" r="14" fill="#a7d8d2" stroke="#0f766e" stroke-width="3"/>
+<circle cx="786.8000000000006" cy="500" r="14" fill="#a7d8d2" stroke="#0f766e" stroke-width="3"/>
+<circle cx="786.8000000000006" cy="464" r="14" fill="#a7d8d2" stroke="#0f766e" stroke-width="3"/>
+<circle cx="786.8000000000006" cy="428" r="14" fill="#a7d8d2" stroke="#0f766e" stroke-width="3"/>
+<circle cx="829.6000000000013" cy="500" r="14" fill="#a7d8d2" stroke="#0f766e" stroke-width="3"/>
+<circle cx="829.6000000000013" cy="464" r="14" fill="#a7d8d2" stroke="#0f766e" stroke-width="3"/>
+<circle cx="872.3999999999987" cy="500" r="14" fill="#a7d8d2" stroke="#0f766e" stroke-width="3"/>
+<line x1="744.0" y1="230" x2="744.0" y2="520" stroke="#c2410c" stroke-width="3" stroke-linecap="round" stroke-dasharray="8 7"/>
+<text x="744.0" y="216" font-size="18" fill="#c2410c" text-anchor="middle" font-weight="700">Mittel aller Züge</text>
+<text x="744" y="586" font-size="18" fill="#51606f" text-anchor="middle">mittlere Atommasse in u</text>
+<text x="518" y="640" font-size="21" fill="#16263a" text-anchor="start" font-weight="700">Wie viele Kugeln wiegen wirklich 35,5 u?</text>
+<text x="518" y="672" font-size="21" fill="#0f766e" text-anchor="start" font-weight="700">Keine einzige.</text>
+</svg>

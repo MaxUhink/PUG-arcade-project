@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 768" font-family="Helvetica, Arial, sans-serif" role="img"><title>Elektronenbörse</title>
+<rect width="1024" height="768" fill="#f5f7fa"/>
+<rect width="1024" height="72" fill="#16263a"/>
+<text x="32" y="47" font-size="28" fill="#fff" text-anchor="start" font-weight="700">Elektronenbörse</text>
+<text x="992" y="46" font-size="19" fill="#fff" text-anchor="end">Bewegungsspiel für die ganze Klasse, ohne iPad</text>
+<text x="32" y="752" font-size="15" fill="#51606f" text-anchor="start">Ideenskizze, kein beschlossenes Design · I2-01 · Claude, 25.12.2026</text>
+<text x="32" y="112" font-size="23" fill="#16263a" text-anchor="start" font-weight="700">So sehen die Rollenkarten aus</text>
+<rect x="32" y="130" width="190" height="250" rx="14" fill="#fff" stroke="#16263a" stroke-width="3"/>
+<text x="48" y="168" font-size="30" fill="#16263a" text-anchor="start" font-weight="700">Na</text>
+<text x="206" y="166" font-size="16" fill="#51606f" text-anchor="end">Rolle</text>
+<circle cx="127" cy="272" r="8" fill="#c2410c" stroke="#c2410c" stroke-width="2"/>
+<circle cx="127" cy="272" r="31" fill="none" stroke="#51606f" stroke-width="1.5"/>
+<circle cx="127.0" cy="241.0" r="4.5" fill="#51606f" stroke="#fff" stroke-width="1"/>
+<circle cx="127.0" cy="303.0" r="4.5" fill="#51606f" stroke="#fff" stroke-width="1"/>
+<circle cx="127" cy="272" r="50" fill="none" stroke="#51606f" stroke-width="1.5"/>
+<circle cx="127.0" cy="222.0" r="4.5" fill="#51606f" stroke="#fff" stroke-width="1"/>
+<circle cx="162.35533905932738" cy="236.64466094067262" r="4.5" fill="#51606f" stroke="#fff" stroke-width="1"/>
+<circle cx="177.0" cy="272.0" r="4.5" fill="#51606f" stroke="#fff" stroke-width="1"/>
+<circle cx="162.35533905932738" cy="307.3553390593274" r="4.5" fill="#51606f" stroke="#fff" stroke-width="1"/>
+<circle cx="127.0" cy="322.0" r="4.5" fill="#51606f" stroke="#fff" stroke-width="1"/>
+<circle cx="91.64466094067262" cy="307.3553390593274" r="4.5" fill="#51606f" stroke="#fff" stroke-width="1"/>
+<circle cx="77.0" cy="272.0" r="4.5" fill="#51606f" stroke="#fff" stroke-width="1"/>
+<circle cx="91.64466094067262" cy="236.64466094067262" r="4.5" fill="#51606f" stroke="#fff" stroke-width="1"/>
+<circle cx="127" cy="272" r="69" fill="none" stroke="#51606f" stroke-width="1.5"/>
+<circle cx="127.0" cy="203.0" r="4.5" fill="#0f766e" stroke="#fff" stroke-width="1"/>
+<rect x="240" y="130" width="190" height="250" rx="14" fill="#fff" stroke="#16263a" stroke-width="3"/>
+<text x="256" y="168" font-size="30" fill="#16263a" text-anchor="start" font-weight="700">Na</text>
+<text x="414" y="166" font-size="16" fill="#51606f" text-anchor="end">Rolle</text>
+<circle cx="335" cy="272" r="8" fill="#c2410c" stroke="#c2410c" stroke-width="2"/>
+<circle cx="335" cy="272" r="31" fill="none" stroke="#51606f" stroke-width="1.5"/>
+<circle cx="335.0" cy="241.0" r="4.5" fill="#51606f" stroke="#fff" stroke-width="1"/>
+<circle cx="335.0" cy="303.0" r="4.5" fill="#51606f" stroke="#fff" stroke-width="1"/>
+<circle cx="335" cy="272" r="50" fill="none" stroke="#51606f" stroke-width="1.5"/>
+<circle cx="335.0" cy="222.0" r="4.5" fill="#51606f" stroke="#fff" stroke-width="1"/>
+<circle cx="370.3553390593274" cy="236.64466094067262" r="4.5" fill="#51606f" stroke="#fff" stroke-width="1"/>
+<circle cx="385.0" cy="272.0" r="4.5" fill="#51606f" stroke="#fff" stroke-width="1"/>
+<circle cx="370.3553390593274" cy="307.3553390593274" r="4.5" fill="#51606f" stroke="#fff" stroke-width="1"/>
+<circle cx="335.0" cy="322.0" r="4.5" fill="#51606f" stroke="#fff" stroke-width="1"/>
+<circle cx="299.6446609406726" cy="307.3553390593274" r="4.5" fill="#51606f" stroke="#fff" stroke-width="1"/>
+<circle cx="285.0" cy="272.0" r="4.5" fill="#51606f" stroke="#fff" stroke-width="1"/>
+<circle cx="299.6446609406726" cy="236.64466094067262" r="4.5" fill="#51606f" stroke="#fff" stroke-width="1"/>
+<circle cx="335" cy="272" r="69" fill="none" stroke="#51606f" stroke-width="1.5"/>
+<circle cx="335.0" cy="203.0" r="4.5" fill="#0f766e" stroke="#fff" stroke-width="1"/>
+<rect x="448" y="130" width="190" height="250" rx="14" fill="#fff" stroke="#16263a" stroke-width="3"/>
+<text x="464" y="168" font-size="30" fill="#16263a" text-anchor="start" font-weight="700">O</text>
+<text x="622" y="166" font-size="16" fill="#51606f" text-anchor="end">Rolle</text>
+<circle cx="543" cy="272" r="8" fill="#c2410c" stroke="#c2410c" stroke-width="2"/>
+<circle cx="543" cy="272" r="31" fill="none" stroke="#51606f" stroke-width="1.5"/>
+<circle cx="543.0" cy="241.0" r="4.5" fill="#51606f" stroke="#fff" stroke-width="1"/>
+<circle cx="543.0" cy="303.0" r="4.5" fill="#51606f" stroke="#fff" stroke-width="1"/>
+<circle cx="543" cy="272" r="50" fill="none" stroke="#51606f" stroke-width="1.5"/>
+<circle cx="543.0" cy="222.0" r="4.5" fill="#0f766e" stroke="#fff" stroke-width="1"/>
+<circle cx="586.3012701892219" cy="247.0" r="4.5" fill="#0f766e" stroke="#fff" stroke-width="1"/>
+<circle cx="586.3012701892219" cy="297.0" r="4.5" fill="#0f766e" stroke="#fff" stroke-width="1"/>
+<circle cx="543.0" cy="322.0" r="4.5" fill="#0f766e" stroke="#fff" stroke-width="1"/>
+<circle cx="499.6987298107781" cy="297.0" r="4.5" fill="#0f766e" stroke="#fff" stroke-width="1"/>
+<circle cx="499.69872981077805" cy="247.0" r="4.5" fill="#0f766e" stroke="#fff" stroke-width="1"/>
+<text x="32" y="412" font-size="18" fill="#51606f" text-anchor="start">Außenelektronen sind Chips zum Weitergeben.</text>
+<rect x="670" y="100" width="322" height="280" rx="10" fill="#fff" stroke="#d5dde6" stroke-width="2"/>
+<text x="692" y="140" font-size="22" fill="#16263a" text-anchor="start" font-weight="700">Regel der Gruppe</text>
+<text x="692" y="178" font-size="20" fill="#16263a" text-anchor="start">1 Metall-Sorte und</text>
+<text x="692" y="216" font-size="20" fill="#16263a" text-anchor="start">1 Nichtmetall-Sorte</text>
+<text x="692" y="254" font-size="20" fill="#16263a" text-anchor="start">Alle Außenschalen voll</text>
+<text x="692" y="292" font-size="20" fill="#16263a" text-anchor="start">Kein Chip bleibt übrig</text>
+<text x="692" y="330" font-size="20" fill="#16263a" text-anchor="start">Kontrolle prüft: Ne, Ar</text>
+<text x="32" y="462" font-size="23" fill="#16263a" text-anchor="start" font-weight="700">Nach dem Tausch</text>
+<rect x="42" y="480" width="176" height="190" rx="14" fill="#fff" stroke="#0f766e" stroke-width="3"/>
+<circle cx="130" cy="592" r="8" fill="#c2410c" stroke="#c2410c" stroke-width="2"/>
+<circle cx="130" cy="592" r="32" fill="none" stroke="#51606f" stroke-width="1.5"/>
+<circle cx="130.0" cy="560.0" r="4.5" fill="#51606f" stroke="#fff" stroke-width="1"/>
+<circle cx="130.0" cy="624.0" r="4.5" fill="#51606f" stroke="#fff" stroke-width="1"/>
+<circle cx="130" cy="592" r="52" fill="none" stroke="#51606f" stroke-width="1.5"/>
+<circle cx="130.0" cy="540.0" r="4.5" fill="#0f766e" stroke="#fff" stroke-width="1"/>
+<circle cx="166.76955262170048" cy="555.2304473782996" r="4.5" fill="#0f766e" stroke="#fff" stroke-width="1"/>
+<circle cx="182.0" cy="592.0" r="4.5" fill="#0f766e" stroke="#fff" stroke-width="1"/>
+<circle cx="166.76955262170048" cy="628.7695526217004" r="4.5" fill="#0f766e" stroke="#fff" stroke-width="1"/>
+<circle cx="130.0" cy="644.0" r="4.5" fill="#0f766e" stroke="#fff" stroke-width="1"/>
+<circle cx="93.23044737829953" cy="628.7695526217004" r="4.5" fill="#0f766e" stroke="#fff" stroke-width="1"/>
+<circle cx="78.0" cy="592.0" r="4.5" fill="#0f766e" stroke="#fff" stroke-width="1"/>
+<circle cx="93.23044737829952" cy="555.2304473782996" r="4.5" fill="#0f766e" stroke="#fff" stroke-width="1"/>
+<text x="58" y="516" font-size="26" fill="#0f766e" text-anchor="start" font-weight="700">Na⁺</text>
+<rect x="242" y="480" width="176" height="190" rx="14" fill="#fff" stroke="#0f766e" stroke-width="3"/>
+<circle cx="330" cy="592" r="8" fill="#c2410c" stroke="#c2410c" stroke-width="2"/>
+<circle cx="330" cy="592" r="32" fill="none" stroke="#51606f" stroke-width="1.5"/>
+<circle cx="330.0" cy="560.0" r="4.5" fill="#51606f" stroke="#fff" stroke-width="1"/>
+<circle cx="330.0" cy="624.0" r="4.5" fill="#51606f" stroke="#fff" stroke-width="1"/>
+<circle cx="330" cy="592" r="52" fill="none" stroke="#51606f" stroke-width="1.5"/>
+<circle cx="330.0" cy="540.0" r="4.5" fill="#0f766e" stroke="#fff" stroke-width="1"/>
+<circle cx="366.7695526217005" cy="555.2304473782996" r="4.5" fill="#0f766e" stroke="#fff" stroke-width="1"/>
+<circle cx="382.0" cy="592.0" r="4.5" fill="#0f766e" stroke="#fff" stroke-width="1"/>
+<circle cx="366.7695526217005" cy="628.7695526217004" r="4.5" fill="#0f766e" stroke="#fff" stroke-width="1"/>
+<circle cx="330.0" cy="644.0" r="4.5" fill="#0f766e" stroke="#fff" stroke-width="1"/>
+<circle cx="293.2304473782995" cy="628.7695526217004" r="4.5" fill="#0f766e" stroke="#fff" stroke-width="1"/>
+<circle cx="278.0" cy="592.0" r="4.5" fill="#0f766e" stroke="#fff" stroke-width="1"/>
+<circle cx="293.2304473782995" cy="555.2304473782996" r="4.5" fill="#0f766e" stroke="#fff" stroke-width="1"/>
+<text x="258" y="516" font-size="26" fill="#0f766e" text-anchor="start" font-weight="700">Na⁺</text>
+<rect x="442" y="480" width="176" height="190" rx="14" fill="#fff" stroke="#0f766e" stroke-width="3"/>
+<circle cx="530" cy="592" r="8" fill="#c2410c" stroke="#c2410c" stroke-width="2"/>
+<circle cx="530" cy="592" r="32" fill="none" stroke="#51606f" stroke-width="1.5"/>
+<circle cx="530.0" cy="560.0" r="4.5" fill="#51606f" stroke="#fff" stroke-width="1"/>
+<circle cx="530.0" cy="624.0" r="4.5" fill="#51606f" stroke="#fff" stroke-width="1"/>
+<circle cx="530" cy="592" r="52" fill="none" stroke="#51606f" stroke-width="1.5"/>
+<circle cx="530.0" cy="540.0" r="4.5" fill="#0f766e" stroke="#fff" stroke-width="1"/>
+<circle cx="566.7695526217004" cy="555.2304473782996" r="4.5" fill="#0f766e" stroke="#fff" stroke-width="1"/>
+<circle cx="582.0" cy="592.0" r="4.5" fill="#0f766e" stroke="#fff" stroke-width="1"/>
+<circle cx="566.7695526217004" cy="628.7695526217004" r="4.5" fill="#0f766e" stroke="#fff" stroke-width="1"/>
+<circle cx="530.0" cy="644.0" r="4.5" fill="#0f766e" stroke="#fff" stroke-width="1"/>
+<circle cx="493.2304473782995" cy="628.7695526217004" r="4.5" fill="#0f766e" stroke="#fff" stroke-width="1"/>
+<circle cx="478.0" cy="592.0" r="4.5" fill="#0f766e" stroke="#fff" stroke-width="1"/>
+<circle cx="493.2304473782995" cy="555.2304473782996" r="4.5" fill="#0f766e" stroke="#fff" stroke-width="1"/>
+<text x="458" y="516" font-size="26" fill="#0f766e" text-anchor="start" font-weight="700">O²⁻</text>
+<text x="32" y="712" font-size="19" fill="#16263a" text-anchor="start">Zahlenverhältnis 2 : 1, Schreibweise Na₂O. Im echten Salz sind es riesige Gitter.</text>
+<rect x="670" y="400" width="322" height="290" rx="10" fill="#fff" stroke="#d5dde6" stroke-width="2"/>
+<text x="692" y="440" font-size="22" fill="#16263a" text-anchor="start" font-weight="700">Tafel: Klassenziel</text>
+<text x="831" y="540" font-size="84" fill="#c2410c" text-anchor="middle" font-weight="700">2</text>
+<text x="831" y="580" font-size="20" fill="#16263a" text-anchor="middle">Atome noch übrig</text>
+<text x="831" y="626" font-size="18" fill="#51606f" text-anchor="middle">Runde 1: 6 übrig</text>
+<text x="831" y="656" font-size="18" fill="#51606f" text-anchor="middle">Tauschpartner neu planen!</text>
+</svg>

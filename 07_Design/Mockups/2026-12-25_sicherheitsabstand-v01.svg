@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 768" font-family="Helvetica, Arial, sans-serif" role="img"><title>Sicherheitsabstand</title>
+<rect width="1024" height="768" fill="#f5f7fa"/>
+<rect width="1024" height="72" fill="#16263a"/>
+<text x="32" y="47" font-size="28" fill="#fff" text-anchor="start" font-weight="700">Sicherheitsabstand</text>
+<text x="992" y="46" font-size="19" fill="#fff" text-anchor="end">Familie Halogene · mit Eisenwolle</text>
+<text x="32" y="752" font-size="15" fill="#51606f" text-anchor="start">Ideenskizze, kein beschlossenes Design · I1-05 · Claude, 25.12.2026</text>
+<text x="32" y="112" font-size="24" fill="#16263a" text-anchor="start" font-weight="700">Wie nah kann die Kamera heran?</text>
+<rect x="32" y="132" width="600" height="290" rx="10" fill="#fff" stroke="#d5dde6" stroke-width="2"/>
+<rect x="56" y="232" width="120" height="110" rx="10" fill="#eef2f6" stroke="#51606f" stroke-width="2"/>
+<text x="116" y="282" font-size="20" fill="#16263a" text-anchor="middle">Probe</text>
+<text x="116" y="310" font-size="26" fill="#c2410c" text-anchor="middle" font-weight="700">X</text>
+<line x1="230" y1="200" x2="230" y2="372" stroke="#d5dde6" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 8"/>
+<text x="230" y="406" font-size="24" fill="#16263a" text-anchor="middle" font-weight="700">1</text>
+<line x1="312" y1="200" x2="312" y2="372" stroke="#d5dde6" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 8"/>
+<text x="312" y="406" font-size="24" fill="#16263a" text-anchor="middle" font-weight="700">2</text>
+<line x1="394" y1="200" x2="394" y2="372" stroke="#d5dde6" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 8"/>
+<text x="394" y="406" font-size="24" fill="#16263a" text-anchor="middle" font-weight="700">3</text>
+<line x1="476" y1="200" x2="476" y2="372" stroke="#d5dde6" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 8"/>
+<text x="476" y="406" font-size="24" fill="#16263a" text-anchor="middle" font-weight="700">4</text>
+<line x1="558" y1="200" x2="558" y2="372" stroke="#d5dde6" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 8"/>
+<text x="558" y="406" font-size="24" fill="#16263a" text-anchor="middle" font-weight="700">5</text>
+<rect x="528" y="250" width="60" height="44" rx="8" fill="#16263a" stroke="#16263a" stroke-width="2"/>
+<circle cx="520" cy="272" r="14" fill="#fff" stroke="#16263a" stroke-width="4"/>
+<text x="558" y="236" font-size="17" fill="#16263a" text-anchor="middle">Kamera</text>
+<text x="56" y="168" font-size="18" fill="#51606f" text-anchor="start">nah</text>
+<text x="608" y="168" font-size="18" fill="#51606f" text-anchor="end">fern</text>
+<text x="32" y="462" font-size="21" fill="#16263a" text-anchor="start" font-weight="700">Schon gemessen</text>
+<rect x="32" y="478" width="294" height="246" rx="10" fill="#fff" stroke="#d5dde6" stroke-width="2"/>
+<circle cx="132" cy="600" r="8" fill="#c2410c" stroke="#c2410c" stroke-width="2"/>
+<circle cx="132" cy="600" r="31" fill="none" stroke="#51606f" stroke-width="1.5"/>
+<circle cx="132.0" cy="569.0" r="4.5" fill="#51606f" stroke="#fff" stroke-width="1"/>
+<circle cx="132.0" cy="631.0" r="4.5" fill="#51606f" stroke="#fff" stroke-width="1"/>
+<circle cx="132" cy="600" r="48" fill="none" stroke="#51606f" stroke-width="1.5"/>
+<circle cx="132.0" cy="552.0" r="4.5" fill="#51606f" stroke="#fff" stroke-width="1"/>
+<circle cx="165.94112549695427" cy="566.0588745030457" r="4.5" fill="#51606f" stroke="#fff" stroke-width="1"/>
+<circle cx="180.0" cy="600.0" r="4.5" fill="#51606f" stroke="#fff" stroke-width="1"/>
+<circle cx="165.94112549695427" cy="633.9411254969543" r="4.5" fill="#51606f" stroke="#fff" stroke-width="1"/>
+<circle cx="132.0" cy="648.0" r="4.5" fill="#51606f" stroke="#fff" stroke-width="1"/>
+<circle cx="98.05887450304573" cy="633.9411254969543" r="4.5" fill="#51606f" stroke="#fff" stroke-width="1"/>
+<circle cx="84.0" cy="600.0" r="4.5" fill="#51606f" stroke="#fff" stroke-width="1"/>
+<circle cx="98.05887450304571" cy="566.0588745030457" r="4.5" fill="#51606f" stroke="#fff" stroke-width="1"/>
+<circle cx="132" cy="600" r="65" fill="none" stroke="#51606f" stroke-width="1.5"/>
+<circle cx="132.0" cy="535.0" r="4.5" fill="#0f766e" stroke="#fff" stroke-width="1"/>
+<circle cx="182.81904636042194" cy="559.4731628791824" r="4.5" fill="#0f766e" stroke="#fff" stroke-width="1"/>
+<circle cx="195.37031429181854" cy="614.4638607071604" r="4.5" fill="#0f766e" stroke="#fff" stroke-width="1"/>
+<circle cx="160.20244304264128" cy="658.5629764136572" r="4.5" fill="#0f766e" stroke="#fff" stroke-width="1"/>
+<circle cx="103.79755695735872" cy="658.5629764136572" r="4.5" fill="#0f766e" stroke="#fff" stroke-width="1"/>
+<circle cx="68.62968570818146" cy="614.4638607071604" r="4.5" fill="#0f766e" stroke="#fff" stroke-width="1"/>
+<circle cx="81.18095363957806" cy="559.4731628791824" r="4.5" fill="#0f766e" stroke="#fff" stroke-width="1"/>
+<text x="308" y="520" font-size="19" fill="#16263a" text-anchor="end" font-weight="700">Probe 1</text>
+<text x="308" y="700" font-size="20" fill="#0f766e" text-anchor="end" font-weight="700">Stärke 4</text>
+<rect x="338" y="478" width="294" height="246" rx="10" fill="#fff" stroke="#d5dde6" stroke-width="2"/>
+<circle cx="438" cy="600" r="8" fill="#c2410c" stroke="#c2410c" stroke-width="2"/>
+<circle cx="438" cy="600" r="31" fill="none" stroke="#51606f" stroke-width="1.5"/>
+<circle cx="438.0" cy="569.0" r="4.5" fill="#51606f" stroke="#fff" stroke-width="1"/>
+<circle cx="438.0" cy="631.0" r="4.5" fill="#51606f" stroke="#fff" stroke-width="1"/>
+<circle cx="438" cy="600" r="48" fill="none" stroke="#51606f" stroke-width="1.5"/>
+<circle cx="438.0" cy="552.0" r="4.5" fill="#51606f" stroke="#fff" stroke-width="1"/>
+<circle cx="471.94112549695427" cy="566.0588745030457" r="4.5" fill="#51606f" stroke="#fff" stroke-width="1"/>
+<circle cx="486.0" cy="600.0" r="4.5" fill="#51606f" stroke="#fff" stroke-width="1"/>
+<circle cx="471.94112549695427" cy="633.9411254969543" r="4.5" fill="#51606f" stroke="#fff" stroke-width="1"/>
+<circle cx="438.0" cy="648.0" r="4.5" fill="#51606f" stroke="#fff" stroke-width="1"/>
+<circle cx="404.05887450304573" cy="633.9411254969543" r="4.5" fill="#51606f" stroke="#fff" stroke-width="1"/>
+<circle cx="390.0" cy="600.0" r="4.5" fill="#51606f" stroke="#fff" stroke-width="1"/>
+<circle cx="404.05887450304573" cy="566.0588745030457" r="4.5" fill="#51606f" stroke="#fff" stroke-width="1"/>
+<circle cx="438" cy="600" r="65" fill="none" stroke="#51606f" stroke-width="1.5"/>
+<circle cx="438.0" cy="535.0" r="4.5" fill="#51606f" stroke="#fff" stroke-width="1"/>
+<circle cx="460.23130931616845" cy="538.919979648916" r="4.5" fill="#51606f" stroke="#fff" stroke-width="1"/>
+<circle cx="479.7811946296251" cy="550.2071111972664" r="4.5" fill="#51606f" stroke="#fff" stroke-width="1"/>
+<circle cx="494.29165124598853" cy="567.5" r="4.5" fill="#51606f" stroke="#fff" stroke-width="1"/>
+<circle cx="502.0125039457935" cy="588.7128684516496" r="4.5" fill="#51606f" stroke="#fff" stroke-width="1"/>
+<circle cx="502.0125039457935" cy="611.2871315483504" r="4.5" fill="#51606f" stroke="#fff" stroke-width="1"/>
+<circle cx="494.29165124598853" cy="632.5" r="4.5" fill="#51606f" stroke="#fff" stroke-width="1"/>
+<circle cx="479.7811946296251" cy="649.7928888027336" r="4.5" fill="#51606f" stroke="#fff" stroke-width="1"/>
+<circle cx="460.23130931616845" cy="661.080020351084" r="4.5" fill="#51606f" stroke="#fff" stroke-width="1"/>
+<circle cx="438.0" cy="665.0" r="4.5" fill="#51606f" stroke="#fff" stroke-width="1"/>
+<circle cx="415.76869068383155" cy="661.080020351084" r="4.5" fill="#51606f" stroke="#fff" stroke-width="1"/>
+<circle cx="396.218805370375" cy="649.7928888027336" r="4.5" fill="#51606f" stroke="#fff" stroke-width="1"/>
+<circle cx="381.70834875401147" cy="632.5" r="4.5" fill="#51606f" stroke="#fff" stroke-width="1"/>
+<circle cx="373.9874960542065" cy="611.2871315483504" r="4.5" fill="#51606f" stroke="#fff" stroke-width="1"/>
+<circle cx="373.9874960542065" cy="588.7128684516496" r="4.5" fill="#51606f" stroke="#fff" stroke-width="1"/>
+<circle cx="381.70834875401147" cy="567.5" r="4.5" fill="#51606f" stroke="#fff" stroke-width="1"/>
+<circle cx="396.2188053703749" cy="550.2071111972664" r="4.5" fill="#51606f" stroke="#fff" stroke-width="1"/>
+<circle cx="415.76869068383155" cy="538.919979648916" r="4.5" fill="#51606f" stroke="#fff" stroke-width="1"/>
+<circle cx="438" cy="600" r="82" fill="none" stroke="#51606f" stroke-width="1.5"/>
+<circle cx="438.0" cy="518.0" r="4.5" fill="#0f766e" stroke="#fff" stroke-width="1"/>
+<circle cx="502.11018156237844" cy="548.8738362475839" r="4.5" fill="#0f766e" stroke="#fff" stroke-width="1"/>
+<circle cx="517.9440887989095" cy="618.2467165844178" r="4.5" fill="#0f766e" stroke="#fff" stroke-width="1"/>
+<circle cx="473.57846660763977" cy="673.8794471679984" r="4.5" fill="#0f766e" stroke="#fff" stroke-width="1"/>
+<circle cx="402.42153339236023" cy="673.8794471679984" r="4.5" fill="#0f766e" stroke="#fff" stroke-width="1"/>
+<circle cx="358.05591120109045" cy="618.2467165844178" r="4.5" fill="#0f766e" stroke="#fff" stroke-width="1"/>
+<circle cx="373.88981843762156" cy="548.8738362475839" r="4.5" fill="#0f766e" stroke="#fff" stroke-width="1"/>
+<text x="614" y="520" font-size="19" fill="#16263a" text-anchor="end" font-weight="700">Probe 2</text>
+<text x="614" y="700" font-size="20" fill="#0f766e" text-anchor="end" font-weight="700">Stärke 3</text>
+<rect x="660" y="100" width="332" height="624" rx="10" fill="#fff" stroke="#d5dde6" stroke-width="2"/>
+<text x="682" y="140" font-size="23" fill="#16263a" text-anchor="start" font-weight="700">Neue Probe X</text>
+<rect x="682" y="158" width="288" height="190" rx="10" fill="#f8fafc" stroke="#d5dde6" stroke-width="2"/>
+<circle cx="826" cy="253" r="8" fill="#c2410c" stroke="#c2410c" stroke-width="2"/>
+<circle cx="826" cy="253" r="44" fill="none" stroke="#51606f" stroke-width="1.5"/>
+<circle cx="826.0" cy="209.0" r="4.5" fill="#51606f" stroke="#fff" stroke-width="1"/>
+<circle cx="826.0" cy="297.0" r="4.5" fill="#51606f" stroke="#fff" stroke-width="1"/>
+<circle cx="826" cy="253" r="70" fill="none" stroke="#51606f" stroke-width="1.5"/>
+<circle cx="826.0" cy="183.0" r="4.5" fill="#0f766e" stroke="#fff" stroke-width="1"/>
+<circle cx="880.7282037727621" cy="209.35571386988866" r="4.5" fill="#0f766e" stroke="#fff" stroke-width="1"/>
+<circle cx="894.2449538527277" cy="268.576465376942" r="4.5" fill="#0f766e" stroke="#fff" stroke-width="1"/>
+<circle cx="856.3718617382291" cy="316.06782075316937" r="4.5" fill="#0f766e" stroke="#fff" stroke-width="1"/>
+<circle cx="795.6281382617709" cy="316.06782075316937" r="4.5" fill="#0f766e" stroke="#fff" stroke-width="1"/>
+<circle cx="757.7550461472723" cy="268.576465376942" r="4.5" fill="#0f766e" stroke="#fff" stroke-width="1"/>
+<circle cx="771.2717962272379" cy="209.35571386988866" r="4.5" fill="#0f766e" stroke="#fff" stroke-width="1"/>
+<text x="826" y="378" font-size="18" fill="#51606f" text-anchor="middle">2 Schalen, 7 Außenelektronen</text>
+<text x="682" y="424" font-size="20" fill="#16263a" text-anchor="start" font-weight="700">Unsere Begründung</text>
+<rect x="682" y="438" width="288" height="92" rx="10" fill="#fff" stroke="#0f766e" stroke-width="2"/>
+<text x="696" y="470" font-size="19" fill="#16263a" text-anchor="start">Weniger Schalen, also</text>
+<text x="696" y="498" font-size="19" fill="#16263a" text-anchor="start">reagiert X …</text>
+<rect x="682" y="546" width="138" height="52" rx="12" fill="#0f766e" stroke="#0f766e" stroke-width="3"/>
+<text x="751.0" y="579.0" font-size="20" fill="#fff" text-anchor="middle" font-weight="700">stärker</text>
+<rect x="832" y="546" width="138" height="52" rx="12" fill="#fff" stroke="#0f766e" stroke-width="3"/>
+<text x="901.0" y="579.0" font-size="20" fill="#0f766e" text-anchor="middle" font-weight="700">schwächer</text>
+<rect x="682" y="628" width="288" height="66" rx="12" fill="#0f766e" stroke="#0f766e" stroke-width="3"/>
+<text x="826.0" y="668.7" font-size="22" fill="#fff" text-anchor="middle" font-weight="700">Abstand 5 festlegen</text>
+</svg>

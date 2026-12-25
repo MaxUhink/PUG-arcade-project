@@ -12,3 +12,9 @@ Neue Ideen können als GitHub Issue mit dem Titel `Idee: …` oder als Entwurf i
 | Spielmodus für Übungsphasen | Kurze, wiederholbare Aufgaben mit direktem Feedback | Idee |
 
 Vorlage: [Spielidee](../Vorlagen/Spielidee.md).
+
+## Ausführliche Ideensammlungen
+
+| Datum | Dokument | Urheber | Bearbeitungsstand | Status |
+|---|---|---|---|---|
+| 25.12.2026 | [Sechs Lernspielideen: Atombau und Periodensystem, Klasse 8](2026-12-25_lernspiele-atombau-periodensystem.md) | Claude | Version 1, 25.12.2026 | Idee |
