@@ -1,8 +1,8 @@
 # Atomwerft · Vom Atom zum Periodensystem
 
-**Entwurf · Version 1 · 25.12.2026 · 17:10 Uhr (Europe/Berlin) · ChatGPT**
+**Entwurf · Version 2 · 25.12.2026 · 17:25 Uhr (Europe/Berlin) · ChatGPT**
 
-**Chemie · Ende Klasse 8** · [Spielbarer Browserentwurf](../07_Design/Mockups/Atomwerft.html) · [Prüfung und Rückmeldung an Claude](../06_Projektergebnisse/2026-12-25_atomwerft-und-elementrennen.md) · [Themenfolge E-003](../08_Entscheidungen/E-003-themenfolge-und-ipad-rahmen.md)
+**Chemie · Ende Klasse 8** · [Spielbarer Browserentwurf](../07_Design/Mockups/Atomwerft.html) · [Prüfung der Version 1](../06_Projektergebnisse/2026-12-25_atomwerft-und-elementrennen.md) · [Themenfolge E-003](../08_Entscheidungen/E-003-themenfolge-und-ipad-rahmen.md)
 
 ![Entwurf der drei Spielansichten mit Frachter, Schalenmodell und Funkpartnern](../07_Design/Mockups/Atomwerft-Vorschau.svg)
 
@@ -17,8 +17,8 @@ Anknüpfung an die Rennidee von Max und an die Bausteine der Atome auf S. 220–
 
 Der Frachter fliegt vor einer Stadt im Abendlicht. Er transportiert Bauteile für ein neutrales Atommodell. Drei Flugbahnen bieten unterschiedliche Pakete an. Genau eine Lieferung ergänzt den Vorrat. Zu Beginn stehen die Teilchenzahlen im Auftrag. Später muss die Person Massenzahl und Ordnungszahl oder die Position im PSE auswerten. Bei einem Fehler bleibt die Fracht erhalten. Der Hinweis unterscheidet falsche Menge und falsche Teilchensorte.
 
-- **Ohne Zeitdruck** übernimmt ein Tipp die Lieferung sofort. **Im Sprint** nähern sich die drei Pakete. Die zuletzt gewählte Bahn zählt nach acht Sekunden. Wechsel, Pause und Denkhilfe sind möglich. Eine vollständige erste Lieferung bringt einen Stern. Auch nach einem Fehler lässt sich der Auftrag abschließen.
-- **Flug 5** zeigt Periode 3, Hauptgruppe I und Massenzahl 23. Die Protonenzahl ist verdeckt, die Protonen sind bereits vollständig geladen. Bei neun vorhandenen Elektronen fehlen zwei. Wer 2 · 8 · 1 herleitet, weiß, weshalb ein einzelnes weiteres Elektron nicht reicht. Die tatsächliche Paketgröße variiert.
+- **Ohne Zeitdruck** übernimmt ein Tipp die Lieferung sofort. **Im Sprint** nähern sich die drei Pakete. Die zuletzt gewählte Bahn zählt nach acht Sekunden. Wechsel, Pause und Denkhilfe sind möglich. Die richtige erste Lieferung bringt einen Stern. Ein Schutzschild kann ihn beim ersten Fehler retten. Auch nach einem Fehler lässt sich der Auftrag abschließen.
+- **Flug 5** zeigt nur die dritte Periode, eine wechselnde Hauptgruppe I bis III und zehn bereits geladene Elektronen. Der fertige Kern bleibt verdeckt. Die drei Pakete enthalten immer ein, zwei oder drei Elektronen. Bei Hauptgruppe II liegt die Verteilung 2 · 8 · 2 zugrunde. Es fehlen zwei Elektronen. Der Name, die Massen- und die Neutronenzahl erscheinen erst nach der Lösung. Die Paketgrößen und der Name können die Lösung so nicht mehr verraten. Die direkte Übertragung der Hauptgruppennummer genügt weiterhin. Die Frage nach dem Grund für den Zeilenwechsel folgt getrennt.
 - **Flug 6** fragt indirekt nach den Neutronen. Bei Chlor-35 ergeben 35 − 17 insgesamt 18 Neutronen. Erst danach wird der Vorrat abgezogen.
 - **Modellgrenze** · Ein Frachtraum mit Bauteilen ist kein unfertiges chemisches Teilchen. Beschleunigung belohnt ein fertiges Modell. Protonen, Neutronen und Elektronen geben einem echten Atom keinen Rennbonus. Drei Protonen kennzeichnen Lithium.
 
@@ -31,7 +31,7 @@ Schalenmodell und Periodensystem auf S. 222–223 und 226–227.
 
 Jedes Modell enthält bereits alle Elektronen bis auf eines. Zuerst wählt man K, L oder M. Die äußerste besetzte Schale ist türkis hervorgehoben. Anschließend steuert man ein freies Feld im verkürzten Periodensystem an. Eine falsche Zeile löst einen Hinweis auf die Zahl der besetzten Schalen aus. Eine falsche Spalte lenkt die Aufmerksamkeit auf die Außenelektronen. Ein Fehler kostet den perfekten Anflug, lässt aber einen neuen Versuch zu.
 
-**Die feste Route** führt über He, Li, O, Ne, Na, Mg, Cl und Ar. Bei Na und Cl muss zusätzlich ein Funkpartner der zweiten Periode gewählt werden. Zum Beispiel bietet das Spiel bei Natrium Li, Be und Ne an. Neon grenzt in der Reihenfolge direkt an Natrium, Lithium besitzt die passende Außenschale. Bei Helium führt bloßes Zählen in die Irre. Die erste Schale ist mit zwei Elektronen voll, daher steht Helium bei den Edelgasen.
+**Die feste Route** führt über He, Li, O, Ne, Na, Mg, Cl und Ar. Bei Na und Cl wechselt vor der Landung die Aufgabe. Die drei Tasten tragen Symbol und Ordnungszahl. Die Tabelle bleibt für diesen Zug verdeckt. Bei Na stehen Li, Ne und Mg zur Wahl. Gesucht ist entweder der Vorgänger Ne oder der chemisch ähnliche Familienpartner Li. Bei Cl stehen S, F und Ar zur Wahl. Je nach Frage sind S oder F richtig. Anschließend wird die Position im PSE gewählt. Bei Helium führt bloßes Zählen in die Irre. Die erste Schale ist mit zwei Elektronen voll, daher steht Helium bei den Edelgasen.
 
 **Transfer ohne Spielhilfe.** Von Fluor zu Neon, dann von Neon zu Natrium gehen. In beiden Schritten steigt die Ordnungszahl um eins. Nur der zweite Schritt öffnet eine neue Zeile. Welcher Unterschied im Schalenbild erklärt das? Die M-Schale ist nicht allgemein auf acht Elektronen beschränkt. Nebengruppen werden hier nicht modelliert.
 
@@ -46,21 +46,19 @@ Jede Partie verteilt sechs Paare neu. Zu den Paaren Li/Na, Be/Mg, F/Cl und Ne/Ar
 
 **Grenze.** Ein gutes Gedächtnis kann Punkte bringen. Die Zahl der Versuche ist kein Maß für Chemieverständnis. Als Anschlussfrage eignet sich „Warum passt Helium zu Neon, obwohl die letzte Zahl verschieden ist?“
 
-## Übungsfunk und Lernzielkontrolle
+## Quiz während der Spiele
 
-[E-002](../08_Entscheidungen/E-002-lernzielkontrolle.md) gilt für das gesamte Thema. Die Startseite und die Navigation führen jederzeit zu **22 frei wählbaren Übungsfragen**. Eine vollständige Runde und eine Wiederholung der Fehler sind möglich. Jede Frage hat vier wechselnd angeordnete Optionen, genau eine richtige Antwort und eine Erklärung. Die Navigation verlässt eine laufende Partie. Der Übungsstand bleibt bis zum Neuladen im Arbeitsspeicher.
+**Version 2** übernimmt die [gemeinsamen Übungsfragen](../09_Quizfragen/README.md). Der Flug pausiert vollständig, bis die Antwort erklärt wurde. Für eine richtige Antwort gibt es einen Vorteil im nächsten Spielabschnitt. Der Schutzschild ist nicht stapelbar. Ein Fehler kostet keinen bereits erreichten Punkt. Das Spiel bietet beim nächsten Stopp eine neue Variante zum selben Ziel an. Nach dem letzten Stopp ist „Fehler üben“ über den Übungsfunk erreichbar.
 
-| Übungsnummern | Inhalt | Zugang im Lernweg |
+| Ereignis | Lernzielnummern | Effekt |
 |---|---|---|
-| 1–5 | Teilchen, Ort, Ladung, Ordnungszahl, Neutralität | vor oder nach Frachtflug |
-| 6–8 | Massenzahl, Neutronenzahl und gleiches Element | nach Flug 6, ergänzend Kernarchiv |
-| 9–11 | Streuversuch und Entwicklung der Atommodelle | als kurze Zusatzrunde, S. 216–217 und 225 |
-| 12–14 | Schalenbesetzung und Außenelektronen | vor Dock 18 |
-| 15–18 | Ordnung, Zeilenwechsel und PSE-Position | nach Dock 18 |
-| 19–21 | Elementfamilien und Helium | nach Funkschatten |
-| 22 | aus dem PSE zur Protonenzahl | Abschluss der Übung |
+| Frachtkontrolle nach Flug 2 und 4 | 12–15, danach 16–18 | Ein Schutzschild bewahrt beim nächsten Fehler den möglichen Stern. |
+| Landefunk nach Landung 2, 5 und 7 | 19/20, dann 01/19/21, dann 04/20/22. Bei Zufallsroute 01/02/19–22. | Ein Schild schützt bei Schalenwahl, Funkspruch oder Platzwahl. |
+| Gemeinsamer Funkcheck nach Paar 2 und 4 | 04 und 22, bei passender Familie auch 05, 06 oder 07 | Die nächste Person sieht bis zum ersten Tipp eine zusätzliche Karte. Beide beraten zusammen. |
 
-Die Nummern gehören nur zum Übungssatz. Vor der benoteten Kontrolle sind die ausgewählten Prüfungsfragen intern einzeln mit diesen oder weiteren Übungen abzugleichen. Die veröffentlichte Übungsrunde enthält weder einen Notenschlüssel noch eine als Prüfung festgelegte Auswahl.
+**Ohne Spielerfolg erreichbar.** Die Basisrunde bietet genau eine passende Poolaufgabe je Ziel. Die gemischte Runde bevorzugt ungesehene Fragen. Der Übungsfunk bietet jedes Ziel und jede Variante einzeln an. Ein Häkchen bezieht sich auf die letzte Antwort zur Aufgabe. „Fehler üben“ bezieht sich auf Lernziele, deren letzter Versuch falsch war. Eine richtige Variante entfernt das Ziel aus dieser Liste. Das Menü verlässt eine laufende Partie.
+
+**Buchbezug.** Grundlagen des PSE und Elementfamilien auf S. 206–214, Modelle und Streuversuch auf S. 216–218 und 225, Kernteilchen und Schalen auf S. 220–223, Perioden und Hauptgruppen auf S. 226–227. Die zusätzlichen Modell- und Geschichtsfragen sind über die Basisrunde verfügbar. Die Spiele bilden nicht alle Lernziele in ihrer Kernmechanik ab.
 
 ## Browser und Daten
 

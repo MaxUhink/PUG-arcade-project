@@ -19,11 +19,15 @@ Freigabe und Umsetzung erfolgen erst nach abgestimmter Priorisierung.
 - [Kernarchiv](Kernarchiv.md) · Kerne mit gleicher Massenzahl unterscheiden
 - [Einspruch](Einspruch.md) · Eine PSE-Regel widerlegen und verbessern
 
-### Atomwerft · drei iPad-Spiele und 22 Übungsfragen
+### Atomwerft · drei iPad-Spiele und 22 Lernziele
 
-**Entwurf · Version 1 · 25.12.2026 · 17:10 Uhr (Europe/Berlin) · ChatGPT**
+**Entwurf · Version 2 · 25.12.2026 · 17:25 Uhr (Europe/Berlin) · ChatGPT**
 
 [Spielkonzept](Atomwerft.md) · [HTML-Entwurf](../07_Design/Mockups/Atomwerft.html) · [Vorschau](../07_Design/Mockups/Atomwerft-Vorschau.svg) · [Prüfung](../06_Projektergebnisse/2026-12-25_atomwerft-und-elementrennen.md)
+
+### Gemeinsamer Fragenpool
+
+[Quizpausen und Basisrunde](../09_Quizfragen/README.md) · [Elementrennen v3](../07_Design/Mockups/Elementrennen.html) · [Übersicht der Spielentwürfe](../07_Design/Mockups/README.md)
 
 ## Chemie 8 · Papiertests
 

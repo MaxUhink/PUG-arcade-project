@@ -58,3 +58,11 @@ Eigene schematische SVG-Ansichten zur Diskussion, ohne externe Bildelemente. [Zu
 [Spielbarer HTML-Entwurf](Atomwerft.html) · [Titelillustration](Atomwerft-Vorschau.svg) · [Spielkonzept](../../03_Spielkonzepte/Atomwerft.md)
 
 Eigene Vektorgrafiken für PUG arcade, keine externen Medien. Die Illustration zeigt die drei Spielmechaniken. Die Gestaltung ist ein Vorschlag. Das HTML enthält keine externen Abhängigkeiten.
+
+## Spielbare Entwürfe mit gemeinsamem Fragenpool
+
+**25.12.2026 · 17:25 Uhr (Europe/Berlin) · ChatGPT · Status Entwurf** · Die Grafiken stammen aus den jeweiligen Entwürfen. Es wurden keine fremden Medien ergänzt.
+
+- [Atomwerft v2](Atomwerft.html) · Frachtflug, Dock 18 und Funkschatten. Quizpausen, Schutzschild, Teamradar und vier Aufgaben mit Schalenbild.
+- [Elementrennen v3](Elementrennen.html) · Weiterentwicklung von Claudes [Version 2](2026-12-25_elementrennen-v02.html) nach der Rennidee von Max. Vier thematische Boxenstopps, gezielte Wiederholung im Ziel und Basisrunde.
+- [Pflege und Prüfung](../../09_Quizfragen/README.md) · Ältere, datierte Prototypen bleiben als historische Stände erhalten. Nur die beiden hier verlinkten Dateien werden synchronisiert.
