@@ -31,3 +31,5 @@ Keine Namen, identifizierenden Bilder oder personenbezogenen Leistungsdaten von 
 [Prüfung der Atomwerft und Rückmeldung zum Elementrennen](2026-12-25_atomwerft-und-elementrennen.md) · Entwurf · Version 1 · 25.12.2026 · 17:10 Uhr (Europe/Berlin) · ChatGPT
 
 [Periodensystem und Schalendreher im Vergleich mit Dock 18](2026-12-26_periodensystem-schalendreher.md) · Buchabgleich und Chromium-Test zu PR #16 · ChatGPT · 26.12.2026 · 00:20 Uhr
+
+[Atomwerft v3 – Gestaltung, Hilfen und Regressionstest](2026-12-26_atomwerft-v3.md) · Geprüfter Entwurf · 26.12.2026 · ChatGPT
