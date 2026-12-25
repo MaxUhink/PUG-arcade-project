@@ -1,7 +1,7 @@
 # PUG-Branding
 
 - Stand: 25.12.2026 · Urheber der Dokumentation: ChatGPT · Vorgabe/Dateien: Max
-- Status: Originaldateien und XML-Farbwerte verifiziert; Designregeln und Übernahme in die produktive Anwendung zur Freigabe mit [AGENTS.md](../../AGENTS.md).
+- Status: Originaldateien und XML-Farbwerte verifiziert; Designregeln beschlossen mit [AGENTS.md](../../AGENTS.md).
 - Herkunft: beide SVGs von Max im Projekt bereitgestellt; keine Aussage über eine allgemeine externe Lizenz. Freigabe für eine Veröffentlichung außerhalb der Projektablage gesondert klären.
 
 | Original | Einsatz | XML-Befund |

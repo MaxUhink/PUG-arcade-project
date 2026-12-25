@@ -1,6 +1,6 @@
 # Design und grafische Oberfläche
 
-**Status:** Corporate-Design-Grundlage gemäß AGENTS.md zur Freigabe; weitere Layoutentscheidungen offen
+**Status:** Corporate-Design-Grundlage gemäß AGENTS.md beschlossen; weitere Layoutentscheidungen offen
 
 Dieser Bereich organisiert visuelle Inspiration, selbst erstellte Entwürfe und freigegebene Gestaltungselemente. Die zentrale Corporate-Design-Grundlage steht in [AGENTS.md, Teil C und D](../AGENTS.md); die Branding-Originale und CSS-Designreferenz liegen in [assets/branding](../assets/branding/README.md).
 
