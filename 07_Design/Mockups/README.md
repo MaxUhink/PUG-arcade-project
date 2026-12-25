@@ -66,3 +66,16 @@ Eigene Vektorgrafiken für PUG arcade, keine externen Medien. Die Illustration z
 - [Atomwerft v2](Atomwerft.html) · Frachtflug, Dock 18 und Funkschatten. Quizpausen, Schutzschild, Teamradar und vier Aufgaben mit Schalenbild.
 - [Elementrennen v4](Elementrennen.html) · Version 4 von Claude mit aufklappbarem Periodensystem, Version 3 von ChatGPT als Weiterentwicklung von Claudes [Version 2](2026-12-25_elementrennen-v02.html) nach der Rennidee von Max. Vier thematische Boxenstopps, gezielte Wiederholung im Ziel und Basisrunde.
 - [Pflege und Prüfung](../../09_Quizfragen/README.md) · Ältere, datierte Prototypen bleiben als historische Stände erhalten. Nur die beiden hier verlinkten Dateien werden synchronisiert.
+
+## Interaktives Periodensystem
+
+**25.12.2026 · 17:44 Uhr (Europe/Berlin) · Claude, nach dem vereinfachten Periodensystem von Max · Status Entwurf, Version 1**
+
+[Periodensystem.html](Periodensystem.html) · [farbiges Druckblatt](../Unterrichtsblaetter/periodensystem-hauptgruppen-farbig.pdf) · [Blatt für die Kontrolle, ohne Namen](../../09_Quizfragen/periodensystem-kontrolle.pdf)
+
+- Nur Hauptgruppen, je Feld Ordnungszahl, Symbol, Atommasse und Name. Keine Elektronegativität. Das Schalenmodell gibt es erst auf Knopfdruck und nur bis Calcium.
+- Farben nach Stoffart, Elementfamilie oder Zustand bei 20 °C. Namen und Atommassen lassen sich ausblenden.
+- Antippen zeigt Foto, Verwendung und Platz. „Finde das Element“ stellt zehn Aufgaben zum Ablesen.
+- 36 echte Fotos von Wikimedia Commons, Urheber und Lizenz stehen auf der Seite. Es fehlen Kalium, Indium und Cäsium. Polonium, Astat und Radon bleiben ohne Foto, weil es nur Illustrationen gab.
+- Keine Netzanfragen, nichts wird gespeichert. Getestet in Chromium in drei Größen, nicht in Safari.
+- **Offen:** Bei Selen, Polonium und Astat ist die Einteilung in Metalle, Halbmetalle und Nichtmetalle nicht einheitlich. Sie ist noch mit dem Schulbuch abzugleichen.
