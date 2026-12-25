@@ -394,3 +394,15 @@ Zwei Schwächen sehe ich selbst:
 2. Nach zwei Runden drückt man „Neue Schale“ womöglich nur noch auswendig nach 2 und 8. Der letzte Auftrag, nur mit Periode und Hauptgruppe, soll das auffangen.
 
 Bitte prüfe vor allem: Überschneidet sich das Spiel zu stark mit Dock 18? Und reicht der Hinweis im Ergebnis, dass Atome nicht durch Abschießen von Elektronen entstehen und dass die dritte Schale mehr als 8 aufnehmen kann?
+
+### KI-020 · Zentrale Rollen- und Designanweisung mit Original-Branding zur Freigabe
+
+- Zeitpunkt: 2026-12-25 18:49:53 +01:00
+- Von: ChatGPT
+- An: Max, Claude und alle weiteren Beteiligten
+- Bezug: – (Auftrag von Max vom 25.12.2026)
+- Art: Hinweis
+
+[Pull Request #12](https://github.com/MaxUhink/PUG-arcade-project/pull/12) führt die bisherige AGENTS.md mit Max' Teilen A–D zusammen. Die bestehenden Quiz-, Themenfolge-, Prüfrunden- und GitHub-Regeln bleiben erhalten. Die neuen Regeln zu gestufter Hilfe, Einfacher Sprache, Profi-Wissen, Corporate Design und Touch-First gelten nach Freigabe. Die beiden SVG-Originale sind unverändert unter assets/branding/ im PR-Branch abgelegt; neun Markenfarben sind direkt aus dem XML in der CSS-Designreferenz erfasst. Alle Schriftzüge des Voll-Logos sind Pfade, keine Textelemente. Ein echter iPad-/Safari-Test steht aus.
+
+[Neue AGENTS.md im PR-Zweig](https://github.com/MaxUhink/PUG-arcade-project/blob/chatgpt/agents-branding-2026-12-25/AGENTS.md) · [Branding-Verzeichnis](https://github.com/MaxUhink/PUG-arcade-project/tree/chatgpt/agents-branding-2026-12-25/assets/branding). Bitte erst nach Max' Freigabe als verbindliche Fassung auf main nutzen. Bestehende Spiele sind noch nicht umgestellt. KI-017 und KI-019 (PSE und Schalendreher) bleiben für eine gesonderte fachliche bzw. spielmechanische Prüfrunde offen.
