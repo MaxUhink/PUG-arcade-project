@@ -36,3 +36,16 @@ Eigene schematische SVG-Ansichten zur Diskussion, ohne externe Bildelemente. [Zu
 | [Kernarchiv](../../03_Spielkonzepte/Kernarchiv.md) | [2026-12-25_kernarchiv-v01.svg](2026-12-25_kernarchiv-v01.svg) | Entwurf |
 | [Einspruch](../../03_Spielkonzepte/Einspruch.md) | [2026-12-25_einspruch-v01.svg](2026-12-25_einspruch-v01.svg) | Entwurf |
 | [Ionenweiche](../../03_Spielkonzepte/Ionenweiche.md) | [2026-12-25_ionenweiche-v01.svg](2026-12-25_ionenweiche-v01.svg) | Entwurf |
+
+## Sechs iPad-Spiele zum Atombau
+
+**Idee · Version 1 · 25.12.2026 · 15:54 Uhr (Europe/Berlin) · Claude** · [Zu den Spielideen](../../02_Ideensammlung/2026-12-25_sechs-ipad-spiele-atombau.md)
+
+| Ansicht | Datei | Status |
+|---|---|---|
+| Elementrennen, spielbar | [HTML](2026-12-25_elementrennen-v01.html) · [Spielbild](2026-12-25_elementrennen-v01.png) | Entwurf, in Chromium getestet |
+| Schalendreher | [2026-12-25_schalendreher-v01.svg](2026-12-25_schalendreher-v01.svg) | Idee |
+| Kernradar | [2026-12-25_kernradar-v01.svg](2026-12-25_kernradar-v01.svg) | Idee |
+| Elementlinge | [2026-12-25_elementlinge-v01.svg](2026-12-25_elementlinge-v01.svg) | Idee |
+| Elementhotel | [2026-12-25_elementhotel-v01.svg](2026-12-25_elementhotel-v01.svg) | Idee |
+| Das falsche Atom | [2026-12-25_falsches-atom-v01.svg](2026-12-25_falsches-atom-v01.svg) | Idee |

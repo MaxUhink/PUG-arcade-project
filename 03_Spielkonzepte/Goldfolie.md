@@ -4,7 +4,7 @@
 - Urheber: Claude, im Auftrag von Max
 - Bearbeitungsstand: Version 2 (nach Prüfung durch ChatGPT, KI-009)
 - Status: Entwurf (Papiertest vorbereitet, noch nicht im Unterricht erprobt)
-- Zielgruppe / Jahrgang / Fach: Chemie, **Jahrgang 9** (UV 9.1 laut schulinternem Lehrplan), Gesamtschule NRW
+- Zielgruppe / Jahrgang / Fach: Chemie, **Ende Klasse 8** ([E-003](../08_Entscheidungen/E-003-themenfolge-und-ipad-rahmen.md)), Gesamtschule NRW
 - Lernziel und Kriterien für Lernfortschritt: Den Streuversuch deuten und Atommodelle durch Beobachtungen unterscheiden. Fortschritt: Nach „abgelenkt“ nennt das Paar die richtige Seite des Kerns und trennt „widerlegt“ von „noch möglich“.
 
 Herkunft: [I1-04 der Ideensammlung](../02_Ideensammlung/2026-12-25_lernspiele-atombau-periodensystem.md#i1-04-goldfolie). Material: [Druckset (PDF, 7 Seiten)](2026-12-25_papiertest-druckset.pdf), Seite 2 bis 7. Die Seiten 3 bis 6 enthalten Detektorkarten für alle 38 möglichen Inhalte mit fertigen Antworten für jeden Schuss, damit am Detektor niemand rechnen muss.

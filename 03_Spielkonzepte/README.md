@@ -20,7 +20,7 @@ Freigabe und Umsetzung erfolgen erst nach abgestimmter Priorisierung.
 - [Einspruch](Einspruch.md) · Eine PSE-Regel widerlegen und verbessern
 - [Ionenweiche](Ionenweiche.md) · Teilchen nach ihrer Ladung sortieren
 
-## Chemie 9 · Papiertests
+## Chemie 8 · Papiertests
 
 **Entwurf · Version 1 · 25.12.2026 · 15:31 Uhr (Europe/Berlin) · Claude**
 

@@ -10,7 +10,7 @@
 
 Der Text darunter bleibt als Version 1 stehen. Diese Punkte sind darin falsch oder überholt:
 
-- **Jahrgang:** Atombau und Periodensystem liegt laut schulinternem Lehrplan in **Jahrgang 9** (UV 9.1), nicht in Klasse 8.
+- **Jahrgang:** Es bleibt bei **Ende Klasse 8**, Ionen folgen Anfang Klasse 9 ([E-003](../08_Entscheidungen/E-003-themenfolge-und-ipad-rahmen.md)).
 - **Atom-Peilung, Doppelsignal:** Li + Mg und Be + Na sind mit den erlaubten Fragen nicht unterscheidbar.
 - **Lückenjäger:** Ar (40 u) und K (39 u) verletzen die Regel „Masse steigt“ schon beim ersten Sortieren. Die Regel muss „steigt meistens“ heißen.
 - **Sicherheitsabstand:** Nach dem Regeltext gibt Stärke 0 höchstens 1 Punkt. Die Höchstzahl ist damit 20, nicht 24; meine Tabelle hatte Abstand 1 als Treffer gezählt. Die Begründung der Halogenreihe über den Kernabstand allein ist nicht ausreichend.

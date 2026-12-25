@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<title>Elementrennen</title>
+<meta name="claude:search" content="Browser-Rennspiel zum Atombau. Man steuert ein Auto auf drei Spuren, sammelt Protonen, Neutronen und Elektronen und baut Atome von Helium bis Argon. Ladung bremst, ein neutrales Atom fährt schnell. Mit Periodensystem, Schalenmodell und kurzem Übungsquiz.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- Spielbarer Entwurf, Version 1, 25.12.2026, Claude im Auftrag von Max. Keine externen Dateien, keine Netzwerkzugriffe.
+     Gespeichert wird nur die Bestzeit je Tempo im Browser (localStorage). -->
+<style>
+:root{color-scheme:light;--ink:#1b2236;--p:#d92d20;--n:#6d7380;--e:#1a5fd0;--sun:#ffd23f}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;overflow:hidden;-webkit-user-select:none;user-select:none;touch-action:manipulation}
+#app{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr)}
+#panel{padding:10px 14px;display:grid;gap:8px 14px;grid-template-columns:104px minmax(0,1fr);background:#fff;align-items:start}
+#atom{width:104px;height:104px}
+#order{font-weight:700;font-size:17px;line-height:1.25;min-height:44px;display:flex;align-items:center;gap:10px}
+#order small{font-weight:500;font-size:14px;display:block}
+.tile{border:2px solid var(--ink);border-radius:6px;padding:2px 9px;display:grid;grid-template-columns:auto auto;align-items:center;column-gap:3px;line-height:1}
+.tile b{grid-row:1/3;grid-column:2;font-size:27px}.tile i{font-style:normal;font-size:14px;text-align:right}
+.cnt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.cnt div{border-radius:8px;color:#fff;padding:4px 8px;font-size:13px;line-height:1.2}
+.cnt b{display:block;font-size:20px}
+#cp{background:var(--p)}#cn{background:var(--n)}#ce{background:var(--e)}
+#state{grid-column:1/-1;font-size:15px;font-weight:600;display:flex;justify-content:space-between;gap:10px;min-height:22px}
+#pse{grid-column:1/-1;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:2px}
+#pse span{height:21px;border-radius:3px;background:#e8ebf2;font-size:13px;font-weight:600;text-align:center;line-height:21px;color:#5a6277}
+#pse .x{background:none}#pse .d{background:#1f7a5c;color:#fff}#pse .c{outline:3px solid var(--ink);outline-offset:-1px}
+#road{position:relative;overflow:hidden;background:#8fd0e8}
+#cv{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+button{font:inherit;font-weight:700;color:var(--ink);background:#fff;border:2px solid var(--ink);border-radius:12px;min-height:48px;padding:8px 18px;cursor:pointer}
+button:focus-visible{outline:4px solid var(--sun);outline-offset:2px}
+.big{background:var(--sun)}
+.st{position:absolute;bottom:max(14px,env(safe-area-inset-bottom));width:76px;height:64px;font-size:28px;background:#ffffffd9}
+#L{left:14px}#R{right:14px}
+#top{position:absolute;top:10px;right:10px;display:flex;gap:8px}
+#msg{position:absolute;left:50%;top:14%;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:12px;padding:10px 16px;font-weight:700;text-align:center;width:min(88%,420px);opacity:0;transition:opacity .2s;pointer-events:none}
+#msg.on{opacity:1}
+#dlg{position:absolute;inset:0;background:#a9dcee;overflow:auto;padding:22px max(18px,5%);z-index:5}
+#dlg>div{max-width:640px;margin:auto}
+#dlg h1{font-size:clamp(32px,7vw,46px);line-height:1.05;margin:0 0 10px}
+#dlg h2{font-size:21px;margin:18px 0 6px}#dlg p{margin:6px 0 10px}#dlg li{margin:4px 0}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
+.tempo[aria-pressed=true]{background:var(--ink);color:#fff}
+.ans{display:grid;gap:8px}.ans button{text-align:left}.ans .ok{background:#bfe8d2}.ans .no{background:#f8cfc9}
+[hidden]{display:none!important}
+@media(min-width:700px){#panel{grid-template-columns:170px minmax(0,1fr)}#atom{width:170px;height:170px;grid-row:span 3}#state,#pse{grid-column:2}#pse span{height:24px;line-height:24px}}
+@media(min-width:760px) and (orientation:landscape),(min-width:1000px){
+ #app{grid-template-rows:none;grid-template-columns:320px minmax(0,1fr)}
+ #panel{grid-template-columns:minmax(0,1fr);align-content:start;overflow:auto;padding:18px}
+ #atom{width:210px;height:210px;justify-self:center;grid-row:auto}#state,#pse{grid-column:1}#pse span{height:28px;line-height:28px}
+ #state{flex-direction:column;gap:2px;min-height:48px}.st{width:110px;height:84px}
+}
+</style></head><body>
+<div id="app">
+ <aside id="panel">
+  <canvas id="atom" role="img" aria-label="Dein Atom im Schalenmodell"></canvas>
+  <div><div id="order"></div>
+   <div class="cnt"><div id="cp">Protonen<b>1</b></div><div id="cn">Neutronen<b>0</b></div><div id="ce">Elektronen<b>1</b></div></div></div>
+  <div id="state"><span id="now"></span><span id="why"></span></div>
+  <div id="pse" aria-label="Periodensystem, erste drei Perioden"></div>
+ </aside>
+ <main id="road">
+  <canvas id="cv" aria-label="Rennstrecke"></canvas>
+  <div id="top"><button id="tip">Tipp</button><button id="pause">Pause</button></div>
+  <div id="msg" role="status"></div>
+  <button class="st" id="L" aria-label="nach links">◀</button><button class="st" id="R" aria-label="nach rechts">▶</button>
+  <div id="dlg"><div id="dc"></div></div>
+ </main>
+</div>
+<script>
+const $=i=>document.getElementById(i);
+// ---------- Fachdaten: Symbol, Name, kleinste und größte Neutronenzahl der stabilen Kerne ----------
+const EL=[null,['H','Wasserstoff',0,1],['He','Helium',1,2],['Li','Lithium',3,4],['Be','Beryllium',5,5],['B','Bor',5,6],['C','Kohlenstoff',6,7],['N','Stickstoff',7,8],['O','Sauerstoff',8,10],['F','Fluor',10,10],['Ne','Neon',10,12],['Na','Natrium',12,12],['Mg','Magnesium',12,14],['Al','Aluminium',14,14],['Si','Silicium',14,16],['P','Phosphor',16,16],['S','Schwefel',16,20],['Cl','Chlor',18,20],['Ar','Argon',18,22],['K','Kalium',20,22],['Ca','Calcium',20,28]];
+const ROM=['','I','II','III','IV','V','VI','VII','VIII'];
+// Aufträge: [Protonen, Neutronen, Darstellung, Meldung]
+const ORD=[
+ [2,2,'zahl','Helium fertig. Die erste Schale ist voll.'],
+ [3,4,'zahl','Lithium fertig. Neue Schale, neue Periode!'],
+ [6,6,'zahl','Kohlenstoff fertig. 4 Außenelektronen, Hauptgruppe IV.'],
+ [8,8,'symbol','Sauerstoff fertig. 6 Außenelektronen, Hauptgruppe VI.'],
+ [10,10,'symbol','Neon fertig. Die zweite Schale ist voll: ein Edelgas.'],
+ [11,12,'symbol','Natrium fertig. Neue Schale. 1 Außenelektron, wie Lithium.'],
+ [13,14,'platz','Aluminium fertig. 3 Außenelektronen, 3 Schalen.'],
+ [16,16,'platz','Schwefel fertig. 6 Außenelektronen, wie Sauerstoff.'],
+ [18,22,'platz','Argon fertig. 8 Außenelektronen: ein Edelgas.']];
+const QUIZ=[
+ ['Wodurch ist festgelegt, zu welchem Element ein Atom gehört?',['Zahl der Neutronen','Zahl der Protonen','Zahl der Schalen','Größe des Atoms'],1,'Jedes Element hat seine eigene Protonenzahl. Sie ist zugleich die Ordnungszahl.'],
+ ['Ein Atom hat 11 Protonen und 12 Neutronen. Wie groß ist die Massenzahl?',['1','11','12','23'],3,'Massenzahl = Protonen + Neutronen. 11 + 12 = 23.'],
+ ['Ein neutrales Atom hat 7 Protonen. Wie viele Elektronen hat es?',['7','2','5','14'],0,'Im neutralen Atom gleichen sich positive und negative Ladungen aus: 7 und 7.'],
+ ['Warum beginnt nach Neon eine neue Periode?',['Neon ist das schwerste Element.','Neon hat keine Neutronen.','Die zweite Schale ist voll, die dritte beginnt.','Danach kommen nur noch Metalle.'],2,'Bei Neon ist die zweite Schale mit 8 Elektronen voll. Das nächste Elektron kommt in die dritte Schale.'],
+ ['Was haben Lithium und Natrium gemeinsam?',['gleich viele Protonen','gleich viele Schalen','gleiche Massenzahl','gleich viele Außenelektronen'],3,'Beide haben 1 Außenelektron. Deshalb stehen sie in derselben Hauptgruppe.'],
+ ['Ein Atom hat 3 Schalen und 6 Außenelektronen. Wo steht das Element?',['3. Periode, Hauptgruppe VI','6. Periode, Hauptgruppe III','3. Periode, Hauptgruppe III','6. Periode, Hauptgruppe VI'],0,'Schalen geben die Periode an, Außenelektronen die Hauptgruppe.']];
+const shells=e=>{const r=[];for(const m of[2,8,8,8]){if(e<=0)break;r.push(Math.min(m,e));e-=m}return r};
+const place=z=>{const s=shells(z);return[s.length,z===2?8:s[s.length-1]]};
+// ---------- Spielzustand ----------
+const TEMPO={ruhig:.7,normal:1,schnell:1.35};let tempo='normal';
+let S,mode='menu',msgT=0;
+const fresh=()=>({p:1,n:0,e:1,i:0,lane:1,x:1,t:0,d:0,v:0,boost:0,items:[],next:30,row:0,tips:0,tipOn:false,shake:0,pops:[]});
+S=fresh();
+const load=k=>{try{return+localStorage.getItem('elementrennen.best.'+k)||0}catch{return 0}};
+const save=(k,v)=>{try{localStorage.setItem('elementrennen.best.'+k,v)}catch{}};
+const fmt=t=>`${Math.floor(t/60)}:${String(Math.floor(t%60)).padStart(2,'0')}`;
+const charge=()=>S.p-S.e;
+const nucleus=()=>S.n<EL[S.p][2]?-1:S.n>EL[S.p][3]?1:0;
+function speed(){const q=Math.abs(charge());let f=[1,.78,.6,.45][Math.min(q,3)];if(nucleus())f*=.88;if(S.boost>0)f=1.6;return 27*f*TEMPO[tempo]}
+function spawn(){
+ const[p,n]=ORD[S.i],need={p:p-S.p,n:n-S.n,e:p-S.e},lack=[],over=[];
+ for(const k in need){for(let j=0;j<need[k];j++)lack.push(k);if(need[k]<0)over.push(k)}
+ const pick=a=>a[Math.floor(Math.random()*a.length)],lanes=[0,1,2].sort(()=>Math.random()-.5),row=[];
+ S.row++;
+ if(over.length)row.push('-'+pick(over));
+ if(lack.length)row.push(pick(lack));
+ while(row.length<2)row.push(pick(['p','n','e']));
+ if(row.length<3&&Math.random()<.3)row.push(pick(['p','n','e']));
+ row.forEach((k,j)=>S.items.push({k,l:lanes[j],z:84}));
+}
+function take(k){
+ const minus=k[0]==='-',a=minus?k[1]:k,min={p:1,n:0,e:0}[a],max={p:20,n:28,e:20}[a];
+ S[a]=Math.max(min,Math.min(max,S[a]+(minus?-1:1)));S.tipOn=false;
+ S.pops.push({k,t:.6});
+ const o=ORD[S.i];
+ if(S.p===o[0]&&S.n===o[1]&&S.e===o[0]){S.boost=2.4;say(o[3]);S.i++;if(S.i>=ORD.length)return finish()}
+ // Abzieh-Teilchen verschwinden, sobald sie niemand mehr braucht
+ const w=ORD[S.i],zuviel={p:S.p>w[0],n:S.n>w[1],e:S.e>w[0]};S.items=S.items.filter(x=>x.k[0]!=='-'||zuviel[x.k[1]]);
+ ui();
+}
+function say(t){$('msg').textContent=t;$('msg').classList.add('on');msgT=3.2}
+// ---------- Anzeige ----------
+$('pse').innerHTML=Array.from({length:24},(_,c)=>{const z=c===0?1:c===7?2:c<8?0:c-5;return z?`<span data-z="${z}"></span>`:'<span class="x"></span>'}).join('');
+function ui(){
+ $('cp').lastChild.textContent=S.p;$('cn').lastChild.textContent=S.n;$('ce').lastChild.textContent=S.e;
+ const o=ORD[Math.min(S.i,ORD.length-1)],E=EL[o[0]],[per,gr]=place(o[0]);
+ const zahl=`${o[0]} Protonen, ${o[1]} Neutronen, ${o[0]} Elektronen`;
+ let h;
+ if(o[2]==='zahl')h=`<span>Baue ${E[1]}<small>${zahl}</small></span>`;
+ else if(o[2]==='symbol')h=`<span class="tile"><i>${o[0]+o[1]}</i><i>${o[0]}</i><b>${E[0]}</b></span><span>Baue dieses Atom<small>${S.tipOn?zahl:'oben Massenzahl, unten Ordnungszahl'}</small></span>`;
+ else h=`<span>Baue: ${per}. Periode, Hauptgruppe ${ROM[gr]}<small>${S.tipOn?zahl:'Massenzahl '+(o[0]+o[1])}</small></span>`;
+ $('order').innerHTML=h;
+ $('now').textContent='Du bist gerade: '+EL[S.p][1];
+ const q=charge(),k=nucleus();
+ $('why').textContent=q?`Ladung ${q>0?'+':'−'}${Math.abs(q)} bremst`:k<0?'Kern wackelt: Neutronen fehlen':k>0?'Kern wackelt: zu viele Neutronen':'Neutral: volles Tempo';
+ $('why').style.color=q?(q>0?'var(--p)':'var(--e)'):k?'#7a5a00':'#1f7a5c';
+ const done=ORD.slice(0,S.i).map(x=>x[0]);
+ document.querySelectorAll('#pse [data-z]').forEach(c=>{const z=+c.dataset.z;c.className=(done.includes(z)?'d':'')+(z===S.p?' c':'');c.textContent=done.includes(z)||z===S.p?EL[z][0]:''});
+}
+function fit(c){const r=c.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2),w=Math.round(r.width*d),h=Math.round(r.height*d);if(c.width!==w||c.height!==h){c.width=w;c.height=h}const g=c.getContext('2d');g.setTransform(d,0,0,d,0,0);return[g,r.width,r.height]}
+const COL={p:'#d92d20',n:'#8b91a0',e:'#1a5fd0'},SIG={p:'+',n:'0',e:'−'};
+function ball(g,x,y,r,k,sign=true){
+ g.fillStyle=COL[k];g.beginPath();g.arc(x,y,r,0,7);g.fill();
+ g.fillStyle='#ffffff66';g.beginPath();g.ellipse(x-r*.3,y-r*.42,r*.36,r*.22,-.5,0,7);g.fill();
+ if(sign){g.fillStyle='#fff';g.font=`800 ${r*1.35}px system-ui,sans-serif`;g.textAlign='center';g.textBaseline='middle';g.fillText(SIG[k],x,y+r*.06)}
+}
+function atom(g,cx,cy,R,time,wob){
+ const s=shells(S.e),gap=R/4.2;
+ g.lineWidth=Math.max(1,R*.018);
+ s.forEach((c,i)=>{const r=gap*(i+1.7)*Math.min(1,4.2/(s.length+.75)*.62+.1);g.strokeStyle='#1b223688';g.beginPath();g.arc(cx,cy,r,0,7);g.stroke();
+  for(let j=0;j<c;j++){const a=time*(.7-.13*i)+j*2*Math.PI/c;ball(g,cx+Math.cos(a)*r,cy+Math.sin(a)*r,Math.max(2.4,R*.062),'e',R>70)}});
+ const N=S.p+S.n,b=R*.2/Math.max(1.6,Math.sqrt(N))*1.25;let pp=S.p,nn=S.n;
+ for(let j=0;j<N;j++){const k=(j%2===0&&pp>0)||nn<=0?(pp--,'p'):(nn--,'n'),a=j*2.4,r=b*.92*Math.sqrt(j);ball(g,cx+Math.cos(a)*r+(wob?Math.sin(time*30+j)*R*.012:0),cy+Math.sin(a)*r,b,k,false)}
+}
+let W=0,H=0;
+const curve=()=>REDUCE?0:Math.sin(S.d*.0035)*W*.22;
+const REDUCE=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function proj(l,z){const s=1/(1+z*.075),hy=H*.36,by=H*.86,half=Math.min(W*.46,H*.62);return[W/2+(l-1)*half*.62*s+curve()*(1-s)**2,hy+(by-hy)*s,s,half]}
+function flask(g,x,y,h,c,l){g.fillStyle='#ffffff99';g.beginPath();g.moveTo(x-h*.1,y-h);g.lineTo(x+h*.1,y-h);g.lineTo(x+h*.1,y-h*.62);g.quadraticCurveTo(x+h*.46,y-h*.1,x+h*.42,y);g.lineTo(x-h*.42,y);g.quadraticCurveTo(x-h*.46,y-h*.1,x-h*.1,y-h*.62);g.fill();
+ g.fillStyle=c;g.beginPath();g.moveTo(x-h*.27,y-h*l);g.lineTo(x+h*.27,y-h*l);g.quadraticCurveTo(x+h*.43,y-h*.1,x+h*.4,y);g.lineTo(x-h*.4,y);g.quadraticCurveTo(x-h*.43,y-h*.1,x-h*.27,y-h*l);g.fill();
+ g.fillStyle='#ffffffcc';g.fillRect(x-h*.14,y-h*1.03,h*.28,h*.06)}
+function draw(time){
+ const[g,w,h]=fit($('cv'));W=w;H=h;const hy=H*.36;
+ let gr=g.createLinearGradient(0,0,0,hy);gr.addColorStop(0,'#5fb8dd');gr.addColorStop(1,'#ffe9c9');g.fillStyle=gr;g.fillRect(0,0,W,hy+1);
+ g.fillStyle='#fff6';g.beginPath();g.arc(W*.78,hy*.55,H*.07,0,7);g.fill();
+ const cu=curve(),u=H*.2;
+ [[.06,1,'#e98a7b',.42],[.24,.72,'#7bb6e9',.35],[.47,.6,'#f0b95a',.4],[.7,.8,'#7fc4a8',.45],[.93,1.05,'#a99be0',.38]].forEach(f=>flask(g,W*f[0]+cu*.35,hy+4,u*f[1],f[2],f[3]));
+ gr=g.createLinearGradient(0,hy,0,H);gr.addColorStop(0,'#f3cf93');gr.addColorStop(1,'#dd9f55');g.fillStyle=gr;g.fillRect(0,hy,W,H-hy);
+ // Straße in Streifen
+ const seg=7,off=S.d%(seg*2);
+ for(let z=140;z>-8;z-=seg/2){const z0=z-(off%seg),a=proj(1,Math.max(-9,z0)),b=proj(1,Math.max(-9,z0-seg/2)),odd=Math.floor((S.d+z0)/seg)%2===0;
+  const q=(k0,k1,c)=>{g.fillStyle=c;g.beginPath();g.moveTo(a[0]+k0*a[3]*a[2],a[1]);g.lineTo(a[0]+k1*a[3]*a[2],a[1]);g.lineTo(b[0]+k1*b[3]*b[2],b[1]+1);g.lineTo(b[0]+k0*b[3]*b[2],b[1]+1);g.fill()};
+  q(-1.06,1.06,odd?'#fff':'#d8483b');q(-.97,.97,odd?'#4a5164':'#454c5f');if(odd){q(-.325,-.295,'#ffffffb0');q(.295,.325,'#ffffffb0')}}
+ // Teilchen
+ S.items.slice().sort((a,b)=>b.z-a.z).forEach(o=>{if(o.z<-3)return;const[x,y,s,hf]=proj(o.l,o.z),r=hf*.155*s,by=y-r*1.25-(REDUCE?0:Math.sin(time*4+o.l)*r*.12);
+  g.fillStyle='#0003';g.beginPath();g.ellipse(x,y,r*.9,r*.22,0,0,7);g.fill();
+  if(o.k[0]==='-'){const k=o.k[1];g.fillStyle='#fff';g.beginPath();g.arc(x,by,r*1.12,0,7);g.fill();g.strokeStyle=COL[k];g.lineWidth=r*.18;g.stroke();ball(g,x,by,r*.62,k);g.strokeStyle='#1b2236';g.lineWidth=r*.2;g.beginPath();g.moveTo(x-r*.8,by+r*.8);g.lineTo(x+r*.8,by-r*.8);g.stroke()}
+  else ball(g,x,by,r,o.k)});
+ // Auto
+ const wob=nucleus()!==0&&S.boost<=0,[x0,y0,,hf]=proj(S.x,0),c=hf*.3,x=x0+(wob&&!REDUCE?Math.sin(time*22)*c*.05:0),y=y0;
+ g.fillStyle='#0004';g.beginPath();g.ellipse(x,y+c*.06,c*1.05,c*.16,0,0,7);g.fill();
+ if(S.boost>0){g.fillStyle='#ff9f1c';for(const d of[-.45,.45]){g.beginPath();g.moveTo(x+d*c-c*.13,y-c*.1);g.lineTo(x+d*c,y+c*(.45+Math.random()*.25));g.lineTo(x+d*c+c*.13,y-c*.1);g.fill()}}
+ g.fillStyle='#20263a';g.beginPath();g.roundRect(x-c*.98,y-c*.42,c*.34,c*.48,c*.08);g.roundRect(x+c*.64,y-c*.42,c*.34,c*.48,c*.08);g.fill();
+ g.fillStyle='#ffd23f';g.beginPath();g.moveTo(x-c*.92,y-c*.12);g.lineTo(x-c*.86,y-c*.5);g.quadraticCurveTo(x-c*.6,y-c*.72,x,y-c*.72);g.quadraticCurveTo(x+c*.6,y-c*.72,x+c*.86,y-c*.5);g.lineTo(x+c*.92,y-c*.12);g.closePath();g.fill();
+ g.fillStyle='#e0a800';g.beginPath();g.roundRect(x-c*.92,y-c*.26,c*1.84,c*.2,c*.06);g.fill();
+ g.fillStyle='#d92d20';g.fillRect(x-c*.8,y-c*.46,c*.26,c*.11);g.fillRect(x+c*.54,y-c*.46,c*.26,c*.11);
+ g.fillStyle='#fff';g.beginPath();g.roundRect(x-c*.36,y-c*.5,c*.72,c*.27,c*.05);g.fill();
+ g.fillStyle='#1b2236';g.font=`800 ${c*.23}px system-ui,sans-serif`;g.textAlign='center';g.textBaseline='middle';g.fillText(EL[S.p][0]+' '+S.p,x,y-c*.355);
+ g.fillStyle='#e9f7ffcc';g.strokeStyle='#fff';g.lineWidth=c*.05;g.beginPath();g.arc(x,y-c*1.12,c*.62,0,7);g.fill();g.stroke();
+ atom(g,x,y-c*1.12,c*.68,time,wob);
+ S.pops.forEach(o=>{g.globalAlpha=Math.max(0,o.t/.6);g.fillStyle='#fff';g.strokeStyle='#1b2236';g.lineWidth=5;g.font=`800 ${c*.4}px system-ui,sans-serif`;const t=(o.k[0]==='-'?'−1 ':'+1 ')+{p:'Proton',n:'Neutron',e:'Elektron'}[o.k.slice(-1)],yy=y-c*(1.95+(.6-o.t)*1.1);g.strokeText(t,x,yy);g.fillText(t,x,yy);g.globalAlpha=1});
+ g.fillStyle='#1b2236';g.font='700 18px system-ui,sans-serif';g.textAlign='left';g.textBaseline='top';g.fillText(`${fmt(S.t)}   Atom ${Math.min(S.i+1,9)} von 9`,14,18);
+ const[a,aw,ah]=fit($('atom'));a.clearRect(0,0,aw,ah);atom(a,aw/2,ah/2,aw/2*.98,time,wob);
+}
+// ---------- Ablauf ----------
+function step(dt){
+ S.t+=dt;S.boost=Math.max(0,S.boost-dt);S.v+=(speed()-S.v)*Math.min(1,dt*4);const m=S.v*dt;S.d+=m;
+ S.x+=(S.lane-S.x)*Math.min(1,dt*13);S.next-=m;if(S.next<=0){spawn();S.next+=21}
+ for(const o of S.items){const b=o.z;o.z-=m;if(b>0&&o.z<=0&&Math.abs(S.x-o.l)<.5){o.z=-99;take(o.k);if(mode!=='run')return}}
+ S.items=S.items.filter(o=>o.z>-8);S.pops.forEach(o=>o.t-=dt);S.pops=S.pops.filter(o=>o.t>0);
+}
+let last=0;
+function loop(ms){const dt=Math.min(.05,(ms-last)/1000);last=ms;if(mode==='run')step(dt);if(msgT>0&&(msgT-=dt)<=0)$('msg').classList.remove('on');draw(ms/1000);requestAnimationFrame(loop)}
+const dlg=(h,on=true)=>{$('dlg').hidden=!on;$('dc').innerHTML=h||'';for(const i of['L','R','tip','pause'])$(i).hidden=on};
+function start(){S=fresh();mode='run';dlg('',false);ui();say('Baue zuerst Helium.')}
+function menu(){mode='menu';const b=load(tempo);dlg(`<h1>Elementrennen</h1>
+ <p>Dein Auto ist ein Atom. Sammle Teilchen und baue neun Atome, von Helium bis Argon.</p>
+ <ul><li><b style="color:var(--p)">Protonen +</b> bestimmen, welches Element du bist.</li><li><b style="color:var(--e)">Elektronen −</b> gleichen die Ladung aus. Nur neutral fährst du volles Tempo.</li><li><b style="color:var(--n)">Neutronen 0</b> halten den Kern zusammen. Fehlen sie, wackelt das Auto.</li><li>Zu viel gesammelt? Durchgestrichene Teilchen nehmen eins weg.</li></ul>
+ <p>Lenken: links oder rechts auf die Straße tippen, wischen oder Pfeiltasten.</p>
+ <div class="row" role="group" aria-label="Tempo">${Object.keys(TEMPO).map(t=>`<button class="tempo" data-t="${t}" aria-pressed="${t===tempo}">${t}</button>`).join('')}</div>
+ <div class="row"><button class="big" id="go">Rennen starten</button><button id="qz">Fragen üben</button></div>
+ <p>${b?`Bestzeit (${tempo}): ${fmt(b)}. <button id="del">Bestzeit löschen</button>`:'Gespeichert wird nur deine Bestzeit, und nur auf diesem Gerät.'}</p>`);
+ $('go').onclick=start;$('qz').onclick=()=>quiz(0,0);if($('del'))$('del').onclick=()=>{try{localStorage.removeItem('elementrennen.best.'+tempo)}catch{}menu()};
+ document.querySelectorAll('.tempo').forEach(x=>x.onclick=()=>{tempo=x.dataset.t;menu()})}
+function finish(){mode='end';ui();const b=load(tempo),neu=!b||S.t<b;if(neu)save(tempo,S.t.toFixed(1));
+ dlg(`<h1>Argon! Ziel in ${fmt(S.t)}</h1><p>${neu?'Das ist deine Bestzeit':'Deine Bestzeit: '+fmt(b)} im Tempo „${tempo}“. Tipps benutzt: ${S.tips}.</p>
+ <h2>Was im Spiel anders ist als in echt</h2><ul><li>Protonen kann man nicht einfach aufsammeln. Neue Elemente entstehen zum Beispiel in Sternen.</li><li>Ladung bremst nur im Spiel.</li><li>Der Kern ist riesig gezeichnet. In echt ist das Atom etwa 100 000-mal so groß wie sein Kern.</li><li>Elektronen laufen nicht auf festen Kreisbahnen. Die Ringe stehen für Schalen.</li></ul>
+ <div class="row"><button class="big" id="go">Noch einmal</button><button id="qz">Fragen üben</button><button id="mn">Startseite</button></div>`);
+ $('go').onclick=start;$('qz').onclick=()=>quiz(0,0);$('mn').onclick=menu}
+function quiz(i,r){mode='menu';if(i>=QUIZ.length){dlg(`<h1>${r} von ${QUIZ.length} richtig</h1><p>Nichts davon wird gespeichert.</p><div class="row"><button class="big" id="go">Rennen starten</button><button id="qz">Fragen wiederholen</button><button id="mn">Startseite</button></div>`);$('go').onclick=start;$('qz').onclick=()=>quiz(0,0);$('mn').onclick=menu;return}
+ const[q,a,c,why]=QUIZ[i];dlg(`<p>Übungsfrage ${i+1} von ${QUIZ.length}</p><h2 style="font-size:24px">${q}</h2><div class="ans">${a.map((t,j)=>`<button data-j="${j}">${'ABCD'[j]}  ${t}</button>`).join('')}</div><div id="fb"></div>`);
+ const bs=[...document.querySelectorAll('.ans button')];bs.forEach(b=>b.onclick=()=>{const j=+b.dataset.j;bs.forEach(x=>x.disabled=true);bs[c].classList.add('ok');if(j!==c)b.classList.add('no');
+  $('fb').innerHTML=`<p><b>${j===c?'Richtig.':'Richtig ist '+'ABCD'[c]+'.'}</b> ${why}</p><button class="big" id="nx">Weiter</button>`;$('nx').onclick=()=>quiz(i+1,r+(j===c))})}
+function pause(){if(mode==='run'){mode='pause';dlg(`<h1>Pause</h1><div class="row"><button class="big" id="go">Weiterfahren</button><button id="mn">Rennen beenden</button></div>`);$('go').onclick=()=>{mode='run';dlg('',false)};$('mn').onclick=menu}}
+const steer=d=>{if(mode==='run')S.lane=Math.max(0,Math.min(2,S.lane+d))};
+$('L').onclick=()=>steer(-1);$('R').onclick=()=>steer(1);$('pause').onclick=pause;
+$('tip').onclick=()=>{if(mode==='run'&&!S.tipOn){S.tipOn=true;S.tips++;ui()}};
+let sx=null;$('cv').addEventListener('pointerdown',e=>sx=e.clientX);
+$('cv').addEventListener('pointerup',e=>{if(sx===null)return;const d=e.clientX-sx,r=$('cv').getBoundingClientRect();steer(Math.abs(d)>24?Math.sign(d):e.clientX<r.left+r.width/2?-1:1);sx=null});
+addEventListener('keydown',e=>{if(e.key==='ArrowLeft')steer(-1);if(e.key==='ArrowRight')steer(1);if(e.key==='Escape'||e.key==='p')pause()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
+ui();menu();requestAnimationFrame(loop);
+</script></body></html>
