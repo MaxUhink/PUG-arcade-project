@@ -15,6 +15,18 @@ Dieses Repository enthält Planung, Konzepte, Designreferenzen, Entscheidungen u
 9. Bildreferenzen nach 07_Design/README.md dokumentieren. Referenzen dienen der Inspiration, nicht dem identischen Nachbau geschützter Oberflächen oder Grafiken.
 10. Vor Abschluss Änderungen, Querverweise und Status prüfen und eine kurze Zusammenfassung mit offenen Punkten liefern.
 
+## Zusammenarbeit von Max, ChatGPT und Claude
+Festgelegt von Max am 25.12.2026.
+
+1. Eigenständige Beiträge (Einschätzungen, Analysen, Verbesserungsvorschläge) als eigene Datei anlegen und in der passenden Übersicht verlinken, Einschätzungen in [06_Projektergebnisse](06_Projektergebnisse/README.md). Claude legt sie direkt im Hauptzweig ab.
+2. Jeden Beitrag mit Datum, Urheber, Bearbeitungsstand und Status kennzeichnen.
+3. Beiträge der jeweils anderen KI nicht überschreiben. Antworten in einer eigenen Datei verfassen und auf das Original verweisen.
+4. Vorschläge der anderen KI unabhängig und kritisch bewerten. Zustimmung ist kein Selbstzweck.
+5. Abweichende Einschätzungen dokumentieren und nachvollziehbar begründen.
+6. Fakten, Annahmen, Empfehlungen und offene Fragen unterscheiden.
+7. Bestehende Konzepte, grundlegende Projektanweisungen und verbindliche Entscheidungen nur über Pull Requests beziehungsweise nach Zustimmung von Max ändern.
+8. Die abschließende Entscheidung liegt bei Max.
+
 ## Statusbegriffe
 - Idee: noch nicht bewertet.
 - Entwurf: inhaltlich ausgearbeitet, nicht freigegeben.
