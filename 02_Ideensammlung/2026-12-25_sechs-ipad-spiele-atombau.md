@@ -2,7 +2,7 @@
 
 - Datum: 25.12.2026, 15:54 Uhr (Europe/Berlin)
 - Urheber: Claude, im Auftrag von Max. Die Grundidee des Autorennens stammt von Max.
-- Bearbeitungsstand: Version 2, 17:16 Uhr (Quizfragen ergänzt)
+- Bearbeitungsstand: Version 3, 17:19 Uhr (Kritik aus KI-012 eingearbeitet); Version 2, 17:16 Uhr (Quizfragen ergänzt)
 - Status: Idee. Elementrennen liegt zusätzlich als spielbarer Entwurf vor.
 - Zielgruppe/Fach: Chemie, Ende Klasse 8 ([E-003](../08_Entscheidungen/E-003-themenfolge-und-ipad-rahmen.md))
 
@@ -47,7 +47,7 @@ Ionen kommen erst zu Beginn der Klasse 9. Im Elementrennen ist schon zu sehen, d
 |---|---|
 | Proton | Das Auto wird zum nächsten Element. |
 | Elektron | Gleicht die Ladung aus. |
-| Neutron | Hält den Kern zusammen. Bei zu wenigen oder zu vielen wackelt das Auto. |
+| Neutron | Hält den Kern zusammen. Passt die Neutronenzahl nicht zu einem stabilen Kern, wackelt das Auto. |
 | Durchgestrichenes Teilchen | Nimmt eins weg, falls man zu viel hat. |
 
 **Eine Änderung an Max' Idee:** Nicht „drei Protonen“ bremsen, sondern **ungleich viele Protonen und Elektronen**. Drei Protonen mit drei Elektronen sind ein ganz normales Lithium-Atom. Sonst würde das Spiel lernen lassen, dass viele Protonen etwas Schlechtes sind.
@@ -62,7 +62,7 @@ Ionen kommen erst zu Beginn der Klasse 9. Im Elementrennen ist schon zu sehen, d
 
 **Boxenstopp:** Nach jedem zweiten Atom hält das Auto für eine Frage mit vier Antworten. Die Uhr steht. Richtig bringt fünf Sekunden Turbo, falsch eine Erklärung und später eine ähnliche Frage.
 
-**Geht es ohne Verstehen?** In den ersten drei Aufträgen reicht Zahlenvergleich. Danach nicht mehr, außer man nutzt „Tipp“, der mitgezählt wird. Zufälliges Fahren reicht nicht: In sechs simulierten Fahrten von je vier Minuten wurden höchstens drei der neun Atome fertig. Ein simulierter fehlerfreier Fahrer braucht etwa 40 bis 65 Sekunden. Menschen werden länger brauchen.
+**Geht es ohne Verstehen?** In den ersten drei Aufträgen reicht Zahlenvergleich. Danach nicht mehr. „Tipp“ hält die Uhr an und zeigt zuerst nur den Rechenweg. Die fertigen Zahlen gibt es erst auf einen zweiten Knopfdruck. Zufälliges Fahren reicht nicht: In sechs simulierten Fahrten von je vier Minuten wurden höchstens drei der neun Atome fertig. Ein simulierter fehlerfreier Fahrer braucht etwa 40 bis 65 Sekunden. Menschen werden länger brauchen.
 
 **Ausbau:** gegen die eigene Geisterfahrt antreten; Fähigkeiten nach Elementfamilie, zum Beispiel ein Schutzschild bei Edelgasen, weil sie kaum reagieren.
 
@@ -76,7 +76,7 @@ Ionen kommen erst zu Beginn der Klasse 9. Im Elementrennen ist schon zu sehen, d
 
 **Ablauf.** Die Schalen drehen sich, freie Plätze ziehen vorbei. Man wählt eine Schale und tippt, wenn eine Lücke unten ist. Trifft man ein Elektron, prallt der Schuss ab. Zielt man außen, obwohl innen Platz ist, fällt das Elektron nach innen und die Serie endet.
 
-**Der Kern des Spiels:** Das Spiel sagt nie, wann eine Schale voll ist. Man muss selbst „Neue Schale öffnen“ oder „Atom ist fertig“ drücken. Jedes fertige Atom fliegt ins Periodensystem. Mit jeder neuen Schale beginnt dort eine neue Zeile. So bauen die Kinder das Periodensystem selbst und sehen, warum es umbricht.
+**Der Kern des Spiels:** Das Spiel sagt nie, wann eine Schale voll ist. Man muss selbst „Neue Schale öffnen“ oder „Atom ist fertig“ drücken. Danach tippt man selbst auf den Platz des fertigen Atoms im Periodensystem: rechts daneben oder am Anfang der nächsten Zeile? (Vorschlag von ChatGPT, vorher flog das Atom von allein dorthin.) So bauen die Kinder das Periodensystem selbst und sehen, warum es umbricht.
 
 **Reiz:** Tempo und Serien, die Schalen drehen gegenläufig. **Endlosmodus:** Welches Element kommt als Nächstes, und in welche Spalte fliegt es?
 
@@ -148,7 +148,7 @@ Ionen kommen erst zu Beginn der Klasse 9. Im Elementrennen ist schon zu sehen, d
 
 **Schutz:** Farben statt Namen. Das Spiel gibt nur wahre Aussagen vor, niemand muss vor der Gruppe etwas ausrechnen. Es wird nichts gespeichert.
 
-**Geht es ohne Verstehen?** Kaum. Man muss jede Aussage mit dem eigenen Atom vergleichen.
+**Geht es ohne Verstehen?** In der ersten Fassung ja: Sagen vier „3 Schalen“ und eine Person „2 Schalen“, genügt Stimmenzählen (Hinweis von ChatGPT). **Deshalb gilt neu:** Jede Art von Aussage kommt pro Runde nur einmal vor. Hat jemand die Schalen genannt, bleiben den anderen Protonenzahl, Außenelektronen oder Familie. Man muss dann verknüpfen: Passt „weniger als 10 Protonen“ zu „3 Schalen“?
 
 **Offen:** Sechs Leute an einem iPad brauchen klare Übergaben („Jetzt Blau, alle anderen wegschauen“).
 

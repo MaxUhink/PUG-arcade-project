@@ -45,6 +45,7 @@ Das Programm prüft nur die Form. Ob eine Frage fachlich stimmt, muss ein Mensch
 | Elementlinge | bevor ein Ei schlüpft | ein Hinweis auf den fehlenden Elementling | 03–08, 22 |
 | Elementhotel | Zimmertelefon zwischen zwei Schichten | die Warteschlange beruhigt sich | 02–04, 21 |
 | Das falsche Atom | Gruppenfrage vor der Abstimmung, alle beraten gemeinsam | eine weitere wahre Aussage wird gezeigt | 18, 20, 22 |
+| Atomwerft (ChatGPT, Vorschlag von Claude) | nach jedem zweiten Flug, zwischen zwei Landungen | „Schutzschild“: ein Fehler kostet keinen Stern | 01, 12–17, 19–22 |
 | Karten- und Papierspiele | eine Frage nach jeder Runde | erster Zug in der nächsten Runde | je nach Spiel |
 
 **Geprüfte Alternative für das Rennen:** vier Tore mit A, B, C und D, durch die man fährt. Das sieht gut aus, zwingt aber zum Lesen bei voller Fahrt. Denkbar wäre es, wenn das Auto vor den Toren anhält, bis man bereit ist.

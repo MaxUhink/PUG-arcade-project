@@ -71,7 +71,7 @@ summary{min-height:44px;font-weight:700;cursor:pointer;display:list-item;padding
 <script>
 const $=i=>document.getElementById(i);
 // ---------- Fachdaten: Symbol, Name, kleinste und größte Neutronenzahl der stabilen Kerne ----------
-const EL=[null,['H','Wasserstoff',0,1],['He','Helium',1,2],['Li','Lithium',3,4],['Be','Beryllium',5,5],['B','Bor',5,6],['C','Kohlenstoff',6,7],['N','Stickstoff',7,8],['O','Sauerstoff',8,10],['F','Fluor',10,10],['Ne','Neon',10,12],['Na','Natrium',12,12],['Mg','Magnesium',12,14],['Al','Aluminium',14,14],['Si','Silicium',14,16],['P','Phosphor',16,16],['S','Schwefel',16,20],['Cl','Chlor',18,20],['Ar','Argon',18,22],['K','Kalium',20,22],['Ca','Calcium',20,28]];
+const EL=[null,['H','Wasserstoff',0,1],['He','Helium',1,2],['Li','Lithium',3,4],['Be','Beryllium',5,5],['B','Bor',5,6],['C','Kohlenstoff',6,7],['N','Stickstoff',7,8],['O','Sauerstoff',8,10],['F','Fluor',10,10],['Ne','Neon',10,12],['Na','Natrium',12,12],['Mg','Magnesium',12,14],['Al','Aluminium',14,14],['Si','Silicium',14,16],['P','Phosphor',16,16],['S','Schwefel',16,20],['Cl','Chlor',18,20],['Ar','Argon',18,22]];
 const ROM=['','I','II','III','IV','V','VI','VII','VIII'];
 // Aufträge: [Protonen, Neutronen, Darstellung, Meldung]
 const ORD=[
@@ -191,7 +191,9 @@ const merke=(z,ok)=>{const s=ziele();for(const m of MEM)s.add(m);ok?(s.add(z),ME
 const vergiss=()=>{MEM.clear();try{for(const k of Object.keys(TEMPO))localStorage.removeItem('elementrennen.best.'+k);localStorage.removeItem('elementrennen.ziele')}catch{}};
 const fmt=t=>`${Math.floor(t/60)}:${String(Math.floor(t%60)).padStart(2,'0')}`;
 const charge=()=>S.p-S.e;
-const nucleus=()=>S.n<EL[S.p][2]?-1:S.n>EL[S.p][3]?1:0;
+// Lücken: S-35, Cl-36, Ar-37 und Ar-39 liegen zwischen stabilen Kernen, sind es selbst aber nicht
+const LUECKE={16:[19],17:[19],18:[19,21]};
+const nucleus=()=>S.n<EL[S.p][2]?-1:S.n>EL[S.p][3]?1:(LUECKE[S.p]||[]).includes(S.n)?2:0;
 function speed(){const q=Math.abs(charge());let f=[1,.78,.6,.45][Math.min(q,3)];if(nucleus())f*=.88;if(S.boost>0)f=1.6;return 27*f*TEMPO[tempo]}
 function spawn(){
  const[p,n]=ORD[S.i],need={p:p-S.p,n:n-S.n,e:p-S.e},lack=[],over=[];
@@ -205,7 +207,7 @@ function spawn(){
  row.forEach((k,j)=>S.items.push({k,l:lanes[j],z:84}));
 }
 function take(k){
- const minus=k[0]==='-',a=minus?k[1]:k,min={p:1,n:0,e:0}[a],max={p:20,n:28,e:20}[a];
+ const minus=k[0]==='-',a=minus?k[1]:k,min={p:1,n:0,e:0}[a],max={p:18,n:24,e:18}[a];
  S[a]=Math.max(min,Math.min(max,S[a]+(minus?-1:1)));S.tipOn=false;
  S.pops.push({k,t:.6});
  const o=ORD[S.i];
@@ -228,7 +230,7 @@ function ui(){
  $('order').innerHTML=h;
  $('now').textContent='Du bist gerade: '+EL[S.p][1];
  const q=charge(),k=nucleus();
- $('why').textContent=q?`Ladung ${q>0?'+':'−'}${Math.abs(q)} bremst`:k<0?'Kern wackelt: Neutronen fehlen':k>0?'Kern wackelt: zu viele Neutronen':'Neutral: volles Tempo';
+ $('why').textContent=q?`Ladung ${q>0?'+':'−'}${Math.abs(q)} bremst`:k<0?'Kern wackelt: Neutronen fehlen':k===1?'Kern wackelt: zu viele Neutronen':k===2?'Kern wackelt: Neutronenzahl passt nicht':'Neutral: volles Tempo';
  $('why').style.color=q?(q>0?'var(--p)':'var(--e)'):k?'#7a5a00':'#1f7a5c';
  const done=ORD.slice(0,S.i).map(x=>x[0]);
  document.querySelectorAll('#pse [data-z]').forEach(c=>{const z=+c.dataset.z;c.className=(done.includes(z)?'d':'')+(z===S.p?' c':'');c.textContent=done.includes(z)||z===S.p?EL[z][0]:''});
@@ -338,7 +340,14 @@ const liste=g=>g.size<22?`<details><summary>Das fehlt noch</summary><ul>${ZIELE.
 function pause(){if(mode==='run'){mode='pause';dlg(`<h1>Pause</h1><div class="row"><button class="big" id="go">Weiterfahren</button><button id="mn">Rennen beenden</button></div>`);$('go').onclick=()=>{mode='run';dlg('',false)};$('mn').onclick=menu}}
 const steer=d=>{if(mode==='run')S.lane=Math.max(0,Math.min(2,S.lane+d))};
 $('L').onclick=()=>steer(-1);$('R').onclick=()=>steer(1);$('pause').onclick=pause;
-$('tip').onclick=()=>{if(mode==='run'&&!S.tipOn){S.tipOn=true;S.tips++;ui()}};
+// Tipp: erst der Rechenweg, die Zielzahlen nur auf Wunsch. Die Uhr steht.
+function rechenweg(o){const[per]=place(o[0]);
+ if(o[2]==='zahl')return['Die drei Zahlen stehen schon im Auftrag.','Vergleiche sie mit den Zahlen deines Atoms. Was fehlt noch, was ist zu viel?'];
+ if(o[2]==='symbol')return['Unten steht die Ordnungszahl. So viele Protonen brauchst du.','Neutral ist das Atom nur mit gleich vielen Elektronen.','Die Massenzahl oben zählt Protonen und Neutronen zusammen. Wie viele Neutronen bleiben übrig?'];
+ return[`Die Periode verrät die Zahl der Schalen: ${per}. Die inneren sind voll. Wie viele Elektronen sind das zusammen?`,'Die Hauptgruppe verrät, wie viele Elektronen außen dazukommen.','Ein neutrales Atom hat genauso viele Protonen wie Elektronen.','Massenzahl minus Protonen ergibt die Neutronen.']}
+$('tip').onclick=()=>{if(mode!=='run')return;const o=ORD[S.i];mode='pause';S.tips++;
+ dlg(`<h1>So findest du es heraus</h1><ol>${rechenweg(o).map(x=>`<li>${x}</li>`).join('')}</ol><div class="row"><button class="big" id="go">Weiterfahren</button>${o[2]==='zahl'?'':'<button id="zz">Zahlen zeigen</button>'}</div>`);
+ const ab=z=>{S.tipOn=z;mode='run';dlg('',false);ui()};$('go').onclick=()=>ab(false);if($('zz'))$('zz').onclick=()=>ab(true)};
 let sx=null;$('cv').addEventListener('pointerdown',e=>sx=e.clientX);
 $('cv').addEventListener('pointerup',e=>{if(sx===null)return;const d=e.clientX-sx,r=$('cv').getBoundingClientRect();steer(Math.abs(d)>24?Math.sign(d):e.clientX<r.left+r.width/2?-1:1);sx=null});
 addEventListener('keydown',e=>{if(e.key==='ArrowLeft')steer(-1);if(e.key==='ArrowRight')steer(1);if(e.key==='Escape'||e.key==='p')pause()});

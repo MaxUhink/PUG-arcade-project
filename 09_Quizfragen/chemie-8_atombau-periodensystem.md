@@ -277,7 +277,7 @@ Die Erklärung erscheint im Spiel nach jeder Antwort, auch nach einer richtigen.
 | K-14 | leicht | Wodurch wird festgelegt, zu welchem Element ein Atom gehört? | durch die Größe des Atoms | durch die Zahl der Protonen | durch die Zahl der Neutronen | durch die Farbe des Stoffs | B | P-14a |
 | K-15 | leicht | Ein neutrales Atom hat 9 Protonen. Wie viele Elektronen hat es? | 9 | 7 | 0 | 18 | A | P-15a |
 | K-16 | leicht | Ein Kern enthält 6 Protonen und 7 Neutronen. Wie groß ist die Massenzahl? | 6 | 1 | 13 | 42 | C | P-16a |
-| K-17 | mittel | Natrium hat die Massenzahl 23 und die Ordnungszahl 11. Wie viele Neutronen hat der Kern? | 12 | 11 | 23 | 34 | A | P-17a |
+| K-17 | mittel | Phosphor hat die Massenzahl 31 und die Ordnungszahl 15. Wie viele Neutronen hat der Kern? | 16 | 15 | 31 | 46 | A | P-17a |
 | K-18 | mittel | Worin unterscheiden sich Isotope eines Elements? | in der Ordnungszahl | im Elementsymbol | in der Zahl der Protonen | in der Zahl der Neutronen | D | P-18a |
 | K-19 | leicht | Wie viele Elektronen passen höchstens in die erste Schale? | 18 | 8 | 2 | 1 | C | P-19a |
 | K-20 | leicht | Ein Atom hat die Elektronenverteilung 2, 8, 3. Wie viele Außenelektronen hat es? | 13 | 3 | 2 | 8 | B | P-20a |
@@ -296,3 +296,4 @@ Die Erklärung erscheint im Spiel nach jeder Antwort, auch nach einer richtigen.
 | Datum | Wer | Was |
 |---|---|---|
 | 25.12.2026 | Claude | Version 1 angelegt |
+| 25.12.2026, 17:19 Uhr | Claude | K-17 auf Phosphor umgestellt, weil die Übungsfragen der Atomwerft dieselben Zahlen für Natrium verwenden |

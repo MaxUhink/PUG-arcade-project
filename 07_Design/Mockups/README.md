@@ -44,7 +44,7 @@ Eigene schematische SVG-Ansichten zur Diskussion, ohne externe Bildelemente. [Zu
 | Ansicht | Datei | Status |
 |---|---|---|
 | Elementrennen, spielbar | [HTML](2026-12-25_elementrennen-v01.html) · [Spielbild](2026-12-25_elementrennen-v01.png) | Entwurf, in Chromium getestet |
-| Elementrennen mit Boxenstopps, spielbar | [HTML, Version 2](2026-12-25_elementrennen-v02.html) | Entwurf, in Chromium getestet |
+| Elementrennen mit Boxenstopps, spielbar | [HTML, Version 2](2026-12-25_elementrennen-v02.html) | Entwurf, Stand 17:19 Uhr, in Chromium getestet |
 | Schalendreher | [2026-12-25_schalendreher-v01.svg](2026-12-25_schalendreher-v01.svg) | Idee |
 | Kernradar | [2026-12-25_kernradar-v01.svg](2026-12-25_kernradar-v01.svg) | Idee |
 | Elementlinge | [2026-12-25_elementlinge-v01.svg](2026-12-25_elementlinge-v01.svg) | Idee |
