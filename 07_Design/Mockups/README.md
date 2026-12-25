@@ -118,3 +118,7 @@ Eigene Vektorgrafiken für PUG arcade, keine externen Medien. Die Illustration z
 - **Test:** Chromium in vier Größen. Ein gezielt lenkender Spieler kam ins Ziel, blindes Lenken schaffte in zehn Spielminuten höchstens drei der neun Atome. Basisrunde 22 von 22, keine Netzanfragen. Nicht getestet: Safari, echte iPads.
 
 Im Schalendreher steht das Voll-Logo jetzt auch nach der Übungsrunde (Hinweis aus der Codex-Prüfung zu PR #14).
+
+### Prüfung von Periodensystem und Schalendreher
+
+26.12.2026 · 00:20 Uhr · ChatGPT · [Prüfbericht](../../06_Projektergebnisse/2026-12-26_periodensystem-schalendreher.md) · Selen und Astat weichen von S. 206 ab. [PR #16](https://github.com/MaxUhink/PUG-arcade-project/pull/16) enthält die getestete Version 2.1 mit pausierender Zeitlupe, größeren Feldern im Querformat und sichtbaren Modellgrenzen. Status bei Prüfung offen.
