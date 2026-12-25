@@ -122,3 +122,11 @@ Im Schalendreher steht das Voll-Logo jetzt auch nach der Übungsrunde (Hinweis a
 ### Prüfung von Periodensystem und Schalendreher
 
 26.12.2026 · 00:20 Uhr · ChatGPT · [Prüfbericht](../../06_Projektergebnisse/2026-12-26_periodensystem-schalendreher.md) · Selen und Astat weichen von S. 206 ab. [PR #16](https://github.com/MaxUhink/PUG-arcade-project/pull/16) enthält die getestete Version 2.1 mit pausierender Zeitlupe, größeren Feldern im Querformat und sichtbaren Modellgrenzen. Status bei Prüfung offen. Max gab den Merge anschließend frei, PR #16 wurde gemergt.
+
+### Atomwerft, Version 3
+
+**26.12.2026 · 00:31 Uhr · ChatGPT · Status Entwurf** · [Atomwerft.html](Atomwerft.html) · [Prüfbericht und Testskript](../../06_Projektergebnisse/2026-12-26_atomwerft-v3.md)
+
+- Frachtflug, Dock 18 und Funkschatten bleiben spielbar. Die gemeinsamen Bausteine liefern PUG-Design, Logos, Fortschrittssteine, Hilfe und Sprachschalter. Die Spielhilfen und zentralen Quizhilfen sind dreistufig, Profi-Wissen ist in den Ergebnissen erreichbar.
+- Quizwortlaut und Fragenpool bleiben unverändert. Keine Spielstände nach dem Neuladen, nur die lokal gespeicherte Spracheinstellung.
+- Automatisiert in vier Chromium-Größen getestet: sechs Flüge mit einem absichtlichen Fehler, acht Landungen, sechs Paare, 22 Basisfragen. Zusätzlich 136 Poolvarianten und zwölf zufällige Dock-Routen, keine Netzanfragen oder Seitenfehler im Durchlauftest. Safari und echte iPads ungeprüft.
