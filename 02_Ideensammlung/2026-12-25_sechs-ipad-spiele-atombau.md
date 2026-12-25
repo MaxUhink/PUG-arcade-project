@@ -94,6 +94,8 @@ Ionen kommen erst zu Beginn der Klasse 9. Im Elementrennen ist schon zu sehen, d
 
 ![Skizze Kernradar](../07_Design/Mockups/2026-12-25_kernradar-v01.svg)
 
+**Spielbarer Entwurf (26.12.2026, Claude):** [HTML-Datei, Version 1](../07_Design/Mockups/Kernradar.html). Herunterladen und im Browser öffnen.
+
 **Ablauf.** Ziehen, zielen, loslassen. Fast alle Teilchen fliegen nahezu gerade durch. Einzelne biegen ab oder kommen zurück. Man markiert den Kern mit möglichst wenigen Schüssen und streicht Modelle, die nicht mehr passen.
 
 **Level:** 1 ein Kern, 2 Rosinenkuchen oder Kern, 3 zwei Kerne, 4 „Gold oder Aluminium?“: Mehr Protonen lenken stärker ab.

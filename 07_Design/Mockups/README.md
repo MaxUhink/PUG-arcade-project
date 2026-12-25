@@ -130,3 +130,26 @@ Im Schalendreher steht das Voll-Logo jetzt auch nach der Übungsrunde (Hinweis a
 - Frachtflug, Dock 18 und Funkschatten bleiben spielbar. Die gemeinsamen Bausteine liefern PUG-Design, Logos, Fortschrittssteine, Hilfe und Sprachschalter. Die Spielhilfen und zentralen Quizhilfen sind dreistufig, Profi-Wissen ist in den Ergebnissen erreichbar.
 - Quizwortlaut und Fragenpool bleiben unverändert. Keine Spielstände nach dem Neuladen, nur die lokal gespeicherte Spracheinstellung.
 - Automatisiert in vier Chromium-Größen getestet: sechs Flüge mit einem absichtlichen Fehler, acht Landungen, sechs Paare, 22 Basisfragen. Zusätzlich 136 Poolvarianten und zwölf zufällige Dock-Routen, keine Netzanfragen oder Seitenfehler im Durchlauftest. Safari und echte iPads ungeprüft.
+
+## Kernradar
+
+**26.12.2026 · 00:46 Uhr (Europe/Berlin) · Claude · Status Entwurf, Version 1**
+
+[Kernradar.html](Kernradar.html) · [Spielidee I1-08](../../02_Ideensammlung/2026-12-25_sechs-ipad-spiele-atombau.md#i1-08-kernradar) · [erste Skizze](2026-12-25_kernradar-v01.svg) · [Testskript](../../06_Projektergebnisse/tests/test_kernradar.js)
+
+| Level | Aufgabe | Was man dafür verstehen muss |
+|---|---|---|
+| 1 | einen unsichtbaren Kern finden, zweimal | Gleiche Ladungen stoßen sich ab, Nähe verstärkt die Ablenkung |
+| 2 | erkennen, mit welchem Atommodell gerechnet wird, dreimal | Vorhersagen von Kugel, Rosinenkuchen und Kern-Hülle-Modell |
+| 3 | zwei Kerne finden | Beide Abstoßungen wirken zugleich |
+| 4 | Aluminium, Silber und Gold zuordnen | Fairer Vergleich: gleicher Abstand, gleiches Tempo (Hinweis von ChatGPT) |
+| 5 | 1000 Teilchen beobachten, unpassende Modelle streichen | Modelle an Beobachtungen prüfen |
+
+- **Bedienung:** Am linken oder unteren Rand ziehen und loslassen schießt. Ins Feld tippen markiert den Kern. Kein Zeitdruck.
+- **Rückmeldung:** Bei einer falschen Vermutung zeichnet das Spiel die Bahn, die sich mit dem vermuteten Kern ergeben hätte, neben die gemessene. So zeigt der Fehler, in welche Richtung man umdenken muss.
+- **Quiz:** „Messgerät eichen“ vor Level 2 bis 5, Lernziele 09–11. Richtig gibt einen Schuss mehr, vor Level 5 gibt es 50 Punkte. Vor Level 1 entfällt die Frage, damit das Spiel sofort beginnt.
+- **AGENTS.md:** drei Hilfestufen je Aufgabenart, Einfache Sprache, Profi-Wissen (Goldfolie), Logos, acht PUG-Steine, helle Menüs, dunkle Spielszene.
+- **Physik:** Die Bahnen werden mit Abstoßung nach 1/r² berechnet, nach außen abgeschirmt. Die Ablenkung ist gegenüber der Wirklichkeit stark vergrößert, die Verhältnisse zwischen den Metallen entsprechen den Protonenzahlen 13, 47 und 79. Unter „Was im Spiel anders ist“ stehen die Grenzen.
+- **Test:** Chromium, vier Größen. Ein aus den Bahnen schließender Spieler erreichte 960 bis 1220 Punkte, zufälliges Schießen und Tippen 100 bis 340. Basisrunde 22 von 22, keine Netzanfragen, keine Seitenfehler, alle Knöpfe mindestens 44 px hoch. Nicht getestet: Safari, echte iPads, Schwierigkeit für Menschen.
+- **Bekannte Schwächen:** Das Spielfeld ist nur mit Finger oder Maus bedienbar, nicht mit Tastatur oder Screenreader. In Level 2 genügt ein Schuss durch die Mitte. Wer das einmal verstanden hat, löst alle drei Runden gleich.
+- **Speicherung:** Punkterekord und Schalter „Einfache Sprache“, nur auf dem Gerät, im Menü löschbar.
