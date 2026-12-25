@@ -62,7 +62,7 @@ Vorgabe: Max · Dokumentation: Claude
 - **Stoffmenge und Mol:** nur Zusatz, falls Zeit bleibt.
 - **Isotope:** werden angesprochen, aber nicht vertieft und nicht geprüft.
 
-### Notenschlüssel, noch nicht entschieden
+### Notenschlüssel, Herleitung (entschieden um 17:48 Uhr, siehe unten)
 
 Der erste Entwurf von Max (3, 3, 4, 4, 4, 4 Punktwerte ab 0) reicht nur bis 21 Punkte. Von 0 bis 22 gibt es 23 Punktwerte. Außerdem gäbe es die 4 schon ab 6 Punkten (27 %). Bei vier Antworten erreicht man durch reines Raten im Mittel 5,5 Punkte und in 48 % der Fälle mindestens 6.
 
@@ -73,3 +73,15 @@ Der erste Entwurf von Max (3, 3, 4, 4, 4, 4 Punktwerte ab 0) reicht nur bis 21 P
 | Punkte | 20–22 | 17–19 | 13–16 | 10–12 | 4–9 | 0–3 |
 
 Durch reines Raten erreicht man damit nur in 3 % der Fälle eine 4. Eine landesweit verbindliche Prozenttabelle für die Sekundarstufe I ist nach der [ausgewerteten Übersicht](https://notenschluesselrechner.de/ratgeber/verbindlicher-notenschluessel-bundeslaender/) nicht vorgegeben, zuständig ist die Fachkonferenz. Das [Leistungsbewertungskonzept der PUG](https://pug.monheim.de/fileadmin/user_upload/Media/PUG/Dokumente/Leistungsbewertungskonzept.pdf) enthält nur für die Sekundarstufe II eine Tabelle. Für kurze schriftliche Übungen nennt es höchstens 15 bis 20 Minuten. Die [ZP10-Grenzen](https://notenrechnerapp.de/notenschluessel-rechner/nrw/zp10/) stammen aus einer nicht amtlichen Quelle. Eine [Gesamtschule in Hemer](https://www.gehemer.de/wp-content/uploads/2015/03/Grundstze-der-Leistungsbewertung.pdf) nutzt fast dieselben Grenzen, die 6 aber unter 20 %.
+
+## Ergänzung vom 25.12.2026, 17:48 Uhr
+
+Entscheidung: Max · Dokumentation: Claude · Status: beschlossen, Notenschlüssel vorbehaltlich der Fachkonferenz
+
+**Notenschlüssel** für 22 Fragen mit je einem Punkt:
+
+| Note | 1 | 2 | 3 | 4 | 5 | 6 |
+|---|---|---|---|---|---|---|
+| Punkte | 20–22 | 17–19 | 13–16 | 10–12 | 4–9 | 0–3 |
+
+**Hilfsmittel:** In der Kontrolle ist das [Periodensystem ohne Elementnamen](../09_Quizfragen/periodensystem-kontrolle.pdf) erlaubt.

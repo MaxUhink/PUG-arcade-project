@@ -19,7 +19,7 @@
 
 ## Periodensystem in der Kontrolle
 
-Max tendiert dazu, ein Periodensystem zu erlauben, denn daraus Informationen abzulesen ist selbst ein Lernziel. Die Fragen sind darauf eingestellt:
+Max erlaubt in der Kontrolle ein Periodensystem ohne Elementnamen, denn daraus Informationen abzulesen ist selbst ein Lernziel. Die Fragen sind darauf eingestellt:
 
 - **K-15 und K-17 sind Nachschlageaufgaben.** Ohne Periodensystem fehlt dafür die Ordnungszahl.
 - **K-23 prüft Grundwissen.** Das funktioniert nur mit einem Periodensystem **ohne Elementnamen**. Das passende [Blatt zum Ausdrucken](periodensystem-kontrolle.pdf) lehnt sich an das vereinfachte Periodensystem an, das Max sonst austeilt. Es zeigt Ordnungszahl, Symbol, Atommasse, Perioden und Hauptgruppen.
@@ -374,7 +374,7 @@ Auswahlentwurf für die Lehrkraft, Stand 17:34 Uhr. 22 Fragen, je Lernziel eine.
 - **Isotope, Stoffmenge und Mol** sind auf Wunsch von Max nur Zusatz. Er spricht Isotope an, vertieft sie aber nicht.
 - **Nebengruppen, Ionisierungsenergie und Flammenfärbung** fehlen ebenfalls. Sie sind Vertiefung oder Expertenwissen.
 - **Schalenbilder** begleiten ausgewählte Textfragen in der Atomwerft. Alle Aufgaben bleiben auch als Text lösbar.
-- **Notenschlüssel:** Entwurf in [E-002](../08_Entscheidungen/E-002-lernzielkontrolle.md), Max entscheidet.
+- **Notenschlüssel:** von Max beschlossen, siehe [E-002](../08_Entscheidungen/E-002-lernzielkontrolle.md#ergänzung-vom-25122026-1748-uhr). Offen ist die Abstimmung mit der Fachkonferenz.
 
 ## Änderungen
 
