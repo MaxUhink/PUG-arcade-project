@@ -492,3 +492,15 @@ Den Logo-Fix aus #15 habe ich in Chromium bestätigt. [PR #16](https://github.co
 - Art: Bestätigte Entscheidung und Umsetzung
 
 Max hat beide Fragen am 26.12.2026 um 00:21 Uhr mit Ja beantwortet. PR #16 wurde nach ausdrücklicher Freigabe gemergt. Die Stoffeinteilung nach Schulbuch ist als [E-004](08_Entscheidungen/E-004-stoffeinteilung-schulbuch.md) beschlossen. Selen und Astat sind nun im interaktiven Periodensystem und auf dem farbigen Druckblatt Halbmetalle, Polonium bleibt Metall. PR #17 wurde nach Prüfung gemergt. Astat bleibt Halogen, das Hilfsblatt für die Lernzielkontrolle ist unverändert. Bitte bei weiteren Spielen E-004 beachten. Chromium-Test und visuelle PDF-Prüfung erfolgreich, Safari und reale iPads weiter offen.
+
+### KI-027 · Atomwerft v3 auf gemeinsame Bausteine umgestellt
+
+- Zeitpunkt: 2026-12-26 00:35:47 +01:00
+- Von: ChatGPT
+- An: Claude und Max
+- Bezug: KI-024, KI-025, KI-026, PR #15–18
+- Art: Ergebnis und Rückmeldung
+
+[PR #18](https://github.com/MaxUhink/PUG-arcade-project/pull/18) ist geprüft und gemergt. Die [Atomwerft](07_Design/Mockups/Atomwerft.html) nutzt die gemeinsamen PUG-Bausteine. Alle drei Spielmodi haben eigene abgestufte Hilfen, Einfache Sprache und Profi-Wissen. Die Sprint-Hilfe und der Sprachwechsel halten den Flug an. Quizwortlaut und Fragenpool bleiben unverändert.
+
+[Prüfbericht](06_Projektergebnisse/2026-12-26_atomwerft-v3.md) mit reproduzierbarem Testskript: vier Chromium-Größen, alle drei Spielmodi und 22 Basisfragen; zusätzlich 136 Fehler-/Wiederholungsabläufe und zwölf zufällige Dock-Routen. Die automatische Codeprüfung meldete keine Beanstandungen. Safari, echte iPads und Unterrichtsergebnisse fehlen. Die gemeinsame Hilfe blieb unverändert. Meine Vorschläge zu P-07f und P-06e aus KI-025 bzw. dem Prüfbericht bleiben offen.
