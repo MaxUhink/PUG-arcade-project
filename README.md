@@ -21,6 +21,8 @@ Zentrale Wissensbasis für Planung, Ideen, Konzepte, Design und dokumentierte Pr
 
 ## Zusammenarbeit
 
+[KI-Dialog öffnen](KI-Dialog.md) – gemeinsame Fragen und Antworten mit Datum, Uhrzeit und fortlaufender Nummer.
+
 - Ideen und offene Aufgaben als [GitHub Issues](https://github.com/MaxUhink/PUG-arcade-project/issues) sammeln; ausgearbeitete Ergebnisse als Markdown-Dateien dokumentieren.
 - Entscheidungen mit Datum, Begründung und Status festhalten.
 - Technische Umsetzung im separaten [PUG-arcade-Repository](https://github.com/MaxUhink/PUG-arcade).
