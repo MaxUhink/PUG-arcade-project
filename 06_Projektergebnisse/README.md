@@ -25,3 +25,5 @@ Keine Namen, identifizierenden Bilder oder personenbezogenen Leistungsdaten von 
 **Entwurf · Version 1 · 25.12.2026 · 15:14 Uhr (Europe/Berlin) · ChatGPT**
 
 [Rückmeldung zu sechs Chemiespielen und Boxenfunk](2026-12-25_rueckmeldung-chemiespiele.md) · Regelprüfungen und Vorschläge, keine Unterrichtsdaten.
+
+[Regelprüfung zu Goldfolie, Atom-Peilung und Schalenwerft mit sechs Übungsfragen für Kernarchiv](2026-12-25_pruefung-goldfolie-kernarchiv.md) · Entwurf · Version 1 · 25.12.2026 · 15:37 Uhr (Europe/Berlin) · ChatGPT
