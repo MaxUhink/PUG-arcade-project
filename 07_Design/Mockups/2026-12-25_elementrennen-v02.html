@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="de"><head><meta charset="utf-8">
 <title>Elementrennen</title>
-<meta name="claude:search" content="Browser-Rennspiel zum Atombau. Man steuert ein Auto auf drei Spuren, sammelt Protonen, Neutronen und Elektronen und baut Atome von Helium bis Argon. Ladung bremst, ein neutrales Atom fährt schnell. Mit Periodensystem, Schalenmodell und kurzem Übungsquiz mit 88 Fragen.">
+<meta name="claude:search" content="Browser-Rennspiel zum Atombau. Man steuert ein Auto auf drei Spuren, sammelt Protonen, Neutronen und Elektronen und baut Atome von Helium bis Argon. Ladung bremst, ein neutrales Atom fährt schnell. Mit Periodensystem, Schalenmodell und kurzem Übungsquiz mit 91 Fragen.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <!-- Spielbarer Entwurf, Version 2, 25.12.2026, Claude im Auftrag von Max. Keine externen Dateien, keine Netzwerkzugriffe.
      Gespeichert werden nur die Bestzeit je Tempo und die Nummern geschaffter Lernziele im Browser (localStorage). -->
@@ -42,6 +42,7 @@ button:focus-visible{outline:4px solid var(--sun);outline-offset:2px}
 .row{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
 summary{min-height:44px;font-weight:700;cursor:pointer;display:list-item;padding:10px 0}
 .tempo[aria-pressed=true]{background:var(--ink);color:#fff}
+.ps{margin:14px 0}.ps summary{cursor:pointer;font-weight:700;padding:8px 0}.ps div{display:grid;grid-template-columns:18px repeat(8,minmax(0,1fr));gap:3px;max-width:520px;text-align:center;align-items:center}.ps span{background:#fff;border:1px solid var(--ink);border-radius:5px;font-weight:700;line-height:1.1;padding:3px 0}.ps small{display:block;font-size:12px;font-weight:400}
 .ans{display:grid;gap:8px}.ans button{text-align:left}.ans .ok{background:#bfe8d2}.ans .no{background:#f8cfc9}
 [hidden]{display:none!important}
 @media(min-width:700px){#panel{grid-template-columns:170px minmax(0,1fr)}#atom{width:170px;height:170px;grid-row:span 3}#state,#pse{grid-column:2}#pse span{height:24px;line-height:24px}}
@@ -146,18 +147,16 @@ const POOL=[
 ["P-15b", "Wann ist ein Atom nach außen elektrisch neutral?", ["bei gleich vielen Protonen und Elektronen", "bei gleich vielen Protonen und Neutronen", "bei mehr Elektronen als Protonen", "bei null Neutronen"], 0, "Dann gleichen sich positive und negative Ladungen aus."],
 ["P-15c", "Aluminium hat die Ordnungszahl 13. Wie viele Elektronen hat ein neutrales Aluminium-Atom?", ["3", "13", "14", "26"], 1, "13 Protonen brauchen 13 Elektronen zum Ausgleich."],
 ["P-15d", "Ein neutrales Atom hat 10 Elektronen und 12 Neutronen. Wie viele Protonen hat es?", ["22", "12", "2", "10"], 3, "Für die Ladung zählen nur Protonen und Elektronen. Neutronen sind ungeladen."],
+["P-15e", "Suche Calcium (Ca) im Periodensystem. Wie viele Elektronen hat ein neutrales Calcium-Atom?", ["2", "40", "20", "4"], 2, "Calcium hat die Ordnungszahl 20, also 20 Protonen. Im neutralen Atom sind es genauso viele Elektronen."],
 ["P-16a", "Ein Kern enthält 5 Protonen und 6 Neutronen. Wie groß ist die Massenzahl?", ["30", "5", "11", "1"], 2, "Massenzahl = Protonen + Neutronen. 5 + 6 = 11."],
 ["P-16b", "Wie berechnet man die Massenzahl?", ["Protonen plus Neutronen", "Neutronen minus Protonen", "Protonen mal Neutronen", "Protonen plus Elektronen"], 0, "Die Massenzahl zählt alle Teilchen im Kern."],
 ["P-16c", "Lithium hat 3 Protonen und 4 Neutronen im Kern. Wie groß ist seine Massenzahl?", ["1", "7", "12", "3"], 1, "3 + 4 = 7."],
 ["P-16d", "Warum zählen Elektronen bei der Massenzahl nicht mit?", ["Sie sind im Kern versteckt.", "Sie sind schwerer als der Kern.", "Es gibt sie nicht in jedem Atom.", "Ihre Masse ist sehr klein."], 3, "Elektronen tragen fast nichts zur Masse bei. Die Massenzahl zählt nur Kernteilchen."],
 ["P-17a", "Fluor hat die Massenzahl 19 und die Ordnungszahl 9. Wie viele Neutronen hat der Kern?", ["28", "9", "19", "10"], 3, "Neutronen = Massenzahl − Ordnungszahl. 19 − 9 = 10."],
-["P-17b", "Kohlenstoff hat die Ordnungszahl 6. Ein Atom hat die Massenzahl 14. Wie viele Neutronen sind es?", ["8", "20", "14", "6"], 0, "14 − 6 = 8."],
+["P-17b", "Bor hat die Ordnungszahl 5. Ein Atom hat die Massenzahl 11. Wie viele Neutronen sind es?", ["6", "16", "11", "5"], 0, "11 − 5 = 6."],
 ["P-17c", "Welche Rechnung ergibt die Zahl der Neutronen?", ["Massenzahl plus Ordnungszahl", "Ordnungszahl minus Schalenzahl", "Massenzahl minus Ordnungszahl", "Protonen minus Elektronen"], 2, "Zieht man die Protonen von allen Kernteilchen ab, bleiben die Neutronen."],
 ["P-17d", "Vor dem Symbol Al steht oben 27 und unten 13. Was bedeutet die 27?", ["Neutronenzahl", "Massenzahl", "Elektronenzahl", "Ordnungszahl"], 1, "Oben steht die Massenzahl, unten die Ordnungszahl."],
-["P-18a", "Chlor-35 und Chlor-37 sind Isotope. Was ist bei ihnen verschieden?", ["der Name des Elements", "die Neutronenzahl", "die Ordnungszahl", "die Protonenzahl"], 1, "Isotope haben gleich viele Protonen, aber verschieden viele Neutronen."],
-["P-18b", "Was ist bei allen Isotopen eines Elements gleich?", ["die Masse des Kerns", "die Neutronenzahl", "die Protonenzahl", "die Massenzahl"], 2, "Sonst wäre es nicht dasselbe Element."],
-["P-18c", "Ein Atom hat 1 Proton und 1 Neutron. Was ist es?", ["ein Isotop des Wasserstoffs", "ein neues Element", "ein Isotop des Heliums", "ein Neutron mit Hülle"], 0, "Mit 1 Proton ist es immer Wasserstoff. Dieses Isotop heißt Deuterium."],
-["P-18d", "Warum steht bei Chlor im Periodensystem eine Atommasse von etwa 35,5 u?", ["Man kann Chlor nicht genau wiegen.", "Die Elektronen wiegen 0,5 u.", "Jedes Chlor-Atom hat ein halbes Neutron.", "Es ist ein Mittelwert aus zwei Isotopen."], 3, "Etwa drei Viertel der Chlor-Atome haben die Masse 35 u, ein Viertel 37 u."],
+["P-17e", "Aluminium (Al) hat die Massenzahl 27. Suche die Ordnungszahl im Periodensystem. Wie viele Neutronen hat der Kern?", ["13", "14", "40", "27"], 1, "Aluminium hat die Ordnungszahl 13. 27 − 13 = 14."],
 ["P-19a", "Wie viele Elektronen passen höchstens in die innerste Schale, die K-Schale?", ["10", "2", "6", "8"], 1, "Die erste Schale ist mit 2 Elektronen voll."],
 ["P-19b", "Wie viele Elektronen passen höchstens in die zweite Schale?", ["2", "32", "8", "4"], 2, "Die zweite Schale, die L-Schale, ist mit 8 Elektronen voll."],
 ["P-19c", "In welcher Reihenfolge werden die Schalen bei den ersten 18 Elementen besetzt?", ["von innen nach außen", "von außen nach innen", "in zufälliger Reihenfolge", "immer alle gleichzeitig"], 0, "Erst wenn eine innere Schale voll ist, beginnt die nächste."],
@@ -170,12 +169,20 @@ const POOL=[
 ["P-21b", "Was verrät die Nummer der Periode über ein Atom?", ["die Zahl seiner Außenelektronen", "die Zahl seiner Schalen", "die Zahl seiner Neutronen", "seine Massenzahl"], 1, "Atome der 3. Periode haben 3 besetzte Schalen."],
 ["P-21c", "Chlor steht in Hauptgruppe VII. Wie viele Außenelektronen hat ein Chlor-Atom?", ["7", "1", "3", "17"], 0, "Bei den Hauptgruppen gibt die Nummer die Außenelektronen an. Nur Helium ist eine Ausnahme."],
 ["P-21d", "Warum beginnt nach Neon eine neue Periode?", ["Der Kern kann keine Protonen mehr aufnehmen.", "Neon hat keine Elektronen mehr.", "Die zweite Schale ist voll, die dritte beginnt.", "Nach Neon folgen nur noch Gase."], 2, "Das elfte Elektron von Natrium findet erst in der dritten Schale Platz."],
+["P-21e", "Suche im Periodensystem: Welches Element steht in der 3. Periode und in Hauptgruppe II?", ["Beryllium (Be)", "Calcium (Ca)", "Aluminium (Al)", "Magnesium (Mg)"], 3, "Dritte Zeile, zweite Spalte der Hauptgruppen: Magnesium."],
 ["P-22a", "Warum haben Fluor und Chlor ähnliche chemische Eigenschaften?", ["Beide haben 7 Protonen.", "Beide haben 7 Außenelektronen.", "Beide haben 2 Schalen.", "Beide haben 17 Elektronen."], 1, "Das chemische Verhalten hängt vor allem von den Außenelektronen ab."],
 ["P-22b", "Welches Element ähnelt Magnesium chemisch am meisten?", ["Calcium", "Argon", "Natrium", "Aluminium"], 0, "Calcium steht in derselben Hauptgruppe und hat ebenfalls 2 Außenelektronen."],
 ["P-22c", "Neon und Argon reagieren kaum. Was haben ihre Außenschalen gemeinsam?", ["Sie sind mit 1 Elektron besetzt.", "Sie sind völlig leer.", "Sie sind mit 7 Elektronen besetzt.", "Sie sind mit 8 Elektronen besetzt."], 3, "Diese besonders stabile Verteilung heißt Edelgaskonfiguration."],
-["P-22d", "Helium hat nur 2 Außenelektronen. Warum steht es trotzdem bei den Edelgasen?", ["Es hat genauso viele Protonen wie Neon.", "Es reagiert so heftig wie Natrium.", "Seine erste Schale ist damit voll.", "Es hat ebenfalls 8 Außenelektronen."], 2, "In die erste Schale passen nur 2 Elektronen. Helium ist deshalb so reaktionsträge wie Neon."]];
-const ZIELE=["Ordnungsprinzip des Periodensystems nennen", "Perioden und Hauptgruppen unterscheiden", "Metalle, Halbmetalle und Nichtmetalle im Periodensystem finden", "Elementfamilien benennen und der Hauptgruppe zuordnen", "Eigenschaften der Alkalimetalle beschreiben", "Eigenschaften der Halogene beschreiben", "Reaktionsträgheit der Edelgase kennen und nutzen", "Die Leistung von Mendelejew und Meyer beschreiben", "Atommodelle und ihre Forscher zuordnen", "Den Streuversuch beschreiben und deuten", "Kern und Hülle vergleichen", "Ladung der drei Elementarteilchen nennen", "Ort und Masse der Elementarteilchen nennen", "Element an der Protonenzahl erkennen", "Elektronenzahl im neutralen Atom bestimmen", "Massenzahl berechnen", "Neutronenzahl aus Massenzahl und Ordnungszahl berechnen", "Isotope erklären", "Besetzung der Schalen kennen", "Außenelektronen bestimmen", "Platz im Periodensystem aus dem Atombau ableiten", "Ähnlichkeit in einer Elementfamilie mit Außenelektronen erklären"];
-const RENNZIELE=[1,2,12,13,14,15,16,17,19,20,21,22];
+["P-22d", "Helium hat nur 2 Außenelektronen. Warum steht es trotzdem bei den Edelgasen?", ["Es hat genauso viele Protonen wie Neon.", "Es reagiert so heftig wie Natrium.", "Seine erste Schale ist damit voll.", "Es hat ebenfalls 8 Außenelektronen."], 2, "In die erste Schale passen nur 2 Elektronen. Helium ist deshalb so reaktionsträge wie Neon."],
+["P-23a", "Welches Elementsymbol hat Wasserstoff?", ["H", "W", "Wa", "O"], 0, "H kommt vom lateinischen Namen Hydrogenium."],
+["P-23b", "Welches Element hat das Symbol O?", ["Kohlenstoff", "Stickstoff", "Sauerstoff", "Wasserstoff"], 2, "O kommt vom lateinischen Namen Oxygenium."],
+["P-23c", "Wofür steht das Symbol Na?", ["Neon", "Natrium", "Nickel", "Stickstoff"], 1, "Na steht für Natrium. Stickstoff hat das Symbol N, Neon Ne."],
+["P-23d", "Aus welchen Elementen besteht Wasser, H₂O?", ["Helium und Sauerstoff", "Kohlenstoff und Sauerstoff", "Wasserstoff und Stickstoff", "Wasserstoff und Sauerstoff"], 3, "H steht für Wasserstoff, O für Sauerstoff."]];
+const ZIELE={"1": "Ordnungsprinzip des Periodensystems nennen", "2": "Perioden und Hauptgruppen unterscheiden", "3": "Metalle, Halbmetalle und Nichtmetalle im Periodensystem finden", "4": "Elementfamilien benennen und der Hauptgruppe zuordnen", "5": "Eigenschaften der Alkalimetalle beschreiben", "6": "Eigenschaften der Halogene beschreiben", "7": "Reaktionsträgheit der Edelgase kennen und nutzen", "8": "Die Leistung von Mendelejew und Meyer beschreiben", "9": "Atommodelle und ihre Forscher zuordnen", "10": "Den Streuversuch beschreiben und deuten", "11": "Kern und Hülle vergleichen", "12": "Ladung der drei Elementarteilchen nennen", "13": "Ort und Masse der Elementarteilchen nennen", "14": "Element an der Protonenzahl erkennen", "15": "Elektronenzahl im neutralen Atom bestimmen", "16": "Massenzahl berechnen", "17": "Neutronenzahl aus Massenzahl und Ordnungszahl berechnen", "19": "Besetzung der Schalen kennen", "20": "Außenelektronen bestimmen", "21": "Platz im Periodensystem aus dem Atombau ableiten", "22": "Ähnlichkeit in einer Elementfamilie mit Außenelektronen erklären", "23": "Wichtige Elemente und ihre Symbole kennen"};
+const RENNZIELE=[1,2,12,13,14,15,16,17,19,20,21,22,23];
+// Periodensystem zum Nachschlagen, bewusst ohne Elementnamen (wie das Blatt zur Lernzielkontrolle)
+const HG=[['H',1],0,0,0,0,0,0,['He',2],...'Li Be B C N O F Ne Na Mg Al Si P S Cl Ar'.split(' ').map((x,i)=>[x,i+3]),['K',19],['Ca',20],...'Ga Ge As Se Br Kr'.split(' ').map((x,i)=>[x,i+31])];
+const psBlatt=auf=>`<details class="ps"${auf?' open':''}><summary>Periodensystem (Hauptgruppen, Perioden 1–4)</summary><div>${['','I','II','III','IV','V','VI','VII','VIII'].map(x=>`<b>${x}</b>`).join('')}${HG.map((e,i)=>(i%8?'':`<b>${i/8+1}</b>`)+(e?`<span><small>${e[1]}</small>${e[0]}</span>`:'<i></i>')).join('')}</div></details>`;
 const shells=e=>{const r=[];for(const m of[2,8,8,8]){if(e<=0)break;r.push(Math.min(m,e));e-=m}return r};
 const place=z=>{const s=shells(z);return[s.length,z===2?8:s[s.length-1]]};
 // ---------- Spielzustand ----------
@@ -185,7 +192,7 @@ const fresh=()=>({p:1,n:0,e:1,i:0,lane:1,x:1,t:0,d:0,v:0,boost:0,items:[],next:3
 S=fresh();
 const load=k=>{try{return+localStorage.getItem('elementrennen.best.'+k)||0}catch{return 0}};
 const save=(k,v)=>{try{localStorage.setItem('elementrennen.best.'+k,v)}catch{}};
-const ziele=()=>{try{return new Set((localStorage.getItem('elementrennen.ziele')||'').split(',').filter(Boolean).map(Number))}catch{return new Set(MEM)}};
+const ziele=()=>{try{return new Set((localStorage.getItem('elementrennen.ziele')||'').split(',').filter(k=>ZIELE[k]).map(Number))}catch{return new Set(MEM)}};
 const MEM=new Set();
 const merke=(z,ok)=>{const s=ziele();for(const m of MEM)s.add(m);ok?(s.add(z),MEM.add(z)):(s.delete(z),MEM.delete(z));try{localStorage.setItem('elementrennen.ziele',[...s].join())}catch{}};
 const vergiss=()=>{MEM.clear();try{for(const k of Object.keys(TEMPO))localStorage.removeItem('elementrennen.best.'+k);localStorage.removeItem('elementrennen.ziele')}catch{}};
@@ -311,7 +318,7 @@ function menu(){mode='menu';const b=load(tempo);dlg(`<h1>Elementrennen</h1>
  $('go').onclick=start;$('qz').onclick=()=>quiz(0,0);$('del').onclick=()=>{vergiss();menu()};
  document.querySelectorAll('.tempo').forEach(x=>x.onclick=()=>{tempo=x.dataset.t;menu()})}
 function finish(){mode='end';ui();const b=load(tempo),neu=!b||S.t<b;if(neu)save(tempo,S.t.toFixed(1));
- dlg(`<h1>Argon! Ziel in ${fmt(S.t)}</h1><p>${neu?'Das ist deine Bestzeit':'Deine Bestzeit: '+fmt(b)} im Tempo „${tempo}“. Tipps benutzt: ${S.tips}. Fragen richtig: ${S.qOk} von ${S.qN}.</p>${S.offen.length?`<p><b>Noch einmal üben:</b> ${S.offen.map(z=>ZIELE[z-1]).join('; ')}</p>`:''}
+ dlg(`<h1>Argon! Ziel in ${fmt(S.t)}</h1><p>${neu?'Das ist deine Bestzeit':'Deine Bestzeit: '+fmt(b)} im Tempo „${tempo}“. Tipps benutzt: ${S.tips}. Fragen richtig: ${S.qOk} von ${S.qN}.</p>${S.offen.length?`<p><b>Noch einmal üben:</b> ${S.offen.map(z=>ZIELE[z]).join('; ')}</p>`:''}
  <h2>Was im Spiel anders ist als in echt</h2><ul><li>Protonen kann man nicht einfach aufsammeln. Neue Elemente entstehen zum Beispiel in Sternen.</li><li>Ladung bremst nur im Spiel.</li><li>Der Kern ist riesig gezeichnet. In echt ist das Atom etwa 100 000-mal so groß wie sein Kern.</li><li>Elektronen laufen nicht auf festen Kreisbahnen. Die Ringe stehen für Schalen.</li></ul>
  <div class="row"><button class="big" id="go">Noch einmal</button><button id="qz">Fragen üben</button><button id="mn">Startseite</button></div>`);
  $('go').onclick=start;$('qz').onclick=()=>quiz(0,0);$('mn').onclick=menu}
@@ -323,7 +330,7 @@ function waehle(erlaubt,offen,weg){
  return wahl(q.filter(x=>!weg.includes(x[0])).length?q.filter(x=>!weg.includes(x[0])):q)}
 function frage(q,kopf,knopf,fertig){
  const a=q[2].map((x,i)=>[x,i===q[3]]).sort(()=>Math.random()-.5);
- dlg(`<p>${kopf}</p><h2 style="font-size:24px">${q[1]}</h2><div class="ans">${a.map((x,j)=>`<button data-j="${j}">${'ABCD'[j]}  ${x[0]}</button>`).join('')}</div><div id="fb" role="status"></div>`);
+ dlg(`<p>${kopf}</p><h2 style="font-size:24px">${q[1]}</h2><div class="ans">${a.map((x,j)=>`<button data-j="${j}">${'ABCD'[j]}  ${x[0]}</button>`).join('')}</div><div id="fb" role="status"></div>${psBlatt(/^Suche|Suche die/.test(q[1]))}`);
  const bs=[...document.querySelectorAll('.ans button')],c=a.findIndex(x=>x[1]);
  bs.forEach((b,j)=>b.onclick=()=>{const ok=j===c;bs.forEach(x=>x.disabled=true);bs[c].classList.add('ok');if(!ok)b.classList.add('no');merke(nr(q),ok);
   $('fb').innerHTML=`<p><b>${ok?'Richtig.':'Richtig ist '+'ABCD'[c]+'.'}</b> ${q[4]}</p><button class="big" id="nx">${knopf(ok)}</button>`;$('nx').onclick=()=>fertig(ok);$('nx').scrollIntoView({block:'nearest'})})}
@@ -334,9 +341,9 @@ function boxenstopp(){mode='quiz';$('msg').classList.remove('on');msgT=0;
   mode='run';dlg('',false);ui();say(ok?'Turbo! Gut gewusst.':'Beim nächsten Stopp kommt eine ähnliche Frage.')})}
 function quiz(i,r,offen=[],weg=[]){mode='menu';const N=10,g=ziele();
  if(i>=N){dlg(`<h1>${r} von ${N} richtig</h1><p>Lernziele geschafft: ${g.size} von 22.</p>${liste(g)}<div class="row"><button class="big" id="qz">Weiter üben</button><button id="go">Rennen starten</button><button id="mn">Startseite</button></div>`);$('go').onclick=start;$('qz').onclick=()=>quiz(0,0);$('mn').onclick=menu;return}
- const alt=i%3===2?offen:[],q=waehle(ZIELE.map((_,k)=>k+1),alt,weg),z=nr(q);
+ const alt=i%3===2?offen:[],q=waehle(Object.keys(ZIELE).map(Number),alt,weg),z=nr(q);
  frage(q,`Frage ${i+1} von ${N}. Lernziele geschafft: ${g.size} von 22`,()=>'Weiter',ok=>{let o=offen.filter(x=>x!==z);if(!ok)o.push(z);quiz(i+1,r+ok,o,[...weg,q[0]])})}
-const liste=g=>g.size<22?`<details><summary>Das fehlt noch</summary><ul>${ZIELE.map((t,k)=>g.has(k+1)?'':`<li>${t}</li>`).join('')}</ul></details>`:'<p>Alle Lernziele geschafft.</p>';
+const liste=g=>g.size<22?`<details><summary>Das fehlt noch</summary><ul>${Object.entries(ZIELE).map(([k,t])=>g.has(+k)?'':`<li>${t}</li>`).join('')}</ul></details>`:'<p>Alle Lernziele geschafft.</p>';
 function pause(){if(mode==='run'){mode='pause';dlg(`<h1>Pause</h1><div class="row"><button class="big" id="go">Weiterfahren</button><button id="mn">Rennen beenden</button></div>`);$('go').onclick=()=>{mode='run';dlg('',false)};$('mn').onclick=menu}}
 const steer=d=>{if(mode==='run')S.lane=Math.max(0,Math.min(2,S.lane+d))};
 $('L').onclick=()=>steer(-1);$('R').onclick=()=>steer(1);$('pause').onclick=pause;

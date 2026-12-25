@@ -3,6 +3,7 @@
 
 Aufruf:  python3 pruefe_fragen.py chemie-8_atombau-periodensystem.md [pool.json]
 Die JSON-Datei enthält nur Poolfragen, nie die Fragen der Lernzielkontrolle.
+Lernziele ohne Kontrollfrage gelten als Zusatz und kommen nicht in die JSON-Datei.
 """
 import collections
 import json
@@ -43,7 +44,11 @@ for k in kontrolle:
     elif (z["ziel"], z["niveau"]) != (k["ziel"], k["niveau"]):
         fehler.append(f"{k['id']}: Zwilling hat anderes Lernziel oder Niveau")
 
-print(f"{len(pool)} Poolfragen, {len(kontrolle)} Kontrollfragen")
+kernziele = {k["ziel"] for k in kontrolle}
+zusatz = [q for q in pool if q["ziel"] not in kernziele]
+pool = [q for q in pool if q["ziel"] in kernziele]
+
+print(f"{len(pool)} Poolfragen, {len(kontrolle)} Kontrollfragen, {len(zusatz)} Zusatzfragen")
 for name, liste in (("Pool", pool), ("Kontrolle", kontrolle)):
     print(name, dict(collections.Counter(q["niveau"] for q in liste)), dict(sorted(collections.Counter(q["richtig"] for q in liste).items())))
 print("\n".join(fehler) if fehler else "Keine Formfehler gefunden. Fachliche Richtigkeit prüft das Programm nicht.")
