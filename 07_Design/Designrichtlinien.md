@@ -1,6 +1,6 @@
 # Designrichtlinien
 
-**Status:** Corporate-Design-Grundlage gemäß AGENTS.md zur Freigabe; weitere Layoutentscheidungen offen.
+**Status:** Corporate-Design-Grundlage gemäß AGENTS.md beschlossen; weitere Layoutentscheidungen offen.
 
 Die verbindlichen Vorgaben zu Corporate Design, Logo, Farbwerten, Typografie, Touch-First und Micro-Interactions stehen zentral in [AGENTS.md, Teil C und D](../AGENTS.md). [Originale und verifizierte Markenfarben](../assets/branding/README.md) sowie [tokens.css](../assets/branding/tokens.css) dienen als Designreferenz; keine abweichende zweite Palette pflegen.
 

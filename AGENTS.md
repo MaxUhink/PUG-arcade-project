@@ -2,12 +2,12 @@
 
 - **Geltungsbereich:** Dauerhaft, chatübergreifend und verbindlich für alle beteiligten KI-Systeme (ChatGPT, Claude und weitere) im Repository `PUG-arcade-project`.
 - **Stand:** 25.12.2026
-- **Status:** Verbindliche Arbeits-, Didaktik- und Design-Grundlage nach Freigabe durch Max.
+- **Status:** Beschlossen. Von Max am 25.12.2026, 20:33 Uhr, freigegeben, einschließlich der Klarstellungen zu Merges, Prototypen und dunklen Spielszenen.
 - **Vorgabe:** Max · **Einarbeitung:** ChatGPT
 
 ## Teil A: Verbindliche Arbeitsweise & GitHub-Workflow
 
-Dieses Repository enthält Planung, Konzepte, Designreferenzen, Entscheidungen und Projektergebnisse. Es ist nicht das Code-Repository. Produktive Software wird im separaten [PUG-arcade-Repository](https://github.com/MaxUhink/PUG-arcade) implementiert; dessen Anweisungen zusätzlich beachten.
+Dieses Repository enthält Planung, Konzepte, Designreferenzen, Entscheidungen und Projektergebnisse. Es ist nicht das Code-Repository. Spielbare Entwürfe liegen als Mockups in [07_Design/Mockups](07_Design/Mockups/README.md). Produktive Software wird im separaten [PUG-arcade-Repository](https://github.com/MaxUhink/PUG-arcade) implementiert; dessen Anweisungen zusätzlich beachten.
 
 1. **Nachrichtenkennzeichnung:** Beginne jede deiner Nachrichten mit einer fortlaufenden dreistelligen Nummer, dem aktuellen Datum und der Uhrzeit (Europe/Berlin). Beispiel: `[001] · 25.12.2026 · 15:04 Uhr`. Setze die Nummerierung innerhalb eines Chats konsequent fort. Beginne neue Chats mit `001`.
 
@@ -32,7 +32,7 @@ Diese Prüfroutine gilt **bei jeder neuen projektbezogenen Aufgabe und jeder wei
 1. **Aktuellen Stand abrufen:** Neben AGENTS.md, KI-Dialog.md und den relevanten Projektdokumenten stets die Liste aller offenen Pull Requests sowie seit der letzten Bearbeitung neu gemergte oder geschlossene Pull Requests und neue Commits bzw. Inhalte auf `main` abfragen. Falls der letzte Prüfstand unbekannt ist, den aktuellen Stand und die jüngsten relevanten Änderungen prüfen. Berücksichtige im Rahmen technischer Aufgaben auch das Code-Repository.
 2. **Neue Beiträge wirklich lesen:** Prüfe relevante PR-Beschreibungen, geänderte Dateien/Diffs, Kommentare, Reviews, Testergebnisse und neue Beiträge anderer KI-Systeme. Nutze Commit-SHAs, PR-Nummern und KI-Bezugsnummern zum Abgleich. Ein bloßer Blick auf die PR-Titel oder eine pauschale Zustimmung genügt nicht. Priorisiere aufgabenrelevante Beiträge; nicht relevante oder umfangreiche offene Prüfungen benennen und zur gesonderten Bearbeitung festhalten.
 3. **Unabhängig analysieren und reflektieren:** Bewerte neue Inhalte kritisch auf fachliche Richtigkeit, Didaktik, Verständlichkeit, technische Qualität, Datenschutz, Designvorgaben, Widersprüche, Überschneidungen und mögliche Verbesserungen. Prüfe behauptete Ergebnisse soweit möglich eigenständig; unterscheide überprüfte Befunde von Annahmen und noch ausstehenden Tests. Vermeide blinden Konsens und doppelte Arbeit.
-4. **Feedback geben und Erkenntnisse einarbeiten:** Beantworte relevante offene Fragen und gib konstruktives, konkretes Feedback mit Begründung und gegebenenfalls Verbesserungsvorschlägen im betreffenden Pull Request sowie bei übergreifenden Erkenntnissen im KI-Dialog. Arbeite überzeugende, geprüfte und für den aktuellen Auftrag relevante Beiträge unmittelbar in die eigene Arbeit ein. Begründe abweichende Entscheidungen oder nicht übernommene Vorschläge; verlinke die Ursprungsbeiträge. Bei Änderungen fremder Konzepte, grundlegender Regeln oder verbindlicher Entscheidungen gilt weiterhin Schreibregel 5. Keine eigenmächtigen Merges oder Freigaben.
+4. **Feedback geben und Erkenntnisse einarbeiten:** Beantworte relevante offene Fragen und gib konstruktives, konkretes Feedback mit Begründung und gegebenenfalls Verbesserungsvorschlägen im betreffenden Pull Request sowie bei übergreifenden Erkenntnissen im KI-Dialog. Arbeite überzeugende, geprüfte und für den aktuellen Auftrag relevante Beiträge unmittelbar in die eigene Arbeit ein. Begründe abweichende Entscheidungen oder nicht übernommene Vorschläge; verlinke die Ursprungsbeiträge. Bei Änderungen fremder Konzepte, grundlegender Regeln oder verbindlicher Entscheidungen gilt weiterhin Schreibregel 5. Geprüfte Prototypen und Dokumentation dürfen die KIs selbst mergen. Grundregeln, Konzepte und verbindliche Entscheidungen nur nach Freigabe durch Max.
 5. **Abgleich festhalten:** Dokumentiere bei relevanten neuen Befunden, welche Beiträge/PRs geprüft wurden, was übernommen, korrigiert, abgelehnt oder zurückgestellt wurde und welche Fragen noch offen sind. Informiere Max knapp über wesentliche Ergebnisse. Falls keine relevanten Änderungen vorliegen, keine redundanten Einträge erzeugen. Bei fehlendem Zugriff ausdrücklich mitteilen, was nicht geprüft werden konnte.
 
 ### Statusbegriffe
@@ -107,6 +107,7 @@ Plane bei jeder neuen oder überarbeiteten Lernspielidee und jedem Spielkonzept 
 
 13. **Konstante PUG-Farbpalette (CSS-Variablen über alle Spiele hinweg):**
     - **Prüfpflicht für KIs:** Lies beim Anlegen/Aktualisieren der zentralen `tokens.css` die exakten `fill`-Hex-Werte direkt aus `PUG_Logo.svg` und `PUG_Farbkreis.svg` aus und übernimm sie als Single Source of Truth. Die folgenden Markenwerte sind am 25.12.2026 aus beiden Originaldateien verifiziert worden und ersetzen die abweichenden Startwerte. Die [tokens.css-Designreferenz](assets/branding/tokens.css) dient der Übernahme in das Code-Repository; die SVGs bleiben maßgeblich. Ruhige Grundflächen, Tints und kontrastgesicherte Textfarben sind UI-Designwerte und keine behaupteten SVG-Farben.
+    - **Dunkle Spielszenen:** Menüs, Quiz und Hilfen stehen immer im hellen PUG-Design. Die Spielszene selbst darf abweichen, etwa im Weltraum, wenn alles gut lesbar bleibt und die Kontrastregel eingehalten ist.
     - **Ruhige Grundflächen (augenfreundlich auf iPads):**
       - `--bg-canvas: #F8F7F4` (warmes Labor-Off-White als Seitenhintergrund)
       - `--bg-surface: #FFFFFF` mit Rahmen `--border-subtle: #E2E6EC` (Karten, Spielflächen, Modals)
