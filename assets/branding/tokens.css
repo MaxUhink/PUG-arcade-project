@@ -1,0 +1,38 @@
+/* PUG arcade – Designreferenz, 25.12.2026
+ * Status: zur Freigabe mit AGENTS.md; kein produktiver Spielcode.
+ * Markenfarben: exakte fill-Werte der beiden SVG-Originale.
+ * UI-Farben: abgeleitete, eigenständige Designwerte.
+ */
+:root {
+  --bg-canvas: #F8F7F4;
+  --bg-surface: #FFFFFF;
+  --border-subtle: #E2E6EC;
+  --bg-subtle: #EDF1F5;
+  --text-primary: #1E293B;
+  --text-secondary: #475569;
+
+  --pug-blue: #2D6F9D;
+  --pug-petrol: #00809A;
+  --pug-sky: #4F90B0;
+  --pug-green: #84A717;
+  --pug-orange-red: #D64317;
+  --pug-rust: #AD3818;
+  --pug-amber: #EA9300;
+  --pug-yellow: #F2B409;
+  --pug-berry: #AA2A8A;
+
+  --pug-blue-tint: #EAF2F7;
+  --pug-petrol-hover: #006276;
+  --pug-petrol-tint: #E6F5F8;
+  --pug-sky-tint: #EDF5FA;
+  --pug-success-text: #4B6408;
+  --pug-success-tint: #F2F7E6;
+  --pug-error-text: #A83412;
+  --pug-error-tint: #FDF0EC;
+  --pug-help-text: #8A5300;
+  --pug-help-tint: #FEF7E6;
+  --pug-berry-tint: #F9ECF5;
+
+  --font-heading: Bitter, Georgia, serif;
+  --font-body: "Atkinson Hyperlegible", system-ui, -apple-system, sans-serif;
+}

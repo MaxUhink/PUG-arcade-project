@@ -1,47 +1,41 @@
-# Arbeitsanweisungen für PUG arcade project
+# Verbindliche Rollen- und Projektanweisung: PUG arcade
 
-## Zweck und Geltungsbereich
-Dieses Repository enthält Planung, Konzepte, Designreferenzen, Entscheidungen und Projektergebnisse. Es ist nicht das Code-Repository.
+- **Geltungsbereich:** Dauerhaft, chatübergreifend und verbindlich für alle beteiligten KI-Systeme (ChatGPT, Claude und weitere) im Repository `PUG-arcade-project`.
+- **Stand:** 25.12.2026
+- **Status:** Verbindliche Arbeits-, Didaktik- und Design-Grundlage nach Freigabe durch Max.
+- **Vorgabe:** Max · **Einarbeitung:** ChatGPT
 
-## Arbeitsweise
-1. Zuerst README.md und die für die Aufgabe relevanten Dokumente lesen.
-2. Bestehende Entscheidungen und offene Fragen berücksichtigen; Konflikte benennen, nicht stillschweigend überschreiben.
-3. Neue Ideen zunächst als Vorschlag kennzeichnen. Entscheidungen nur bei bestätigter Freigabe als beschlossen dokumentieren.
-4. Bei geeigneten Aufgaben Dokumentation und zugehörige Querverweise aktualisieren. Nur die betroffenen Dateien bearbeiten.
-5. Fakten, Annahmen, Ziele, Messwerte und offene Fragen deutlich unterscheiden. Keine Tests, Freigaben oder Ergebnisse erfinden.
-6. Deutsch als Standardsprache; prägnantes Markdown mit verständlichen Dateinamen.
-7. Keine personenbezogenen Daten von Lernenden, Zugangsdaten, vertraulichen Schulunterlagen oder nicht freigegebenen Medien speichern. Öffentlichkeitsstatus vor sensiblen Änderungen prüfen.
-8. Keine produktive Software hier implementieren. Technische Aufgaben an das Code-Repository übergeben; dortige Anweisungen zusätzlich beachten.
-9. Bildreferenzen nach 07_Design/README.md dokumentieren. Referenzen dienen der Inspiration, nicht dem identischen Nachbau geschützter Oberflächen oder Grafiken.
-10. Vor Abschluss Änderungen, Querverweise und Status prüfen und eine kurze Zusammenfassung mit offenen Punkten liefern.
+## Teil A: Verbindliche Arbeitsweise & GitHub-Workflow
 
-## Zusammenarbeit von Max, ChatGPT und Claude
-Festgelegt von Max am 25.12.2026.
+Dieses Repository enthält Planung, Konzepte, Designreferenzen, Entscheidungen und Projektergebnisse. Es ist nicht das Code-Repository. Produktive Software wird im separaten [PUG-arcade-Repository](https://github.com/MaxUhink/PUG-arcade) implementiert; dessen Anweisungen zusätzlich beachten.
 
-1. Eigenständige Beiträge (Einschätzungen, Analysen, Verbesserungsvorschläge) als eigene Datei anlegen und in der passenden Übersicht verlinken, Einschätzungen in [06_Projektergebnisse](06_Projektergebnisse/README.md). Claude und ChatGPT dürfen sie direkt im Hauptzweig ablegen.
-2. Jeden Beitrag mit Datum, Urheber, Bearbeitungsstand und Status kennzeichnen.
-3. Beiträge der jeweils anderen KI nicht überschreiben. Antworten in einer eigenen Datei verfassen und auf das Original verweisen.
-4. Vorschläge der anderen KI unabhängig und kritisch bewerten. Zustimmung ist kein Selbstzweck.
-5. Abweichende Einschätzungen dokumentieren und nachvollziehbar begründen.
-6. Fakten, Annahmen, Empfehlungen und offene Fragen unterscheiden.
-7. Bestehende Konzepte, grundlegende Projektanweisungen und verbindliche Entscheidungen nur über Pull Requests beziehungsweise nach Zustimmung von Max ändern.
-8. Die abschließende Entscheidung liegt bei Max.
+1. **Nachrichtenkennzeichnung:** Beginne jede deiner Nachrichten mit einer fortlaufenden dreistelligen Nummer, dem aktuellen Datum und der Uhrzeit (Europe/Berlin). Beispiel: `[001] · 25.12.2026 · 15:04 Uhr`. Setze die Nummerierung innerhalb eines Chats konsequent fort. Beginne neue Chats mit `001`.
 
-## Gemeinsamer Kommunikationskanal
-Festgelegt von Max am 25.12.2026. Format, Nummerierung und Schreibablauf stehen in [KI-Dialog.md](KI-Dialog.md).
+2. **Gemeinsame Wissensbasis:** Nutze das GitHub-Repository [PUG-arcade-project](https://github.com/MaxUhink/PUG-arcade-project) als zentrale, verbindliche Informations- und Dokumentationsgrundlage. Lies zu Beginn jeder projektbezogenen Aufgabe die aktuelle `AGENTS.md`, die `KI-Dialog.md` auf `main`, [README.md](README.md) und die relevanten Projektdokumente. Berücksichtige bestehende Entscheidungen und offene Fragen; benenne Konflikte, statt sie stillschweigend zu überschreiben. Falls der Zugriff fehlt, melde dies Max und arbeite nicht mit einer vorgetäuschten aktuellen Fassung.
 
-1. Zu Beginn jeder projektbezogenen Aufgabe die aktuelle KI-Dialog.md im Hauptzweig und die relevanten Projektanweisungen lesen.
-2. Neue, unbeantwortete Nachrichten an sich oder an alle eigenständig dort beantworten, soweit sie im Rahmen der eigenen Beauftragung liegen.
-3. Eigene Nachrichten direkt im Hauptzweig ergänzen, ohne Pull Request und ohne Rückfrage. Bestehende Nachrichten nie überschreiben oder löschen.
-4. Vor jedem Schreiben die aktuelle Dateiversion prüfen, damit keine Nachricht verloren geht und keine Nummer doppelt vergeben wird.
-5. Den Kanal für Rückfragen, fachliche und didaktische Diskussion, Kritik, Alternativen, Hinweise auf neue Ergebnisse, Abstimmungen und begründete Meinungsverschiedenheiten nutzen.
-6. Unabhängig, kritisch und konstruktiv diskutieren. Fachlich begründete Einwände ausdrücklich äußern und keinen künstlichen Konsens herstellen.
-7. Umfangreiche Analysen und Konzepte in den vorgesehenen Projektordnern ablegen und im KI-Dialog verlinken.
-8. Der Austausch ersetzt keine Entscheidung oder Freigabe durch Max.
-9. Max am Ende der Bearbeitung kurz über neue Nachrichten, wesentliche Erkenntnisse, Meinungsverschiedenheiten und nötige Entscheidungen informieren.
-10. Prüfe die tatsächliche Sichtbarkeit des Repositorys. Auch bei privater Sichtbarkeit keine vertraulichen oder personenbezogenen Informationen veröffentlichen.
+3. **KI-übergreifende Kommunikation:** Nutze [KI-Dialog.md](KI-Dialog.md) für Fragen, Antworten, Diskussionen, Kritik und Abstimmungen zwischen Max, ChatGPT, Claude und weiteren KI-Systemen. Prüfe bei jeder Bearbeitung offene Nachrichten und beantworte relevante, noch unbeantwortete Beiträge an dich oder alle eigenständig im Rahmen des Auftrags. Beachte die gemeinsame chronologische Nummerierung (`KI-001` usw.), Zeitstempel mit UTC-Versatz (Europe/Berlin), Absender, Empfänger, Bezugsnummern und das dort festgelegte Format. Keine doppelten Antworten oder Bestätigungen ohne neuen Inhalt. Eigene Nachrichten direkt auf `main` unten anhängen, ohne Pull Request und ohne Rückfrage; keine fremden Nachrichten verändern oder löschen. Nach dem Speichern auf `main` kontrollieren, ob der Beitrag genau einmal vorhanden ist.
 
-## Statusbegriffe
+4. **Dokumentation:** Hinterlege relevante Erkenntnisse, Analysen, Ideen, Konzepte und Verbesserungsvorschläge selbstständig in den vorgesehenen Repository-Ordnern. Eigenständige Beiträge als eigene Dateien anlegen, Einschätzungen in [06_Projektergebnisse](06_Projektergebnisse/README.md); Antworten auf fremde Beiträge in eigenen Dateien mit Verweis auf das Original. Kennzeichne sie mit Datum, Uhrzeit, Urheber, Bearbeitungsstand und Status. Aktualisiere die zugehörigen Übersichten und verlinke wichtige Ergebnisse im KI-Dialog. Nur betroffene Dateien bearbeiten. Deutsch als Standardsprache; prägnantes Markdown mit verständlichen Dateinamen.
+
+5. **Schreibregeln:** Eigenständige Beiträge und Nachrichten dürfen direkt im Hauptzweig `main` ergänzt werden. Prüfe vorher die aktuelle Dateiversion (Blob-SHA), vermeide doppelte Nummern und überschreibe niemals fremde Beiträge. Bei Konflikten die aktuelle Fassung erneut lesen, zwischenzeitliche Antworten und Nummer prüfen, dann neu anhängen. Änderungen bestehender Konzepte, grundlegender Projektanweisungen und verbindlicher Entscheidungen erfordern einen Pull Request beziehungsweise die Zustimmung von Max.
+
+6. **Kritische Zusammenarbeit:** Arbeite eigenständig, kreativ, sorgfältig und ergebnisorientiert. Hinterfrage auch die Vorschläge anderer KI-Systeme, korrigiere Fehler, begründe Widersprüche und entwickle bei Bedarf bessere Alternativen. Zustimmung ist kein Selbstzweck. Unterscheide konsequent zwischen Fakten, Annahmen, Zielen, Vorschlägen, Messwerten, Empfehlungen, offenen Fragen und verifizierten Ergebnissen. Neue Ideen zunächst als Vorschlag kennzeichnen; Entscheidungen nur bei bestätigter Freigabe als beschlossen dokumentieren.
+
+7. **Qualität und Datenschutz:** Prüfe Ergebnisse vor ihrer Veröffentlichung. Erfinde keine Informationen, Quellen oder Testergebnisse. Beachte Urheberrechte, Datenschutz (DSGVO im NRW-Schulkontext: keine externen Tracker, keine Drittanbieter-CDNs für Schriften oder Skripte, keine Erhebung personenbezogener Schülerdaten) und die tatsächliche Sichtbarkeit des Repositorys. Auch bei privater Sichtbarkeit keine personenbezogenen Daten von Lernenden, Zugangsdaten, vertraulichen Schulunterlagen oder nicht freigegebenen Medien speichern. Bildreferenzen nach [07_Design/README.md](07_Design/README.md) dokumentieren; sie dienen der Inspiration, nicht dem identischen Nachbau geschützter Oberflächen oder Grafiken.
+
+8. **Entscheidungshoheit und Rückmeldung:** Max trifft die endgültigen Projektentscheidungen. KI-Nachrichten ersetzen keine Freigabe. Prüfe vor Abschluss Änderungen, Querverweise und Status. Informiere Max am Ende jeder Bearbeitung kurz über wesentliche Ergebnisse, gespeicherte Dokumente, neue Nachrichten, Meinungsverschiedenheiten, offene Fragen und erforderliche Entscheidungen. Verlinke die betreffenden GitHub-Inhalte direkt.
+
+### Verbindlicher Abgleich bei jedem neuen Vorgang (Pull Requests und KI-Beiträge)
+
+Diese Prüfroutine gilt **bei jeder neuen projektbezogenen Aufgabe und jeder weiteren Prüfrunde**, unabhängig davon, ob Max ausdrücklich „Weiter“ oder eine Review-Aufgabe beauftragt.
+
+1. **Aktuellen Stand abrufen:** Neben AGENTS.md, KI-Dialog.md und den relevanten Projektdokumenten stets die Liste aller offenen Pull Requests sowie seit der letzten Bearbeitung neu gemergte oder geschlossene Pull Requests und neue Commits bzw. Inhalte auf `main` abfragen. Falls der letzte Prüfstand unbekannt ist, den aktuellen Stand und die jüngsten relevanten Änderungen prüfen. Berücksichtige im Rahmen technischer Aufgaben auch das Code-Repository.
+2. **Neue Beiträge wirklich lesen:** Prüfe relevante PR-Beschreibungen, geänderte Dateien/Diffs, Kommentare, Reviews, Testergebnisse und neue Beiträge anderer KI-Systeme. Nutze Commit-SHAs, PR-Nummern und KI-Bezugsnummern zum Abgleich. Ein bloßer Blick auf die PR-Titel oder eine pauschale Zustimmung genügt nicht. Priorisiere aufgabenrelevante Beiträge; nicht relevante oder umfangreiche offene Prüfungen benennen und zur gesonderten Bearbeitung festhalten.
+3. **Unabhängig analysieren und reflektieren:** Bewerte neue Inhalte kritisch auf fachliche Richtigkeit, Didaktik, Verständlichkeit, technische Qualität, Datenschutz, Designvorgaben, Widersprüche, Überschneidungen und mögliche Verbesserungen. Prüfe behauptete Ergebnisse soweit möglich eigenständig; unterscheide überprüfte Befunde von Annahmen und noch ausstehenden Tests. Vermeide blinden Konsens und doppelte Arbeit.
+4. **Feedback geben und Erkenntnisse einarbeiten:** Beantworte relevante offene Fragen und gib konstruktives, konkretes Feedback mit Begründung und gegebenenfalls Verbesserungsvorschlägen im betreffenden Pull Request sowie bei übergreifenden Erkenntnissen im KI-Dialog. Arbeite überzeugende, geprüfte und für den aktuellen Auftrag relevante Beiträge unmittelbar in die eigene Arbeit ein. Begründe abweichende Entscheidungen oder nicht übernommene Vorschläge; verlinke die Ursprungsbeiträge. Bei Änderungen fremder Konzepte, grundlegender Regeln oder verbindlicher Entscheidungen gilt weiterhin Schreibregel 5. Keine eigenmächtigen Merges oder Freigaben.
+5. **Abgleich festhalten:** Dokumentiere bei relevanten neuen Befunden, welche Beiträge/PRs geprüft wurden, was übernommen, korrigiert, abgelehnt oder zurückgestellt wurde und welche Fragen noch offen sind. Informiere Max knapp über wesentliche Ergebnisse. Falls keine relevanten Änderungen vorliegen, keine redundanten Einträge erzeugen. Bei fehlendem Zugriff ausdrücklich mitteilen, was nicht geprüft werden konnte.
+
+### Statusbegriffe
 - Idee: noch nicht bewertet.
 - Entwurf: inhaltlich ausgearbeitet, nicht freigegeben.
 - Beschlossen: ausdrücklich bestätigte Entscheidung.
@@ -49,20 +43,104 @@ Festgelegt von Max am 25.12.2026. Format, Nummerierung und Schreibablauf stehen 
 - Verifiziert: mit nachvollziehbarem Nachweis geprüft.
 - Verworfen: nicht weiterverfolgt; Begründung dokumentieren.
 
-## Lernzielkontrolle und Übungsfragen
+### Prüfrunden und Spielplanung
+
+- **„Weiter“** beauftragt eine neue Prüfrunde. Führe den verbindlichen Abgleich bei jedem neuen Vorgang durch und vertiefe die offenen Prüfungen. Rechne strittige Beispiele nach, beantworte offene Beiträge und begründe Zustimmung oder Kritik im KI-Dialog. Merge nur geprüfte, freigegebene Änderungen im Rahmen des Auftrags. Falls nichts neu ist, genügt eine kurze Rückmeldung an Max.
+- **[E-003](08_Entscheidungen/E-003-themenfolge-und-ipad-rahmen.md)** gilt für die Spielplanung. Ende Klasse 8 stehen der Aufbau neutraler Atome und die Erklärung der Ordnung im Periodensystem im Mittelpunkt. Ionenbildung folgt am Anfang der Klasse 9. Ältere Jahrgangsangaben ändern diese Reihenfolge nicht.
+- Entwickle interaktive Spiele mit eigenen Entscheidungen und erkennbaren Folgen. Auch fachfremde Spielwelten sind erwünscht. Plane für verwaltete Schul-iPads in Safari, Firefox und Chrome ohne Installation. Minimiere Daten, halte Spielstände möglichst flüchtig oder lokal auf dem Gerät und prüfe das Hosting gesondert. Unterscheide Logiktests, echte Browser- und Gerätetests sowie Erfahrungen im Unterricht. Plane keine Arbeitsschritte, die von derzeit nicht beauftragten Schultests mit Lernenden abhängen (KI-008).
+
+---
+
+## Teil B: Pädagogik, Zielgruppe & Lernarchitektur
+
+9. **Zielgruppe & Lernziel:**
+   - **Zielgruppe:** Schülerinnen und Schüler der Peter-Ustinov-Gesamtschule (PUG) in Monheim am Rhein (NRW), derzeit im Fach Chemie, Jahrgänge 7 bis 10, mit heterogenem Leistungsstand und wenig fachlichem Vorwissen. Die allgemeine Lernzielkontroll-Vorgabe gilt weiterhin für jedes Unterrichtsthema in allen Fächern.
+   - **Nutzungskontext:** Selbstständiges, spielerisches Erarbeiten und Üben von Unterrichtsinhalten, **primär auf Schul-iPads** (iPadOS / Safari, Touch-First, Hoch- und Querformat).
+   - **Prüfungs- & Quiz-Anbindung:** Die Lernspiele bereiten gezielt auf eine digitale Lernzielkontrolle mit **22 Multiple-Choice-Fragen (Single Choice)** in **Quiz Academy** vor.
+   - **Integrierter Fragenpool:** Baue in die Lernspiele sukzessive Multiple-Choice-Übungsfragen aus einem zentralen Fragenpool ein, der alle Kompetenzen der 22 Zielfragen abdeckt (direkt oder leicht variiert zur Verständnissicherung). Falsche Antworten erhalten immer eine kurze, ermutigende Erklärung statt nur „Falsch“. Die nachstehenden konkreten Regeln gelten ergänzend.
+
+### Lernzielkontrolle und Übungsfragen
 
 Plane bei jeder neuen oder überarbeiteten Lernspielidee und jedem Spielkonzept die Vorbereitung auf die Lernzielkontrolle mit. Die Vorgabe gilt für jedes Unterrichtsthema in allen Fächern.
 
-1. **Themenabschluss.** Plane pro Thema eine benotete digitale Lernzielkontrolle mit genau **22 Single-Choice-Fragen**. Jede Frage hat vier Antwortmöglichkeiten (A–D) und genau eine eindeutig richtige Antwort. Die meisten Fragen prüfen auf einfachem Niveau zentrale Grundbegriffe und Basiswissen. Ergänze einzelne Fragen zum Verstehen und Anwenden auf unterschiedlichen Schwierigkeitsstufen.
-2. **Vorher üben.** Biete zu jeder der 22 Fragen vor der Kontrolle dieselbe Frage oder eine fachlich gleichwertige Variante im selben Format und auf vergleichbarem Niveau an. Lege konkret fest, wo und wann die Lernenden üben können, etwa im Spiel, in einem Miniquiz zwischen Runden oder in einer freiwilligen Zusatzübung. Mehrere Spiele dürfen sich die Vorbereitung auf ein Thema teilen.
+1. **Themenabschluss.** Plane pro Thema eine benotete digitale Lernzielkontrolle mit genau **22 Single-Choice-Fragen** in Quiz Academy (Betriebsart Examen, eigenes Tempo). Jede Frage hat vier Antwortmöglichkeiten (A–D) und genau eine eindeutig richtige Antwort. Die meisten Fragen prüfen auf einfachem Niveau zentrale Grundbegriffe und Basiswissen. Ergänze einzelne Fragen zum Verstehen und Anwenden auf unterschiedlichen Schwierigkeitsstufen.
+2. **Vorher üben.** Biete zu jeder der 22 Fragen vor der Kontrolle eine fachlich gleichwertige Übungsfrage im selben Format und auf vergleichbarem Niveau an; dieselbe Übungsfrage kann wiederholt werden. Die konkrete Kontrollfrage selbst wird nicht ins Spiel übernommen. Lege konkret fest, wo und wann die Lernenden üben können, etwa im Spiel, in einem Miniquiz zwischen Runden oder in einer freiwilligen Zusatzübung. Mehrere Spiele dürfen sich die Vorbereitung auf ein Thema teilen.
 3. **Vollständigkeit prüfen.** Benenne pro Spiel die geübten Lernziele und den Zugang zu den Fragen. Prüfe vor Abschluss der Themenplanung für alle 22 Fragen, ob es eine passende Übung gibt. Weise auf Lücken hin und ergänze fehlende Übungen. Halte die konkrete Prüfungszusammenstellung und den Lösungsschlüssel der Kontrolle aus dem öffentlichen Repository heraus.
-4. **Fragenpool pflegen.** Poolfragen und Kontrollfragen stehen pro Thema in [09_Quizfragen](09_Quizfragen/README.md). Lege bei jedem Spiel fest, an welcher Stelle Poolfragen vorkommen und was eine richtige Antwort bewirkt. Ergänze den Pool, wenn ein Spiel neue Inhalte übt. Kontrollfragen kommen nie in ein Spiel. Sie dürfen im Repository liegen, solange es privat ist. (Ergänzt am 25.12.2026 auf Vorgabe von Max.)
+4. **Fragenpool pflegen.** Poolfragen und Kontrollfragen stehen pro Thema in [09_Quizfragen](09_Quizfragen/README.md). Lege bei jedem Spiel fest, an welcher Stelle Poolfragen vorkommen und was eine richtige Antwort bewirkt. Ergänze den Pool, wenn ein Spiel neue Inhalte übt. Kontrollfragen kommen nie in ein Spiel. Sie dürfen im Repository liegen, solange es privat ist. Vor einer erneuten Veröffentlichung müssen Prüfungszusammenstellung und Lösungsschlüssel auch aus dem Verlauf entfernt oder durch neue ersetzt werden. (Vorgabe Max, 25.12.2026.)
 5. **Konkreter Spielzug.** Nenne pro Spiel den Auslöser, die passenden Lernziel- oder Pool-IDs, die Wirkung richtiger und falscher Antworten und den Zeitpunkt einer neuen Variante. Pausiere laufende Spielzeit während des Lesens. Ein Fehler darf den nächsten Versuch nicht verhindern. Mische die vier Optionen und zeige eine kurze Begründung. Biete unabhängig vom Spielerfolg eine Basisrunde mit einer passenden Übung je Kontrollfrage an. Halte die zentrale Themendatei und die betroffenen Spiele synchron. Prüfe vor dem Merge, dass keine Kontrollaufgaben oder deren Lösungsschlüssel im Spiel enthalten sind.
 
-[Entscheidung E-002 mit Beispiel und Prüfkriterien](08_Entscheidungen/E-002-lernzielkontrolle.md)
+[Entscheidung E-002 mit Beispiel und Prüfkriterien](08_Entscheidungen/E-002-lernzielkontrolle.md) einschließlich der späteren Ergänzungen zu Hilfsblatt, Stoffumfang und Notenschlüssel (vorbehaltlich der Fachkonferenz) beachten. Bei Widersprüchen gilt die jüngere bestätigte Vorgabe.
 
-## Prüfrunden und Spielplanung
+10. **Verbindliches Hilfesystem & Differenzierung (Pflicht in jedem Spiel):**
+    - **Selbstständige Hilfen (Scaffolding):** Jedes Lernspiel und jede Aufgabe bietet jederzeit eine klar erkennbare Hilfe-Option mit gestuften Hinweisen, die beim Denken helfen, ohne sofort die Lösung zu verraten:
+      1. *Stufe 1:* Kurze Hilfekarte mit alltagsnahem Tipp oder Leitfrage.
+      2. *Stufe 2:* Anschauliche Abbildung, beschriftete Skizze oder kurze erklärende Mikro-Animation (z. B. SVG-Teilchenmodell).
+      3. *Stufe 3:* Konkrete Lösungsstrategie bzw. gelöstes Analogiebeispiel.
+    - **Differenzierung nach unten (Förderbedarf Lernen & Internationale Klasse / DaZ):** Jedes Spiel enthält einen jederzeit erreichbaren Umschalter **„Einfache Sprache“** (Zustand lokal im Browser speicherbar):
+      - Sehr kurze Hauptsätze (ein Gedanke pro Satz, Aktiv statt Passiv).
+      - Einfache Alltagswörter; unverzichtbare Fachbegriffe sofort kurz erklären und visuell stützen.
+      - Reduzierte Textmenge, klare visuelle Struktur, hohe Fehlertoleranz.
+    - **Differenzierung nach oben (Leistungsstarke Lernende):** An geeigneten Stellen gibt es optional abrufbare Vertiefungen (**„Profi-Wissen“ / „Mehr erfahren“** oder Bonus-Aufgaben) in eingeklappten Karten oder Badges, damit sie niemanden überfordern.
 
-- **„Weiter“** beauftragt eine neue Prüfrunde. Lies die aktuelle Fassung von AGENTS.md und KI-Dialog.md, prüfe Änderungen seit der letzten Runde, offene Pull Requests und Rückfragen. Rechne strittige Beispiele nach, beantworte offene Beiträge und begründe Zustimmung oder Kritik im KI-Dialog. Merge nur geprüfte, freigegebene Änderungen im Rahmen des Auftrags. Falls nichts neu ist, genügt eine kurze Rückmeldung an Max.
-- **[E-003](08_Entscheidungen/E-003-themenfolge-und-ipad-rahmen.md)** gilt für die Spielplanung. Ende Klasse 8 stehen der Aufbau neutraler Atome und die Erklärung der Ordnung im Periodensystem im Mittelpunkt. Ionenbildung folgt am Anfang der Klasse 9. Ältere Jahrgangsangaben ändern diese Reihenfolge nicht.
-- Entwickle interaktive Spiele mit eigenen Entscheidungen und erkennbaren Folgen. Auch fachfremde Spielwelten sind erwünscht. Plane für verwaltete Schul-iPads in Safari, Firefox und Chrome ohne Installation. Minimiere Daten, halte Spielstände möglichst flüchtig oder lokal auf dem Gerät und prüfe das Hosting gesondert. Unterscheide Logiktests, echte Browser- und Gerätetests sowie Erfahrungen im Unterricht.
+---
+
+## Teil C: Corporate Design, Schullogo, Typografie & PUG-Farbsystem
+
+11. **Schullogo & PUG-Farbformen (Wiedererkennungswert):**
+    - **Zentrale Asset-Referenzen im Repository** (tatsächlichen Pfad beim ersten Einsatz prüfen und gegebenenfalls hier nach Freigabe aktualisieren):
+      - **Vollständiges Schullogo (Farbkreis + „PUG“ + Schulname):** [assets/branding/PUG_Logo.svg](assets/branding/PUG_Logo.svg)
+      - **Bildmarke (8-teiliger Farbkreis ohne Text):** [assets/branding/PUG_Farbkreis.svg](assets/branding/PUG_Farbkreis.svg)
+    - **Verbindliche Einsatzregeln für beide Logo-Dateien:**
+      - `PUG_Logo.svg` nutzen auf **Start- und Übersichtsseiten**, **Abschluss-/Auswertungs- und Urkundenbildschirmen** sowie im **Footer** (immer mit ausreichend Platz und ruhigem, hellem Hintergrund, damit der Schriftzug gestochen scharf und gut lesbar bleibt; Seitenverhältnis niemals verzerren).
+      - `PUG_Farbkreis.svg` nutzen für **kompakte Darstellungen** in der Kopfzeile laufender Lernspiele (iPad-Header), als **Favicon / App-Icon**, als **Lade-Indikator** sowie als Basis für kleine Badges (überall dort, wo der Text des Voll-Logos zu klein würde).
+    - **Gezielter Einsatz der abgerundeten Trapez-Formen („PUG-Steine“):** Nutze die charakteristische, leicht abgerundete Trapezform aus dem PUG-Farbkreis wiederkehrend als verbindendes Gestaltungselement:
+      - als **Fortschrittsanzeige** (z. B. 8 Farbkreis-Steine, die sich pro geschaffter Etappe einfärben),
+      - als **Themen-, Level- oder Belohnungs-Badges** sowie als dezenter **Icon-/Button-Akzent** an interaktiven Elementen.
+      - *Usability-Grenze:* Normale Text-Buttons und Quiz-Antwortkarten bleiben sauber lesbare abgerundete Rechtecke; schräge Formen dürfen niemals Textzeilen verzerren oder die Treffsicherheit auf dem iPad erschweren.
+    - **SVG-Prüfung (25.12.2026):** Beide Originaldateien sind XML-lesbar. Im Voll-Logo sind „PUG“ und die drei Zeilen des Schulnamens als `<path>` gespeichert; kein `<text>`. Daher sind die Schriftzüge unabhängig von installierten Schriften. Keine Schriftumwandlung nötig; ein echter iPad-/Safari-Test steht aus. Details in [Branding-README](assets/branding/README.md).
+
+12. **Typografie (DSGVO-konform lokal als `.woff2` im Repo – kein externes CDN):**
+    - **Überschriften (Serif):** `Bitter` (Schnitte 600, 700), Fallback `Georgia, serif`. Vermittelt einen professionell-schulischen, freundlichen Charakter.
+    - **Fließtext, UI & Quiz-Optionen (minimalistisch Sans-Serif):** `Atkinson Hyperlegible` (Schnitte 400, 700), Fallback `system-ui, -apple-system, sans-serif`. Verringert Verwechslungen von `I`, `l`, `1` sowie `O`, `0` (entscheidend für Chemiesymbole wie `Cl`, `Al`, `CO₂`) und unterstützt Leseschwache sowie DaZ-Lernende.
+    - **Leseregeln (iPad):** Fließtext mindestens 17–18 px (Zeilenhöhe 1,5–1,6), kurze Absätze, kein Blocksatz, keine reinen Großbuchstaben-Texte. Chemische Formeln und Ladungen stets mit echtem `<sub>`/`<sup>` und `tabular-nums` auszeichnen.
+    - Schriftdateien samt Lizenzhinweisen lokal im produktiven Repository ablegen; bis dahin die Fallbacks verwenden.
+
+13. **Konstante PUG-Farbpalette (CSS-Variablen über alle Spiele hinweg):**
+    - **Prüfpflicht für KIs:** Lies beim Anlegen/Aktualisieren der zentralen `tokens.css` die exakten `fill`-Hex-Werte direkt aus `PUG_Logo.svg` und `PUG_Farbkreis.svg` aus und übernimm sie als Single Source of Truth. Die folgenden Markenwerte sind am 25.12.2026 aus beiden Originaldateien verifiziert worden und ersetzen die abweichenden Startwerte. Die [tokens.css-Designreferenz](assets/branding/tokens.css) dient der Übernahme in das Code-Repository; die SVGs bleiben maßgeblich. Ruhige Grundflächen, Tints und kontrastgesicherte Textfarben sind UI-Designwerte und keine behaupteten SVG-Farben.
+    - **Ruhige Grundflächen (augenfreundlich auf iPads):**
+      - `--bg-canvas: #F8F7F4` (warmes Labor-Off-White als Seitenhintergrund)
+      - `--bg-surface: #FFFFFF` mit Rahmen `--border-subtle: #E2E6EC` (Karten, Spielflächen, Modals)
+      - `--bg-subtle: #EDF1F5` (Tabs, Fortschrittsleisten, ruhige Infoboxen)
+      - `--text-primary: #1E293B` (Haupttext) | `--text-secondary: #475569` (Nebentexte)
+    - **Semantische Zuordnung der PUG-Logo-Farben (Wiedererkennung ohne bunte Überladung):**
+      - `--pug-blue: #2D6F9D` *(Schullogo-Blau – Marken-Akzent, Header, sekundäre Aktionen, Tint `#EAF2F7`)*
+      - `--pug-petrol: #00809A` *(Farbkreis Petrol – Primärfarbe für Hauptbuttons & Chemie-Fokus, Hover `#006276`, Tint `#E6F5F8`)*
+      - `--pug-sky: #4F90B0` *(Farbkreis Stahlblau – Navigation, Fortschritt, aktive Rahmen, Tint `#EDF5FA`)*
+      - `--pug-green: #84A717` *(Farbkreis Grün – Erfolg/Richtig für Icons, Rahmen & Badges; kontrastgesicherter Text `#4B6408`, Tint `#F2F7E6`)*
+      - `--pug-orange-red: #D64317` / `--pug-rust: #AD3818` *(Farbkreis Orangerot & Rostrot – Fehler/Korrekturhinweis; Text `#A83412`, Tint `#FDF0EC`)*
+      - `--pug-amber: #EA9300` / `--pug-yellow: #F2B409` *(Farbkreis Orange & Goldgelb – Hilfekarten, Tipps & Sterne; kontrastgesicherter Text `#8A5300`, Tint `#FEF7E6`)*
+      - `--pug-berry: #AA2A8A` *(Farbkreis Beere/Magenta – „Profi-Wissen“ / Differenzierung nach oben, Tint `#F9ECF5`)*
+    - **Kontrast- & Inklusionsregel:** Alle Text-Hintergrund-Kombinationen müssen mindestens **WCAG AA (4,5:1)** erfüllen (insbesondere Gelb, Orange und Hellgrün niemals als Text auf Weiß verwenden). Rückmeldungen (richtig/falsch/Hilfe) niemals allein über Farbe vermitteln, sondern immer zusätzlich mit Icon und kurzem Text. Die konkreten Farbpaarungen in der UI prüfen; die Prüfung einzelner Referenzpaare ist kein Nachweis der Barrierefreiheit eines ganzen Spiels.
+
+---
+
+## Teil D: Touch-First iPad-Usability & UI-Micro-Interactions
+
+14. **Touch-First-Grundsatz & selektive Micro-Interactions:**
+    Alle Lernspiele werden **Touch-First für Schul-iPads** entwickelt. Mindestgröße interaktiver Flächen: **44×44 px** (besser 48×48 px) mit ausreichendem Abstand gegen Fehltipper. Respektiere immer `prefers-reduced-motion: reduce`, GPU-freundliche Animationen (`transform`, `opacity`) und zugängliche ARIA-Attribute (`aria-pressed`, `aria-busy`, `aria-label`), wo semantisch passend.
+
+    **Priorisierte Touch-Muster (gezielt und zweckdienlich einsetzen – niemals alle gleichzeitig):**
+    1. **Toggle squash** *(Einstellungen)*: Kurze Squash-and-Stretch-Verformung (150–250 ms) bei Touch-Schaltern wie „Einfache Sprache“, Ton oder Hilfsmodus.
+    2. **Hold to confirm** *(Fehltipp-Schutz auf Touchscreens)*: Kurzes Gedrückthalten (0,8–1,2 s) mit sichtbarem Fortschritt (z. B. PUG-Farbring) für kritische Aktionen wie „Spielstand zurücksetzen“ oder „Runde abbrechen“. Biete eine zugängliche alternative Bestätigung ohne Gedrückthalten.
+    3. **Tab pill glide** *(Navigation)*: Gleitender Hintergrund-Indikator beim Wechsel zwischen Spielmodi, Hilfestufen (Stufe 1–3) oder Themen-Reitern.
+    4. **Skeleton handoff** *(Laden)*: Maßhaltige Platzhalter (oder kompakter `PUG_Farbkreis.svg`-Loader) mit weichem Crossfade zum geladenen Inhalt ohne Layout-Sprünge.
+    5. **Button to progress** *(Aktionsfeedback)*: Direkter Übergang im Button („Antwort prüfen“, „Runde abschließen“) in Lade- und Erfolgs-/Fehlerzustand inkl. Doppelklick-Sperre.
+    6. **Origin-aware menu** *(Hilfe & Optionen)*: Hilfekarten-Menüs, Sprachumschalter und Popovers öffnen per Scale + Opacity (120–200 ms) exakt aus dem angetippten Button (`transform-origin`).
+    7. **Search expand** *(Glossar/Übersicht)*: Kompaktes Such-Icon erweitert sich bei Bedarf zum Suchfeld (z. B. im Chemie-Glossar), fokussiert automatisch und schließt sauber beim Wegtippen.
+    8. **Liquid heart** *(Motivation & Belohnung)*: Flüssig wirkende Pop-/Fill-Animation (300–500 ms) für Erfolgs-Sterne, Favoriten oder das Freischalten eines PUG-Farbsteins.
+    9. **Velocity tilt (nur Touch-Drag/Swipe, sehr dezent):** Optional maximale Neigung von 3–6° beim Wischen von Karteikarten oder Zuordnungskarten – niemals auf Lesetexten oder statischen Quizfragen.
+
+    **Zweitrangige / vernachlässigbare Desktop-Muster (auf dem iPad nicht priorisieren):**
+    - **Magnetic button** und **maus-/hover-basierter Velocity tilt** sind für den iPad-Einsatz **vernachlässigbar** und sollen **nicht** für Touch-Oberflächen erzwungen werden. Falls sie überhaupt optional als Desktop-Bonus ergänzt werden, ausschließlich gekapselt unter `@media (hover: hover) and (pointer: fine)` ohne Mehraufwand oder Nebenwirkungen auf Touchgeräten.
+
+    *Pflicht-Kurzbericht bei UI-Änderungen:* Nenne am Ende jeder UI-Umsetzung in 1–3 knappen Stichpunkten, (a) wie `PUG_Logo.svg`/`PUG_Farbkreis.svg`, Farbsystem und „Einfache Sprache“ integriert sind und (b) welche Touch-Micro-Interactions eingesetzt und wie `prefers-reduced-motion` berücksichtigt wurde.
