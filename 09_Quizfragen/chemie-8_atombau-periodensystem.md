@@ -2,9 +2,9 @@
 
 - Datum: 25.12.2026, 17:15 Uhr (Europe/Berlin)
 - Urheber: Claude, im Auftrag von Max
-- Bearbeitungsstand: Version 2 · ChatGPT · 17:20 Uhr (Europe/Berlin) · auf Grundlage von Claudes Version 1; Version 3 · Claude · 17:29 Uhr
+- Bearbeitungsstand: Version 2 · ChatGPT · 17:20 Uhr (Europe/Berlin) · auf Grundlage von Claudes Version 1; Version 3 · Claude · 17:29 Uhr · Version 4 · ChatGPT · 17:34 Uhr
 - Status: Entwurf. Fachlich von Max noch nicht geprüft, nicht mit Lernenden erprobt.
-- Umfang: **22 Lernziele**, **135 Poolfragen** zum Üben, **22 Kontrollfragen**, dazu 10 Zusatzfragen
+- Umfang: **22 Lernziele**, **136 Poolfragen** zum Üben, **22 Kontrollfragen**, dazu 10 Zusatzfragen
 
 > **Achtung, enthält die Lernzielkontrolle mit Lösungen.** Diese Datei nicht an Lernende weitergeben. Bevor das Repository wieder öffentlich wird, muss Teil 2 auch aus dem Verlauf entfernt oder ersetzt werden.
 
@@ -12,8 +12,8 @@
 
 ## So ist die Datei aufgebaut
 
-- Zu jedem Lernziel gehören **mindestens sechs Poolfragen** (z. B. `P-01a` bis `P-01f`) und **eine Kontrollfrage** (`K-01`).
-- Die letzte Spalte der Kontrolle verweist auf eine Übung mit demselben Denkschritt und Niveau. In der Atomwerft führt „Basisrunde“ gezielt durch diese 22 Übungsvarianten. Ob ein Kind sie tatsächlich bearbeitet, wird nicht protokolliert.
+- Zu jedem geprüften Lernziel gehören **mindestens sechs Poolfragen** (z. B. `P-01a` bis `P-01f`) und **eine Kontrollfrage** (`K-01`).
+- Die letzte Spalte der Kontrolle verweist auf eine Übung mit demselben Denkschritt und Niveau. In beiden Spielen führt „Basisrunde“ gezielt durch diese 22 Übungsvarianten. Ob ein Kind sie tatsächlich bearbeitet, wird nicht protokolliert.
 - Spiele verwenden **nur Poolfragen** und mischen die Antworten bei jedem Aufruf.
 - Regeln zum Ergänzen und das Prüfprogramm stehen in der [Übersicht des Ordners](README.md).
 
@@ -21,9 +21,9 @@
 
 Max tendiert dazu, ein Periodensystem zu erlauben, denn daraus Informationen abzulesen ist selbst ein Lernziel. Die Fragen sind darauf eingestellt:
 
-- **K-15 und K-17 verlangen das Nachschlagen.** Ohne Periodensystem fehlt dafür die Ordnungszahl.
+- **K-15 und K-17 sind Nachschlageaufgaben.** Ohne Periodensystem fehlt dafür die Ordnungszahl.
 - **K-23 prüft Grundwissen.** Das funktioniert nur mit einem Periodensystem **ohne Elementnamen**. Das passende [Blatt zum Ausdrucken](periodensystem-kontrolle.pdf) lehnt sich an das vereinfachte Periodensystem an, das Max sonst austeilt. Es zeigt Ordnungszahl, Symbol, Atommasse, Perioden und Hauptgruppen.
-- **K-02:** Auf dem Blatt steht das Wort „Periode“ neben den Zeilen. Die Antwort lässt sich also ablesen. Das ist gewollt leicht.
+- **K-02:** Das Blatt nennt die Zeilen „Periode“. Deshalb muss man ein zweites Element in derselben Periode finden. Die Übung P-02g verwendet andere Symbole. Ohne Blatt ist vorab eine andere Variante zu wählen.
 - Elementfamilien und Metalle sind nicht markiert. K-03 und K-04 bleiben Wissensfragen.
 
 ## Übersicht der Lernziele
@@ -63,7 +63,7 @@ Für Aufgaben zum Schalenmodell betrachten wir neutrale Atome im Grundzustand. D
 
 | | leicht | mittel | anspruchsvoll | Summe |
 |---|---|---|---|---|
-| Fragenpool | 88 | 41 | 6 | 135 |
+| Fragenpool | 89 | 41 | 6 | 136 |
 | Lernzielkontrolle | 16 | 5 | 1 | 22 |
 
 ## Teil 1: Fragenpool
@@ -74,7 +74,7 @@ Die Erklärung erscheint im Spiel nach jeder Antwort, auch nach einer richtigen.
 
 | ID | Niveau | Frage | A | B | C | D | Richtig | Erklärung |
 |---|---|---|---|---|---|---|---|---|
-| P-01a | leicht | Welche Zahl nimmt im Periodensystem von Element zu Element immer um 1 zu? | die Ordnungszahl | die Neutronenzahl | die Hauptgruppennummer | die Massenzahl | A | Die Elemente sind nach der Ordnungszahl durchnummeriert. Sie ist gleich der Protonenzahl. |
+| P-01a | leicht | Welche Zahl steigt im vollständigen Periodensystem von Element zu Element um 1? | die Ordnungszahl | die Neutronenzahl | die Hauptgruppennummer | die Massenzahl | A | Die Ordnungszahl entspricht der Protonenzahl. In der kurzen Tabelle fehlen die Nebengruppen. Deshalb folgt dort auf 20 direkt 31. |
 | P-01b | leicht | Welches Element kommt im Periodensystem direkt nach dem Element mit 7 Protonen? | das mit 6 Protonen | das mit 14 Protonen | das mit 9 Protonen | das mit 8 Protonen | D | Von einem Element zum nächsten kommt genau ein Proton dazu. |
 | P-01c | leicht | Was bedeutet die Ordnungszahl 1 bei Wasserstoff? | Der Kern enthält ein Neutron. | Der Kern enthält ein Proton. | Der Kern enthält ein Elektron. | Die erste Schale ist voll. | B | Die 1 nennt die Zahl der Protonen. Wasserstoff kann auch andere Massenzahlen als 1 haben. |
 | P-01d | mittel | Zwischen den Elementen mit 11 und 13 Protonen fehlt eine Karte. Wie viele Protonen hat das fehlende Element? | 24 | 2 | 12 | 10 | C | Die Protonenzahl steigt in Einerschritten: 11, 12, 13. |
@@ -91,6 +91,7 @@ Die Erklärung erscheint im Spiel nach jeder Antwort, auch nach einer richtigen.
 | P-02d | mittel | Natrium steht direkt unter Lithium. Was haben beide gemeinsam? | die Periode | die Hauptgruppe | die Ordnungszahl | die Protonenzahl | B | Was untereinander steht, gehört zur selben Hauptgruppe. |
 | P-02e | leicht | Natrium und Magnesium stehen in derselben waagerechten Reihe. Wie heißt so eine Reihe im Periodensystem? | Periode | Hauptgruppe | Elementfamilie | Elektronenschale | A | Perioden verlaufen waagerecht. Die Hauptgruppen im vereinfachten System verlaufen senkrecht. |
 | P-02f | leicht | Sauerstoff steht direkt über Schwefel. Was teilen die beiden Elemente im Hauptgruppensystem? | dieselbe Zeile | dieselbe Ordnungszahl | dieselbe Hauptgruppe | dieselbe Periode | C | Die beiden Felder liegen untereinander in der VI. Hauptgruppe. |
+| P-02g | leicht | Suche Lithium (Li) im Periodensystem. Welches Element steht in derselben Periode? | Sauerstoff (O) | Natrium (Na) | Kalium (K) | Wasserstoff (H) | A | Gehe von Li in der zweiten Zeile nach rechts. Dort findest du O. Na, K und H stehen mit Li in derselben Spalte. |
 
 ### 03 Metalle, Halbmetalle und Nichtmetalle im Periodensystem finden
 
@@ -308,12 +309,12 @@ Die Erklärung erscheint im Spiel nach jeder Antwort, auch nach einer richtigen.
 
 | ID | Niveau | Frage | A | B | C | D | Richtig | Erklärung |
 |---|---|---|---|---|---|---|---|---|
-| P-23a | leicht | Welches Elementsymbol hat Wasserstoff? | H | W | Wa | O | A | H kommt vom lateinischen Namen Hydrogenium. |
+| P-23a | leicht | Welches Elementsymbol hat Wasserstoff? | H | N | He | O | A | H steht für Wasserstoff. He ist Helium und O ist Sauerstoff. |
 | P-23b | leicht | Welches Element hat das Symbol O? | Kohlenstoff | Stickstoff | Sauerstoff | Wasserstoff | C | O kommt vom lateinischen Namen Oxygenium. |
 | P-23c | leicht | Wofür steht das Symbol Na? | Neon | Natrium | Nickel | Stickstoff | B | Na steht für Natrium. Stickstoff hat das Symbol N, Neon Ne. |
 | P-23d | leicht | Aus welchen Elementen besteht Wasser, H₂O? | Helium und Sauerstoff | Kohlenstoff und Sauerstoff | Wasserstoff und Stickstoff | Wasserstoff und Sauerstoff | D | H steht für Wasserstoff, O für Sauerstoff. |
 | P-23e | leicht | Welches Element hat das Symbol N? | Stickstoff | Natrium | Neon | Nickel | A | N kommt vom lateinischen Namen Nitrogenium. |
-| P-23f | leicht | Welches Elementsymbol gehört zu Chlor? | Ch | C | Cl | Cr | C | Cl steht für Chlor. C ist Kohlenstoff, Cr ist Chrom. |
+| P-23f | leicht | Welches Elementsymbol gehört zu Chlor? | Ca | C | Cl | Cr | C | Cl steht für Chlor. C ist Kohlenstoff, Cr ist Chrom. |
 
 ### Zusatz, nicht Teil der Lernzielkontrolle
 
@@ -337,16 +338,16 @@ Nur für den Fall, dass am Ende Zeit bleibt. Diese Fragen kommen weder in die Ko
 | P-24a | leicht | In welcher Einheit gibt man die Stoffmenge an? | Gramm | Mol | Liter | Volt | B | Die Stoffmenge hat die Einheit Mol, abgekürzt mol. |
 | P-24b | mittel | Was haben 1 mol Eisen und 1 mol Kohlenstoff gemeinsam? | die Masse | das Volumen | die Farbe | die Zahl der Atome | D | Ein Mol enthält immer gleich viele Teilchen. Eisen-Atome sind aber schwerer als Kohlenstoff-Atome. |
 | P-24c | mittel | Wozu benutzt man in der Chemie das Mol? | um sehr viele Teilchen zusammenzufassen | um Temperaturen zu messen | um Elemente zu benennen | um Säuren zu erkennen | A | Atome sind winzig. Ein Mol fasst etwa 602 Trilliarden davon zusammen. |
-| P-24d | mittel | 1 mol Kohlenstoff wiegt 12 g. Wie viel wiegen 2 mol? | 6 g | 14 g | 24 g | 12 g | C | Doppelte Stoffmenge bedeutet doppelte Masse. |
+| P-24d | mittel | Rechne mit rund 12 g für 1 mol Kohlenstoff. Wie viel wiegen dann 2 mol? | 6 g | 14 g | 24 g | 12 g | C | Doppelte Stoffmenge bedeutet doppelte Masse. |
 
 ## Teil 2: Lernzielkontrolle
 
-Auswahlentwurf für die Lehrkraft, Stand 17:20 Uhr. 22 Fragen, je Lernziel eine. Die Freigabe und tatsächliche Verwendung dokumentiert Max gesondert. Vorschlag: 1 Punkt je Frage, Antworten und Reihenfolge digital mischen. Diese Fragen kommen **nicht** wörtlich in den Spielen vor.
+Auswahlentwurf für die Lehrkraft, Stand 17:34 Uhr. 22 Fragen, je Lernziel eine. Die Freigabe und tatsächliche Verwendung dokumentiert Max gesondert. Vorschlag: 1 Punkt je Frage, Antworten und Reihenfolge digital mischen. Diese Fragen kommen **nicht** wörtlich in den Spielen vor.
 
 | ID | Niveau | Frage | A | B | C | D | Richtig | Zwilling im Pool |
 |---|---|---|---|---|---|---|---|---|
 | K-01 | leicht | Welche Größe legt die Reihenfolge der Elemente im heutigen Periodensystem fest? | die Zahl der Neutronen | die Zahl der Schalen | die Masse des Atoms | die Zahl der Protonen | D | P-01a |
-| K-02 | leicht | Wie heißen die waagrechten Zeilen im Periodensystem? | Elementfamilien | Hauptgruppen | Perioden | Schalen | C | P-02e |
+| K-02 | leicht | Suche Magnesium (Mg) im Periodensystem. Welches Element steht in derselben Periode? | Beryllium (Be) | Calcium (Ca) | Chlor (Cl) | Fluor (F) | C | P-02g |
 | K-03 | leicht | In welchem Bereich der Hauptgruppen findest du besonders viele Metalle? | eher links | am rechten Rand | nur oben rechts | nur in der ersten Periode | A | P-03f |
 | K-04 | leicht | Zu welcher Elementfamilie gehört das Metall Natrium aus der I. Hauptgruppe? | Edelgase | Alkalimetalle | Halogene | Erdalkalimetalle | B | P-04a |
 | K-05 | leicht | Was ist typisch für Lithium, Natrium und Kalium? | Sie sind farblose Gase. | Sie reagieren mit Wasser. | Sie sind besonders hart. | Sie reagieren kaum mit Luft. | B | P-05f |
@@ -366,7 +367,7 @@ Auswahlentwurf für die Lehrkraft, Stand 17:20 Uhr. 22 Fragen, je Lernziel eine.
 | K-20 | leicht | Ein Atom hat die Elektronenverteilung 2, 8, 3. Wie viele Außenelektronen hat es? | 13 | 3 | 2 | 8 | B | P-20a |
 | K-21 | mittel | Ein Atom hat 2 besetzte Schalen und 5 Außenelektronen. Wo steht das Element? | 2. Periode, Hauptgruppe II | 2. Periode, Hauptgruppe V | 5. Periode, Hauptgruppe V | 5. Periode, Hauptgruppe II | B | P-21a |
 | K-22 | anspruchsvoll | Warum zeigen Lithium und Natrium ähnliche chemische Eigenschaften? | Sie besitzen gleich viele besetzte Schalen. | Sie besitzen dieselbe Zahl an Kernteilchen. | Ihre Kerne enthalten gleich viele Protonen. | Sie besitzen gleich viele Außenelektronen. | D | P-22a |
-| K-23 | leicht | Welches Elementsymbol hat Kohlenstoff? | Ko | O | H | C | D | P-23a |
+| K-23 | leicht | Welches Elementsymbol hat Kohlenstoff? | Ca | O | K | C | D | P-23a |
 
 ## Offen und bewusst weggelassen
 
@@ -383,3 +384,4 @@ Auswahlentwurf für die Lehrkraft, Stand 17:20 Uhr. 22 Fragen, je Lernziel eine.
 | 25.12.2026, 17:19 Uhr | Claude | K-17 auf Phosphor umgestellt, weil die Übungsfragen der Atomwerft dieselben Zahlen für Natrium verwenden |
 | 25.12.2026 · 17:20 Uhr (Europe/Berlin) | ChatGPT | Version 2 · 44 Varianten e/f ergänzt. Aufgaben und Distraktoren präzisiert. Übungsbezüge für 22 Kontrollaufgaben geprüft. K-19 prüft den Periodenwechsel. |
 | 25.12.2026, 17:29 Uhr | Claude | Version 3 nach Rückmeldung von Max: Isotope und Mol nur noch Zusatz, K-18 durch K-23 ersetzt. K-15 und K-17 mit Periodensystem. K-16 neue Zahlen, weil P-16f sonst gleich wäre. K-08, K-13, P-13f, P-14d, P-16e, P-17b und P-17e ohne Isotopenbezug. Neu: P-15g, P-17g, P-21g, P-23a–f, P-24a–d |
+| 25.12.2026 · 17:34 Uhr (Europe/Berlin) | ChatGPT | Version 4 nach Prüfung mit dem Hilfsblatt. K-02 und die neue P-02g verlangen das Auffinden eines zweiten Elements derselben Periode. P-02e bleibt zur Wortschatzübung erhalten. K-23, P-23a und P-23f verwenden nur echte Symbole. P-01a erklärt den Sprung hinter Calcium. |

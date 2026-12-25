@@ -22,6 +22,7 @@ def js(obj):
 
 def build():
     source = MD.read_text(encoding='utf-8')
+    require(not re.search(r'^(?:<<<<<<<|=======|>>>>>>>)',source,re.M), 'Unaufgelöster Versionskonflikt')
     require(source.count('## Teil 2: Lernzielkontrolle') == 1, 'Kontrollteil nicht eindeutig')
     training, exam = source.split('## Teil 2: Lernzielkontrolle')
     require(not re.search(r'^\s*\|\s*K-', training, re.M) and not re.search(r'^\s*\|\s*P-', exam, re.M), 'Falscher Abschnitt')
