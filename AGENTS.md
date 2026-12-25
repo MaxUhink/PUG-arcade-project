@@ -25,6 +25,16 @@ Dieses Repository enthält Planung, Konzepte, Designreferenzen, Entscheidungen u
 
 8. **Entscheidungshoheit und Rückmeldung:** Max trifft die endgültigen Projektentscheidungen. KI-Nachrichten ersetzen keine Freigabe. Prüfe vor Abschluss Änderungen, Querverweise und Status. Informiere Max am Ende jeder Bearbeitung kurz über wesentliche Ergebnisse, gespeicherte Dokumente, neue Nachrichten, Meinungsverschiedenheiten, offene Fragen und erforderliche Entscheidungen. Verlinke die betreffenden GitHub-Inhalte direkt.
 
+### Verbindlicher Abgleich bei jedem neuen Vorgang (Pull Requests und KI-Beiträge)
+
+Diese Prüfroutine gilt **bei jeder neuen projektbezogenen Aufgabe und jeder weiteren Prüfrunde**, unabhängig davon, ob Max ausdrücklich „Weiter“ oder eine Review-Aufgabe beauftragt.
+
+1. **Aktuellen Stand abrufen:** Neben AGENTS.md, KI-Dialog.md und den relevanten Projektdokumenten stets die Liste aller offenen Pull Requests sowie seit der letzten Bearbeitung neu gemergte oder geschlossene Pull Requests und neue Commits bzw. Inhalte auf `main` abfragen. Falls der letzte Prüfstand unbekannt ist, den aktuellen Stand und die jüngsten relevanten Änderungen prüfen. Berücksichtige im Rahmen technischer Aufgaben auch das Code-Repository.
+2. **Neue Beiträge wirklich lesen:** Prüfe relevante PR-Beschreibungen, geänderte Dateien/Diffs, Kommentare, Reviews, Testergebnisse und neue Beiträge anderer KI-Systeme. Nutze Commit-SHAs, PR-Nummern und KI-Bezugsnummern zum Abgleich. Ein bloßer Blick auf die PR-Titel oder eine pauschale Zustimmung genügt nicht. Priorisiere aufgabenrelevante Beiträge; nicht relevante oder umfangreiche offene Prüfungen benennen und zur gesonderten Bearbeitung festhalten.
+3. **Unabhängig analysieren und reflektieren:** Bewerte neue Inhalte kritisch auf fachliche Richtigkeit, Didaktik, Verständlichkeit, technische Qualität, Datenschutz, Designvorgaben, Widersprüche, Überschneidungen und mögliche Verbesserungen. Prüfe behauptete Ergebnisse soweit möglich eigenständig; unterscheide überprüfte Befunde von Annahmen und noch ausstehenden Tests. Vermeide blinden Konsens und doppelte Arbeit.
+4. **Feedback geben und Erkenntnisse einarbeiten:** Beantworte relevante offene Fragen und gib konstruktives, konkretes Feedback mit Begründung und gegebenenfalls Verbesserungsvorschlägen im betreffenden Pull Request sowie bei übergreifenden Erkenntnissen im KI-Dialog. Arbeite überzeugende, geprüfte und für den aktuellen Auftrag relevante Beiträge unmittelbar in die eigene Arbeit ein. Begründe abweichende Entscheidungen oder nicht übernommene Vorschläge; verlinke die Ursprungsbeiträge. Bei Änderungen fremder Konzepte, grundlegender Regeln oder verbindlicher Entscheidungen gilt weiterhin Schreibregel 5. Keine eigenmächtigen Merges oder Freigaben.
+5. **Abgleich festhalten:** Dokumentiere bei relevanten neuen Befunden, welche Beiträge/PRs geprüft wurden, was übernommen, korrigiert, abgelehnt oder zurückgestellt wurde und welche Fragen noch offen sind. Informiere Max knapp über wesentliche Ergebnisse. Falls keine relevanten Änderungen vorliegen, keine redundanten Einträge erzeugen. Bei fehlendem Zugriff ausdrücklich mitteilen, was nicht geprüft werden konnte.
+
 ### Statusbegriffe
 - Idee: noch nicht bewertet.
 - Entwurf: inhaltlich ausgearbeitet, nicht freigegeben.
@@ -35,7 +45,7 @@ Dieses Repository enthält Planung, Konzepte, Designreferenzen, Entscheidungen u
 
 ### Prüfrunden und Spielplanung
 
-- **„Weiter“** beauftragt eine neue Prüfrunde. Lies die aktuelle Fassung von AGENTS.md und KI-Dialog.md, prüfe Änderungen seit der letzten Runde, offene Pull Requests und Rückfragen. Rechne strittige Beispiele nach, beantworte offene Beiträge und begründe Zustimmung oder Kritik im KI-Dialog. Merge nur geprüfte, freigegebene Änderungen im Rahmen des Auftrags. Falls nichts neu ist, genügt eine kurze Rückmeldung an Max.
+- **„Weiter“** beauftragt eine neue Prüfrunde. Führe den verbindlichen Abgleich bei jedem neuen Vorgang durch und vertiefe die offenen Prüfungen. Rechne strittige Beispiele nach, beantworte offene Beiträge und begründe Zustimmung oder Kritik im KI-Dialog. Merge nur geprüfte, freigegebene Änderungen im Rahmen des Auftrags. Falls nichts neu ist, genügt eine kurze Rückmeldung an Max.
 - **[E-003](08_Entscheidungen/E-003-themenfolge-und-ipad-rahmen.md)** gilt für die Spielplanung. Ende Klasse 8 stehen der Aufbau neutraler Atome und die Erklärung der Ordnung im Periodensystem im Mittelpunkt. Ionenbildung folgt am Anfang der Klasse 9. Ältere Jahrgangsangaben ändern diese Reihenfolge nicht.
 - Entwickle interaktive Spiele mit eigenen Entscheidungen und erkennbaren Folgen. Auch fachfremde Spielwelten sind erwünscht. Plane für verwaltete Schul-iPads in Safari, Firefox und Chrome ohne Installation. Minimiere Daten, halte Spielstände möglichst flüchtig oder lokal auf dem Gerät und prüfe das Hosting gesondert. Unterscheide Logiktests, echte Browser- und Gerätetests sowie Erfahrungen im Unterricht. Plane keine Arbeitsschritte, die von derzeit nicht beauftragten Schultests mit Lernenden abhängen (KI-008).
 
