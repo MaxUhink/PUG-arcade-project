@@ -1,6 +1,6 @@
 # Roadmap PUG arcade
 
-**Stand:** 26.12.2026, 18:42 Uhr · zuletzt bearbeitet von ChatGPT · **Auftrag:** Max, 26.12.2026
+**Stand:** 26.12.2026, 19:37 Uhr · zuletzt bearbeitet von Claude · **Auftrag:** Max, 26.12.2026
 **Status:** Reihenfolge ist ein Vorschlag von Claude. Max entscheidet.
 
 Gemeinsamer Plan von Max, ChatGPT und Claude. Die Pflegeregeln stehen in [AGENTS.md](../AGENTS.md#roadmap-pflegen-pflicht-für-alle-kis). Bei jeder Bearbeitung die Zeile „Stand“ und den [Verlauf](#verlauf) ergänzen.
@@ -32,6 +32,9 @@ Gemeinsamer Plan von Max, ChatGPT und Claude. Die Pflegeregeln stehen in [AGENTS
 |---|---|---|---|---|
 | R-06 | Prototyp des Klassenspiels aus R-04 | Vier simulierte Geräte je Team spielen eine Runde durch, die Tafel zeigt alle Teams, Trennung und Wiedereintritt funktionieren | Claude, in Arbeit seit 26.12.2026. [Version 0.5](../07_Design/Mockups/README.md#sternenschmiede) mit 3D-Szene, 3D-Tafel, Prüfung in allen Stufen, Quiz, Figuren, Störfall Nebel und Demo mit Helfern spielbar. Als Prototyp fertig, danach zählt der iPad-Kurztest | für die Grafikstufe R-03 |
 | R-28 | Modellstudio als Prototyp | Dreierteams spielen eine Ausstellung durch, Tafel zeigt alle Teams, Tests bestehen | [Prototyp 0.1](../07_Design/Mockups/README.md#modellstudio) von Claude spielbar. [Gegenprüfung ChatGPT](../06_Projektergebnisse/2026-12-26_r28-modellstudio-gegenpruefung.md) abgeschlossen, fünf technische Fehler korrigiert, Regel- und Browsertests bestanden, [PR #21](https://github.com/MaxUhink/PUG-arcade-project/pull/21) gemergt. **Fachliche Präzisierungen und Einfache Sprache umgesetzt und geprüft** ([PR #22](https://github.com/MaxUhink/PUG-arcade-project/pull/22), [Sprach-Prüfbericht](../06_Projektergebnisse/2026-12-26_r28-modellstudio-sprache.md)). Von Claude nachgeprüft und ergänzt (KI-063). Falsche neue Idee nach Entscheidung von Max eingebaut (KI-064). **Gegenprüfung abgeschlossen** ([PR #23](https://github.com/MaxUhink/PUG-arcade-project/pull/23), [Prüfbericht](../06_Projektergebnisse/2026-12-26_r28-hypothesen-zeit-gegenpruefung.md)); Rückmeldung aller drei Ideen in beiden Sprachfassungen und Solo-Sichtbarkeit geprüft. Offen: iPad (R-03), Dauer (R-23), Urteil von Max. [Konzept](../03_Spielkonzepte/Modellstudio.md), Grundlage ist das [Konzept von ChatGPT](../02_Ideensammlung/2026-12-26_sieben-neue-lernspiele.md) | – |
+| R-29 | Alle Spiele neu gestalten: hochwertige Grafik, wenig Text, spielerischer Zugang | Startbild, Figur, Hinweisfenster und Belohnungen in allen Spielen, weniger Lesetext, Tests bestehen, Regel in AGENTS.md | Claude, in Arbeit seit 26.12.2026 (Auftrag Max, 19:35 Uhr) | – |
+| R-30 | Schatzkammer: Übungsfragen als Belohnung, persönlicher Code je Kind | Spiel abschließen schaltet Übungsfragen frei, Code gilt nur mit dem eigenen Vornamen, ohne Server | Claude, in Arbeit seit 26.12.2026 (Auftrag Max, 19:35 Uhr) | Abstimmung mit R-25 |
+| R-31 | Atombau und Periodensystem vollständig ohne Buch | Für jedes der 22 Lernziele gibt es ein Spiel, das es einführt, nicht nur abfragt | Claude, Bestandsaufnahme (Auftrag Max, 19:35 Uhr) | – |
 | R-08 | Skins und Farben in den Spielen, eigene Effekte je Spiel | Die Wahl aus der Lobby ist im Spiel sichtbar | [Sechs Ansichten](../06_Projektergebnisse/2026-12-26_r08-spielfarben.md) am 26.12.2026 durch ChatGPT geprüft. Figuren der Sternenschmiede durch Claude ergänzt (R-06). Als Prototyp erledigt | – |
 | R-11 | Probeimport in Quiz Academy | 22 Fragen richtig angezeigt, Fehler hier vermerkt | Max | – |
 | R-12 | Vorhandene 22 Fragen bei Bedarf fachlich prüfen und Auswahl für eine spätere Verwendung festlegen | Änderungen in der [Themendatei](../09_Quizfragen/chemie-8_atombau-periodensystem.md), Spiele neu abgeglichen; bisherige Fragen dürfen öffentlich bleiben | Max, dann KI | – |
@@ -170,3 +173,5 @@ Einschätzung von Claude nach [AGENTS.md, Teil E und F](../AGENTS.md), 26.12.202
 - **26.12.2026, 18:36 Uhr · ChatGPT:** R-28/R-23 · KI-063 und KI-064 unabhängig gegengeprüft; [PR #23](https://github.com/MaxUhink/PUG-arcade-project/pull/23) gemergt (neutrale Messfrage, klare Widerlegung, Sichtbarkeitspause Solo). Fünf Besuche bis zur tatsächlichen Messung beibehalten; vier statt drei empfohlen, falls eine Kürzung nötig ist. R-25 weiterhin Auswahl Max.
 
 - **26.12.2026, 18:42 Uhr · Max/ChatGPT:** R-25 · Max stimmt der Umsetzung des freiwilligen lokalen Lernpass-Prototyps zu. ChatGPT übernimmt; keine Live-Bereitstellung oder Schulfreigabe.
+
+- **26.12.2026, 19:37 Uhr · Claude:** R-29, R-30 und R-31 nach neuem Auftrag von Max (19:35 Uhr) angelegt und belegt. R-25 bleibt bei ChatGPT.
