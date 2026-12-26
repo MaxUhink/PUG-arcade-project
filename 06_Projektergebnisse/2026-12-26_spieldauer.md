@@ -27,11 +27,11 @@ Bei Elementrennen und Schalendreher je **ruhig, normal, schnell** getrennt teste
 
 ## Gemeinsames Spiel
 
-[Klassenlabor](../07_Design/Mockups/gemeinsam/schalendreher-klasse.mjs) verteilt mindestens 18 Beiträge. Bei gleichzeitiger Arbeit bestimmt der letzte fertige Auftrag das Ende. Pro Bau 10–20 s für den Platz plus 3–8 s je Elektron ansetzen, für reine Platzsuche 10–20 s, fürs Ableiten mit Bau 3–8 s je Elektron plus 10–20 s zum Bestimmen des Elements. Jede erste, dritte usw. Aufgabe startet mit Q. Ohne Unterbrechung und Neuverteilung ergibt das folgende Beispiele.
+[Klassenlabor](../07_Design/Mockups/gemeinsam/schalendreher-klasse.mjs) verteilt mindestens 18 Beiträge. Bei gleichzeitiger Arbeit endet die Runde mit dem letzten fertigen Auftrag oder bei Zeitablauf. Pro Bau 10–20 s für den Platz plus 3–8 s je Elektron ansetzen, für reine Platzsuche 10–20 s, fürs Ableiten mit Bau 3–8 s je Elektron plus 10–20 s zum Bestimmen des Elements. Jede erste, dritte usw. Aufgabe startet mit Q. Ohne Unterbrechung und Neuverteilung ergibt das folgende Beispiele.
 
 - Proberunde Lithium ohne Q mit drei Elektronen etwa 19–44 s. Sie zeigt die Bedienung.
 - 30 Geräte, 18 Bauten und 12 Platzsuchen. Platzsuche mit Q dauert 30–60 s, Argon mit Q 84–204 s. Bei jeweils gleichem Tempo bleiben 54–144 s Wartezeit. Für die Klasse etwa 1:24–3:24 min. Bei 18 Geräten entfällt die reine Platzsuche. Bei 40 kommen gegenüber 30 sechs Platzsuchen und vier Ableitungen dazu.
-- Ein Gerät mit allen 18 Bauten als Grenzfall ergibt 171 Elektronen, 18 Platzwahlen und 9 Q, also 14:33–34:48 min. Keine automatische Zeitgrenze. Bei kleinen Gruppen die Auftragsfolge je Gerät summieren und die längste ermitteln.
+- Ein Gerät mit allen 18 Bauten als Grenzfall ergibt 171 Elektronen, 18 Platzwahlen und 9 Q, also 14:33–34:48 min. Das ist der Zeitbedarf ohne Begrenzung. Seit Version 1.1 endet die Klassenrunde spätestens nach 15 aktiven Minuten. Bei kleinen Gruppen die Auftragsfolge je Gerät summieren und die längste ermitteln.
 
 [Sternenschmiede](../07_Design/Mockups/gemeinsam/sternenschmiede-regeln.mjs) hat ein gemeinsames Ziel von drei Atomen pro Crew im Mittel. Bei gleich schnellen Crews je Runde mit einer Quizpause nach Atom zwei rechnen.
 
@@ -78,3 +78,14 @@ Der [iPad-Kurztest](../05_Projektplanung/iPad-Kurztest.md) prüft zuerst die Bed
 Erst spielen, dann die Frage stellen. Bei 30 Personen würde ein ersatzloser Wegfall der ersten Frage das integrierte Quiz ganz entfernen. Vorschlag für eine Erprobung nach der Zeitmessung: direkt nach dem eigenen Beitrag eine Frage, danach freiwillig einen fremden Platz anhand der Schalen prüfen. Die gemeinsame Tafel bleibt unverändert. Ein Wettlauf mit zwei Tafeln würde den Zeitunterschied zwischen Bauen und Platzwahl beibehalten.
 
 Drei lokale Chromium-Durchläufe von Kernradar 2 erreichten das Ende ohne Laufzeitfehler. Zwei gezielt spielende Bots lösten 8/8 und 7/8 Aufgaben, blindes Tippen 2/8. Die drei eindeutigen Zuordnungen ergeben sechs mögliche Reihenfolgen. Die Ratechance 1/6 gilt beim ersten gleichverteilten Versuch. Beim zweiten bleiben richtige Zuordnungen stehen. Der [R-04-Test](tests/test_r04.mjs) prüft jetzt zusätzlich für alle 18 Elemente die richtige Rechenanweisung aus der Massenzahl. Alle diese Prüfungen sind Simulationen.
+
+## Nachtrag zu KI-049 und R-23
+
+26.12.2026 · 08:24 Uhr (Europe/Berlin) · ChatGPT · Version 1.1 · getesteter Prototyp
+
+[Änderungen und Tests](https://github.com/MaxUhink/PUG-arcade-project/commit/8dbe5b125ed705efb1a4ee74c199108c5383c8e8). Für die Klassenrunde setze ich im Prototyp die obere Zielzeit von 15 Minuten an. Die Uhr läuft ab Rundenstart einschließlich Quiz und Wartezeit. Die Lehrkraft kann die Klasse pausieren. Die Anzeige nennt angefangene Restminuten. Nach Ablauf bleibt der erreichte Stand sichtbar. Offene Aufgaben werden nicht als gelöst gewertet. Eine neu gestartete Klassenrunde hat eine eigene Uhr. Mehrere Starts, Pausen und die freiwillige Übung danach können zusammen weiterhin länger als 20 Minuten dauern.
+
+- [Regeltest](tests/test_r07.mjs) in Node 24 mit simuliertem Takt für 1, 18, 30 und 40 Sitzungen. Bei 899 999 ms läuft das Spiel. An der Grenze und beim Überschreiten endet es. Teilstand bleibt erhalten, verspätete Züge und Wiederbeitritt öffnen keinen Auftrag.
+- [Chromium-Test](../07_Design/Mockups/plattform/test-klassenlabor.mjs) lokal mit zwei Spielgeräten, Leitung und Tafel. Pause, 18 Elemente und Neustart im Durchlauf geprüft. Die Zeitablaufansichten separat mit einem vorgegebenen Teilstand geprüft. Keine echte 15-Minuten-Messung.
+- R-09, Stand c0e0d603. Chromium lud in jeder der sechs lokalen Spieldateien Bitter 700 und Atkinson Hyperlegible 400 und 700. Keine HTTP-Anfrage beim Öffnen. Keine Aussage zu Safari.
+- Korrektur meines Vorschlags aus KI-048 nach [KI-049](../KI-Dialog.md#ki-049--schriften-eingebaut-einwand-zur-platzprüfung). Die Tafel akzeptiert ausschließlich richtige Beiträge. Für eine Fehlersuche eignen sich erfundene Laborzettel mit richtigen und falschen Plätzen. Diese Variante ist noch nicht umgesetzt.
