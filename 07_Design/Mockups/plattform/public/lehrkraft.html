@@ -44,8 +44,35 @@ const reihe=(titel,liste)=>{const d=el('div');d.append(el('h2',titel));const r=e
 const wahlKnopf=(text,an,tu)=>{const b=knopf(text,tu,an?'aktiv':'');b.setAttribute('aria-pressed',an);return b};
 const FORM=[['klasse','Gemeinsam als Klasse'],['teams','Farbteams gegeneinander'],['einzeln','Jede Person für sich']],TEAM={'#D64317':'Rot','#84A717':'Grün','#4F90B0':'Blau','#00809A':'Petrol','#EA9300':'Orange','#AA2A8A':'Beere'};
 const balken=(anteil,farbe)=>{const b=el('div',null,'balken'),f=el('div');f.style.width=Math.round(anteil*100)+'%';if(farbe)f.style.background=farbe;b.append(f);b.setAttribute('role','progressbar');b.setAttribute('aria-valuenow',Math.round(anteil*100));return b};
+function klTafel(g){
+ const x=el('section'), fertig=g.phase==='ende';
+ x.append(el('h2',fertig?'Geschafft! Alle 18 Elemente': 'Unser Periodensystem'));
+ if(g.phase==='sammeln'){
+  x.append(el('p','Alle erhalten einen eigenen Auftrag. Ein Feld erscheint, wenn alle Beiträge dafür stimmen.'));
+ } else {
+  x.append(el('p',g.fertig+' von '+g.anzahl+' Beiträgen · '+g.felder.filter(Boolean).length+' von 18 Feldern'));
+  const raster=el('div');
+  raster.style.cssText='display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px;text-align:center';
+  for(let i=1;i<=8;i++) raster.append(el('b',String(i)));
+  g.felder.forEach((s,i)=>{
+   const feld=el('div',s||'–');
+   feld.style.cssText='font-size:clamp(18px,3vw,36px);font-weight:bold;padding:10px 0;border-radius:10px;color:#1E293B;background:'+(s?'#E6F5F8':'#EDF1F5');
+   if(i===1) feld.style.gridColumn='8';
+   feld.setAttribute('aria-label','Ordnungszahl '+(i+1)+' '+(s||'offen'));
+   raster.append(feld);
+  });
+  x.append(raster);
+ }
+ if(g.phase!=='spiel'&&!document.body.classList.contains('tafel')){
+  const b=knopf(fertig?'Neue Klassenrunde':'Klassenrunde starten',()=>sende({t:'runde'}),'big');
+  b.disabled=raum.halt||!raum.leute.some(p=>p.da);
+  x.append(b);
+ }
+ return x;
+}
 function uebersicht(s){const k=$('klasse');k.replaceChildren();if(!raum.laeuft||s.extern)return;
- if(s.crew){if(station)k.append(stationBild(station,()=>sende({t:'runde'}),male));return}
+ if(s.id==='klassenlabor'){if(station?.felder)k.append(klTafel(station));return}
+ if(s.crew){if(station?.crews)k.append(stationBild(station,()=>sende({t:'runde'}),male));return}
  if(s.id==='pse')return k.append(el('p','Dieses Spiel meldet noch keinen Fortschritt.'));
  const l=raum.leute,summe=(a,x)=>a.reduce((n,p)=>n+p[x],0),anteil=a=>a.length?summe(a,'steine')/(a.length*8):0;
  if(raum.form==='klasse'){k.append(el('h2','Unser Klassenziel'),el('p',`${summe(l,'steine')} von ${l.length*8} PUG-Steinen`,'gross'),balken(anteil(l)))}
@@ -68,7 +95,8 @@ function male(){const s=katalog.find(x=>x.id===raum.spiel);
  const e=$('einstellungen');e.replaceChildren();
  if(s.extern)e.append(el('p','Das Rennen hat eine eigene Lobby und eigene Effekte. Öffne nach dem Start die Rennleitung.'));
  else if(!raum.laeuft){if(s.modi.length>1)e.append(reihe('Modus',s.modi.map(m=>wahlKnopf(m[1],m[0]===raum.modus,()=>waehle(s.id,m[0],raum.leicht)))));
-  if(s.crew)e.append(reihe('Zeit',[wahlKnopf('Sonnensturm, 4:30 Minuten je Runde (erste 6:00)',!raum.ohneZeit,()=>waehle(s.id,raum.modus,raum.leicht,raum.form,false)),wahlKnopf('Ohne Zeitdruck',raum.ohneZeit,()=>waehle(s.id,raum.modus,raum.leicht,raum.form,true))]),el('p','Vierer-Crews werden beim Start ausgelost. Geht es nicht auf, gibt es Crews mit drei oder fünf Personen.'));
+  if(s.id==='klassenlabor')e.append(el('p','Eine gemeinsame Runde ohne Zeitdruck. Die Klasse füllt 18 Felder.'));
+  else if(s.crew)e.append(reihe('Zeit',[wahlKnopf('Sonnensturm, 4:30 Minuten je Runde (erste 6:00)',!raum.ohneZeit,()=>waehle(s.id,raum.modus,raum.leicht,raum.form,false)),wahlKnopf('Ohne Zeitdruck',raum.ohneZeit,()=>waehle(s.id,raum.modus,raum.leicht,raum.form,true))]),el('p','Vierer-Crews werden beim Start ausgelost. Geht es nicht auf, gibt es Crews mit drei oder fünf Personen.'));
   if(s.id!=='pse'){if(!s.crew)e.append(reihe('Spielform',FORM.map(f=>wahlKnopf(f[1],f[0]===raum.form,()=>waehle(s.id,raum.modus,raum.leicht,f[0])))));
    e.append(wahlKnopf('Mit Einfacher Sprache starten: '+(raum.leicht?'an':'aus'),raum.leicht,()=>waehle(s.id,raum.modus,!raum.leicht)))}
   const r=el('div',null,'row');r.append(knopf('Demo auf diesem Gerät',()=>demo(s)));e.append(r)}
