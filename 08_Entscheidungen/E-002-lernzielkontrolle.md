@@ -104,3 +104,12 @@ Entscheidung: Max · Dokumentation: Claude · Status: beschlossen, Notenschlüss
 - Die 22 vorhandenen Kontrollfragen und ihre Lösungen sind für alle lesbar, auch im Verlauf. Für eine benotete Kontrolle eignen sie sich nicht mehr.
 - Neue Kontrollfragen entstehen außerhalb des Repositorys. Hier stehen nur Lernziele und Übungsfragen.
 - Ob die 22 alten Fragen als Probekontrolle zum Üben dienen, ist offen (Vorschlag von Claude).
+
+## Klarstellung von Max: öffentliche Übungs- und frühere Kontrollfragen erlaubt
+
+**26.12.2026, 16:36 Uhr (Europe/Berlin) · Max · dokumentiert von ChatGPT · beschlossen.** Diese Klarstellung hat Vorrang vor den widersprechenden Veröffentlichungshinweisen weiter oben.
+
+- Die vorhandenen 22 Kontrollfragen beziehen sich laut Max auf die letzte Kontrolle. Sie, ihre Lösungen und Importdateien dürfen im öffentlichen Repository erhalten bleiben. Das gilt generell auch für Übungsfragen und bereits durchgeführte Kontrollen anderer Themen.
+- Max akzeptiert bewusst, dass Lernende die Dokumente finden könnten; er begrüßt dabei die eigenständige Recherchekompetenz. Auch ohne GitHub-Konto sind öffentliche Inhalte technisch abrufbar. Die eingeschränkten Schul-iPads sind keine Zugriffsgarantie.
+- Aus der öffentlichen Ablage folgt keine Verpflichtung, die vorhandenen Fragen zu entfernen, neue Fragen allein zur Geheimhaltung zu schreiben oder das Repository privat zu machen. Ob Max sie erneut einsetzt oder für eine spätere benotete Kontrolle neue Varianten auswählt, entscheidet er. Die Freigabe früherer Kontrollen ist keine automatische Freigabe der verbindlichen Auswahl einer noch nicht geschriebenen benoteten Kontrolle; deren Veröffentlichung klärt Max bei der Themenplanung.
+- Spiele verwenden weiterhin den Pool mit gleichwertigen Varianten. Keine Schülerantworten, Noten, personenbezogenen Daten, Zugangsdaten oder schulinternen Dokumente veröffentlichen.
