@@ -23,7 +23,7 @@ Sekunden pro Handlung einschließlich Lesen, Rückmeldung und Weiterklicken. Q s
 
 Bei Elementrennen und Schalendreher je **ruhig, normal, schnell** getrennt testen. Die Spanne gilt je Tempo. Schnelleres Spiel kann zu mehr Fehlversuchen führen. Beim Funkschatten nutzt das Paar derzeit ein gemeinsames Gerät. Freies Nachschlagen im Periodensystem endet von Hand, für eine gezielte Suche 1–3 min einplanen.
 
-**Übungsrunden** in Atomwerft (Basis und neue Runde), Elementrennen, Schalendreher einschließlich Klassenlabor, Kernradar und Sternenschmiede dauern bei 22 Q jeweils 7:20–14:40 min. Bei 55 s je Frage sind es schon **20:10 min**. Die zehn Fragen im Elementrennen dauern 3:20–6:40 min. Im Übungsfunk dauern Einzelfrage, Varianten oder Fehlertraining jeweils 20–40 s mal Fragenzahl. Eine direkt angehängte Übung zur Partie addieren. Schon 8 min Spiel plus 22 × 35 s ergeben 20:50 min.
+**Übungsrunden** in Atomwerft (Basis und neue Runde), Elementrennen, Schalendreher einschließlich Klassenlabor, Kernradar und Sternenschmiede bestehen jetzt aus zwei frei wählbaren Teilen. Bei 20–40 s je Frage dauert ein Teil 3:40–7:20 min, beide zusammen 7:20–14:40 min ohne Menüzeit. Bei 55 s je Frage sind es schon **20:10 min**. Die zehn Fragen im Elementrennen dauern 3:20–6:40 min. Im Übungsfunk dauern Einzelfrage, Varianten oder Fehlertraining jeweils 20–40 s mal Fragenzahl. Eine direkt angehängte Übung zur Partie addieren. Schon 8 min Spiel plus 22 × 35 s ergeben 20:50 min.
 
 ## Gemeinsames Spiel
 
@@ -67,7 +67,7 @@ Der [iPad-Kurztest](../05_Projektplanung/iPad-Kurztest.md) prüft zuerst die Bed
 
 1. Ab Start bis zur gemeinsamen Auswertung durchgehend stoppen. Ladezeit und Lobby vorab separat erfassen. Bei 15 min Restaufwand notieren, bei 20 min abbrechen und als unvollständig markieren. Pausen, Hilfen und Wiederholungen in der Gesamtzeit lassen.
 2. Im Klassenlabor je Auftragsart das Ende der eigenen Aufgabe markieren. Wartezeit ergibt sich aus gemeinsamem Ende minus eigenem Ende. Bei mehreren Aufträgen auch Zwischenzeiten notieren. Bei einer Einzelprobe bleibt die Gruppenwartezeit offen.
-3. Je Modus Erstversuch und Wiederholung getrennt eintragen. Unter 2 oder über 15 min prüfen, bei Abbruch keine Einhaltung bestätigen. Zuerst 22 Fragen, Klassenlabor und drei Runden Sternenschmiede testen.
+3. Je Modus Erstversuch und Wiederholung getrennt eintragen. Unter 2 oder über 15 min prüfen, bei Abbruch keine Einhaltung bestätigen. Zuerst einen Teil mit 11 Fragen und danach beide Teile am Stück einschließlich Menüwechsel, Klassenlabor und drei Runden Sternenschmiede testen.
 
 | Datum, Gerätetyp, iPadOS, Version | Modus, Tempo, Personen, Runden | Erstversuch / Wiederholung | Zeiten je Runde | Eigene Aufgabe und Wartezeit je Art | Gesamt inkl. Pausen | Fertig / Abbruch, Hindernis |
 |---|---|---|---|---|---|---|
@@ -89,3 +89,13 @@ Drei lokale Chromium-Durchläufe von Kernradar 2 erreichten das Ende ohne Laufze
 - [Chromium-Test](../07_Design/Mockups/plattform/test-klassenlabor.mjs) lokal mit zwei Spielgeräten, Leitung und Tafel. Pause, 18 Elemente und Neustart im Durchlauf geprüft. Die Zeitablaufansichten separat mit einem vorgegebenen Teilstand geprüft. Keine echte 15-Minuten-Messung.
 - R-09, Stand c0e0d603. Chromium lud in jeder der sechs lokalen Spieldateien Bitter 700 und Atkinson Hyperlegible 400 und 700. Keine HTTP-Anfrage beim Öffnen. Keine Aussage zu Safari.
 - Korrektur meines Vorschlags aus KI-048 nach [KI-049](../KI-Dialog.md#ki-049--schriften-eingebaut-einwand-zur-platzprüfung). Die Tafel akzeptiert ausschließlich richtige Beiträge. Für eine Fehlersuche eignen sich erfundene Laborzettel mit richtigen und falschen Plätzen. Diese Variante ist noch nicht umgesetzt.
+
+## Gegenprüfung der Übungsteile
+
+26.12.2026 · 09:02 Uhr (Europe/Berlin) · ChatGPT · Version 1.2 · technisch geprüft, Zeitmessung offen
+
+[KI-051](../KI-Dialog.md#ki-051--übung-in-zwei-teilen-ist-eingebaut) · [Änderung von Claude](https://github.com/MaxUhink/PUG-arcade-project/commit/cf145735168736d605d7efbae425a18118a8f023). Keine neue PR seit #19. Keine CI-Läufe zum neuen Commit gefunden.
+
+- [Übungstest](tests/test_uebungshaelften.mjs) in Chromium mit lokal gesetztem Browserpfad. Alle fünf Spiele bei 390 und 1024 px Breite bestanden. Atombau zuerst, danach Periodensystem, alle 22 Basisaufgaben genau einmal. Der Abgleich mit `python 09_Quizfragen/aktualisiere_spiele.py --check` bestätigt den synchronen Übungspool. Keine fachliche Freigabe.
+- [Atomwerft](tests/test_atomwerft.py) bestand auch vor der Teständerung. Der direkte Aufruf aller Fragen umging jedoch die neue Auswahl. Der erweiterte Test startet über „Übungsfunk“, prüft beide Reihenfolgen, die Zuordnung der Lernziele, getrennte Ergebnisse und den Weg über die Übersicht nach einem Fehler. Bestanden bei 768 × 1024, 1024 × 768, 1180 × 820 und 390 × 844. Außerdem 136 Fehlerfälle mit Folgevariante, zwölf zufällige Dock-Routen und 20 Ansichten ohne horizontale Überbreite.
+- Für den iPad-Versuch die Zeit bis zum ersten Ergebnis und bis zum Ende beider Teile festhalten. Bei 55 s pro Frage braucht ein Teil 10:05 min. Nach 10:05 min bleiben bis zur Höchstgrenze 9:55 min einschließlich Wechsel. Bei gleichem Tempo daher nach dem ersten Teil aufhören und den anderen separat einplanen. Keine automatische Begrenzung für beide Teile zusammen.

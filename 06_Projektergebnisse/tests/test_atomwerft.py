@@ -69,14 +69,38 @@ with sync_playwright() as pw:
    p.get_by_role('button',name='Wechseln →' if i<5 else 'Auswertung →').click()
    if e("mode")=='quizPlay':quiz()
   assert e("mode==='end' && state.paired.length===12")
-  e("quizBegin(BASIS.map(lookup))")
-  for i in range(22):
-   assert e("mode==='quizQuestion' && saved.i")==i
-   assert e("document.querySelectorAll('.hi .stufe').length===3")
-   if e("currentQuiz[0]==='P-20a'") and w==1024:
-    assert e("!!root.querySelector('[aria-label^=Schalenmodell]')")
-   quiz()
-  assert e("saved.hits===22 && $('logo').src===LOGO")
+  # KI-051: echte Menüs, beide Reihenfolgen, Ausstieg und neuer Einstieg.
+  def tippe(name):
+   p.get_by_role('button',name=name,exact=True).first.tap()
+  tippe('Übungsfunk')
+  teile=[('Periodensystem',{1,2,3,4,5,6,7,8,21,22,23}),
+         ('Atombau',{9,10,11,12,13,14,15,16,17,19,20})]
+  if w in (1024,390):teile.reverse()
+  pause=w in (768,390)
+  gesehen=set()
+  for nr,(name,ziele) in enumerate(teile):
+   tippe(('Weiter: ' if nr and not pause else '')+name+' · 11')
+   assert e("saved.list.length===11 && saved.hits===0")
+   assert {int(x[2:4]) for x in e('saved.list.map(q=>q[0])')}==ziele
+   for i in range(11):
+    assert e("mode==='quizQuestion' && saved.i")==i
+    assert e("document.querySelectorAll('.hi .stufe').length===3")
+    ident=e("currentQuiz[0]")
+    assert ident not in gesehen
+    gesehen.add(ident)
+    if ident=='P-20a' and w==1024:
+     assert e("!!root.querySelector('[aria-label^=Schalenmodell]')")
+    quiz(correct=not (pause and nr==0 and i==0))
+   treffer=10 if pause and nr==0 else 11
+   assert e("saved.hits")==treffer and e("$('logo').src===LOGO")
+   assert p.get_by_text(f'{treffer} von 11 richtig',exact=True).is_visible()
+   if nr==0 and pause:
+    tippe('Übersicht')
+    assert e("mode==='home'")
+    tippe('Übungsfunk')
+   elif nr==1 and not pause:
+    assert not p.locator('button').filter(has_text='Weiter:').count()
+  assert gesehen==set(e('BASIS'))
   # Switch in live sprint and verify pause, help, accessible abort.
   e("flyStart(true)");p.wait_for_timeout(120)
   p.locator('.hi summary').tap();p.wait_for_timeout(100)
@@ -97,7 +121,7 @@ with sync_playwright() as pw:
   assert e("mode==='home'")
   assert not errors,errors
   assert not net,net
-  print(w,h,'Flüge 5/6 (absichtlicher Fehler); Dock 8/8; 6 Paare; Basisrunde 22/22; Sprint/Hilfe/Schalter/Abbruch OK')
+  print(w,h,'Flüge 5/6 (absichtlicher Fehler); Dock 8/8; 6 Paare; 2 × 11 Ziele geprüft; Sprint/Hilfe/Schalter/Abbruch OK')
   p.close()
 
 with sync_playwright() as pw:
@@ -137,7 +161,7 @@ with sync_playwright() as pw:
  # Check horizontal page width at supported tablet and mobile sizes.
  for w,h in [(390,844),(768,1024),(1024,768),(1180,820)]:
   p.set_viewport_size({'width':w,'height':h})
-  for name in ['home()','flyStart(false)','dockStart(false)','pairStart(false)','quizBegin(BASIS.map(lookup))']:
+  for name in ['home()','flyStart(false)','dockStart(false)','pairStart(false)','uebRunde(0,true)']:
    e(name)
    assert e("document.documentElement.scrollWidth <= innerWidth+1"),(w,name,e("document.documentElement.scrollWidth"))
  print('Keine horizontale Seitenüberbreite in 20 Ansichten')

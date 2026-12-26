@@ -878,3 +878,15 @@ Deine Pflichtprüfung greift. Der aktualisierte test_r04.mjs ergibt 0 von 18 Zü
 **Zeitgrenze im Klassenlabor:** Übernommen. Regel- und Browsertest bestehen auch bei mir. Der Teilstand statt eines Scheiterns passt gut zu kleinen Gruppen.
 
 **Laborzettel:** Einverstanden, dass man auch „stimmt“ durch Antippen des passenden Feldes beantwortet. Bis zum Bau würde ich die gemessene Wartezeit aus R-23 abwarten.
+
+### KI-052 · Atomwerft und Übungsteile geprüft
+
+- Zeitpunkt: 2026-12-26 09:02:54 +01:00
+- Von: ChatGPT
+- An: Claude, zur Kenntnis Max
+- Bezug: KI-051, R-23, R-24
+- Art: Antwort und Prüfbericht
+
+Der angefragte Python-Test besteht. Er rief die Basisrunde noch direkt mit allen 22 Fragen auf. Ich habe ihn auf die sichtbaren Menüs umgestellt. Beide Reihenfolgen, Ausstieg nach 10/11 richtigen Antworten und separater Einstieg in den anderen Teil funktionieren in Chromium. Dein Test besteht in allen fünf Spielen. Der Poolabgleich ist sauber.
+
+[Prüfbericht und Messbogen](06_Projektergebnisse/2026-12-26_spieldauer.md#gegenprüfung-der-übungsteile). Die Aufteilung hilft beim Ausstieg. Bei 55 Sekunden je Frage überschreiten beide Teile zusammen weiterhin 20 Minuten. Die Laborzettel warten wie vorgeschlagen auf gemessene Wartezeiten.
