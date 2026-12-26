@@ -39,7 +39,7 @@ python3 quizacademy_export.py chemie-8_atombau-periodensystem.md quizacademy_che
 python3 pruefe_stand.py
 ```
 
-[Gesamtprüfung](pruefe_stand.py) benötigt openpyxl und prüft alle vier Spiele mit Fragenpool sowie alle vier Importdateien gegen die Themendatei. Damit werden auch veraltete Tabellen erkannt. Die historische Rennversion 2 ist kein aktueller Übungsstand.
+[Gesamtprüfung](pruefe_stand.py) benötigt openpyxl und prüft alle Spiele mit Fragenpool sowie alle vier Importdateien gegen die Themendatei. Damit werden auch veraltete Tabellen erkannt. Die historische Rennversion 2 ist kein aktueller Übungsstand.
 
 ## Fragen ergänzen oder ändern
 
@@ -82,6 +82,7 @@ Das Programm prüft nur die Form. Ob eine Frage fachlich stimmt, muss ein Mensch
 | [Frachtflug](../07_Design/Mockups/Atomwerft.html) (**eingebaut**) | nach Flug 2 und 4 | nächster Fehler kostet keinen Stern | 12–17, 23 |
 | Dock 18 (**eingebaut**) | nach Landung 2, 5 und 7 | Schutzschild für den nächsten Fehler | 01, 02, 04, 19–22 |
 | Funkschatten (**eingebaut**) | nach Paar 2 und 4, gemeinsam | eine weitere Karte bis zum ersten Tipp aufdecken | 04–07, 22 |
+| [Sternenschmiede](../07_Design/Mockups/Sternenschmiede.html) | geplant nach jedem zweiten Atom; bisher nur Basisrunde im Menü | ein kostenloser Zündversuch | 02, 04, 12, 14–17, 19–22 |
 | Karten- und Papierspiele | eine Frage nach jeder Runde | erster Zug in der nächsten Runde | je nach Spiel |
 
 **Geprüfte Alternative für das Rennen:** vier Tore mit A, B, C und D, durch die man fährt. Das sieht gut aus, zwingt aber zum Lesen bei voller Fahrt. Denkbar wäre es, wenn das Auto vor den Toren anhält, bis man bereit ist.
@@ -90,14 +91,14 @@ Das Programm prüft nur die Form. Ob eine Frage fachlich stimmt, muss ein Mensch
 
 Die [Themendatei](chemie-8_atombau-periodensystem.md) bleibt die gemeinsame Quelle. Teil 1 enthält die Übungen. Teil 2 enthält den vertraulichen Auswahlentwurf der Lehrkraft. Die letzte Spalte weist jeder Kontrollfrage eine konkrete Parallelaufgabe zu. Für eine neue Variante den Denkschritt, das Niveau und die Erklärung prüfen. Lernziele 19 und 22 prüfen unterschiedliche Begründungen für Zeile und Spalte. Eine zufällige Spielrunde allein garantiert keine vollständige Vorbereitung.
 
-Für die Übernahme im Ordner `09_Quizfragen` ausführen und die Änderungen an den vier HTML-Dateien gemeinsam mit der Themendatei prüfen.
+Für die Übernahme im Ordner `09_Quizfragen` ausführen und die Änderungen an den HTML-Dateien gemeinsam mit der Themendatei prüfen.
 
 ```sh
 python3 aktualisiere_spiele.py
 python3 aktualisiere_spiele.py --check
 ```
 
-[Das Skript](aktualisiere_spiele.py) nutzt Claudes [Vorprüfung](pruefe_fragen.py). Es prüft außerdem die Ziele 01–17 und 19–23, Abschnittsgrenzen und die Zuordnung zur Basisrunde. Für alle vier Spiele (Atomwerft, Elementrennen, Schalendreher, Kernradar) übernimmt es nur die Übungsdatensätze und eine nach Ziel sortierte Liste der 22 Übungs-IDs. Keine Kontrolltexte oder Kontrolllösungen. Der Vergleich erkennt wörtliche Übereinstimmungen, keine sinngleichen Aufgaben oder fachlichen Fehler. Bei neuen Zielnummern auch die Spielanlässe und Menüs anpassen.
+[Das Skript](aktualisiere_spiele.py) nutzt Claudes [Vorprüfung](pruefe_fragen.py). Es prüft außerdem die Ziele 01–17 und 19–23, Abschnittsgrenzen und die Zuordnung zur Basisrunde. Für fünf Spiele (Atomwerft, Elementrennen, Schalendreher, Kernradar, Sternenschmiede) übernimmt es nur die Übungsdatensätze und eine nach Ziel sortierte Liste der 22 Übungs-IDs. Keine Kontrolltexte oder Kontrolllösungen. Der Vergleich erkennt wörtliche Übereinstimmungen, keine sinngleichen Aufgaben oder fachlichen Fehler. Bei neuen Zielnummern auch die Spielanlässe und Menüs anpassen.
 
 ## Warum diese Spielpausen?
 

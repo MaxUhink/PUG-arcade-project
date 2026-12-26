@@ -2,7 +2,7 @@
 
 Hier werden aus Ideen umsetzbare Spielkonzepte mit Lernziel, Spielmechanik, Ablauf, Bedienung, Anforderungen und Testkriterien.
 
-- **[Sternenschmiede](Sternenschmiede.md)** – Chemie 8, 3D-Klassenspiel für 4er-Crews. Claude, 26.12.2026, Entwurf zur Freigabe
+- **[Sternenschmiede](Sternenschmiede.md)** – Chemie 8, 3D-Klassenspiel für 4er-Crews. Claude, 26.12.2026, freigegeben, [Prototyp 0.1](../07_Design/Mockups/README.md#sternenschmiede)
 - [Boxenfunk](Boxenfunk.md) – Chemie 10, kooperatives Streckenrätsel für zwei Personen. [Druckset](Boxenfunk-Spielset.pdf) · [65-Minuten-Plan und Lösungen](Boxenfunk-Erprobung.md)
 - [Ustinov-Rennen-3D](Ustinov-Rennen-3D.md) – bestehendes Rennspiel mit Verweisen auf den dokumentierten Stand.
 - [Vorlage für neue Konzepte](../Vorlagen/Spielkonzept.md)

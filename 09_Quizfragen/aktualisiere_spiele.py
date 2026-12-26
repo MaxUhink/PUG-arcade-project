@@ -1,4 +1,4 @@
-"""Atomwerft, Elementrennen, Kernradar und Schalendreher mit dem Übungsteil synchronisieren. ChatGPT, 25.12.2026.
+"""Atomwerft, Elementrennen, Kernradar, Schalendreher und Sternenschmiede mit dem Übungsteil synchronisieren. ChatGPT, 25.12.2026.
 Gemeinsame Bausteine (Stil, Hilfen, Einfache Sprache) ergänzt von Claude, 26.12.2026."""
 from pathlib import Path
 import json
@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parent
 MD = ROOT / 'chemie-8_atombau-periodensystem.md'
 APPS = ROOT.parent / '07_Design' / 'Mockups'
 BEGIN, END = '// POOL-ANFANG', '// POOL-ENDE'
-SPIELE = ('Atomwerft.html','Elementrennen.html','Kernradar.html','Schalendreher.html')
+SPIELE = ('Atomwerft.html','Elementrennen.html','Kernradar.html','Schalendreher.html','Sternenschmiede.html')
 # 18 (Isotope) und 24 (Mol) sind Zusatz und kommen nicht in die Spiele
 ZIELE = {f'{i:02}' for i in range(1, 24)} - {'18'}
 
@@ -62,6 +62,11 @@ def build():
         text = (APPS / 'gemeinsam' / datei).read_text(encoding='utf-8').strip()
         require(text.startswith(a) and text.endswith(b), f'{datei} Markierungen prüfen')
         teile.append((a, b, text))
+    # Die Regeln der Sternenschmiede laufen auf dem Server und im Browser; hier ohne die Exportzeile
+    a, b = '// REGELN-ANFANG', '// REGELN-ENDE'
+    regeln = (APPS / 'gemeinsam' / 'sternenschmiede-regeln.mjs').read_text(encoding='utf-8')
+    require(regeln.count(a)==regeln.count(b)==1, 'sternenschmiede-regeln.mjs Markierungen prüfen')
+    teile.append((a, b, regeln[regeln.index(a):regeln.index(b)+len(b)]))
     for name in SPIELE:
         dest = APPS / name
         old = dest.read_text(encoding='utf-8')

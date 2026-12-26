@@ -1,4 +1,4 @@
-// PUG arcade Plattform, Entwurf 0.2.1, 26.12.2026, Claude im Auftrag von Max.
+// PUG arcade Plattform, Entwurf 0.3, 26.12.2026, Claude im Auftrag von Max.
 // Lehrkraft meldet sich mit Nachname und gemeinsamem Passwort an, Klassen treten per QR-Code oder Link bei.
 // Namen liegen nur im Arbeitsspeicher. Das Passwort steht nie im Code, sondern in LEHRKRAFT_PASSWORT.
 import http from 'node:http';
@@ -8,6 +8,7 @@ import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { WebSocketServer } from 'ws';
 import QRCode from 'qrcode';
+import * as SG from '../gemeinsam/sternenschmiede-regeln.mjs';
 
 const HIER = path.dirname(fileURLToPath(import.meta.url));
 const SPIELE = path.join(HIER, '..');
@@ -18,15 +19,17 @@ const PORT = process.env.PORT || 8090;
 // Nur diese Dateien werden ausgeliefert
 const DATEIEN = new Map([
   ['/', path.join(HIER, 'public/index.html')], ['/lehrkraft', path.join(HIER, 'public/lehrkraft.html')],
-  ['/plattform.css', path.join(HIER, 'public/plattform.css')], ['/effekte.js', path.join(HIER, 'public/effekte.js')], ['/stil.css', path.join(SPIELE, 'gemeinsam/stil.css')],
+  ['/plattform.css', path.join(HIER, 'public/plattform.css')], ['/effekte.js', path.join(HIER, 'public/effekte.js')], ['/station.js', path.join(HIER, 'public/station.js')], ['/stil.css', path.join(SPIELE, 'gemeinsam/stil.css')],
   ['/logo.svg', path.join(HIER, '../../../assets/branding/PUG_Logo.svg')], ['/kreis.svg', path.join(HIER, '../../../assets/branding/PUG_Farbkreis.svg')],
-  ...['Atomwerft', 'Elementrennen', 'Kernradar', 'Schalendreher', 'Periodensystem'].map(n => [`/spiele/${n}.html`, path.join(SPIELE, n + '.html')])
+  ...['Atomwerft', 'Elementrennen', 'Kernradar', 'Schalendreher', 'Sternenschmiede', 'Periodensystem'].map(n => [`/spiele/${n}.html`, path.join(SPIELE, n + '.html')])
 ]);
 const TYP = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.svg': 'image/svg+xml' };
 
 // Spiele und ihre Modi. Dritter und vierter Wert: Funktion im Spiel, die nach dem Laden aufgerufen wird.
 // ueben = Modus für den Warteraum (Kennenlernen, zählt nicht für die Übersicht).
+// crew = echtes Gruppenspiel: der Server führt den gemeinsamen Spielstand
 export const KATALOG = [
+  { id: 'sternenschmiede', name: 'Sternenschmiede', datei: 'Sternenschmiede', crew: true, ueben: ['uebung'], text: 'Klassenspiel in 4er-Crews: gemeinsam Atome bauen', modi: [['steigend', 'Wird schwerer', 'uebung', 'steigend'], ['zahlen', 'Zahlen', 'uebung', 'zahlen'], ['platz', 'Periode und Hauptgruppe', 'uebung', 'platz'], ['familie', 'Elementfamilien', 'uebung', 'familie'], ['rueck', 'Rückwärts rechnen', 'uebung', 'rueck']] },
   { id: 'atomwerft', name: 'Atomwerft', datei: 'Atomwerft', ueben: ['pairMenu'], text: 'Teilchen, Schalen und Elementfamilien', modi: [['frei', 'Freie Wahl'], ['flug', 'Frachtflug', 'chooseFlight'], ['dock', 'Dock 18', 'dockStart'], ['paare', 'Funkschatten', 'pairMenu']] },
   { id: 'elementrennen', name: 'Elementrennen', datei: 'Elementrennen', ueben: [], text: 'Protonen, Neutronen, Elektronen im Rennen', modi: [['frei', 'Freie Wahl']] },
   { id: 'schalendreher', name: 'Schalendreher', datei: 'Schalendreher', ueben: ['start', 'reise'], text: 'Elektronen auf Schalen und Periodensystem', modi: [['frei', 'Freie Wahl'], ['reise', 'Reise von H bis Ar', 'start', 'reise'], ['auftrag', 'Fünf Aufträge', 'start', 'auftrag']] },
@@ -50,13 +53,24 @@ const spiel = id => KATALOG.find(s => s.id === id);
 const anLeitung = (r, d) => { for (const ws of r.lehrkraefte) sende(ws, d); };
 function stand(r) {
   const leute = [...r.leute.values()].map(p => ({ id: p.id, name: p.name, farbe: p.farbe, da: !!p.ws, steine: p.steine, richtig: p.richtig, fragen: p.fragen }));
-  anLeitung(r, { t: 'raum', code: r.code, nachname: r.nachname, leute, spiel: r.spiel, modus: r.modus, form: r.form, leicht: r.leicht, laeuft: r.laeuft, halt: r.halt });
+  anLeitung(r, { t: 'raum', code: r.code, nachname: r.nachname, leute, spiel: r.spiel, modus: r.modus, form: r.form, ohneZeit: !!r.ohneZeit, leicht: r.leicht, laeuft: r.laeuft, halt: r.halt });
   const s = r.spiel && spiel(r.spiel);
   const ueben = s?.ueben && (s.extern ? { extern: s.ueben } : { url: `/spiele/${s.datei}.html`, funktion: s.ueben[0], wert: s.ueben[1], leicht: r.leicht });
   for (const p of r.leute.values()) sende(p.ws, { t: 'lobby', ich: { name: p.name, farbe: p.farbe }, anzahl: leute.length, spiel: s?.name, ueben });
 }
+const namen = r => Object.fromEntries([...r.leute.values()].map(p => [p.id, p.name]));
+// Jede Person bekommt nur ihre eigene Ansicht, die Lehrkraft die Tafel
+function crewStand(r, alle) {
+  if (!r.partie) return;
+  const n = namen(r);
+  for (const p of r.leute.values()) if (p.ws) sende(p.ws, { t: 'crew', sicht: SG.sgSicht(r.partie, p.id, n) });
+  // Die Tafel nur bei echten Änderungen neu zeichnen, sonst verschwinden Knöpfe unter dem Finger
+  const tafel = SG.sgTafel(r.partie, n), kern = JSON.stringify({ ...tafel, rest: Math.floor((tafel.rest || 0) / 30) });
+  if (alle || kern !== r.tafelStand) { r.tafelStand = kern; anLeitung(r, { t: 'tafel', stand: tafel }); }
+}
 function startNachricht(r) {
   const s = spiel(r.spiel), m = s.modi.find(x => x[0] === r.modus);
+  if (s.crew) return { t: 'start', halt: r.halt, crew: true, url: `/spiele/${s.datei}.html`, leicht: r.leicht };
   return { t: 'start', halt: r.halt, extern: s.extern, url: s.datei && `/spiele/${s.datei}.html`, funktion: m?.[2], wert: m?.[3], leicht: r.leicht };
 }
 function schliesse(r) {
@@ -127,7 +141,8 @@ wss.on('connection', ws => {
       // Mehrere Geräte derselben Lehrkraft, zum Beispiel iPad und Tafelrechner
       raum = r; leitung = true; r.lehrkraefte.add(ws); r.seit = Date.now();
       sende(ws, { t: 'angemeldet', token, katalog: KATALOG, texte: TEXTE });
-      return stand(r);
+      stand(r);
+      return crewStand(r, true);
     }
 
     if (m.t === 'beitreten') {
@@ -146,11 +161,18 @@ wss.on('connection', ws => {
       raum = r; ich = p;
       sende(ws, { t: 'drin' });
       stand(r);
+      if (r.partie) SG.sgDazu(r.partie, p.id);
       if (r.laeuft) sende(ws, startNachricht(r));
+      crewStand(r);
       return;
     }
 
-    if (ich && raum?.laeuft && ich.ws === ws) {
+    if (ich && raum?.partie && ich.ws === ws && m.t === 'zug') {
+      // Während „Alle zur Tafel“ ändert sich nichts
+      if (!raum.halt && SG.sgZug(raum.partie, ich.id, m)) crewStand(raum);
+      return;
+    }
+    if (ich && raum?.laeuft && !raum.halt && ich.ws === ws) {
       // Meldungen aus dem laufenden Spiel; der Höchststand bleibt, auch wenn jemand neu beginnt
       if (m.t === 'stand') { const n = Math.min(8, Math.max(0, Math.floor(+m.steine) || 0)); if (n > ich.steine) { ich.steine = n; stand(raum); } return; }
       if (m.t === 'antwort') { ich.fragen++; if (m.ok === true) ich.richtig++; return stand(raum); }
@@ -160,14 +182,21 @@ wss.on('connection', ws => {
     if (m.t === 'wahl' && !r.laeuft) {
       const s = spiel(m.spiel);
       r.spiel = s ? s.id : null;
-      r.modus = s?.modi.some(x => x[0] === m.modus) ? m.modus : 'frei';
+      r.modus = s?.modi.some(x => x[0] === m.modus) ? m.modus : s?.modi[0]?.[0] || 'frei';
       r.leicht = !!m.leicht;
       r.form = FORMEN.includes(m.form) ? m.form : 'klasse';
+      r.ohneZeit = !!m.ohneZeit;
     } else if (m.t === 'start' && r.spiel) {
       r.laeuft = true; r.halt = false;
       for (const p of r.leute.values()) p.steine = p.richtig = p.fragen = 0;
+      r.partie = spiel(r.spiel).crew ? SG.sgNeu([...r.leute.values()].filter(p => p.ws).map(p => p.id), { modus: r.modus, ohneZeit: r.ohneZeit }) : null;
       for (const p of r.leute.values()) sende(p.ws, startNachricht(r));
+      crewStand(r, true);
+    } else if (m.t === 'runde' && r.partie && !r.halt) {
+      SG.sgStart(r.partie);
+      return crewStand(r);
     } else if (m.t === 'zurueck') {
+      r.partie = null;
       r.laeuft = false; r.halt = false;
       for (const p of r.leute.values()) sende(p.ws, { t: 'zurueck' });
     } else if (m.t === 'effekt' && ['halt', 'weiter', 'jubel', 'text'].includes(m.art)) {
@@ -178,7 +207,7 @@ wss.on('connection', ws => {
       anLeitung(r, d);
     } else if (m.t === 'entfernen') {
       const p = r.leute.get(m.id);
-      if (p) { sende(p.ws, { t: 'entfernt' }); r.leute.delete(p.id); }
+      if (p) { sende(p.ws, { t: 'entfernt' }); r.leute.delete(p.id); if (r.partie) { SG.sgWeg(r.partie, p.id); crewStand(r); } }
     } else if (m.t === 'schliessen') {
       schliesse(r);
       return;
@@ -188,9 +217,16 @@ wss.on('connection', ws => {
   ws.on('close', () => {
     if (!raum || !raeume.has(raum.code)) return;
     if (leitung) { raum.lehrkraefte.delete(ws); raum.seit = Date.now(); }
-    else if (ich && ich.ws === ws) { ich.ws = null; stand(raum); }
+    else if (ich && ich.ws === ws) { ich.ws = null; if (raum.partie) { SG.sgDa(raum.partie, ich.id, false); crewStand(raum); } stand(raum); }
   });
 });
+
+// Spielzeit der Gruppenspiele; alle zehn Sekunden gleichen die Geräte ihre Uhr ab
+let vorher = performance.now(), schlag = 0;
+setInterval(() => {
+  const jetzt = performance.now(), ms = jetzt - vorher; vorher = jetzt; schlag++;
+  for (const r of raeume.values()) if (r.partie && !r.halt && (SG.sgTakt(r.partie, ms) || schlag % 40 === 0)) crewStand(r);
+}, 250).unref();
 
 setInterval(() => {
   for (const ws of wss.clients) { if (!ws.lebt) ws.terminate(); else { ws.lebt = false; ws.ping(); } }

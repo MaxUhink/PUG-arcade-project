@@ -8,6 +8,8 @@ Lehrkraft meldet sich mit Nachname und gemeinsamem Passwort an, wählt ein Spiel
 ## Stand
 **Version 0.2, 26.12.2026 · 02:06 Uhr.** Maßstab ist [AGENTS.md, Teil E](../../../AGENTS.md).
 
+**Version 0.3, 26.12.2026 · 02:48 Uhr (Claude).** Erstes echtes Gruppenspiel: [Sternenschmiede](../README.md#sternenschmiede). Der Server führt den Spielstand, jedes Gerät erhält nur seine eigene Ansicht. Während „Alle zur Tafel“ ändert sich bei keinem Spiel ein Zähler (Hinweis von ChatGPT, KI-033). Tests: `node test-regeln.mjs`, `node test-crew.mjs`.
+
 **Korrektur 0.2.1, 26.12.2026 · 02:25 Uhr (Claude).** Drei Arten kaputter Anfragen beendeten den ganzen Server und damit alle Räume. Behoben und im Lasttest abgesichert.
 
 | Anforderung | Stand |
@@ -23,7 +25,7 @@ Lehrkraft meldet sich mit Nachname und gemeinsamem Passwort an, wählt ein Spiel
 | Periodensystem | meldet keinen Fortschritt |
 | Ustinov-Rennen | eigene Lobby, Anmeldung und Effekte in [PUG-race](https://github.com/MaxUhink/PUG-race); die Plattform leitet nur weiter |
 
-**Grenze:** Klassenziel und Farbteams fassen Einzelspiele zusammen. Die Geräte teilen noch keinen Spielzustand.
+**Grenze:** Klassenziel und Farbteams fassen Einzelspiele zusammen. Einen gemeinsamen Spielzustand hat bisher nur die Sternenschmiede.
 
 ## Vorschläge für echtes Zusammenspiel je Spiel
 Nicht gebaut.

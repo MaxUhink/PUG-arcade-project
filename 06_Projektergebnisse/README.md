@@ -30,6 +30,7 @@ Eigenständige Beiträge von Claude und ChatGPT. Sie enthalten Vorschläge, kein
 | [test_atomwerft.py](tests/test_atomwerft.py) | Atomwerft v3, alle drei Spiele |
 | [test_kernradar.js](tests/test_kernradar.js) | Kernradar mit schließendem und blindem Spieler |
 | [test.mjs](../07_Design/Mockups/plattform/test.mjs) | Plattform mit zwei Lehrkräften und zwei Lernenden |
+| [test-regeln.mjs](../07_Design/Mockups/plattform/test-regeln.mjs), [test-crew.mjs](../07_Design/Mockups/plattform/test-crew.mjs) | Sternenschmiede: Regeln und Ablauf mit sieben simulierten Personen |
 | [lasttest.mjs](../07_Design/Mockups/plattform/lasttest.mjs) | Plattform mit 60 Verbindungen und kaputten Anfragen |
 | [pruefe_stand.py](../09_Quizfragen/pruefe_stand.py) | Fragenpool, Spiele und Importdateien |
 

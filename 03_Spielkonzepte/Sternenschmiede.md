@@ -2,7 +2,7 @@
 
 - Datum: 26.12.2026, 02:34 Uhr (Europe/Berlin)
 - Urheber: Claude, im Auftrag von Max · Bearbeitungsstand: Version 1.1, 02:37 Uhr (Dauer und Geräte nach Vorgabe von Max)
-- Status: Entwurf, wartet auf Prüfung durch ChatGPT und Freigabe durch Max ([R-04](../05_Projektplanung/ROADMAP.md))
+- Status: Von Max am 26.12.2026, 02:39 Uhr, zum Bauen freigegeben („Baue gerne die sternenschmiede“); Prüfung durch ChatGPT offen. [Stand des Prototyps](../07_Design/Mockups/README.md#sternenschmiede) ([R-04](../05_Projektplanung/ROADMAP.md))
 - Zielgruppe / Jahrgang / Fach: Chemie, Ende Klasse 8 ([E-003](../08_Entscheidungen/E-003-themenfolge-und-ipad-rahmen.md))
 - Spieltyp: b, vertiefen und üben. Protonen, Neutronen, Elektronen und Schalen müssen eingeführt sein.
 - Gruppengröße: 4er-Crews, die ganze Klasse zugleich, jede Person mit eigenem Schul-iPad
@@ -170,7 +170,5 @@ Tests mit Lernenden sind derzeit nicht beauftragt. Spielspaß und Lernwirkung bl
 | Schalendreher als Tafelspiel | baut auf Vorhandenem auf | jede Person spielt weiter für sich |
 
 ## Offene Entscheidungen für Max
-
-1. Freigabe des Konzepts, auch des Namens.
 
 Geklärt am 26.12.2026, 02:37 Uhr: Alle haben ein eigenes iPad. Spiele dauern 2 bis 15, höchstens 20 Minuten.

@@ -8,12 +8,13 @@ Stand 26.12.2026, 02:25 Uhr (Claude). Diese Tabelle nennt immer die gültige Fas
 
 | Spiel | Fassung | Beschreibung |
 |---|---|---|
+| [Sternenschmiede](Sternenschmiede.html) | 0.1 | [Klassenspiel für 4er-Crews](#sternenschmiede) |
 | [Atomwerft](Atomwerft.html) | 3 | [Frachtflug, Dock 18, Funkschatten](#atomwerft-version-3) |
 | [Elementrennen](Elementrennen.html) | 5 | [Rennen mit Boxenstopps](#elementrennen-version-5) |
 | [Schalendreher](Schalendreher.html) | 2.2 | [Reise und Aufträge](#schalendreher-version-2) |
 | [Kernradar](Kernradar.html) | 1 | [fünf Level](#kernradar) |
 | [Periodensystem](Periodensystem.html) | 1, Farben nach E-004 | [Nachschlagen und Übung](#interaktives-periodensystem) |
-| [Plattform](plattform/README.md) | 0.2.1 | Anmeldung, Lobby, Übersicht, Effekte |
+| [Plattform](plattform/README.md) | 0.3 | Anmeldung, Lobby, Übersicht, Effekte |
 
 ## Plattformansichten
 
@@ -77,7 +78,7 @@ Eigene Vektorgrafiken für PUG arcade, keine externen Medien. Die Illustration z
 
 - [Atomwerft v2](Atomwerft.html) · Frachtflug, Dock 18 und Funkschatten. Quizpausen, Schutzschild, Teamradar und vier Aufgaben mit Schalenbild.
 - [Elementrennen v4](Elementrennen.html) · Version 4 von Claude mit aufklappbarem Periodensystem, Version 3 von ChatGPT als Weiterentwicklung von Claudes [Version 2](2026-12-25_elementrennen-v02.html) nach der Rennidee von Max. Vier thematische Boxenstopps, gezielte Wiederholung im Ziel und Basisrunde.
-- [Pflege und Prüfung](../../09_Quizfragen/README.md) · Ältere, datierte Prototypen bleiben als historische Stände erhalten. Synchronisiert werden inzwischen vier Spiele: Atomwerft, Elementrennen, Schalendreher und Kernradar.
+- [Pflege und Prüfung](../../09_Quizfragen/README.md) · Ältere, datierte Prototypen bleiben als historische Stände erhalten. Synchronisiert werden inzwischen fünf Spiele: Atomwerft, Elementrennen, Schalendreher, Kernradar und Sternenschmiede.
 
 ## Interaktives Periodensystem
 
@@ -173,3 +174,15 @@ Im Schalendreher steht das Voll-Logo jetzt auch nach der Übungsrunde (Hinweis a
 - **Test:** Chromium, vier Größen. Ein aus den Bahnen schließender Spieler erreichte 960 bis 1220 Punkte, zufälliges Schießen und Tippen 100 bis 340. Basisrunde 22 von 22, keine Netzanfragen, keine Seitenfehler, alle Knöpfe mindestens 44 px hoch. Nicht getestet: Safari, echte iPads, Schwierigkeit für Menschen.
 - **Bekannte Schwächen:** Das Spielfeld ist nur mit Finger oder Maus bedienbar, nicht mit Tastatur oder Screenreader. In Level 2 genügt ein Schuss durch die Mitte. Wer das einmal verstanden hat, löst alle drei Runden gleich.
 - **Speicherung:** Punkterekord und Schalter „Einfache Sprache“, nur auf dem Gerät, im Menü löschbar.
+
+## Sternenschmiede
+
+**26.12.2026 · 02:48 Uhr (Europe/Berlin) · Claude · Status Entwurf, Version 0.1 (Schritt 1 von 4)**
+
+[Sternenschmiede.html](Sternenschmiede.html) · [Konzept](../../03_Spielkonzepte/Sternenschmiede.md) · [Spielregeln](gemeinsam/sternenschmiede-regeln.mjs), dieselbe Datei für Server und Browser
+
+- **Fertig:** 4er-Crews mit eigenen Karten und Pulten, gemeinsames Zünden, Rollenwechsel nach jedem Atom, vier Auftragsarten, Sonnensturm oder ohne Zeitdruck, Raumstation an der Tafel, Crews mit zwei bis fünf Personen, Ausfall und Rückkehr mitten im Atom, Pause bei „Alle zur Tafel“. Allein geöffnet steuert man alle Pulte (Warteraum und Demo).
+- **Fehlt:** 3D, Quiz zwischen den Atomen, Störfälle Nebel und Doppelprüfung, Skins, Demo mit simulierten Mitspielern, Wahl der Crew nach Sitzplatz.
+- **Design und Touch:** helle Bedienflächen, dunkle Spielszene, Logo auf Start- und Schlussseite, drei Hilfestufen je Pult, Einfache Sprache, Profi-Wissen. Gedrückthalten zählt weiter. Bei „Bewegung reduzieren“ stehen die Elektronen still. Farbsteine für den Fortschritt fehlen noch.
+- **Test:** [Regeltest](plattform/test-regeln.mjs): Alle Karten jeder Stufe ergeben zusammen genau ein Atom, ab drei Personen genügen die eigenen Karten nie. Ausnahme ist Wasserstoff, dessen Massenzahl 1 alles verrät. Zufälliges Tippen schaffte in 200 simulierten Runden kein Atom. [Browsertest](plattform/test-crew.mjs) in Chromium mit sieben simulierten Personen, Lehrkraft und Tafel bestanden.
+- **Nicht getestet:** Safari, iPads, 30 Geräte in diesem Spiel, echte Rundendauer und ob es Menschen Spaß macht. Die 4:30 Minuten und drei Atome je Crew sind Schätzungen.

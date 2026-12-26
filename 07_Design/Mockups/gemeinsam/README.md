@@ -8,6 +8,7 @@ Damit Hilfen, Farben und Einfache Sprache in allen Spielen gleich bleiben, stehe
 |---|---|
 | [stil.css](stil.css) | PUG-Farben, Schriften, Knöpfe, Schalter, Reiter, Hilfe- und Quizkarten |
 | [bausteine.js](bausteine.js) | Logos, Schalter „Einfache Sprache“, dreistufige Hilfe zu allen 22 Lernzielen, Zeichnungen, Quizfrage, Fortschritt mit PUG-Steinen, Halten zum Beenden |
+| [sternenschmiede-regeln.mjs](sternenschmiede-regeln.mjs) | Spielregeln der Sternenschmiede für Server und Browser |
 
 ## In ein weiteres Spiel einbauen
 

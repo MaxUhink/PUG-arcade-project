@@ -19,3 +19,10 @@ iframe.unterleiste{top:56px;height:calc(100% - 56px)}
 .konfetti{position:fixed;top:-20px;width:12px;height:18px;z-index:21;pointer-events:none;animation:fall 2.6s linear forwards}@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
 .tafel :is(#uebersicht,#lobby,header) button,.tafel #einstellungen{display:none!important}
 @media(prefers-reduced-motion:reduce){.konfetti{display:none}}
+.station{margin:8px 0 16px}.stkopf{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 20px;font:700 24px/1.3 var(--titel)}
+.module{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;padding:14px;border-radius:16px;background:radial-gradient(circle at 50% 0,#2b3f63,#0a0f1d);margin:8px 0}
+.modul{aspect-ratio:1;border:2px dashed #7c8ba5;border-radius:12px;color:#d5deec;display:grid;place-content:center;text-align:center;line-height:1.05}.modul b{font:700 clamp(18px,2.6vw,34px)/1 var(--titel)}.modul small,.modul i{font-style:normal;font-size:13px;min-height:14px}
+.modul.voll{background:#E6F5F8;border:2px solid #fff;color:var(--ink)}.modul.familie{background:var(--gelbT);border-color:var(--gelb);box-shadow:0 0 14px var(--gelb)}
+.crews{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px;margin:10px 0}.crew{border:3px solid;border-radius:12px;background:#fff;padding:6px 12px}.crew b,.crew span{display:block}
+.tafel .nurlehrkraft{display:none}.tafel .zwei:has(.station){grid-template-columns:minmax(0,200px) minmax(0,1fr)}
+.tafel main{max-width:1700px}

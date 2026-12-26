@@ -15,13 +15,13 @@
 <div><div id="klasse"></div><div id="einstellungen"></div><h2 id="zahl"></h2><ul class="leute" id="leute"></ul><div class="row" id="knoepfe"></div></div></div></section>
 <p class="fehler" id="fehler" role="status"></p>
 </main>
-<script src="/effekte.js"></script>
+<script src="/effekte.js"></script><script src="/station.js"></script>
 <script>
 'use strict';
 const $=i=>document.getElementById(i);
 const el=(tag,text,cls)=>{const e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e};
 const merk={lies:()=>{try{return sessionStorage.getItem('pug-leitung')}catch{return null}},setz:v=>{try{v?sessionStorage.setItem('pug-leitung',v):sessionStorage.removeItem('pug-leitung')}catch{}}};
-let ws,katalog=[],texte=[],raum=null,wartet=null;
+let ws,katalog=[],texte=[],raum=null,station=null,wartet=null;
 // Tafelansicht: dieselbe Übersicht ohne Bedienknöpfe
 if(new URLSearchParams(location.search).has('tafel'))document.body.classList.add('tafel');
 const zeig=id=>{for(const s of ['anmeldung','uebersicht','lobby'])$(s).hidden=s!==id;$('aus').hidden=id==='anmeldung';$('logo').className=id==='lobby'?'klein':'';$('logo').src=id==='lobby'?'/kreis.svg':'/logo.svg'};
@@ -32,18 +32,20 @@ function verbinde(){ws=new WebSocket((location.protocol==='https:'?'wss://':'ws:
  ws.onmessage=e=>{const m=JSON.parse(e.data);
   if(m.t==='angemeldet'){katalog=m.katalog;texte=m.texte;merk.setz(m.token);$('pw').value='';$('fehler').textContent=''}
   if(m.t==='raum'){raum=m;male()}
+  if(m.t==='tafel'){station=m.stand;if(raum?.laeuft)male()}
   if(m.t==='effekt')effekt(m);
   if(m.t==='abgemeldet'){merk.setz(null);raum=null;zeig('anmeldung')}
   if(m.t==='fehler')$('fehler').textContent=m.text}}
 $('form').onsubmit=e=>{e.preventDefault();const d={t:'anmelden',nachname:$('nn').value,passwort:$('pw').value};ws.readyState===1?sende(d):wartet=d};
 $('aus').onclick=()=>{if(confirm('Raum schließen? Alle Namen werden gelöscht.'))sende({t:'schliessen'})};
-const waehle=(spiel,modus,leicht,form=raum.form)=>sende({t:'wahl',spiel,modus,leicht,form});
+const waehle=(spiel,modus,leicht,form=raum.form,ohneZeit=raum.ohneZeit)=>sende({t:'wahl',spiel,modus,leicht,form,ohneZeit});
 const knopf=(text,tu,cls)=>{const b=el('button',text,cls);b.onclick=tu;return b};
 const reihe=(titel,liste)=>{const d=el('div');d.append(el('h2',titel));const r=el('div',null,'row');r.append(...liste);d.append(r);return d};
 const wahlKnopf=(text,an,tu)=>{const b=knopf(text,tu,an?'aktiv':'');b.setAttribute('aria-pressed',an);return b};
 const FORM=[['klasse','Gemeinsam als Klasse'],['teams','Farbteams gegeneinander'],['einzeln','Jede Person für sich']],TEAM={'#D64317':'Rot','#84A717':'Grün','#4F90B0':'Blau','#00809A':'Petrol','#EA9300':'Orange','#AA2A8A':'Beere'};
 const balken=(anteil,farbe)=>{const b=el('div',null,'balken'),f=el('div');f.style.width=Math.round(anteil*100)+'%';if(farbe)f.style.background=farbe;b.append(f);b.setAttribute('role','progressbar');b.setAttribute('aria-valuenow',Math.round(anteil*100));return b};
 function uebersicht(s){const k=$('klasse');k.replaceChildren();if(!raum.laeuft||s.extern)return;
+ if(s.crew){if(station)k.append(stationBild(station,()=>sende({t:'runde'})));return}
  if(s.id==='pse')return k.append(el('p','Dieses Spiel meldet noch keinen Fortschritt.'));
  const l=raum.leute,summe=(a,x)=>a.reduce((n,p)=>n+p[x],0),anteil=a=>a.length?summe(a,'steine')/(a.length*8):0;
  if(raum.form==='klasse'){k.append(el('h2','Unser Klassenziel'),el('p',`${summe(l,'steine')} von ${l.length*8} PUG-Steinen`,'gross'),balken(anteil(l)))}
@@ -66,7 +68,8 @@ function male(){const s=katalog.find(x=>x.id===raum.spiel);
  const e=$('einstellungen');e.replaceChildren();
  if(s.extern)e.append(el('p','Das Rennen hat eine eigene Lobby und eigene Effekte. Öffne nach dem Start die Rennleitung.'));
  else if(!raum.laeuft){if(s.modi.length>1)e.append(reihe('Modus',s.modi.map(m=>wahlKnopf(m[1],m[0]===raum.modus,()=>waehle(s.id,m[0],raum.leicht)))));
-  if(s.id!=='pse'){e.append(reihe('Spielform',FORM.map(f=>wahlKnopf(f[1],f[0]===raum.form,()=>waehle(s.id,raum.modus,raum.leicht,f[0])))));
+  if(s.crew)e.append(reihe('Zeit',[wahlKnopf('Sonnensturm, 4:30 Minuten je Runde',!raum.ohneZeit,()=>waehle(s.id,raum.modus,raum.leicht,raum.form,false)),wahlKnopf('Ohne Zeitdruck',raum.ohneZeit,()=>waehle(s.id,raum.modus,raum.leicht,raum.form,true))]),el('p','Vierer-Crews werden beim Start ausgelost. Geht es nicht auf, gibt es Crews mit drei oder fünf Personen.'));
+  if(s.id!=='pse'){if(!s.crew)e.append(reihe('Spielform',FORM.map(f=>wahlKnopf(f[1],f[0]===raum.form,()=>waehle(s.id,raum.modus,raum.leicht,f[0])))));
    e.append(wahlKnopf('Mit Einfacher Sprache starten: '+(raum.leicht?'an':'aus'),raum.leicht,()=>waehle(s.id,raum.modus,!raum.leicht)))}
   const r=el('div',null,'row');r.append(knopf('Demo auf diesem Gerät',()=>demo(s)));e.append(r)}
  else if(!s.extern)e.append(reihe('Effekte für alle',[knopf(raum.halt?'Weiterspielen lassen':'Alle zur Tafel',()=>sende({t:'effekt',art:raum.halt?'weiter':'halt'}),raum.halt?'aktiv':''),knopf('Konfetti',()=>sende({t:'effekt',art:'jubel'})),...texte.map((t,nr)=>knopf(t,()=>sende({t:'effekt',art:'text',nr})))]));
