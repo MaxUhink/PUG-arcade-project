@@ -79,3 +79,8 @@ Alle Tests mit erfundenen Testdaten, zunächst lokal am Rechner, danach auf dem 
 - [MDN: Arbeiten mit Dateien in Webanwendungen](https://developer.mozilla.org/en-US/docs/Web/API/File_API/Using_files_from_web_applications), [Apple: Downloads in Dateien finden](https://support.apple.com/guide/ipad/find-your-downloaded-files-on-ipad-ipad8cef35dc/ipados).
 
 Keine Umsetzung, kein Test auf einem tatsächlichen verwalteten iPad und keine Freigabe behauptet.
+
+
+## Ergänzung 26.12.2026, 23:41 Uhr – Pilot und Abstimmung mit R-30
+
+Max bestätigte um 18:42 Uhr den lokalen Pilot mit einem Spiel und zwei Lernzielen. Zwischenzeitlich entstand der achtstellige Schatzcode (KI-066/067). Um zwei konkurrierende Codes zu vermeiden, transportiert der Pilot den detaillierten Übungsstand ausschließlich in der freiwillig lokal gespeicherten JSON-Datei; der Schatzcode bleibt unverändert. Der frühere 13-Zeichen-Vorschlag in diesem Dokument ist historisch und nicht implementierte Benutzeroberfläche. Details und tatsächlich bestandene lokale Prüfungen: [R-25-Prüfbericht](../06_Projektergebnisse/2026-12-26_r25-lernpass-prototyp.md). Vor produktiver Nutzung R-03/R-14, keine flächendeckende Änderung. Ein gemeinsamer längerer Code benötigt eine ausdrückliche Entscheidung von Max.

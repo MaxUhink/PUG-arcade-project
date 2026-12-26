@@ -20,6 +20,7 @@ const PORT = process.env.PORT || 8090;
 // Nur diese Dateien werden ausgeliefert
 const DATEIEN = new Map([
   ['/', path.join(HIER, 'public/index.html')], ['/lehrkraft', path.join(HIER, 'public/lehrkraft.html')], ['/tafel', path.join(HIER, 'public/lehrkraft.html')],
+  ['/lernpass', path.join(HIER, 'public/lernpass.html')], ['/lernpass.css', path.join(HIER, 'public/lernpass.css')], ['/lernpass-kern.js', path.join(HIER, 'public/lernpass-kern.js')], ['/lernpass-ui.js', path.join(HIER, 'public/lernpass-ui.js')],
   ['/raumbereinigung.js', path.join(HIER, 'public/raumbereinigung.js')],
   ['/glanz.css', path.join(SPIELE, 'gemeinsam/glanz.css')], ['/plattform.css', path.join(HIER, 'public/plattform.css')], ['/effekte.js', path.join(HIER, 'public/effekte.js')], ['/station.js', path.join(HIER, 'public/station.js')], ['/studio.js', path.join(HIER, 'public/studio.js')], ['/station-3d.js', path.join(SPIELE, 'gemeinsam/station-3d.js')], ['/drei.js', path.join(SPIELE, 'gemeinsam/drei/drei.min.js')], ['/stil.css', path.join(SPIELE, 'gemeinsam/stil.css')],
   ['/schriften/bitter-700.woff2', path.join(SPIELE, 'gemeinsam/schriften/bitter-700.woff2')], ['/schriften/atkinson-400.woff2', path.join(SPIELE, 'gemeinsam/schriften/atkinson-400.woff2')], ['/schriften/atkinson-700.woff2', path.join(SPIELE, 'gemeinsam/schriften/atkinson-700.woff2')],
@@ -139,6 +140,7 @@ const server = http.createServer(async (req, res) => {
       d = Buffer.from(html);
     }
     const art = { ...kopf, 'Content-Type': TYP[path.extname(datei)] };
+    if (url.pathname === '/lernpass') art['Content-Security-Policy'] = "frame-ancestors 'none'";
     // Die 3D-Bibliothek macht Spiele groß. Gepackt bleibt rund ein Viertel, das zählt bei 30 iPads in einem WLAN.
     if (!/\bgzip\b/.test(req.headers['accept-encoding'] || '') || d.length < 2000) { res.writeHead(200, art); return res.end(d); }
     if (gepackt.get(datei)?.roh.equals(d) !== true) gepackt.set(datei, { roh: d, zip: gzipSync(d) });

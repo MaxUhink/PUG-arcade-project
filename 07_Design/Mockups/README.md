@@ -265,3 +265,8 @@ Im Schalendreher steht das Voll-Logo jetzt auch nach der Übungsrunde (Hinweis a
 - **Geprüft in Chromium:** alle Ablauftests bestanden. Kontrast von Text auf Start- und ersten Spielseiten im Querformat aus dem Bild gemessen, zu schwache Stellen nachgebessert. Hochformat angesehen. Weitere Seiten und Text in Zeichenflächen sind nicht gemessen.
 - **Offen:** Safari, echtes iPad und Bildrate. Unschärfe hinter Fenstern kostet Rechenleistung. Nicht online gestellt.
 - **Kurzbericht Design und Touch:** PUG-Farben und Logo unverändert, Bedienung unverändert. Bei `prefers-reduced-motion` läuft kein Glanz über die Knöpfe.
+
+
+## Lernpass-Pilot – freiwillig weiterüben
+
+R-25: Kernradar im Solo-Modus mit zusätzlicher Übung zu Atommodellen und Streuversuch (zwei von 22 Zielen). Persönliche Übersicht und JSON-Sicherung unter `/lernpass` im lokalen Plattform-Prototyp; unveränderter Schatzcode. [Prüfbericht](../../06_Projektergebnisse/2026-12-26_r25-lernpass-prototyp.md). Noch nicht live und nicht auf Schul-iPads geprüft.

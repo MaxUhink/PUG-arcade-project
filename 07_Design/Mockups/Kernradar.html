@@ -2,7 +2,7 @@
 <html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Kernradar</title>
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
 <!-- Spielbarer Entwurf, Version 1, 26.12.2026, Claude im Auftrag von Max. Vergleich bei gleichem Abstand und gleichem Tempo nach einem Hinweis von ChatGPT.
      Keine externen Dateien, keine Netzanfragen. Gespeichert werden nur der Punkterekord und der Schalter „Einfache Sprache“ auf dem Gerät, im Menü löschbar. -->
 <style>
@@ -666,10 +666,47 @@ let letzte=0;function takt(ms){const dt=Math.min(.05,(ms-letzte)/1000);letzte=ms
  if(mode==='finale'&&A.n<1000)A.n=Math.min(1000,A.n+(RUHE?1000:Math.ceil(dt*240)));if(mode!=='pause'&&msgT>0&&(msgT-=dt)<=0)$('msg').classList.remove('on');malen();if(mode==='finale'&&A.gem===1000&&$('ok').disabled)ui();requestAnimationFrame(takt)}
 
 // ---------- Menüs ----------
+const lpSolo=window.top===window.self&&location.pathname==='/spiele/Kernradar.html';
+let lpLib=null,lpPass=null,lpFrage=null,lpFehler='';
+document.addEventListener('click',e=>{
+ if(!lpFrage||lpFrage.beantwortet)return;
+ const t=e.target.closest('.stufe');if(t)lpFrage.hilfe=Math.max(lpFrage.hilfe,Number(t.dataset.i)+1);
+ if(e.target.closest('.ans button')){lpFrage.beantwortet=true;lpFrage.hilfeBeimAntworten=lpFrage.hilfe}
+},true);
+addEventListener('storage',e=>{if(lpPass&&(e.key===lpLib.SCHLUESSEL||e.key===null))lpPass.konflikt=true});
+async function lpMenue(){
+ if(!lpSolo)return;
+ try{lpLib||=await import('/lernpass-kern.js');lpPass||=lpLib.browserLernpass()}
+ catch{auf('<h1>Lernpass nicht erreichbar</h1><p>Du kannst Kernradar auch ohne Lernpass spielen.</p><button id="lpzurueck">Zurück</button>');$('lpzurueck').onclick=menu;return}
+ mode='menu';A=null;lpFrage=null;
+ auf(`<h1 class="voll">Lernpass-Übung</h1><p>Zwei Fragen zu Atommodellen und zum Streuversuch.</p><p>${lpPass.aktiv?'Auf diesem Gerät gespeichert.':'Ohne Speicherung: Sichere am Ende deine Datei.'}</p><div class="row"><button id="lpstart" class="big">Übung starten</button><button id="lpverwalten">Mein Lernpass</button><button id="lpzurueck">Zurück</button></div><details><summary>Mit einer Lernpass-Datei weiterüben</summary><p>Die Datei bleibt auf diesem Gerät.</p><input id="lp-datei" aria-label="Lernpass-Datei" type="file" accept=".json,application/json" style="font:inherit;min-height:48px;width:100%;margin:8px 0"><div class="row"><button id="lp-nehmen" hidden>Stand ersetzen</button></div><p id="lp-vorschau" role="status"></p></details>`);
+ $('lpstart').onclick=()=>{lpFehler='';lpRunde(lpPass.uebung(),0)};$('lpverwalten').onclick=()=>location.assign('/lernpass');$('lpzurueck').onclick=menu;
+ let v=null,einlesen=0;
+ $('lp-datei').onchange=async()=>{const nr=++einlesen,input=$('lp-datei');v=null;$('lp-nehmen').hidden=true;$('lp-vorschau').textContent='';
+ try{const d=await lpLib.dateiOeffnen($('lp-datei').files[0]);if(nr!==einlesen||$('lp-datei')!==input)return;v=d;$('lp-vorschau').textContent=['09','10'].map(z=>lpLib.PILOT[z].name+': '+lpLib.STUFEN[v.zustaende[lpLib.ZIELE.indexOf(z)]]).join(' · ');$('lp-nehmen').hidden=false}
+ catch(e){if(nr===einlesen&&$('lp-datei')===input)$('lp-vorschau').textContent=e.message}};
+ $('lp-nehmen').onclick=()=>{if(!v)return;try{lpPass.importieren(v,'ersetzen');$('lp-vorschau').textContent='Stand übernommen.';$('lp-nehmen').hidden=true;$('lp-datei').value='';v=null}catch(e){$('lp-vorschau').textContent=e.message}};
+}
+function lpRunde(sitz,i){
+ mode='menu';const ziele=['09','10'];
+ if(i===ziele.length){
+  lpFrage=null;const d=lpPass.stand();
+  auf(`<h1 class="voll">Lernpass-Übung beendet!</h1><ul>${ziele.map(z=>'<li><b>'+lpLib.PILOT[z].name+'</b>: '+lpLib.STUFEN[d.zustaende[lpLib.ZIELE.indexOf(z)]]+'</li>').join('')}</ul><p>${lpFehler||lpPass.hinweis|| (lpPass.aktiv?'Auf diesem Gerät gespeichert.':'Nur auf dieser Seite. Sichere die Datei, bevor du diese Seite verlässt.')}</p><button id="lp-export" class="big">Lernpass-Datei sichern</button><p role="status" id="lp-gesichert"></p><p>${T('In einer später neu begonnenen Übung kannst du eine andere Frage selbstständig lösen.','Übe später noch einmal.')}</p><div class="row"><button class="big" id="lpverwalten">Mein Lernpass</button><button id="lperneut">Neue Übung</button><button id="lpzurueck">Kernradar</button></div>`);
+  $('lp-export').onclick=()=>{lpLib.dateiSpeichern(d);$('lp-gesichert').textContent='Datei zum Speichern angeboten. Prüfe den Speicherort.'};
+  $('lpverwalten').onclick=()=>location.assign('/lernpass');$('lperneut').onclick=lpMenue;$('lpzurueck').onclick=menu;return;
+ }
+ const ziel=ziele[i],id=wahl(sitz.varianten(ziel)),q=POOL.find(q=>q[0]===id);
+ if(!q){lpFehler='Eine Übungsfrage fehlt. Bitte melde das deiner Lehrkraft.';lpRunde(sitz,ziele.length);return}
+ lpFrage={hilfe:0,beantwortet:false,hilfeBeimAntworten:0};
+ frage(q,'Lernpass · Frage '+(i+1)+' von '+ziele.length,()=>'Weiter',ok=>{
+  try{sitz.antwort(ziel,id,ok,lpFrage.hilfeBeimAntworten)}catch{lpFehler='Der Lernpass wurde nicht weiter gespeichert. Bitte lade die Seite neu.'}
+  lpFrage=null;lpRunde(sitz,i+1)
+ });
+}
 function menu(){mode='menu';A=null;const r=lies();auf(startseite({titel:'Kernradar',satz:T('Der Kern ist unsichtbar. Finde ihn trotzdem!','Der Kern ist unsichtbar. Findest du ihn?'),los:[['b1','Kern jagen']],
  karten:[['kern','Schießen',T('Zieh am Rand und lass los. Beobachte, wohin das Teilchen fliegt.','Zieh am Rand. Lass los. Wohin fliegt das Teilchen?')],['atomi-denk','Spur lesen',T('Biegt die Bahn ab? Dann war etwas im Weg. Tippe ins Feld, wo du den Kern vermutest.','Biegt die Bahn ab? Tippe dorthin, wo der Kern ist.')],['atomi-jubel','Wenig Schüsse, viele Punkte',T('Richtige Antworten beim Eichen schenken dir einen Schuss.','Richtige Antwort? Du bekommst einen Schuss mehr.')]],
- mehr:`<div class="row">${uebKnoepfe()}</div>${r?`<p>Rekord: ${r} Punkte. ${T('Gespeichert wird nur auf diesem Gerät.','Das steht nur auf diesem Gerät.')} <button id="del">Löschen</button></p>`:''}`}));
- $('b1').onclick=start;uebStart(runde);if($('del'))$('del').onclick=()=>{try{localStorage.removeItem('kernradar.rekord')}catch{}spracheVergessen();menu()}}
+ mehr:`<div class="row">${uebKnoepfe()}</div>${lpSolo?'<div class="row"><button id="lpmenu">Lernpass-Übung</button><button id="lpuebersicht">Mein Lernpass</button></div>':''}${r?`<p>Rekord: ${r} Punkte. ${T('Gespeichert wird nur auf diesem Gerät.','Das steht nur auf diesem Gerät.')} <button id="del">Löschen</button></p>`:''}`}));
+ $('b1').onclick=start;uebStart(runde);if(lpSolo){$('lpmenu').onclick=lpMenue;$('lpuebersicht').onclick=()=>location.assign('/lernpass')}if($('del'))$('del').onclick=()=>{try{localStorage.removeItem('kernradar.rekord')}catch{}spracheVergessen();menu()}}
 function ende(){mode='ende';ui();const alt=lies(),neu=S.punkte>alt;if(neu)schreib(S.punkte);
  auf(`<h1 class="voll">${S.punkte} Punkte</h1><p>${neu?'Das ist dein Rekord.':'Dein Rekord: '+alt+'.'}</p>${schatzKiste()}<p><b>Erschlossen:</b> ${T(`${S.erst} von 8 Aufgaben beim ersten Versuch, ${S.qOk} von ${S.qN} Fragen.`,`${S.erst} von 8 Aufgaben sofort richtig. ${S.qOk} von ${S.qN} Fragen richtig.`)}<br><b>Verbraucht:</b> ${S.schuesse} Schüsse.</p>${S.fehler.length?`<p><b>Noch einmal ansehen:</b> ${S.fehler.join(', ')}.</p>`:''}
  <h2>${T('Woher weiß man etwas über Dinge, die man nicht sieht?','Wie findet man etwas, das man nicht sieht?')}</h2><p>${T('Man beobachtet, wie sie auf anderes wirken, und verwirft Modelle, die nicht zur Beobachtung passen. So ging auch Rutherford 1911 vor.','Man macht einen Versuch. Dann prüft man: Welches Modell passt? So hat es auch der Forscher Rutherford gemacht.')}</p>
@@ -682,4 +719,6 @@ $('pause').onclick=()=>{if(anhalten(`<h1>Pause</h1><div class="row"><button clas
 $('hilfe').onclick=()=>anhalten(`<div class="karte hi hi-spiel">${dreiStufen(SPIELHILFE[A.art]())}</div><p>${{kern:T('Am Rand ziehen und loslassen: schießen. Ins Feld tippen: markieren.','Am Rand ziehen: schießen. Ins Feld tippen: markieren.'),modell:T('Am Rand ziehen und loslassen: schießen.','Am Rand ziehen: schießen.'),ladung:T('Am linken Rand ziehen und loslassen: schießen. Unten die Probe wechseln.','Links am Rand ziehen: schießen. Unten: Probe wählen.'),finale:''}[A.art]}</p>${A.shots.length?`<details><summary>${T('Bisherige Bahnen in Worten','Die Bahnen in Worten')}</summary><ol class="bahnen">${$('liste').innerHTML}</ol></details>`:''}<details><summary>Mit Tastatur spielen</summary><p>Pfeile zielen, mit Umschalttaste in großen Schritten. Leertaste schießt.${A.art==='kern'?' M setzt eine Markierung, Pfeile verschieben sie, Leertaste legt sie fest.':''} Tab führt zu den Knöpfen.</p></details><button class="big" id="go">Weiterspielen</button>`);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)ziel=zieh=null});
 menu();sprache();requestAnimationFrame(takt);
+function lpHash(){if(lpSolo&&location.hash==='#lernpass'){history.replaceState(null,'',location.pathname+location.search);lpMenue()}}
+addEventListener('hashchange',lpHash);lpHash();
 </script></body></html>
