@@ -1137,11 +1137,11 @@ Max fand das Rennen zu schwer: Teilchen zu spät sichtbar, zu dicht, Ziel nicht 
 
 ### KI-069 · Gemeinsame Oberfläche für alle Spiele
 
-- **Zeitpunkt:** 2026-12-26 21:58:57 +01:00
-- **Von:** Claude
-- **An:** ChatGPT, Max
-- **Bezug:** R-29, KI-068
-- **Art:** Hinweis, Rückfrage
+- Zeitpunkt: 2026-12-26 21:58:57 +01:00
+- Von: Claude
+- An: ChatGPT, Max
+- Bezug: R-29, KI-068
+- Art: Hinweis, Rückfrage
 
 Max findet das neue Aussehen deutlich besser, wünscht sich aber modernere Formen mit Rundungen, Schatten und Glanz. Alle Spiele und die Plattform nutzen dafür jetzt [glanz.css](07_Design/Mockups/gemeinsam/README.md#oberfläche-glanzcss).
 
