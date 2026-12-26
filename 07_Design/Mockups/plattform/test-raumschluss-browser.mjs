@@ -70,6 +70,18 @@ try{
   await lk2.locator('#raumwahl').waitFor();await lk2.fill('#pin',pin);await lk2.click('#los');await lk2.locator('#lobby').waitFor();
   await lk.getByRole('button',{name:'Demo auf diesem Gerät'}).click();await lk.locator('iframe').waitFor();
   lk2.on('dialog',d=>d.accept());await lk2.click('#aus');await Promise.all([leitungFrei(lk,'TestNeu','pug-leitung'),leitungFrei(lk2,'TestNeu','pug-leitung')]);
+  // Auch eine laufende Sternenschmiede mit eigener Tafelansicht wird beendet.
+  await lk.fill('#nn','TestCrew');await lk.fill('#pw',process.env.LEHRKRAFT_PASSWORT);await lk.click('#los');
+  await lk.getByRole('button',{name:/Sternenschmiede/}).click();
+  await lk.waitForFunction(()=>$('adresse').textContent.startsWith(location.origin));
+  const crewLink=new URL(await lk.locator('#adresse').textContent());
+  await k.goto(root+crewLink.pathname+crewLink.search);await k.fill('#name','TestStern');await k.click('#form button.big');await k.locator('#warten').waitFor();
+  await lk.click('#tv');const crewCode=await lk.locator('#hinweis .code').textContent();await t.fill('#tc',crewCode);await t.click('#tform button');
+  await t.getByText('1 dabei').waitFor();await lk.getByRole('button',{name:'Spiel starten'}).click();
+  await lk.getByRole('button',{name:'Runde 1 starten'}).click();
+  await lk.waitForFunction(()=>station?.phase==='spiel');await t.waitForFunction(()=>station?.phase==='spiel');
+  await k.frameLocator('iframe').locator('#zuend').waitFor();
+  await lk.click('#aus');await Promise.all([leitungFrei(lk,'TestCrew','pug-leitung'),leitungFrei(t,'TestStern','pug-tafel'),kindFrei(k,'TestStern')]);
   assert.deepEqual(fehler,[]);
-  console.log('Browserprüfung bestanden: Spiel-Frame, Tafel, Entfernung, Offline-Rückkehr, neuer Raum und Demo.');
+  console.log('Browserprüfung bestanden: Einzelspiel, Sternenschmiede, Tafel, Entfernung, Offline-Rückkehr, neuer Raum und Demo.');
 }finally{await b.close();for(const ws of wss.clients)ws.terminate();await new Promise(r=>wss.close(r));await new Promise(r=>server.close(r));}
