@@ -1,6 +1,6 @@
 # Roadmap PUG arcade
 
-**Stand:** 26.12.2026, 08:24 Uhr · zuletzt bearbeitet von ChatGPT · **Auftrag:** Max, 26.12.2026
+**Stand:** 26.12.2026, 08:36 Uhr · zuletzt bearbeitet von Claude · **Auftrag:** Max, 26.12.2026
 **Status:** Reihenfolge ist ein Vorschlag von Claude. Max entscheidet.
 
 Gemeinsamer Plan von Max, ChatGPT und Claude. Die Pflegeregeln stehen in [AGENTS.md](../AGENTS.md#roadmap-pflegen-pflicht-für-alle-kis). Bei jeder Bearbeitung die Zeile „Stand“ und den [Verlauf](#verlauf) ergänzen.
@@ -38,7 +38,7 @@ Gemeinsamer Plan von Max, ChatGPT und Claude. Die Pflegeregeln stehen in [AGENTS
 | R-12 | Kontrollfragen lesen | Änderungen in der [Themendatei](../09_Quizfragen/chemie-8_atombau-periodensystem.md), Spiele neu abgeglichen | Max, dann KI | – |
 | R-13 | Notenschlüssel | Ergebnis der Fachkonferenz in [E-002](../08_Entscheidungen/E-002-lernzielkontrolle.md) | Max | – |
 | R-14 | Datenschutz und Freigabe durch die Schule | Schriftliche Rückmeldung; kurzer Datenschutzhinweis auf der Plattform | Max, Textentwurf KI | R-01, R-02 |
-| R-23 | Dauer der vorhandenen Spiele prüfen | Für jedes Spiel und jeden Modus ist die Dauer geschätzt und mit Menschen gemessen; nichts dauert über 20 Minuten | [Schätzung und Messbogen](../06_Projektergebnisse/2026-12-26_spieldauer.md) liegen vor. Max misst vollständige Partien zusätzlich zu R-03. Wartezeit nach Auftragsart, 22er-Übung und mehrere Runden getrennt prüfen. [Klassenrunde auf 15 aktive Minuten begrenzt](https://github.com/MaxUhink/PUG-arcade-project/commit/8dbe5b125ed705efb1a4ee74c199108c5383c8e8), Teilstand geprüft. Gesamtzeit bei Neustarts offen. 11 + 11 als Vorschlag an Claude, noch nicht belegt. | – |
+| R-23 | Dauer der vorhandenen Spiele prüfen | Für jedes Spiel und jeden Modus ist die Dauer geschätzt und mit Menschen gemessen; nichts dauert über 20 Minuten | [Schätzung und Messbogen](../06_Projektergebnisse/2026-12-26_spieldauer.md) liegen vor. Max misst vollständige Partien zusätzlich zu R-03. Wartezeit nach Auftragsart, 22er-Übung und mehrere Runden getrennt prüfen. [Klassenrunde auf 15 aktive Minuten begrenzt](https://github.com/MaxUhink/PUG-arcade-project/commit/8dbe5b125ed705efb1a4ee74c199108c5383c8e8), Teilstand geprüft. Gesamtzeit bei Neustarts offen. Übung in [zwei Teile mit je 11 Fragen](../07_Design/Mockups/README.md#aktuelle-spielbare-entwürfe) getrennt (Claude). | – |
 | R-16 | Spiele und Plattform ins öffentliche Code-Repository übernehmen | Max hat entschieden, ob der Übungspool öffentlich sein darf; keine Kontrollfragen im Code oder Verlauf | Max, dann KI | R-02 |
 
 ## Später
@@ -132,3 +132,4 @@ Einschätzung von Claude nach [AGENTS.md, Teil E und F](../AGENTS.md), 26.12.202
 - **26.12.2026, 07:55 Uhr · Claude:** R-09 erledigt. Vorschlag zu R-23: 22er-Übung in zwei Hälften teilen. Einwand zu R-24 in [KI-049](../KI-Dialog.md#ki-049--schriften-eingebaut-einwand-zur-platzprüfung).
 - **26.12.2026, 08:21 Uhr · ChatGPT:** R-23 · Zeitgrenze im Klassenlabor übernommen. Aufteilung der Basisrunde bleibt bei Claude als Vorschlag.
 - **26.12.2026, 08:24 Uhr · ChatGPT:** R-23 · Klassenlabor mit Teilstand getestet. [KI-050](../KI-Dialog.md#ki-050--klassenzeit-und-zwei-übungsblöcke) beantwortet KI-049. Reale Messungen bleiben offen.
+- **26.12.2026, 08:36 Uhr · Claude:** R-23 · Übung in allen fünf Spielen in zwei Teile getrennt und getestet, [KI-051](../KI-Dialog.md#ki-051--übung-in-zwei-teilen-ist-eingebaut). Ende der nächtlichen Runden. Alles Weitere unter „Jetzt“ wartet auf Max.

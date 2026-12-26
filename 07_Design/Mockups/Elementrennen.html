@@ -289,6 +289,15 @@ function steine(n,text){melde({pug:'stand',steine:n});document.querySelectorAll(
 // Beenden: eine Sekunde halten oder kurz tippen und dann bestätigen
 const ENDE_KNOPF='<button id="mn" class="halten"><span>Runde beenden (halten)</span></button>',ENDE_FRAGE='<div id="sicher" hidden><p>Möchtest du die Runde wirklich beenden? Der Spielstand geht verloren.</p><button id="ja">Ja, beenden</button></div>';
 function haltenKnopf(ende){const b=$('mn');let t=0;const los=()=>{b.classList.remove('an');clearTimeout(t)};b.onpointerdown=()=>{b.classList.add('an');t=setTimeout(ende,1000)};b.onpointerup=b.onpointerleave=b.onpointercancel=los;b.oncontextmenu=e=>e.preventDefault();b.onclick=()=>{$('sicher').hidden=false};$('ja').onclick=ende}
+// Übung mit 22 Lernzielen in zwei festen Hälften (R-23, KI-049, KI-050). Jedes Ziel kommt genau einmal vor.
+const UEBUNG=[['Periodensystem',[1,2,3,4,5,6,7,8,21,22,23]],['Atombau',[9,10,11,12,13,14,15,16,17,19,20]]];
+let uebTeil=-1,uebAllein=true;
+const uebIds=i=>mix(BASIS.filter(id=>UEBUNG[i][1].includes(+id.slice(2,4))));
+const uebKnopf=(i,text)=>`<button data-ueb="${i}">${text} · ${UEBUNG[i][1].length} Fragen</button>`;
+const uebKnoepfe=()=>UEBUNG.map((u,i)=>uebKnopf(i,u[0]+' üben')).join('');
+// Nach der ersten Hälfte darf man freiwillig mit der anderen weitermachen.
+const uebEnde=id=>(uebTeil<0?'':`<p>${uebAllein?'Du kannst hier aufhören oder den zweiten Teil üben.':'Beide Teile sind geschafft.'}</p>`)+`<div class="row">${uebTeil>=0&&uebAllein?uebKnopf(1-uebTeil,'Weiter: '+UEBUNG[1-uebTeil][0]).replace('data-ueb','data-weiter="1" data-ueb'):''}<button class="big" id="${id}">Fertig</button></div>`;
+const uebStart=los=>document.querySelectorAll('[data-ueb]').forEach(k=>k.onclick=()=>{uebTeil=+k.dataset.ueb;uebAllein=!k.dataset.weiter;los(uebIds(uebTeil))});
 // GEMEINSAM-ENDE
 // Aufträge: [Protonen, Neutronen, Darstellung, Meldung]
 const ORD=[
@@ -435,18 +444,18 @@ function menu(){mode='menu';const b=load(tempo);dlg(`<h1 class="voll">Elementren
  <ul><li><b style="color:var(--rotX)">Protonen +</b> ${T('bestimmen, welches Element du bist.','sagen, welches Element du bist.')}</li><li><b style="color:#2D6F9D">Elektronen −</b> ${T('gleichen die Ladung aus. Nur neutral fährst du volles Tempo.','sind minus. Gleich viel plus und minus? Dann bist du schnell.')}</li><li><b style="color:var(--ink2)">Neutronen 0</b> ${T('halten den Kern zusammen. Fehlen sie, wackelt das Auto.','halten den Kern zusammen. Ohne sie wackelt das Auto.')}</li><li>${T('Zu viel gesammelt? Durchgestrichene Teilchen nehmen eins weg.','Hast du zu viel? Durchgestrichene Teilchen nehmen eins weg.')}</li><li>${T('Nach jedem zweiten Atom kommt ein <b>Boxenstopp</b> mit einer Frage. Die richtige Antwort bringt fünf Sekunden Turbo.','Beim <b>Boxenstopp</b> kommt eine Frage. Richtig? Dann bekommst du Turbo.')}</li></ul>
  <p>${T('Lenken: links oder rechts auf die Straße tippen, wischen oder Pfeiltasten.','Lenken: Tippe links oder rechts auf die Straße.')}</p>
  <div class="gleit" role="group" aria-label="Tempo" style="--i:${Object.keys(TEMPO).indexOf(tempo)}">${Object.keys(TEMPO).map(t=>`<button class="tempo" data-t="${t}" aria-pressed="${t===tempo}">${t}</button>`).join('')}</div>
- <div class="row"><button class="big" id="go">Rennen starten</button><button id="qz">10 Fragen üben</button><button id="basis">Basisrunde · 22</button></div>
+ <div class="row"><button class="big" id="go">Rennen starten</button><button id="qz">10 Fragen üben</button>${uebKnoepfe()}</div>
  <p><span id="bz">${b?`Bestzeit (${tempo}): ${fmt(b)}. `:''}</span>Ziele zuletzt richtig: ${ziele().size} von 22.</p><p>Bestzeit und Lernziele bleiben nur auf diesem Gerät. <button id="del">Löschen</button></p>`);
- $('go').onclick=start;$('basis').onclick=()=>basis(mix(BASIS));$('qz').onclick=()=>quiz(0,0);$('del').onclick=()=>{vergiss();spracheVergessen();menu()};
+ $('go').onclick=start;uebStart(basis);$('qz').onclick=()=>quiz(0,0);$('del').onclick=()=>{vergiss();spracheVergessen();menu()};
  document.querySelectorAll('.tempo').forEach(x=>x.onclick=()=>{tempo=x.dataset.t;x.parentNode.style.setProperty('--i',Object.keys(TEMPO).indexOf(tempo));document.querySelectorAll('.tempo').forEach(y=>y.setAttribute('aria-pressed',y===x));const b=load(tempo);$('bz').textContent=b?`Bestzeit (${tempo}): ${fmt(b)}. `:''})}
 function finish(){mode='end';ui();const b=load(tempo),neu=!b||S.t<b;if(neu)save(tempo,S.t.toFixed(1));
  dlg(`<h1 class="voll">Argon! Ziel in ${fmt(S.t)}</h1><p>${neu?'Das ist deine Bestzeit':'Deine Bestzeit: '+fmt(b)} im Tempo „${tempo}“. Fragen richtig: ${S.qOk} von ${S.qN}.</p>${S.offen.length?`<p><b>Noch einmal üben:</b> ${S.offen.map(z=>ZIELE[z]).join('; ')}</p>`:''}
- <div class="row"><button class="big" id="go">Noch einmal</button><button id="qz">10 Fragen üben</button><button id="basis">Basisrunde · 22</button><button id="mn">Startseite</button></div>
+ <div class="row"><button class="big" id="go">Noch einmal</button><button id="qz">10 Fragen üben</button>${uebKnoepfe()}<button id="mn">Startseite</button></div>
  ${profi('Warum hat Argon mehr Neutronen als Protonen?',T('Protonen stoßen sich gegenseitig ab, weil alle positiv geladen sind. Neutronen tragen keine Ladung und helfen, den Kern zusammenzuhalten. Bei kleinen Kernen reichen oft gleich viele Neutronen wie Protonen. Das häufigste Argon-Atom hat 18 Protonen und 22 Neutronen. Schwere Kerne brauchen noch mehr: Blei hat 82 Protonen und meist 126 Neutronen.','Protonen sind alle positiv. Sie stoßen sich ab. Neutronen halten den Kern zusammen. Große Kerne brauchen viele Neutronen. Blei hat 82 Protonen und meist 126 Neutronen.'))}
  ${profi('Woher kommen die Elemente?',T('In Sternen verschmelzen leichte Kerne zu schwereren, etwa Wasserstoff zu Helium. So entstehen Elemente bis etwa zum Eisen. Noch schwerere Elemente entstehen vor allem, wenn Kerne viele Neutronen einfangen, zum Beispiel beim Zusammenstoß von Neutronensternen.','In Sternen werden aus kleinen Kernen große Kerne. Aus Wasserstoff wird Helium. So entstehen viele Elemente bis zum Eisen. Schwerere Elemente entstehen anders.'))}
  <details><summary>Was im Spiel anders ist als in echt</summary><ul><li>${T('Protonen kann man nicht einfach aufsammeln. Neue Elemente entstehen zum Beispiel in Sternen.','Man kann Protonen nicht einsammeln.')}</li><li>${T('Ladung bremst nur im Spiel.','Ladung macht Atome nicht langsam.')}</li><li>${T('Der Kern ist riesig gezeichnet. In echt ist das Atom etwa 100 000-mal so groß wie sein Kern.','Der Kern ist in echt viel kleiner.')}</li><li>${T('Elektronen laufen nicht auf festen Kreisbahnen. Die Ringe stehen für Schalen.','Elektronen fliegen nicht im Kreis. Die Ringe sind nur ein Bild.')}</li></ul></details>`);
- if(S.offen.length){const retry=S.offen.map(g=>waehle([g],[],S.zuletzt)[0]);$('mn').insertAdjacentHTML('beforebegin','<button id="repeat">Offene Ziele üben</button>');$('repeat').onclick=()=>basis(retry)}
- $('go').onclick=start;$('basis').onclick=()=>basis(mix(BASIS));$('qz').onclick=()=>quiz(0,0);$('mn').onclick=menu}
+ if(S.offen.length){const retry=S.offen.map(g=>waehle([g],[],S.zuletzt)[0]);$('mn').insertAdjacentHTML('beforebegin','<button id="repeat">Offene Ziele üben</button>');$('repeat').onclick=()=>{uebTeil=-1;basis(retry)}}
+ $('go').onclick=start;uebStart(basis);$('qz').onclick=()=>quiz(0,0);$('mn').onclick=menu}
 // Auswahl: erst falsch beantwortete Lernziele (mit anderer Frage), dann noch nicht geschaffte, dann beliebige
 function waehle(erlaubt,offen,weg){
  const g=ziele(),frei=erlaubt.filter(z=>!weg.some(id=>+id.slice(2,4)===z)),neu=frei.filter(z=>!g.has(z));
@@ -459,11 +468,11 @@ function boxenstopp(){mode='quiz';$('msg').classList.remove('on');msgT=0;
   mode='run';dlg('',false);ui();say(ok?'Turbo! Gut gewusst.':S.qN<4?'Beim nächsten Stopp kommt eine ähnliche Frage.':'Im Ziel kannst du eine Variante üben.')})}
 function basis(ids,i=0,hits=0){
  mode='menu';
- if(i===ids.length){dlg('<h1 class="voll">'+hits+' von '+ids.length+' richtig</h1><p>Die Übungsrunde ist beendet.</p><button id="mn">Zur Startseite</button>');$('mn').onclick=menu;return}
+ if(i===ids.length){dlg('<h1 class="voll">'+hits+' von '+ids.length+' richtig</h1>'+uebEnde('mn'));uebStart(basis);$('mn').onclick=menu;return}
  const q=POOL.find(q=>q[0]===ids[i]);frage(q,'Übung '+(i+1)+' von '+ids.length,()=>'Weiter',ok=>basis(ids,i+1,hits+Number(ok)))
 }
 function quiz(i,r,offen=[],weg=[]){mode='menu';const N=10,g=ziele();
- if(i>=N){dlg(`<h1 class="voll">${r} von ${N} richtig</h1><p>Ziele zuletzt richtig: ${g.size} von 22.</p>${liste(g)}<div class="row"><button class="big" id="qz">Weiter üben</button><button id="basis">Basisrunde · 22</button><button id="go">Rennen starten</button><button id="mn">Startseite</button></div>`);$('go').onclick=start;$('basis').onclick=()=>basis(mix(BASIS));$('qz').onclick=()=>quiz(0,0);$('mn').onclick=menu;return}
+ if(i>=N){dlg(`<h1 class="voll">${r} von ${N} richtig</h1><p>Ziele zuletzt richtig: ${g.size} von 22.</p>${liste(g)}<div class="row"><button class="big" id="qz">Weiter üben</button>${uebKnoepfe()}<button id="go">Rennen starten</button><button id="mn">Startseite</button></div>`);$('go').onclick=start;uebStart(basis);$('qz').onclick=()=>quiz(0,0);$('mn').onclick=menu;return}
  const alt=i%3===2?offen:[],q=waehle(Object.keys(ZIELE).map(Number),alt,weg),z=nr(q);
  frage(q,`Frage ${i+1} von ${N}. Ziele zuletzt richtig: ${g.size} von 22`,()=>'Weiter',ok=>{let o=offen.filter(x=>x!==z);if(!ok)o.push(z);quiz(i+1,r+ok,o,[...weg,q[0]])})}
 const liste=g=>g.size<22?`<details><summary>Das fehlt noch</summary><ul>${Object.entries(ZIELE).map(([k,t])=>g.has(+k)?'':`<li>${t}</li>`).join('')}</ul></details>`:'<p>Für jedes Ziel zuletzt eine Frage richtig.</p>';

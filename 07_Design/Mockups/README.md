@@ -16,6 +16,10 @@ Stand 26.12.2026, 07:55 Uhr (Claude). Alle Spiele enthalten seit R-09 die Schrif
 | [Periodensystem](Periodensystem.html) | 1.1, Schuldesign | [Nachschlagen und Übung](#interaktives-periodensystem) |
 | [Plattform](plattform/README.md) | 0.3 | Anmeldung, Lobby, Übersicht, Effekte |
 
+**Übung in zwei Teilen, 26.12.2026, 08:36 Uhr, Claude (R-23):** „Periodensystem üben“ (Ziele 1–8 und 21–23) und „Atombau üben“ (Ziele 9–17, 19 und 20) ersetzen in allen fünf Spielen die Runde mit 22 Fragen. Jedes Ziel kommt genau einmal vor, gemischt wird nur innerhalb eines Teils. Nach dem ersten Teil kann man aufhören oder weitermachen. [Test](../../06_Projektergebnisse/tests/test_uebungshaelften.mjs) in Chromium bei 390 und 1024 px bestanden.
+- **Design:** Knöpfe und Abschlussseite wie bisher, Voll-Logo im Ergebnis.
+- **Touch:** nur Tippen, keine neuen Gesten.
+
 ## Plattformansichten
 
 | Ansicht | Datei | Status | Kommentar |

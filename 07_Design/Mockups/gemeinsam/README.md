@@ -14,6 +14,8 @@ Damit Hilfen, Farben und Einfache Sprache in allen Spielen gleich bleiben, stehe
 | [station-3d.js](station-3d.js) | Raumstation für Tafel und Lehrkraft-iPad, wird vom Server direkt geladen, nicht in Spiele kopiert |
 | [drei/](drei/) | Auswahl aus three.js 0.170.0 ([MIT-Lizenz](drei/LIZENZ-three.txt)), 515 KB, vom Server gepackt übertragen. Markierungen `/* DREI-ANFANG */` und `/* DREI-ENDE */` in einem eigenen `<script>`. Neu bauen: `npm i three@0.170.0 esbuild`, dann `npx esbuild eingang.js --bundle --minify --format=iife --global-name=DREI --target=safari15 --legal-comments=none`, Lizenzzeile voranstellen |
 
+**Übung in zwei Teilen:** `uebKnoepfe()` liefert die beiden Startknöpfe, `uebStart(fn)` verbindet sie mit der Übungsrunde des Spiels, `uebEnde(id)` zeigt den Abschluss mit freiwilligem zweitem Teil. Die Aufteilung steht in `UEBUNG` in [bausteine.js](bausteine.js).
+
 ## In ein weiteres Spiel einbauen
 
 1. Im `<style>` die Zeilen `/* STIL-ANFANG */` und `/* STIL-ENDE */` setzen, im Skript `// GEMEINSAM-ANFANG` und `// GEMEINSAM-ENDE`. Danach das Skript ausführen. Spiele ohne diese Markierungen bleiben unberührt.

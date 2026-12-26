@@ -67,4 +67,13 @@ function steine(n,text){melde({pug:'stand',steine:n});document.querySelectorAll(
 // Beenden: eine Sekunde halten oder kurz tippen und dann bestätigen
 const ENDE_KNOPF='<button id="mn" class="halten"><span>Runde beenden (halten)</span></button>',ENDE_FRAGE='<div id="sicher" hidden><p>Möchtest du die Runde wirklich beenden? Der Spielstand geht verloren.</p><button id="ja">Ja, beenden</button></div>';
 function haltenKnopf(ende){const b=$('mn');let t=0;const los=()=>{b.classList.remove('an');clearTimeout(t)};b.onpointerdown=()=>{b.classList.add('an');t=setTimeout(ende,1000)};b.onpointerup=b.onpointerleave=b.onpointercancel=los;b.oncontextmenu=e=>e.preventDefault();b.onclick=()=>{$('sicher').hidden=false};$('ja').onclick=ende}
+// Übung mit 22 Lernzielen in zwei festen Hälften (R-23, KI-049, KI-050). Jedes Ziel kommt genau einmal vor.
+const UEBUNG=[['Periodensystem',[1,2,3,4,5,6,7,8,21,22,23]],['Atombau',[9,10,11,12,13,14,15,16,17,19,20]]];
+let uebTeil=-1,uebAllein=true;
+const uebIds=i=>mix(BASIS.filter(id=>UEBUNG[i][1].includes(+id.slice(2,4))));
+const uebKnopf=(i,text)=>`<button data-ueb="${i}">${text} · ${UEBUNG[i][1].length} Fragen</button>`;
+const uebKnoepfe=()=>UEBUNG.map((u,i)=>uebKnopf(i,u[0]+' üben')).join('');
+// Nach der ersten Hälfte darf man freiwillig mit der anderen weitermachen.
+const uebEnde=id=>(uebTeil<0?'':`<p>${uebAllein?'Du kannst hier aufhören oder den zweiten Teil üben.':'Beide Teile sind geschafft.'}</p>`)+`<div class="row">${uebTeil>=0&&uebAllein?uebKnopf(1-uebTeil,'Weiter: '+UEBUNG[1-uebTeil][0]).replace('data-ueb','data-weiter="1" data-ueb'):''}<button class="big" id="${id}">Fertig</button></div>`;
+const uebStart=los=>document.querySelectorAll('[data-ueb]').forEach(k=>k.onclick=()=>{uebTeil=+k.dataset.ueb;uebAllein=!k.dataset.weiter;los(uebIds(uebTeil))});
 // GEMEINSAM-ENDE

@@ -158,6 +158,15 @@ function steine(n,text){melde({pug:'stand',steine:n});document.querySelectorAll(
 // Beenden: eine Sekunde halten oder kurz tippen und dann bestätigen
 const ENDE_KNOPF='<button id="mn" class="halten"><span>Runde beenden (halten)</span></button>',ENDE_FRAGE='<div id="sicher" hidden><p>Möchtest du die Runde wirklich beenden? Der Spielstand geht verloren.</p><button id="ja">Ja, beenden</button></div>';
 function haltenKnopf(ende){const b=$('mn');let t=0;const los=()=>{b.classList.remove('an');clearTimeout(t)};b.onpointerdown=()=>{b.classList.add('an');t=setTimeout(ende,1000)};b.onpointerup=b.onpointerleave=b.onpointercancel=los;b.oncontextmenu=e=>e.preventDefault();b.onclick=()=>{$('sicher').hidden=false};$('ja').onclick=ende}
+// Übung mit 22 Lernzielen in zwei festen Hälften (R-23, KI-049, KI-050). Jedes Ziel kommt genau einmal vor.
+const UEBUNG=[['Periodensystem',[1,2,3,4,5,6,7,8,21,22,23]],['Atombau',[9,10,11,12,13,14,15,16,17,19,20]]];
+let uebTeil=-1,uebAllein=true;
+const uebIds=i=>mix(BASIS.filter(id=>UEBUNG[i][1].includes(+id.slice(2,4))));
+const uebKnopf=(i,text)=>`<button data-ueb="${i}">${text} · ${UEBUNG[i][1].length} Fragen</button>`;
+const uebKnoepfe=()=>UEBUNG.map((u,i)=>uebKnopf(i,u[0]+' üben')).join('');
+// Nach der ersten Hälfte darf man freiwillig mit der anderen weitermachen.
+const uebEnde=id=>(uebTeil<0?'':`<p>${uebAllein?'Du kannst hier aufhören oder den zweiten Teil üben.':'Beide Teile sind geschafft.'}</p>`)+`<div class="row">${uebTeil>=0&&uebAllein?uebKnopf(1-uebTeil,'Weiter: '+UEBUNG[1-uebTeil][0]).replace('data-ueb','data-weiter="1" data-ueb'):''}<button class="big" id="${id}">Fertig</button></div>`;
+const uebStart=los=>document.querySelectorAll('[data-ueb]').forEach(k=>k.onclick=()=>{uebTeil=+k.dataset.ueb;uebAllein=!k.dataset.weiter;los(uebIds(uebTeil))});
 // GEMEINSAM-ENDE
 const root=$('dc'),range=n=>Array.from({length:n},(_,i)=>i);
 const sy='– H He Li Be B C N O F Ne Na Mg Al Si P S Cl Ar'.split(' '),names='– Wasserstoff Helium Lithium Beryllium Bor Kohlenstoff Stickstoff Sauerstoff Fluor Neon Natrium Magnesium Aluminium Silicium Phosphor Schwefel Chlor Argon'.split(' '),roman='– I II III IV V VI VII VIII'.split(' ');
@@ -486,7 +495,7 @@ function variant(g){
 }
 function quizMenu(){
  let s=startPage('quiz'),wrong=Object.keys(need).map(Number);
- s+='<section class="quiz box"><div class="caption">Übungsfunk · '+POOL.length+' Fragen · keine Note</div><h2 class="voll">Training wählen</h2><p class="space soft">'+T("Die Basisrunde enthält eine Aufgabe pro Lernziel. Für neue Beispiele wähle die gemischte Runde. Alle Aufgaben sind auch einzeln erreichbar.","Die Basisrunde hat 22 Aufgaben. Die neue Runde hat andere Beispiele. Du kannst auch einzelne Fragen wählen.")+'</p><div class="bar space">'+button('Basisrunde · 22',()=>quizBegin(mix(BASIS.map(lookup))),'go')+button('Neue Runde · 22',()=>quizBegin(mix(goals.map(variant))))+(wrong.length?button('Fehler üben ('+wrong.length+')',()=>quizBegin(mix(wrong.map(variant)))):'')+'</div>';
+ s+='<section class="quiz box"><div class="caption">Übungsfunk · '+POOL.length+' Fragen · keine Note</div><h2 class="voll">Training wählen</h2><p class="space soft">'+T("Zwei Teile mit je 11 Lernzielen, eine Aufgabe pro Ziel. Darunter gibt es dieselben Ziele mit neuen Beispielen. Alle Aufgaben sind auch einzeln erreichbar.","Es gibt zwei Teile mit je 11 Aufgaben. Du kannst auch neue Beispiele oder einzelne Fragen wählen.")+'</p><div class="bar space">'+UEBUNG.map((u,i)=>button(u[0]+' · 11',()=>uebRunde(i,true),'go')).join('')+UEBUNG.map((u,i)=>button('Neue Beispiele: '+u[0],()=>quizBegin(mix(u[1].map(variant))))).join('')+(wrong.length?button('Fehler üben ('+wrong.length+')',()=>quizBegin(mix(wrong.map(variant)))):'')+'</div>';
  s+='<p class="note">'+Object.keys(opened).length+' von '+POOL.length+' Aufgaben gesehen · ✓ richtig · × noch üben</p>';
  goals.forEach(g=>{
  let name=subjects[g-1],rows=POOL.filter(q=>goal(q)===g);
@@ -494,12 +503,13 @@ function quizMenu(){
  });
  render(s+'</section>')
 }
-function quizBegin(list){saved={list,i:0,hits:0};quizShow()}
+function quizBegin(list){uebTeil=-1;saved={list,i:0,hits:0};quizShow()}
+function uebRunde(i,allein){quizBegin(uebIds(i).map(lookup));uebTeil=i;uebAllein=allein}
 function quizShow(){
  let f=saved;
  if(f.i<f.list.length){ask(f.list[f.i],'Frage '+(f.i+1)+' / '+f.list.length,'',ok=>{f.hits+=Number(ok);f.i++;quizShow()});return}
  let missed=[...new Set(f.list.map(goal))].filter(g=>need[g]);
- render(startPage('quiz')+'<section class="win box"><div class="caption">Übungsrunde</div><h2 class="voll">'+f.hits+' von '+f.list.length+' richtig</h2><div class="bar">'+(missed.length?button('Andere Beispiele üben',()=>quizBegin(missed.map(variant)),'go'):'')+button('Fragenliste',quizMenu)+button('Übersicht',home)+'</div></section>')
+ render(startPage('quiz')+'<section class="win box"><div class="caption">Übungsrunde</div><h2 class="voll">'+f.hits+' von '+f.list.length+' richtig</h2><div class="bar">'+(uebTeil>=0&&uebAllein?button('Weiter: '+UEBUNG[1-uebTeil][0]+' · 11',()=>uebRunde(1-uebTeil,false),'go'):'')+(missed.length?button('Andere Beispiele üben',()=>quizBegin(missed.map(variant)),'go'):'')+button('Fragenliste',quizMenu)+button('Übersicht',home)+'</div></section>')
 }
 let currentQuiz=null,quizNav='';
 function halten(){if(mode==='flight'&&state.timed&&!state.done&&!state.paused){state.paused=true;flightView()}}

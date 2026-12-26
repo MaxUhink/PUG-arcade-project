@@ -105,7 +105,7 @@ python3 aktualisiere_spiele.py --check
 
 Beim Elementrennen sitzt der Boxenstopp nach Atom 2, 4, 6 und 8. Die vier Abschnitte greifen nacheinander Teilchen und Neutralität, Kern und Masse, Periodenwechsel und Familien auf. Nach einer falschen Antwort hat die Wiederholung Vorrang vor dem nächsten Abschnitt. Die Uhr steht auch während des Feedbacks. Wer beim letzten Stopp falsch liegt, erhält im Ziel eine neue Variante. Eine richtige Antwort gibt fünf Sekunden Turbo. Ohne Quizbonus fährt das Auto regulär weiter.
 
-In der [Atomwerft](../03_Spielkonzepte/Atomwerft.md) passt ein gemeinsamer Kartenvorteil zum Paarspiel. Bei einem Flug wäre ein Lesetempo-Bonus unfair. Darum liegt die Frage zwischen zwei Flügen. Alle vier Spiele haben eine Basisrunde mit 22 gezielten Übungsvarianten. Weder ein gewonnener Lauf noch ein Häkchen im Menü belegt die Beherrschung eines Lernziels.
+In der [Atomwerft](../03_Spielkonzepte/Atomwerft.md) passt ein gemeinsamer Kartenvorteil zum Paarspiel. Bei einem Flug wäre ein Lesetempo-Bonus unfair. Darum liegt die Frage zwischen zwei Flügen. Alle fünf Spiele haben eine Basisrunde mit 22 gezielten Übungsvarianten, seit 26.12.2026 in zwei Teilen mit je 11 Fragen (Periodensystem, Atombau). Weder ein gewonnener Lauf noch ein Häkchen im Menü belegt die Beherrschung eines Lernziels.
 
 ## Stand der Prüfung
 

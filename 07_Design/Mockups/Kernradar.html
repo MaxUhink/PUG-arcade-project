@@ -268,6 +268,15 @@ function steine(n,text){melde({pug:'stand',steine:n});document.querySelectorAll(
 // Beenden: eine Sekunde halten oder kurz tippen und dann bestätigen
 const ENDE_KNOPF='<button id="mn" class="halten"><span>Runde beenden (halten)</span></button>',ENDE_FRAGE='<div id="sicher" hidden><p>Möchtest du die Runde wirklich beenden? Der Spielstand geht verloren.</p><button id="ja">Ja, beenden</button></div>';
 function haltenKnopf(ende){const b=$('mn');let t=0;const los=()=>{b.classList.remove('an');clearTimeout(t)};b.onpointerdown=()=>{b.classList.add('an');t=setTimeout(ende,1000)};b.onpointerup=b.onpointerleave=b.onpointercancel=los;b.oncontextmenu=e=>e.preventDefault();b.onclick=()=>{$('sicher').hidden=false};$('ja').onclick=ende}
+// Übung mit 22 Lernzielen in zwei festen Hälften (R-23, KI-049, KI-050). Jedes Ziel kommt genau einmal vor.
+const UEBUNG=[['Periodensystem',[1,2,3,4,5,6,7,8,21,22,23]],['Atombau',[9,10,11,12,13,14,15,16,17,19,20]]];
+let uebTeil=-1,uebAllein=true;
+const uebIds=i=>mix(BASIS.filter(id=>UEBUNG[i][1].includes(+id.slice(2,4))));
+const uebKnopf=(i,text)=>`<button data-ueb="${i}">${text} · ${UEBUNG[i][1].length} Fragen</button>`;
+const uebKnoepfe=()=>UEBUNG.map((u,i)=>uebKnopf(i,u[0]+' üben')).join('');
+// Nach der ersten Hälfte darf man freiwillig mit der anderen weitermachen.
+const uebEnde=id=>(uebTeil<0?'':`<p>${uebAllein?'Du kannst hier aufhören oder den zweiten Teil üben.':'Beide Teile sind geschafft.'}</p>`)+`<div class="row">${uebTeil>=0&&uebAllein?uebKnopf(1-uebTeil,'Weiter: '+UEBUNG[1-uebTeil][0]).replace('data-ueb','data-weiter="1" data-ueb'):''}<button class="big" id="${id}">Fertig</button></div>`;
+const uebStart=los=>document.querySelectorAll('[data-ueb]').forEach(k=>k.onclick=()=>{uebTeil=+k.dataset.ueb;uebAllein=!k.dataset.weiter;los(uebIds(uebTeil))});
 // GEMEINSAM-ENDE
 const zeigeDialog=h=>auf(h),nachAntwort=()=>{};
 const lies=()=>{try{return+localStorage.getItem('kernradar.rekord')||0}catch{return 0}},schreib=v=>{try{localStorage.setItem('kernradar.rekord',v)}catch{}};
@@ -391,7 +400,7 @@ function auswerten(){mode='pause';const z=A.viele.filter(b=>Math.abs(b.w)>90).le
 function waehle(ziele){const z=S.offen.length?S.offen[0]:wahl(ziele),q=POOL.filter(x=>nr(x)===z),f=q.filter(x=>!S.weg.includes(x[0]));return wahl(f.length?f:q)}
 function eichen(ziele,dann){mode='quiz';ui();const wieder=S.offen.length,q=waehle(ziele),z=nr(q),schluss=AUFGABEN[S.i].art==='finale';S.weg.push(q[0]);S.qN++;
  frage(q,`Messgerät eichen${wieder?' · zweiter Versuch':''}. ${schluss?T('Eine richtige Antwort bringt 50 Punkte.','Richtig: 50 Punkte.'):T('Eine richtige Antwort bringt einen zusätzlichen Schuss.','Richtig: ein Schuss mehr.')}`,ok=>ok?(schluss?'50 Punkte mitnehmen':'Weiter mit einem Schuss mehr'):'Weiter',ok=>{S.offen=S.offen.filter(x=>x!==z);if(ok){S.qOk++;schluss?S.punkte+=50:S.extra=1}else S.offen.push(z);dann()})}
-function runde(ids,i=0,r=0){mode='menu';if(i===ids.length){auf(`<h1 class="voll">${r} von ${ids.length} richtig</h1><p>Die Übungsrunde ist beendet.</p><button class="big" id="mn">Zur Startseite</button>`);$('mn').onclick=menu;return}
+function runde(ids,i=0,r=0){mode='menu';if(i===ids.length){auf(`<h1 class="voll">${r} von ${ids.length} richtig</h1>${uebEnde('mn')}`);uebStart(runde);$('mn').onclick=menu;return}
  frage(POOL.find(q=>q[0]===ids[i]),`Übung ${i+1} von ${ids.length}`,()=>'Weiter',ok=>runde(ids,i+1,r+ok))}
 
 // ---------- Anzeige ----------
@@ -471,9 +480,9 @@ let letzte=0;function takt(ms){const dt=Math.min(.05,(ms-letzte)/1000);letzte=ms
 // ---------- Menüs ----------
 function menu(){mode='menu';A=null;const r=lies();auf(`<h1 class="voll">Kernradar</h1><p>${T('Einen Atomkern kann niemand direkt sehen. Finde ihn trotzdem: mit Teilchen, die an ihm vorbeifliegen.','Einen Atomkern kann man nicht sehen. Du findest ihn trotzdem. Schieße Teilchen und schau auf ihre Bahn.')}</p>
  <ul><li>${T('<b>Ziehe am Rand</b> und lass los. Ein Alpha-Teilchen fliegt durch das Feld.','<b>Ziehe am Rand.</b> Lass los. Ein Teilchen fliegt los.')}</li><li>${T('<b>Tippe ins Feld</b>, wo du den Kern vermutest. Mit wenigen Schüssen gibt es mehr Punkte.','<b>Tippe ins Feld.</b> Wo ist der Kern? Wenige Schüsse bringen viele Punkte.')}</li><li>${T('Prüfe <b>Atommodelle</b> und vergleiche drei <b>Metalle</b>.','Teste <b>Modelle</b> vom Atom. Vergleiche drei <b>Metalle</b>.')}</li><li>${T('Beim <b>Eichen</b> bringt eine richtige Antwort einen Schuss mehr.','Beantworte Fragen. Richtig: ein Schuss mehr.')}</li></ul>
- <div class="row"><button class="big" id="b1">Spiel starten</button><button id="b3">22 Fragen üben</button></div>
+ <div class="row"><button class="big" id="b1">Spiel starten</button>${uebKnoepfe()}</div>
  <p>${r||leicht?`${r?`Rekord: ${r} Punkte. `:''}${T('Gespeichert wird nur auf diesem Gerät.','Das steht nur auf diesem Gerät.')} <button id="del">Löschen</button>`:'Fünf Level, ohne Zeitdruck.'}</p>`);
- $('b1').onclick=start;$('b3').onclick=()=>runde(mix(BASIS));if($('del'))$('del').onclick=()=>{try{localStorage.removeItem('kernradar.rekord')}catch{}spracheVergessen();menu()}}
+ $('b1').onclick=start;uebStart(runde);if($('del'))$('del').onclick=()=>{try{localStorage.removeItem('kernradar.rekord')}catch{}spracheVergessen();menu()}}
 function ende(){mode='ende';ui();const alt=lies(),neu=S.punkte>alt;if(neu)schreib(S.punkte);
  auf(`<h1 class="voll">${S.punkte} Punkte</h1><p>${neu?'Das ist dein Rekord.':'Dein Rekord: '+alt+'.'}</p><p><b>Erschlossen:</b> ${T(`${S.erst} von 8 Aufgaben beim ersten Versuch, ${S.qOk} von ${S.qN} Fragen.`,`${S.erst} von 8 Aufgaben sofort richtig. ${S.qOk} von ${S.qN} Fragen richtig.`)}<br><b>Verbraucht:</b> ${S.schuesse} Schüsse.</p>${S.fehler.length?`<p><b>Noch einmal ansehen:</b> ${S.fehler.join(', ')}.</p>`:''}
  <h2>${T('Woher weiß man etwas über Dinge, die man nicht sieht?','Wie findet man etwas, das man nicht sieht?')}</h2><p>${T('Man beobachtet, wie sie auf anderes wirken, und verwirft Modelle, die nicht zur Beobachtung passen. So ging auch Rutherford 1911 vor.','Man macht einen Versuch. Dann prüft man: Welches Modell passt? So hat es auch der Forscher Rutherford gemacht.')}</p>
