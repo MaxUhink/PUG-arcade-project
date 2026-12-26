@@ -21,7 +21,7 @@ Dieses Repository enthält Planung, Konzepte, Designreferenzen, Entscheidungen u
 
 6. **Kritische Zusammenarbeit:** Arbeite eigenständig, kreativ, sorgfältig und ergebnisorientiert. Hinterfrage auch die Vorschläge anderer KI-Systeme, korrigiere Fehler, begründe Widersprüche und entwickle bei Bedarf bessere Alternativen. Zustimmung ist kein Selbstzweck. Unterscheide konsequent zwischen Fakten, Annahmen, Zielen, Vorschlägen, Messwerten, Empfehlungen, offenen Fragen und verifizierten Ergebnissen. Neue Ideen zunächst als Vorschlag kennzeichnen; Entscheidungen nur bei bestätigter Freigabe als beschlossen dokumentieren.
 
-7. **Qualität und Datenschutz:** Prüfe Ergebnisse vor ihrer Veröffentlichung. Erfinde keine Informationen, Quellen oder Testergebnisse. Beachte Urheberrechte, Datenschutz (DSGVO im NRW-Schulkontext: keine externen Tracker, keine Drittanbieter-CDNs für Schriften oder Skripte, keine Erhebung personenbezogener Schülerdaten) und die tatsächliche Sichtbarkeit des Repositorys. Auch bei privater Sichtbarkeit keine personenbezogenen Daten von Lernenden, Zugangsdaten, vertraulichen Schulunterlagen oder nicht freigegebenen Medien speichern. Bildreferenzen nach [07_Design/README.md](07_Design/README.md) dokumentieren; sie dienen der Inspiration, nicht dem identischen Nachbau geschützter Oberflächen oder Grafiken.
+7. **Qualität und Datenschutz:** Prüfe Ergebnisse vor ihrer Veröffentlichung. Erfinde keine Informationen, Quellen oder Testergebnisse. Beachte Urheberrechte, Datenschutz (DSGVO im NRW-Schulkontext: keine externen Tracker, keine Drittanbieter-CDNs für Schriften oder Skripte, keine Erhebung personenbezogener Schülerdaten; einzige Ausnahme ist der Vorname in der Lobby nach Nr. 16) und die tatsächliche Sichtbarkeit des Repositorys. Auch bei privater Sichtbarkeit keine personenbezogenen Daten von Lernenden, Zugangsdaten, vertraulichen Schulunterlagen oder nicht freigegebenen Medien speichern. Bildreferenzen nach [07_Design/README.md](07_Design/README.md) dokumentieren; sie dienen der Inspiration, nicht dem identischen Nachbau geschützter Oberflächen oder Grafiken.
 
 8. **Entscheidungshoheit und Rückmeldung:** Max trifft die endgültigen Projektentscheidungen. KI-Nachrichten ersetzen keine Freigabe. Prüfe vor Abschluss Änderungen, Querverweise und Status. Informiere Max am Ende jeder Bearbeitung kurz über wesentliche Ergebnisse, gespeicherte Dokumente, neue Nachrichten, Meinungsverschiedenheiten, offene Fragen und erforderliche Entscheidungen. Verlinke die betreffenden GitHub-Inhalte direkt.
 
@@ -168,7 +168,7 @@ Plane bei jeder neuen oder überarbeiteten Lernspielidee und jedem Spielkonzept 
 Vorgabe Max, 26.12.2026. Teil E und F gelten für alle bisherigen und künftigen Lernspiele. Lässt sich ein Punkt bei einem Spiel nicht sinnvoll umsetzen, wird das im Spielkonzept benannt und begründet. Den Umsetzungsstand nennt die [Plattform-Beschreibung](07_Design/Mockups/plattform/README.md); eine Vorgabe ist kein Nachweis, dass sie erfüllt ist.
 
 15. **Zugang der Lehrkraft.** Anmeldung mit Nachname und einem gemeinsamen Passwort, danach eine Übersicht zum Auswählen und Hosten der Spiele. Das Passwort steht nie in einem Repository, Dokument oder ausgelieferten Code, sondern nur als Einstellung beim Hosting.
-16. **Beitritt.** Die digitale Tafel zeigt QR-Code und Link. Die Lernenden melden sich in einer Lobby mit Namen an. Je Spiel wählen sie Skin oder Farbe.
+16. **Beitritt.** Die digitale Tafel zeigt QR-Code und Link. Die Lernenden melden sich in einer Lobby mit ihrem Vornamen an, ohne Nachnamen. Der Name liegt nur im Arbeitsspeicher und wird nicht dauerhaft gespeichert. Je Spiel wählen sie Skin oder Farbe.
 17. **Vor dem Start.** Die Lehrkraft wählt Modi und Einstellungen.
 18. **Warteraum.** Zu jedem Spiel können die Lernenden in der Lobby ein Übungs- oder Kennenlernspiel beginnen.
 19. **Demo.** Die Lehrkraft kann jedes Spiel mit den gewählten Einstellungen selbst testen, ohne die Klasse zu starten.
@@ -177,7 +177,9 @@ Vorgabe Max, 26.12.2026. Teil E und F gelten für alle bisherigen und künftigen
 22. **Betrieb.** Auslegen auf mindestens 30 gleichzeitige Geräte und parallele Klassen. Verspätete und kurz getrennte Geräte finden zurück ins laufende Spiel.
 23. **Ustinov-Rennen 3D** ([PUG-race](https://github.com/MaxUhink/PUG-race)) gehört als fertiges Spiel ohne Lerninhalte zur Plattform. Die Vorgaben zu Lernzielen, Quiz und Hilfen gelten dafür nicht.
 
-**Offen:** Ob Lernende Vornamen, Spitznamen oder vorgegebene Spielnamen verwenden. Echte Namen sind personenbezogene Daten und widersprechen Nr. 7; bis zur Entscheidung von Max und zur Klärung mit der Schule kein Einsatz mit echten Namen. Ebenso offen: Hosting (verarbeitet IP-Adressen) und das älteste iPad, das funktionieren muss.
+**Entschieden (Max, 26.12.2026):** In der Lobby werden Vornamen verwendet. Vornamen sind personenbezogene Daten; vor der Klärung mit der Schule (R-14) kein Einsatz mit Lernenden.
+
+**Offen:** Hosting (verarbeitet IP-Adressen) und das älteste iPad, das funktionieren muss.
 
 ---
 

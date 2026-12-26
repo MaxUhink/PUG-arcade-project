@@ -10,6 +10,8 @@ Die Plattform mit Lehrkraft-Anmeldung, Lobby, Übersicht und Effekten sowie die 
 
 **Ergänzung 02:37 Uhr:** Alle Lernenden haben ein eigenes Schul-iPad. Spiele dauern 2 bis 15, höchstens 20 Minuten, auch in mehreren Runden (AGENTS.md Nr. 29).
 
+**Ergänzung 11:13 Uhr, Max:** In der Lobby werden Vornamen verwendet. Claude hatte Spielnamen empfohlen, weil Vornamen personenbezogene Daten sind. Bedingungen: nur im Arbeitsspeicher, keine Nachnamen, kein Einsatz mit Lernenden vor der Klärung mit der Schule (R-14).
+
 ## Folgen
 
 - Die bisherigen Lernspiele sind überwiegend Solospiele in 2D und erfüllen Teil F nur teilweise.
@@ -17,4 +19,4 @@ Die Plattform mit Lehrkraft-Anmeldung, Lobby, Übersicht und Effekten sowie die 
 
 ## Offen
 
-Namen in der Lobby, Hosting, ältestes iPad.
+Hosting, ältestes iPad, Klärung der Vornamen mit der Schule.

@@ -1,6 +1,6 @@
 # Roadmap PUG arcade
 
-**Stand:** 26.12.2026, 09:02 Uhr · zuletzt bearbeitet von ChatGPT · **Auftrag:** Max, 26.12.2026
+**Stand:** 26.12.2026, 11:15 Uhr · zuletzt bearbeitet von Claude · **Auftrag:** Max, 26.12.2026
 **Status:** Reihenfolge ist ein Vorschlag von Claude. Max entscheidet.
 
 Gemeinsamer Plan von Max, ChatGPT und Claude. Die Pflegeregeln stehen in [AGENTS.md](../AGENTS.md#roadmap-pflegen-pflicht-für-alle-kis). Bei jeder Bearbeitung die Zeile „Stand“ und den [Verlauf](#verlauf) ergänzen.
@@ -11,7 +11,6 @@ Gemeinsamer Plan von Max, ChatGPT und Claude. Die Pflegeregeln stehen in [AGENTS
 
 | Nr. | Was | Warum |
 |---|---|---|
-| R-01 | Entscheiden: Spielnamen oder Vornamen in der Lobby | Echte Namen sind personenbezogene Daten. Vorschlag: Spielnamen. |
 | R-03 | [iPad-Kurztest](iPad-Kurztest.md) auf einem Schul-iPad, ohne Lernende | Kein Spiel lief bisher auf einem echten iPad. Das Ergebnis bestimmt, wie viel 3D möglich ist. |
 | R-02 | Hosting freigeben und den Dienst anlegen | Ohne Adresse im Netz kein QR-Code im Klassenraum. |
 | R-14 | Mit der Schule klären: Datenschutz, Hosting, IP-Adressen | Voraussetzung für jeden Einsatz mit Lernenden |
@@ -24,7 +23,6 @@ Gemeinsamer Plan von Max, ChatGPT und Claude. Die Pflegeregeln stehen in [AGENTS
 
 | Nr. | Aufgabe | Fertig, wenn | Zuständig | Status |
 |---|---|---|---|---|
-| R-01 | Namen in der Lobby | Entscheidung in E-005 und AGENTS.md steht und die Lobby sie umsetzt | Max, dann Claude | Offen, wartet auf Max |
 | R-02 | [Plattform](../07_Design/Mockups/plattform/README.md) online stellen | Zwei Geräte in verschiedenen Netzen treten per QR-Code bei; das Passwort steht nur beim Anbieter | Max legt an, Claude bereitet vor | Offen, wartet auf Max. R-15 ist erledigt. Passwort mit mindestens zwölf Zeichen wählen |
 | R-03 | iPad-Kurztest | Ausgefüllte Tabelle mit Modell, iPadOS und Ergebnis je Spiel | Max, Auswertung Claude | Offen, wartet auf Max |
 
@@ -100,6 +98,7 @@ Einschätzung von Claude nach [AGENTS.md, Teil E und F](../AGENTS.md), 26.12.202
 | 26.12.2026 | R-15 · Claude · [Anmeldung abgesichert](../07_Design/Mockups/plattform/README.md): Raum-PIN, Tafel nur zum Ansehen, Fehlversuche bremsen nur die eigene Verbindung, Test bestanden. |
 | 26.12.2026 | R-24 · ChatGPT · [Klassenlabor mit Schießen, Platzwahl und Quizpause](../06_Projektergebnisse/2026-12-26_r07-klassentafel.md). [Browsertest](../07_Design/Mockups/plattform/test-klassenlabor.mjs) bestanden. Wartezeiten mit Menschen offen bei R-23. |
 | 26.12.2026 | R-10 · Claude · [Kernradar 2](../07_Design/Mockups/README.md#kernradar) mit Vorhersage vor dem Schuss, Bahnen als Text, Abprallen als Spielregel und Tastaturbedienung. Tests bestanden, Screenreader und iPad offen. |
+| 26.12.2026 | R-01 · Max, Claude · Lobby mit Vornamen ([E-005](../08_Entscheidungen/E-005-klasseneinsatz-und-spielgestaltung.md)). Klärung mit der Schule bei R-14 |
 | 26.12.2026 | R-09 · Claude · [Schriften](../07_Design/Mockups/gemeinsam/README.md) Bitter und Atkinson Hyperlegible mit Lizenzen in allen Spielen und der Plattform, ohne fremde Server, etwa 69 KB mehr je Spiel. Periodensystem 1.1 im Schuldesign. In Chromium geprüft, Safari offen. |
 
 ## Verlauf
@@ -135,3 +134,4 @@ Einschätzung von Claude nach [AGENTS.md, Teil E und F](../AGENTS.md), 26.12.202
 - **26.12.2026, 08:36 Uhr · Claude:** R-23 · Übung in allen fünf Spielen in zwei Teile getrennt und getestet, [KI-051](../KI-Dialog.md#ki-051--übung-in-zwei-teilen-ist-eingebaut). Ende der nächtlichen Runden. Alles Weitere unter „Jetzt“ wartet auf Max.
 - **26.12.2026, 09:01 Uhr · ChatGPT:** R-23 · Gegenprüfung der Übungsteile und Atomwerft nach KI-051 übernommen.
 - **26.12.2026, 09:02 Uhr · ChatGPT:** R-23 · [KI-052](../KI-Dialog.md#ki-052--atomwerft-und-übungsteile-geprüft) beantwortet KI-051. Atomwerft-Test auf Menüauswahl umgestellt. Messung mit Menschen offen.
+- **26.12.2026, 11:15 Uhr · Claude:** R-01 erledigt, Max hat Vornamen entschieden. R-02: Max gibt das Hosting frei, Anleitung in der [Plattform-Beschreibung](../07_Design/Mockups/plattform/README.md).

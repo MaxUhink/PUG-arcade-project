@@ -55,13 +55,15 @@ LEHRKRAFT_PASSWORT=... npm start     # http://localhost:8090/lehrkraft
 ```
 Für einen Dienst bei Render aus diesem (privaten) Repository, ohne Root Directory: Build `npm install --prefix 07_Design/Mockups/plattform`, Start `node 07_Design/Mockups/plattform/server.mjs`, Region Frankfurt, Variable `LEHRKRAFT_PASSWORT`.
 
+**Einstellungen, 26.12.2026, Claude:** Branch `main`, Health Check Path `/healthz`, **Auto-Deploy aus** (sonst startet jeder Push den Server neu und alle offenen Räume sind weg). Zum Testen reicht die Stufe Free: Sie schläft nach 15 Minuten ohne Verbindung ein und braucht dann etwa eine Minute zum Aufwachen ([Überblick](https://actualdatabase.com/render-free-vs-starter-pricing/)). Für den Unterricht Starter (7 US-Dollar im Monat). Render ist ein US-Anbieter mit [Auftragsverarbeitungsvertrag](https://render.com/dpa); die Verarbeitung findet laut Vertrag überwiegend in den USA statt, auch wenn der Dienst in Frankfurt läuft. Das gehört in die Klärung R-14.
+
 ## Test
 `node test.mjs` (Playwright mit Chromium): falsches Passwort, Warteraum, Demo, Übersicht auf zwei Lehrkraftgeräten, Effekte, Beitritt von zwei Personen mit gleichem Namen, Start mit Modus und Einfacher Sprache, Wiedereintritt, alle Spielkacheln außer dem Rennen, zwei getrennte Räume, Entfernen, Schließen. Bestanden am 26.12.2026. Nicht getestet: iPads, Safari, Schulnetz, Verweis auf das Rennen.
 
 `node lasttest.mjs`: kaputte Anfragen, danach zwei Räume mit je 30 simulierten Verbindungen. Am 26.12.2026 kamen alle rund 1200 Antworten an. Das misst nur den Server auf einem Rechner, nicht 30 echte iPads im WLAN.
 
 ## Offene Punkte vor dem Unterricht
-1. **Namen** sind personenbezogene Daten. Das widerspricht AGENTS.md Nr. 7 ("keine Erhebung personenbezogener Schülerdaten"). Entscheidung von Max und Klärung mit der Schule nötig. Die Namen liegen nur im Arbeitsspeicher, der Raum wird beim Schließen oder nach zwei Stunden ohne Lehrkraft gelöscht.
+1. **Namen** sind personenbezogene Daten. Das widerspricht AGENTS.md Nr. 7 ("keine Erhebung personenbezogener Schülerdaten"). Max hat am 26.12.2026 Vornamen entschieden; die Klärung mit der Schule steht aus. Die Namen liegen nur im Arbeitsspeicher, der Raum wird beim Schließen oder nach zwei Stunden ohne Lehrkraft gelöscht.
 2. **Gemeinsames Passwort:** Wer es kennt, kann weiterhin eigene Räume öffnen, aber keine fremden übernehmen. Der Server bremst Raten, verhindert es aber nicht: Mit vielen Verbindungen zugleich lassen sich weiter viele Passwörter probieren. Für den Betrieb im Internet deshalb mindestens zwölf Zeichen, nicht aus Schulname oder Jahr gebildet. Bei kürzeren warnt der Server beim Start.
 3. **Öffentliches Code-Repository:** PUG-arcade ist öffentlich. Kontrollfragen und Lösungsschlüssel dürfen nicht hinein (E-002). Die Spiele enthalten nur Übungsfragen, markieren aber die 22 Basisübungen. Ob das öffentlich sein darf, entscheidet Max.
 4. **Hosting:** Der Anbieter verarbeitet IP-Adressen (siehe F-02 in der Ersteinschätzung).
