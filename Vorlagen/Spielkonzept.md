@@ -4,6 +4,11 @@
 - Status: Entwurf
 - Zielgruppe / Jahrgang / Fach:
 - Lernziel und Kriterien für Lernfortschritt:
+- Spieltyp (a erarbeiten / b vertiefen und üben):
+- Gruppengrößen, Restgruppen, Geräte je Gruppe, Aufgabe jeder Person:
+- Unterhaltungswert: Was macht Spaß, warum noch eine Runde?
+- Grafik (2D/3D), sparsame Stufe, Quellen und Lizenzen:
+- Klasseneinsatz (AGENTS.md Teil E): Warteraum, Demo, Übersicht, Effekte, Skins:
 
 ## Unterricht und Überprüfung
 
@@ -22,7 +27,7 @@
 ## Vorbereitung auf die Lernzielkontrolle
 
 - Welche Lernziele der [22 Fragen zum Thema](../08_Entscheidungen/E-002-lernzielkontrolle.md) deckt dieses Spiel ab?
-- Wo und wann sind vor der Kontrolle identische oder gleichwertige Fragen zugänglich? Zeige eine Übungsfrage mit vier Antworten, genau einer richtigen Lösung und kurzer Erklärung. Verwende nur [Poolfragen](../09_Quizfragen/README.md).
+- Wo und wann sind vor der Kontrolle gleichwertige (nie identische) Fragen zugänglich? Zeige eine Übungsfrage mit vier Antworten, genau einer richtigen Lösung und kurzer Erklärung. Verwende nur [Poolfragen](../09_Quizfragen/README.md).
 - Welche Inhalte übernehmen andere Spiele oder Zusatzübungen? Halte bei der Themenplanung fest, wie viele der 22 Fragen abgedeckt sind und welche Übungen noch fehlen.
 
 | Spielereignis und Pause | Pool-IDs | Bonus | Feedback und Fortsetzung bei Fehler | Neue Variante und Zugang ohne Spielerfolg |

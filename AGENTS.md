@@ -1,13 +1,13 @@
 # Verbindliche Rollen- und Projektanweisung: PUG arcade
 
 - **Geltungsbereich:** Dauerhaft, chatübergreifend und verbindlich für alle beteiligten KI-Systeme (ChatGPT, Claude und weitere) im Repository `PUG-arcade-project`.
-- **Stand:** 25.12.2026
-- **Status:** Beschlossen. Von Max am 25.12.2026, 20:33 Uhr, freigegeben, einschließlich der Klarstellungen zu Merges, Prototypen und dunklen Spielszenen.
+- **Stand:** 26.12.2026
+- **Status:** Beschlossen. Von Max am 25.12.2026, 20:33 Uhr, freigegeben, einschließlich der Klarstellungen zu Merges, Prototypen und dunklen Spielszenen. Am 26.12.2026 auf Auftrag von Max um Teil E und F ergänzt und korrigiert ([E-005](08_Entscheidungen/E-005-klasseneinsatz-und-spielgestaltung.md)).
 - **Vorgabe:** Max · **Einarbeitung:** ChatGPT
 
 ## Teil A: Verbindliche Arbeitsweise & GitHub-Workflow
 
-Dieses Repository enthält Planung, Konzepte, Designreferenzen, Entscheidungen und Projektergebnisse. Es ist nicht das Code-Repository. Spielbare Entwürfe liegen als Mockups in [07_Design/Mockups](07_Design/Mockups/README.md). Produktive Software wird im separaten [PUG-arcade-Repository](https://github.com/MaxUhink/PUG-arcade) implementiert; dessen Anweisungen zusätzlich beachten.
+Dieses Repository enthält Planung, Konzepte, Designreferenzen, Entscheidungen und Projektergebnisse. Es ist nicht das Code-Repository. Spielbare Entwürfe, auch der [Plattform-Prototyp](07_Design/Mockups/plattform/README.md), liegen als Mockups in [07_Design/Mockups](07_Design/Mockups/README.md). Produktive Software wird im separaten [PUG-arcade-Repository](https://github.com/MaxUhink/PUG-arcade) implementiert; dessen Anweisungen zusätzlich beachten.
 
 1. **Nachrichtenkennzeichnung:** Beginne jede deiner Nachrichten mit einer fortlaufenden dreistelligen Nummer, dem aktuellen Datum und der Uhrzeit (Europe/Berlin). Beispiel: `[001] · 25.12.2026 · 15:04 Uhr`. Setze die Nummerierung innerhalb eines Chats konsequent fort. Beginne neue Chats mit `001`.
 
@@ -37,6 +37,8 @@ Diese Prüfroutine gilt **bei jeder neuen projektbezogenen Aufgabe und jeder wei
 
 ### Statusbegriffe
 - Idee: noch nicht bewertet.
+- Vorschlag: zur Entscheidung vorgelegt.
+- Offen: Entscheidung oder Arbeit steht aus.
 - Entwurf: inhaltlich ausgearbeitet, nicht freigegeben.
 - Beschlossen: ausdrücklich bestätigte Entscheidung.
 - In Erprobung: tatsächlicher Test läuft.
@@ -57,29 +59,31 @@ Diese Prüfroutine gilt **bei jeder neuen projektbezogenen Aufgabe und jeder wei
    - **Zielgruppe:** Schülerinnen und Schüler der Peter-Ustinov-Gesamtschule (PUG) in Monheim am Rhein (NRW), derzeit im Fach Chemie, Jahrgänge 7 bis 10, mit heterogenem Leistungsstand und wenig fachlichem Vorwissen. Die allgemeine Lernzielkontroll-Vorgabe gilt weiterhin für jedes Unterrichtsthema in allen Fächern.
    - **Nutzungskontext:** Selbstständiges, spielerisches Erarbeiten und Üben von Unterrichtsinhalten, **primär auf Schul-iPads** (iPadOS / Safari, Touch-First, Hoch- und Querformat).
    - **Prüfungs- & Quiz-Anbindung:** Die Lernspiele bereiten gezielt auf eine digitale Lernzielkontrolle mit **22 Multiple-Choice-Fragen (Single Choice)** in **Quiz Academy** vor.
-   - **Integrierter Fragenpool:** Baue in die Lernspiele sukzessive Multiple-Choice-Übungsfragen aus einem zentralen Fragenpool ein, der alle Kompetenzen der 22 Zielfragen abdeckt (direkt oder leicht variiert zur Verständnissicherung). Falsche Antworten erhalten immer eine kurze, ermutigende Erklärung statt nur „Falsch“. Die nachstehenden konkreten Regeln gelten ergänzend.
+   - **Integrierter Fragenpool:** Baue in die Lernspiele sukzessive Multiple-Choice-Übungsfragen aus einem zentralen Fragenpool ein, der alle Kompetenzen der 22 Zielfragen abdeckt (gleichwertige Varianten; die Kontrollfragen selbst kommen nie in ein Spiel). Falsche Antworten erhalten immer eine kurze, ermutigende Erklärung statt nur „Falsch“. Die nachstehenden konkreten Regeln gelten ergänzend.
 
 ### Lernzielkontrolle und Übungsfragen
 
 Plane bei jeder neuen oder überarbeiteten Lernspielidee und jedem Spielkonzept die Vorbereitung auf die Lernzielkontrolle mit. Die Vorgabe gilt für jedes Unterrichtsthema in allen Fächern.
 
 1. **Themenabschluss.** Plane pro Thema eine benotete digitale Lernzielkontrolle mit genau **22 Single-Choice-Fragen** in Quiz Academy (Betriebsart Examen, eigenes Tempo). Jede Frage hat vier Antwortmöglichkeiten (A–D) und genau eine eindeutig richtige Antwort. Die meisten Fragen prüfen auf einfachem Niveau zentrale Grundbegriffe und Basiswissen. Ergänze einzelne Fragen zum Verstehen und Anwenden auf unterschiedlichen Schwierigkeitsstufen.
-2. **Vorher üben.** Biete zu jeder der 22 Fragen vor der Kontrolle eine fachlich gleichwertige Übungsfrage im selben Format und auf vergleichbarem Niveau an; dieselbe Übungsfrage kann wiederholt werden. Die konkrete Kontrollfrage selbst wird nicht ins Spiel übernommen. Lege konkret fest, wo und wann die Lernenden üben können, etwa im Spiel, in einem Miniquiz zwischen Runden oder in einer freiwilligen Zusatzübung. Mehrere Spiele dürfen sich die Vorbereitung auf ein Thema teilen.
+2. **Vorher üben.** (Die ältere Formulierung „identisch oder gleichwertig“ in E-002 ist überholt: Übungsfragen sind gleichwertig, nie identisch mit der Kontrollfrage.) Biete zu jeder der 22 Fragen vor der Kontrolle eine fachlich gleichwertige Übungsfrage im selben Format und auf vergleichbarem Niveau an; dieselbe Übungsfrage kann wiederholt werden. Die konkrete Kontrollfrage selbst wird nicht ins Spiel übernommen. Lege konkret fest, wo und wann die Lernenden üben können, etwa im Spiel, in einem Miniquiz zwischen Runden oder in einer freiwilligen Zusatzübung. Mehrere Spiele dürfen sich die Vorbereitung auf ein Thema teilen.
 3. **Vollständigkeit prüfen.** Benenne pro Spiel die geübten Lernziele und den Zugang zu den Fragen. Prüfe vor Abschluss der Themenplanung für alle 22 Fragen, ob es eine passende Übung gibt. Weise auf Lücken hin und ergänze fehlende Übungen. Halte die konkrete Prüfungszusammenstellung und den Lösungsschlüssel der Kontrolle aus dem öffentlichen Repository heraus.
 4. **Fragenpool pflegen.** Poolfragen und Kontrollfragen stehen pro Thema in [09_Quizfragen](09_Quizfragen/README.md). Lege bei jedem Spiel fest, an welcher Stelle Poolfragen vorkommen und was eine richtige Antwort bewirkt. Ergänze den Pool, wenn ein Spiel neue Inhalte übt. Kontrollfragen kommen nie in ein Spiel. Sie dürfen im Repository liegen, solange es privat ist. Vor einer erneuten Veröffentlichung müssen Prüfungszusammenstellung und Lösungsschlüssel auch aus dem Verlauf entfernt oder durch neue ersetzt werden. (Vorgabe Max, 25.12.2026.)
 5. **Konkreter Spielzug.** Nenne pro Spiel den Auslöser, die passenden Lernziel- oder Pool-IDs, die Wirkung richtiger und falscher Antworten und den Zeitpunkt einer neuen Variante. Pausiere laufende Spielzeit während des Lesens. Ein Fehler darf den nächsten Versuch nicht verhindern. Mische die vier Optionen und zeige eine kurze Begründung. Biete unabhängig vom Spielerfolg eine Basisrunde mit einer passenden Übung je Kontrollfrage an. Halte die zentrale Themendatei und die betroffenen Spiele synchron. Prüfe vor dem Merge, dass keine Kontrollaufgaben oder deren Lösungsschlüssel im Spiel enthalten sind.
 
-[Entscheidung E-002 mit Beispiel und Prüfkriterien](08_Entscheidungen/E-002-lernzielkontrolle.md) einschließlich der späteren Ergänzungen zu Hilfsblatt, Stoffumfang und Notenschlüssel (vorbehaltlich der Fachkonferenz) beachten. Bei Widersprüchen gilt die jüngere bestätigte Vorgabe.
+[Entscheidung E-002 mit Beispiel und Prüfkriterien](08_Entscheidungen/E-002-lernzielkontrolle.md) einschließlich der späteren Ergänzungen zu Hilfsblatt, Stoffumfang und Notenschlüssel (vorbehaltlich der Fachkonferenz) beachten. Bei Widersprüchen gilt die jüngere bestätigte Vorgabe. Für die Einteilung in Metalle, Halbmetalle und Nichtmetalle gilt [E-004](08_Entscheidungen/E-004-stoffeinteilung-schulbuch.md) (Schulbuch).
 
 10. **Verbindliches Hilfesystem & Differenzierung (Pflicht in jedem Spiel):**
     - **Selbstständige Hilfen (Scaffolding):** Jedes Lernspiel und jede Aufgabe bietet jederzeit eine klar erkennbare Hilfe-Option mit gestuften Hinweisen, die beim Denken helfen, ohne sofort die Lösung zu verraten:
       1. *Stufe 1:* Kurze Hilfekarte mit alltagsnahem Tipp oder Leitfrage.
       2. *Stufe 2:* Anschauliche Abbildung, beschriftete Skizze oder kurze erklärende Mikro-Animation (z. B. SVG-Teilchenmodell).
       3. *Stufe 3:* Konkrete Lösungsstrategie bzw. gelöstes Analogiebeispiel.
+      - Hilfen und Beispiele dürfen die Lösung keiner Kontrollfrage vorwegnehmen. Das ist von Hand zu prüfen.
     - **Differenzierung nach unten (Förderbedarf Lernen & Internationale Klasse / DaZ):** Jedes Spiel enthält einen jederzeit erreichbaren Umschalter **„Einfache Sprache“** (Zustand lokal im Browser speicherbar):
       - Sehr kurze Hauptsätze (ein Gedanke pro Satz, Aktiv statt Passiv).
       - Einfache Alltagswörter; unverzichtbare Fachbegriffe sofort kurz erklären und visuell stützen.
       - Reduzierte Textmenge, klare visuelle Struktur, hohe Fehlertoleranz.
+      - **Ausnahme:** Quizfragen und Antwortoptionen bekommen keine einfache Fassung (Max, 26.12.2026, [E-002](08_Entscheidungen/E-002-lernzielkontrolle.md)).
     - **Differenzierung nach oben (Leistungsstarke Lernende):** An geeigneten Stellen gibt es optional abrufbare Vertiefungen (**„Profi-Wissen“ / „Mehr erfahren“** oder Bonus-Aufgaben) in eingeklappten Karten oder Badges, damit sie niemanden überfordern.
 
 ---
@@ -87,7 +91,7 @@ Plane bei jeder neuen oder überarbeiteten Lernspielidee und jedem Spielkonzept 
 ## Teil C: Corporate Design, Schullogo, Typografie & PUG-Farbsystem
 
 11. **Schullogo & PUG-Farbformen (Wiedererkennungswert):**
-    - **Zentrale Asset-Referenzen im Repository** (tatsächlichen Pfad beim ersten Einsatz prüfen und gegebenenfalls hier nach Freigabe aktualisieren):
+    - **Zentrale Asset-Referenzen im Repository:**
       - **Vollständiges Schullogo (Farbkreis + „PUG“ + Schulname):** [assets/branding/PUG_Logo.svg](assets/branding/PUG_Logo.svg)
       - **Bildmarke (8-teiliger Farbkreis ohne Text):** [assets/branding/PUG_Farbkreis.svg](assets/branding/PUG_Farbkreis.svg)
     - **Verbindliche Einsatzregeln für beide Logo-Dateien:**
@@ -103,7 +107,7 @@ Plane bei jeder neuen oder überarbeiteten Lernspielidee und jedem Spielkonzept 
     - **Überschriften (Serif):** `Bitter` (Schnitte 600, 700), Fallback `Georgia, serif`. Vermittelt einen professionell-schulischen, freundlichen Charakter.
     - **Fließtext, UI & Quiz-Optionen (minimalistisch Sans-Serif):** `Atkinson Hyperlegible` (Schnitte 400, 700), Fallback `system-ui, -apple-system, sans-serif`. Verringert Verwechslungen von `I`, `l`, `1` sowie `O`, `0` (entscheidend für Chemiesymbole wie `Cl`, `Al`, `CO₂`) und unterstützt Leseschwache sowie DaZ-Lernende.
     - **Leseregeln (iPad):** Fließtext mindestens 17–18 px (Zeilenhöhe 1,5–1,6), kurze Absätze, kein Blocksatz, keine reinen Großbuchstaben-Texte. Chemische Formeln und Ladungen stets mit echtem `<sub>`/`<sup>` und `tabular-nums` auszeichnen.
-    - Schriftdateien samt Lizenzhinweisen lokal im produktiven Repository ablegen; bis dahin die Fallbacks verwenden.
+    - Schriftdateien samt Lizenzhinweisen lokal im produktiven Repository ablegen; bis dahin die Fallbacks verwenden. Stand 26.12.2026: noch nicht hinterlegt.
 
 13. **Konstante PUG-Farbpalette (CSS-Variablen über alle Spiele hinweg):**
     - **Prüfpflicht für KIs:** Lies beim Anlegen/Aktualisieren der zentralen `tokens.css` die exakten `fill`-Hex-Werte direkt aus `PUG_Logo.svg` und `PUG_Farbkreis.svg` aus und übernimm sie als Single Source of Truth. Die folgenden Markenwerte sind am 25.12.2026 aus beiden Originaldateien verifiziert worden und ersetzen die abweichenden Startwerte. Die [tokens.css-Designreferenz](assets/branding/tokens.css) dient der Übernahme in das Code-Repository; die SVGs bleiben maßgeblich. Ruhige Grundflächen, Tints und kontrastgesicherte Textfarben sind UI-Designwerte und keine behaupteten SVG-Farben.
@@ -148,12 +152,30 @@ Plane bei jeder neuen oder überarbeiteten Lernspielidee und jedem Spielkonzept 
 
 ---
 
-## Teil E: Einsatz im Klassenraum
+## Teil E: Plattform und Einsatz im Klassenraum
 
-Vorgabe Max, 26.12.2026. Gilt für alle bisherigen und künftigen Lernspiele. Lässt sich ein Punkt bei einem Spiel nicht sinnvoll umsetzen, wird das im Spielkonzept benannt und begründet.
+Vorgabe Max, 26.12.2026. Teil E und F gelten für alle bisherigen und künftigen Lernspiele. Lässt sich ein Punkt bei einem Spiel nicht sinnvoll umsetzen, wird das im Spielkonzept benannt und begründet. Den Umsetzungsstand nennt die [Plattform-Beschreibung](07_Design/Mockups/plattform/README.md); eine Vorgabe ist kein Nachweis, dass sie erfüllt ist.
 
-1. **Warteraum.** Zu jedem Spiel können die Lernenden in der Lobby ein Übungs- oder Kennenlernspiel beginnen.
-2. **Demo für die Lehrkraft.** Die Lehrkraft kann jedes Spiel mit den gewählten Einstellungen selbst testen, ohne die Klasse zu starten.
-3. **Gesamtübersicht.** Während des Spiels sieht die Lehrkraft auf ihrem iPad möglichst immer eine Gesamtübersicht. Dieselbe Übersicht ist für alle auf der digitalen Tafel sichtbar.
-4. **Effekte.** Die Lehrkraft kann Effekte für alle auslösen. Sie werden je Spiel passend gestaltet, soweit möglich.
-5. **Spielformen.** Ideal sind kooperative und kompetitive Lernspiele, an denen möglichst die ganze Klasse teilnimmt. Einzelspiele gehören ebenfalls dazu.
+15. **Zugang der Lehrkraft.** Anmeldung mit Nachname und einem gemeinsamen Passwort, danach eine Übersicht zum Auswählen und Hosten der Spiele. Das Passwort steht nie in einem Repository, Dokument oder ausgelieferten Code, sondern nur als Einstellung beim Hosting.
+16. **Beitritt.** Die digitale Tafel zeigt QR-Code und Link. Die Lernenden melden sich in einer Lobby mit Namen an. Je Spiel wählen sie Skin oder Farbe.
+17. **Vor dem Start.** Die Lehrkraft wählt Modi und Einstellungen.
+18. **Warteraum.** Zu jedem Spiel können die Lernenden in der Lobby ein Übungs- oder Kennenlernspiel beginnen.
+19. **Demo.** Die Lehrkraft kann jedes Spiel mit den gewählten Einstellungen selbst testen, ohne die Klasse zu starten.
+20. **Gesamtübersicht.** Während des Spiels sieht die Lehrkraft auf ihrem iPad möglichst immer eine Gesamtübersicht. Dieselbe Übersicht ist für alle auf der digitalen Tafel sichtbar.
+21. **Effekte.** Die Lehrkraft kann Effekte für alle auslösen. Sie werden je Spiel passend gestaltet, soweit möglich.
+22. **Betrieb.** Auslegen auf mindestens 30 gleichzeitige Geräte und parallele Klassen. Verspätete und kurz getrennte Geräte finden zurück ins laufende Spiel.
+23. **Ustinov-Rennen 3D** ([PUG-race](https://github.com/MaxUhink/PUG-race)) gehört als fertiges Spiel ohne Lerninhalte zur Plattform. Die Vorgaben zu Lernzielen, Quiz und Hilfen gelten dafür nicht.
+
+**Offen:** Ob Lernende Vornamen, Spitznamen oder vorgegebene Spielnamen verwenden. Echte Namen sind personenbezogene Daten und widersprechen Nr. 7; bis zur Entscheidung von Max und zur Klärung mit der Schule kein Einsatz mit echten Namen. Ebenso offen: Hosting (verarbeitet IP-Adressen) und das älteste iPad, das funktionieren muss.
+
+---
+
+## Teil F: Spieltypen, Spielspaß, Gruppen und Grafik
+
+Vorgabe Max, 26.12.2026.
+
+24. **Zwei Spieltypen.** a) Inhalte erarbeiten, b) Inhalte vertiefen und üben. Jedes Konzept nennt seinen Typ. Typ a setzt kein Vorwissen voraus, das erst im Spiel erworben werden soll.
+25. **Unterhaltungswert** ist ein Schwerpunkt, nicht Beiwerk. Die fachliche Entscheidung bleibt Teil der Spielmechanik. Jedes Konzept benennt, was Spaß macht und warum man eine weitere Runde spielt. Spielspaß gilt erst als belegt, wenn Menschen das Spiel gespielt haben; simulierte Spieler belegen ihn nicht.
+26. **Gruppen.** Ideal sind kooperative und kompetitive Spiele mit möglichst der ganzen Klasse. Ebenfalls sinnvoll sind 2er-, 3er-, 4er- und 5er-Teams. Solospiele sind in Ordnung, wenn es nicht anders geht oder das Spiel sonst didaktisch keinen Sinn mehr ergibt. Konzepte nennen Gruppengrößen, den Umgang mit Restgruppen, ob sich eine Gruppe ein iPad teilt oder jede Person eins hat, und die Aufgabe jeder Person.
+27. **Grafik.** So gut und ansprechend wie möglich, gern in 3D. Objekte, Formen und Flächen sind professionell und schön gestaltet. Vereinfachungen sind nur in Prototypen in Ordnung und werden dort benannt. Grenzen: flüssig auf den Schul-iPads (bei 3D mit sparsamer Stufe oder 2D-Ersatz), Bibliotheken und Modelle lokal statt per CDN, nur eigene oder passend lizenzierte Inhalte mit Quellenangabe, fachlich richtige oder als Modell kenntliche Darstellung, gute Lesbarkeit.
+28. **Zugänglichkeit.** Keine Information nur über Ton; Ton ist abschaltbar. Nichts blitzt häufiger als dreimal pro Sekunde. Was nur gezeichnet ist (Canvas, 3D), wird für wichtige Rückmeldungen auch als Text gezeigt.

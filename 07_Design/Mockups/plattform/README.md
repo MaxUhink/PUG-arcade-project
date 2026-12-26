@@ -46,5 +46,5 @@ Für einen Dienst bei Render aus diesem (privaten) Repository, ohne Root Directo
 ## Offene Punkte vor dem Unterricht
 1. **Namen** sind personenbezogene Daten. Das widerspricht AGENTS.md Nr. 7 ("keine Erhebung personenbezogener Schülerdaten"). Entscheidung von Max und Klärung mit der Schule nötig. Die Namen liegen nur im Arbeitsspeicher, der Raum wird beim Schließen oder nach zwei Stunden ohne Lehrkraft gelöscht.
 2. **Gemeinsames Passwort:** Wer es kennt, kann sich mit jedem Nachnamen anmelden und so den Raum einer Kollegin oder eines Kollegen übernehmen. Der Nachname schützt nichts. Ein kurzes Passwort ist außerdem erratbar.
-3. **Öffentliche Repositorys:** PUG-arcade ist öffentlich. Die Spiele mit Fragenpool gehören erst dorthin, wenn es privat ist.
+3. **Öffentliches Code-Repository:** PUG-arcade ist öffentlich. Kontrollfragen und Lösungsschlüssel dürfen nicht hinein (E-002). Die Spiele enthalten nur Übungsfragen, markieren aber die 22 Basisübungen. Ob das öffentlich sein darf, entscheidet Max.
 4. **Hosting:** Der Anbieter verarbeitet IP-Adressen (siehe F-02 in der Ersteinschätzung).

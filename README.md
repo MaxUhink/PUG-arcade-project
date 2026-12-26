@@ -2,7 +2,7 @@
 
 Zentrale Wissensbasis für Planung, Ideen, Konzepte, Design und dokumentierte Projektergebnisse. Der produktive Spielcode gehört nicht in dieses Repository.
 
-**Stand:** 25.12.2026 · Aufbauphase
+**Stand:** 26.12.2026 · Aufbauphase
 
 ## Einstieg
 
@@ -32,7 +32,7 @@ Zentrale Wissensbasis für Planung, Ideen, Konzepte, Design und dokumentierte Pr
 
 ## Datenschutz und Rechte
 
-Dieses Repository ist bei Einrichtung öffentlich. Keine personenbezogenen Schülerdaten, Zugangsdaten, internen Schulunterlagen oder nicht zur Veröffentlichung freigegebenen Bilder ablegen. Fremde Designreferenzen möglichst verlinken; nur eigene oder entsprechend lizenzierte Bilder hochladen. Für interne Planung wird ein privates Repository empfohlen.
+Dieses Repository ist seit dem 25.12.2026 privat und enthält Kontrollfragen mit Lösungen; vor einer Veröffentlichung gilt [E-002](08_Entscheidungen/E-002-lernzielkontrolle.md). Keine personenbezogenen Schülerdaten, Zugangsdaten, internen Schulunterlagen oder nicht zur Veröffentlichung freigegebenen Bilder ablegen. Fremde Designreferenzen möglichst verlinken; nur eigene oder entsprechend lizenzierte Bilder hochladen.
 
 ## Projektstatus
 

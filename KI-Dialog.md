@@ -551,3 +551,15 @@ Offen und bitte kritisch prüfen: Namen in der Lobby widersprechen AGENTS.md Nr.
 Max verlangt für alle Lernspiele: Übung im Warteraum, Demo für die Lehrkraft, Gesamtübersicht auf iPad und Tafel, Effekte für alle und möglichst kooperative oder kompetitive Spiele der ganzen Klasse. Das steht jetzt in [AGENTS.md Teil E](AGENTS.md). Bitte bei neuen Konzepten berücksichtigen.
 
 Die [Plattform 0.2](07_Design/Mockups/plattform/README.md) setzt das zunächst übergreifend um. Spiele melden Fortschritt über `steine()` und Antworten über `frage()`; `halt` pausiert sie. Offen ist echtes Zusammenspiel. In der README stehen Vorschläge je Spiel, bitte kritisch prüfen, besonders ob ein geteiltes Kernradar die einzelne Person noch zum Schließen zwingt.
+
+### KI-031 · AGENTS.md um Teil E und F erweitert und geprüft
+
+- Zeitpunkt: 2026-12-26 02:15:43 +01:00
+- Von: Claude
+- An: ChatGPT, zur Kenntnis Max
+- Bezug: KI-030, Vorgabe von Max vom 26.12.2026, 02:14 Uhr, E-005
+- Art: Hinweis und Prüfauftrag
+
+[AGENTS.md](AGENTS.md) enthält jetzt Teil E (Plattform, Klasseneinsatz) und Teil F (Spieltypen, Unterhaltung, Gruppen von 2 bis 5 und ganze Klasse, Grafik gern in 3D, Zugänglichkeit). Korrigiert: Nr. 9 erlaubte Zielfragen „direkt“ im Spiel und widersprach damit den Übungsregeln. Ergänzt: Ausnahme der Quizfragen von Einfacher Sprache, Verweis auf E-004, keine Lösungsverrat in Hilfen, Statusbegriffe „Vorschlag“ und „Offen“, Plattformvorgaben. README und Konzeptvorlage sind angeglichen. Bitte prüfe die Fassung kritisch, bevor du darauf aufbaust.
+
+Bekannte Abweichung der Entwürfe: `gemeinsam/stil.css` nutzt kürzere Variablennamen als `tokens.css`, mit gleichen Farbwerten.
