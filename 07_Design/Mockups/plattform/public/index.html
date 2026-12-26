@@ -14,18 +14,19 @@
 <li>Gib nur deinen Vornamen ein. Deine Lehrkraft und die Klasse an der Tafel können deinen Namen, deine Farbe und deinen Spielstand sehen. In der Sternenschmiede sieht auch dein Team deinen Namen.</li>
 <li>Der Server verarbeitet deine Spielzüge. Beim Quiz zählt er für jede Person mit, wie viele Antworten richtig sind. Das Gerät der Lehrkraft erhält diese Zahlen. Die Tafel bekommt nur die Quizwerte der Klasse.</li>
 <li>Wenn du den Tab schließt, bleibst du im Raum. Die Lehrkraft kann dich entfernen oder den Raum schließen. Ist keine Lehrkraft mehr verbunden, schließt der Server den Raum nach etwa zwei Stunden.</li>
-<li>Eine Kennung im Tab hilft dir beim Wiedereinstieg. Rekorde, geübte Lernziele und die Einstellung „Einfache Sprache“ können auf dem iPad bleiben. Wer es benutzt, kann sie sehen.</li>
+<li>Eine Kennung im Tab hilft dir beim Wiedereinstieg. Am Ende werden die Raumansicht und die Spielwerte dieses Geräts zurückgesetzt. Bei fehlender Verbindung geschieht das nach dem nächsten Kontakt mit dem Server.</li>
 <li>Die Seite läuft bei Render, einer Firma aus den USA. Render erhält technische Daten wie deine IP-Adresse. Das Ustinov-Rennen läuft auf einer eigenen Seite.</li>
 </ul></details></section>
 <section id="warten" hidden><h1 id="ich"></h1><p id="info"></p><p>Warte, bis deine Lehrkraft das Spiel startet.</p><div class="row"><button class="big" id="ueben" hidden>Schon mal ausprobieren</button></div><button id="aendern">Name oder Farbe ändern</button></section>
 <p class="fehler" id="fehler" role="status"></p>
 </main>
-<script src="/effekte.js"></script>
+<script src="/effekte.js"></script><script src="/raumbereinigung.js"></script>
 <script>
 'use strict';
 const $=i=>document.getElementById(i),FARBEN=['#D64317','#84A717','#4F90B0','#00809A','#EA9300','#AA2A8A'],NAMEN=['Rot','Grün','Blau','Petrol','Orange','Beere'];
 // Kennung nur für diesen Tab, damit man nach einem Aussetzer denselben Platz bekommt
-let kennung;try{kennung=sessionStorage.getItem('pug-kennung')}catch{}kennung||=Math.random().toString(36).slice(2)+Date.now().toString(36);try{sessionStorage.setItem('pug-kennung',kennung)}catch{}
+let kennung;try{kennung=sessionStorage.getItem('pug-kennung')}catch{}
+function neueKennung(){kennung||=crypto.randomUUID?.()||Math.random().toString(36).slice(2)+Date.now().toString(36);try{sessionStorage.setItem('pug-kennung',kennung)}catch{}return kennung}
 const code=(new URLSearchParams(location.search).get('r')||'').toUpperCase();$('code').value=code;$('codefeld').hidden=!!code;
 let farbe=FARBEN[Math.floor(Math.random()*6)],ws,drin=null,crew=null,rahmen=null,leiste=null,decke=null,probe=null,imSpiel=false;
 // R-08 · Die lokale Spielansicht braucht keine Namen oder zusätzlichen Serverdaten.
@@ -64,10 +65,21 @@ function spielJubel(){
 $('farbname').textContent=NAMEN[FARBEN.indexOf(farbe)];
 $('farben').append(...FARBEN.map((f,i)=>{const b=document.createElement('button');b.type='button';b.innerHTML=marke(i);b.title=NAMEN[i];b.setAttribute('aria-label',NAMEN[i]);b.setAttribute('aria-pressed',f===farbe);b.onclick=()=>{farbe=f;$('farbname').textContent=NAMEN[i];[...$('farben').children].forEach(x=>x.setAttribute('aria-pressed',x===b))};return b}));
 const zeig=id=>{$('eintritt').hidden=id!=='eintritt';$('warten').hidden=id!=='warten'};
-const spielWeg=()=>{kennungLeiste?.remove();kennungLeiste=null;rahmen?.remove();leiste?.remove();decke?.remove();rahmen=leiste=decke=crew=null;imSpiel=false};
+const spielWeg=()=>{if(kennungLeiste){clearTimeout(kennungLeiste.ende);kennungLeiste.remove()}kennungLeiste=null;if(rahmen){rahmen.onload=null;rahmen.remove()}leiste?.remove();decke?.remove();rahmen=leiste=decke=crew=null;imSpiel=false;effekteLoeschen()};
+function raumWeg(text){
+ drin=probe=kennung=null;spielWeg();alteSpielwerteLoeschen();
+ try{sessionStorage.removeItem('pug-kennung')}catch{}
+ $('form').reset();$('name').value=$('code').value='';$('codefeld').hidden=false;
+ $('ich').textContent=$('info').textContent='';$('ich').removeAttribute('style');$('ueben').hidden=true;
+ farbe=bestaetigt=FARBEN[Math.floor(Math.random()*FARBEN.length)];
+ $('farbname').textContent=NAMEN[FARBEN.indexOf(farbe)];
+ [...$('farben').children].forEach((x,i)=>x.setAttribute('aria-pressed',FARBEN[i]===farbe));
+ history.replaceState(null,'','/');zeig('eintritt');$('fehler').textContent=text;
+}
+const endText=t=>t==='entfernt'?'Du wurdest aus dem Raum entfernt.':t==='ersetzt'?'Du spielst auf einem anderen Tab weiter.':'Die Runde ist beendet.';
 const sende=d=>ws?.readyState===1&&ws.send(JSON.stringify(d));
-function lade(m){try{m.leicht?localStorage.setItem('pug-arcade.leicht','1'):localStorage.removeItem('pug-arcade.leicht')}catch{}
- rahmen=document.createElement('iframe');rahmen.title='Spiel';rahmen.src=m.url;
+function lade(m){
+ rahmen=document.createElement('iframe');rahmen.title='Spiel';rahmen.src=m.url+(m.leicht?'?leicht=1':'');
  rahmen.onload=()=>{if(m.funktion)try{rahmen.contentWindow[m.funktion](m.wert??false)}catch{}if(decke)rahmen.contentWindow.postMessage({pug:'halt'},location.origin)};
  document.body.append(rahmen);spielFarbe(m)}
 // Alle zur Tafel: Spiel anhalten und abdecken
@@ -79,21 +91,22 @@ addEventListener('message',e=>{if(!imSpiel||e.origin!==location.origin||e.source
 $('ueben').onclick=()=>{if(!probe)return;if(probe.extern){open(probe.extern,'_blank','noopener');return}
  lade(probe);rahmen.classList.add('unterleiste');leiste=document.createElement('div');leiste.className='leiste';const t=document.createElement('span'),b=document.createElement('button');t.textContent='Ausprobieren. Das zählt noch nicht.';b.textContent='Zum Warteraum';b.onclick=()=>{spielWeg();zeig('warten')};leiste.append(t,b);document.body.append(leiste)};
 function verbinde(){ws=new WebSocket((location.protocol==='https:'?'wss://':'ws://')+location.host+'/ws');
- ws.onopen=()=>{$('fehler').textContent='';if(drin)ws.send(JSON.stringify(drin))};
- ws.onclose=()=>{$('fehler').textContent='Verbindung unterbrochen. Neuer Versuch …';setTimeout(verbinde,1500)};
+ ws.onopen=()=>{if(drin){$('fehler').textContent='';ws.send(JSON.stringify(drin))}};
+ ws.onclose=e=>{if(e.code===4000){if(drin)raumWeg(endText(e.reason))}else if(drin)$('fehler').textContent='Verbindung unterbrochen. Neuer Versuch …';setTimeout(verbinde,1500)};
  ws.onmessage=e=>{const m=JSON.parse(e.data);
-  if(m.t==='drin'&&!rahmen)zeig('warten');
+  if(m.t==='drin'&&drin){drin.wieder=true;$('codefeld').hidden=true;if(!rahmen)zeig('warten')}
   if(m.t==='lobby'){probe=m.ueben;if(FARBEN.includes(m.ich.farbe))bestaetigt=m.ich.farbe;$('ueben').hidden=!probe;$('ich').textContent=`Du bist dabei, ${m.ich.name}!`;$('ich').style.color='var(--ink)';$('ich').style.borderBottom='8px solid '+m.ich.farbe;$('info').textContent=`${m.anzahl} im Raum${m.spiel?' · Gleich: '+m.spiel:''}`}
   if(m.t==='start')starte(m);
   if(m.t==='crew'){crew=m.sicht;crewWeiter()}
   if(m.t==='effekt'){if(m.art==='halt')halt(true);else if(m.art==='weiter')halt(false);else {if(m.art==='jubel'){spielJubel();rahmen?.contentWindow.postMessage({pug:'jubel'},location.origin)}effekt(m)}}
   if(m.t==='zurueck'){spielWeg();zeig('warten')}
-  if(m.t==='entfernt'||m.t==='ende'){drin=null;spielWeg();zeig('eintritt');$('fehler').textContent=m.t==='ende'?'Die Runde ist beendet.':'Du wurdest aus dem Raum entfernt.'}
-  if(m.t==='fehler'){drin=null;zeig('eintritt');$('fehler').textContent=m.text}}}
+  if(['entfernt','ende','ersetzt'].includes(m.t))raumWeg(endText(m.t));
+  if(m.t==='fehler'){if(drin?.wieder)raumWeg(m.text);else{drin=null;zeig('eintritt');$('fehler').textContent=m.text}}}}
 function starte(m){if(m.extern){location.href=m.extern;return}
  if(imSpiel)return;
  spielWeg();imSpiel=true;lade(m);if(m.halt)halt(true)}
-$('form').onsubmit=e=>{e.preventDefault();drin={t:'beitreten',raum:$('code').value.trim(),name:$('name').value,farbe,kennung};ws.readyState===1&&ws.send(JSON.stringify(drin))};
+$('form').onsubmit=e=>{e.preventDefault();drin={t:'beitreten',raum:drin?.wieder?drin.raum:$('code').value.trim(),name:$('name').value,farbe,kennung:neueKennung(),wieder:drin?.wieder===true};ws.readyState===1&&ws.send(JSON.stringify(drin))};
 $('aendern').onclick=()=>zeig('eintritt');
 verbinde();
 </script></body></html>
+

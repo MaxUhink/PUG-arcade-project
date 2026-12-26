@@ -64,6 +64,11 @@ Für einen Dienst bei Render aus diesem (privaten) Repository, ohne Root Directo
 
 `node lasttest.mjs`: kaputte Anfragen, danach zwei Räume mit je 30 simulierten Verbindungen. Am 26.12.2026 kamen alle rund 1200 Antworten an. Das misst nur den Server auf einem Rechner, nicht 30 echte iPads im WLAN.
 
+## Raumschluss
+26.12.2026 · ChatGPT · R-14. Beim Raumende werden die Ansichten und Sitzungen zurückgesetzt. Gehostete Spiele speichern ihre Spielwerte nur flüchtig. Eigenständige HTML-Dateien behalten ihr bisheriges Speicherverhalten. Bei einem getrennten Gerät erfolgt das Zurücksetzen nach erneuter Verbindung.
+
+Lokale Prüfungen: `node test-raumschluss.mjs` und `node test-raumschluss-browser.mjs` (Playwright mit Chromium, optional `CHROMIUM_PFAD`). Beide verwenden erfundene Testdaten. Die Prüfung umfasst Server, Tabs und Wiedereintritt. Ein Test auf Schul-iPads und die gesonderte Prüfung des Ustinov-Rennens stehen aus.
+
 ## Offene Punkte vor dem Unterricht
 1. **Namen** sind personenbezogene Daten. Das widerspricht AGENTS.md Nr. 7 ("keine Erhebung personenbezogener Schülerdaten"). Max hat am 26.12.2026 Vornamen entschieden; die Klärung mit der Schule steht aus. Die Namen liegen nur im Arbeitsspeicher, der Raum wird beim Schließen oder nach zwei Stunden ohne Lehrkraft gelöscht.
 2. **Gemeinsames Passwort:** Wer es kennt, kann weiterhin eigene Räume öffnen, aber keine fremden übernehmen. Der Server bremst Raten, verhindert es aber nicht: Mit vielen Verbindungen zugleich lassen sich weiter viele Passwörter probieren. Für den Betrieb im Internet deshalb mindestens zwölf Zeichen, nicht aus Schulname oder Jahr gebildet. Bei kürzeren warnt der Server beim Start.
