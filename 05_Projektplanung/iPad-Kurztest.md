@@ -2,7 +2,7 @@
 
 **26.12.2026, 02:25 Uhr · Claude · Version 1 · Entwurf** · gehört zu R-03 der [Roadmap](ROADMAP.md)
 
-Etwa zehn Minuten auf einem Schul-iPad, am besten dem ältesten. Ohne Lernende. Die Spiele speichern nur Rekorde und Einstellungen auf dem Gerät.
+Etwa zehn Minuten auf einem Schul-iPad, am besten der 7. Generation, zusätzlich Gegenprobe auf einem neueren Modell bis zur 10. Generation. Ohne Lernende. Gehostete Spielwerte sind flüchtig; eigenständige Spielentwürfe können lokal speichern.
 
 **Vorbereiten:** Modell und iPadOS stehen unter Einstellungen → Allgemein → Info. Die Spiele in Safari öffnen (Links von Claude im Chat).
 
@@ -24,3 +24,5 @@ Etwa zehn Minuten auf einem Schul-iPad, am besten dem ältesten. Ohne Lernende. 
 | | | | |
 
 Keine Seriennummern oder Namen eintragen.
+
+**Ergänzung ChatGPT, 26.12.2026:** R-25 sieht optional einen eigenen Lernpass vor. Vor einer Umsetzung zusätzlich prüfen, ob der freigegebene Browser kleine Testdateien lokal exportieren und per Dateien-Auswahl wieder einlesen darf. Nach einer Umsetzung ergänzend die [Speicher- und Wiederherstellungstests](../04_Technik/2026-12-26_lernpass-lokal.md#prüfplan-r-25-und-r-03) ausführen. Bis dahin mit erfundenen Daten testen.
