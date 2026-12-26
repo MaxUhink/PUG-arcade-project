@@ -6,7 +6,7 @@ const element=(tag,t,klass)=>{const e=document.createElement(tag);if(t!==undefin
 function anzeige(){
   const s=pass.stand().zustaende,ziele=$('ziele');ziele.replaceChildren();
   let erneut=0;
-  for(const [id,p] of Object.entries(PILOT)){
+  for(const [id,p] of Object.entries(PILOT).sort(([a],[b])=>a.localeCompare(b))){
     const z=s[ZIELE.indexOf(id)];if(z===3)erneut++;
     const ziel=element('div',undefined,'ziel'),img=element('img');img.src='/kreis.svg';img.alt='';
     const info=element('div');info.append(element('strong',p.name),element('span',STUFEN[z]));
@@ -27,7 +27,7 @@ $('export').onclick=()=>{dateiSpeichern(pass.stand());text('status','Datei zum S
 function abbrechen(){pending=null;einlesen++;$('vorschau').hidden=true;$('datei').value=''}
 function vorschau(d){
   pending=d;const box=$('importstand');box.replaceChildren();
-  for(const [id,p] of Object.entries(PILOT))box.append(element('p',p.name+': '+STUFEN[d.zustaende[ZIELE.indexOf(id)]]));
+  for(const [id,p] of Object.entries(PILOT).sort(([a],[b])=>a.localeCompare(b)))box.append(element('p',p.name+': '+STUFEN[d.zustaende[ZIELE.indexOf(id)]]));
   const weitere=d.zustaende.filter((z,i)=>z>0&&!Object.hasOwn(PILOT,ZIELE[i])).length;
   if(weitere)box.append(element('p',weitere+' weitere Zielzustände bleiben in der Sicherung erhalten.'));
   $('vorschau').hidden=false;text('status','Sicherung gelesen. Wähle, wie du sie übernehmen möchtest.');

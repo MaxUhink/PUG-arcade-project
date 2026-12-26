@@ -1,6 +1,6 @@
 # Roadmap PUG arcade
 
-**Stand:** 26.12.2026, 23:41 Uhr · zuletzt bearbeitet von ChatGPT · **Auftrag:** Max, 26.12.2026
+**Stand:** 27.12.2026, 00:53 Uhr · zuletzt bearbeitet von Claude · **Auftrag:** Max, 26.12.2026
 **Status:** Reihenfolge ist ein Vorschlag von Claude. Max entscheidet.
 
 Gemeinsamer Plan von Max, ChatGPT und Claude. Die Pflegeregeln stehen in [AGENTS.md](../AGENTS.md#roadmap-pflegen-pflicht-für-alle-kis). Bei jeder Bearbeitung die Zeile „Stand“ und den [Verlauf](#verlauf) ergänzen.
@@ -183,3 +183,5 @@ Einschätzung von Claude nach [AGENTS.md, Teil E und F](../AGENTS.md), 26.12.202
 - **26.12.2026, 21:58 Uhr · Claude:** R-29 · Feinschliff nach Rückmeldung von Max: gemeinsame Oberfläche `glanz.css` für alle Spiele und die Plattform (KI-069). Noch nicht online.
 
 - **26.12.2026, 23:41 Uhr · ChatGPT:** R-25 · Pilot mit zwei Kernradar-Zielen umgesetzt; lokaler Daten- und Browserablauf einschließlich Raumschluss geprüft. Schatzcode unverändert, JSON statt zusätzlichem Lernpass-Code (KI-070). [Prüfbericht](../06_Projektergebnisse/2026-12-26_r25-lernpass-prototyp.md). R-03/R-14 und Ausweitung offen.
+
+- **27.12.2026, 00:53 Uhr · Claude:** R-25 · Gegenprüfung des Piloten, drei Fehler behoben (KI-072). Offen: Speicherdauer in Safari im R-03-Test prüfen.

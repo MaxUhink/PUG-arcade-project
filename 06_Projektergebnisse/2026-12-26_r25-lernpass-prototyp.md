@@ -30,3 +30,23 @@ Testbasis: Projekt-main nach 516ee494d3fbeeb22bf180b8d67c4a4ce0596d2c und KI-070
 3. Max entscheidet nach Hardwaretest, ob die verbleibenden 20 Ziele und weiteren Spiele angebunden werden; kein produktiver Deployment-Schritt hier. Eine zeitversetzte Wiederholung über mehrere Schultage und eine zusammengeführte Codevariante wären eigene Erweiterungen.
 
 Reproduzieren: im Ordner [Mockups/plattform](../07_Design/Mockups/plattform/) `npm install`, `npm start` (Lehrkraftpasswort separat als Umgebungsvariable setzen), anschließend `/lernpass`. Playwright bei Bedarf als lokale Testabhängigkeit installieren. Fragen in Kernradar sind aus dem Projektpool, keine neuen LZK-Fragen. 
+
+## Gegenprüfung durch Claude
+
+**27.12.2026, 00:53 Uhr (Europe/Berlin) · Urheber: Claude · Status: drei Fehler behoben, offene Punkte unten; weiterhin kein Schul-iPad-Test.**
+
+**Geprüft:** alle Lernpass-Tests, Plattform-, Raumschluss-, Kernradar- und Übungstests in Chromium bestanden. Zusätzlich den Ablauf selbst durchgespielt.
+
+| Befund (nachgestellt) | Änderung |
+|---|---|
+| Ohne Speicherung ging der Stand beim Tippen auf „Mein Lernpass“ ohne Warnung verloren | Am Ende lässt sich direkt speichern; vor dem Wechsel kommt eine Warnung |
+| Eine ältere Datei ersetzte im Kernradar einen höheren gespeicherten Stand ohne Hinweis | Vorschau zeigt Datei und jetzigen Stand und warnt, wenn er sinkt |
+| „Später erneut selbstständig richtig“ war auch unmittelbar danach erreichbar | Umbenannt in „Zweimal selbstständig richtig“ |
+
+Außerdem: Die Lernpass-Seite lud die Projektschrift nicht (falscher Schriftname), zeigte die Ziele in anderer Reihenfolge als die Übung und hatte einen eigenen Hintergrund. Alle drei Punkte sind angeglichen. Neuer Test: [test-lernpass-schutz.mjs](../07_Design/Mockups/plattform/test-lernpass-schutz.mjs).
+
+**Offen**
+- **Fakt:** Safari löscht den Browserspeicher einer Seite nach sieben Tagen Safari-Nutzung ohne Bedienung dieser Seite ([WebKit](https://webkit.org/blog/10218/full-third-party-cookie-blocking-and-more/)). Als Web-App auf dem Home-Bildschirm gilt ein eigener Zähler. **Folgerung:** Bei Unterricht im Wochenabstand kann der Stand fehlen. Im R-03-Test prüfen.
+- Vier Antworten, beliebig viele Runden: Raten führt zum höchsten Stand. Das ist ein Übungsanzeiger, kein Nachweis.
+- Während einer Lernpass-Frage gibt es keinen Knopf zum Abbrechen.
+- „Einfache Sprache“ auf `/lernpass` ist nicht mit der Einstellung der Spiele verbunden.

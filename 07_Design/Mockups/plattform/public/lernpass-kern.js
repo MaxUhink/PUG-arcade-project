@@ -6,7 +6,7 @@ export const PILOT=Object.freeze({
   '09':Object.freeze({name:'Atommodelle',a:Object.freeze(['P-09a','P-09c','P-09e']),b:Object.freeze(['P-09b','P-09d','P-09f'])}),
   '10':Object.freeze({name:'Streuversuch',a:Object.freeze(['P-10a','P-10b','P-10c']),b:Object.freeze(['P-10d','P-10e','P-10f'])})
 });
-export const STUFEN=Object.freeze(['Neu','Noch üben','Einmal selbstständig richtig','Später erneut selbstständig richtig']);
+export const STUFEN=Object.freeze(['Neu','Noch üben','Einmal selbstständig richtig','Zweimal selbstständig richtig']);
 
 export const leer=()=>({version:VERSION,thema:THEMA,zustaende:ZIELE.map(()=>0)});
 const kopie=x=>({version:VERSION,thema:THEMA,zustaende:[...x.zustaende]});

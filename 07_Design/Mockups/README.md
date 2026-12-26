@@ -270,3 +270,7 @@ Im Schalendreher steht das Voll-Logo jetzt auch nach der Übungsrunde (Hinweis a
 ## Lernpass-Pilot – freiwillig weiterüben
 
 R-25: Kernradar im Solo-Modus mit zusätzlicher Übung zu Atommodellen und Streuversuch (zwei von 22 Zielen). Persönliche Übersicht und JSON-Sicherung unter `/lernpass` im lokalen Plattform-Prototyp; unveränderter Schatzcode. [Prüfbericht](../../06_Projektergebnisse/2026-12-26_r25-lernpass-prototyp.md). Noch nicht live und nicht auf Schul-iPads geprüft.
+
+**27.12.2026 · 00:53 Uhr · Claude · R-25 · Status: Prototyp.** Lernpass-Pilot gegengeprüft: Warnungen vor Verlust des Übungsstands, Schrift und Hintergrund angeglichen. [Prüfbericht](../../06_Projektergebnisse/2026-12-26_r25-lernpass-prototyp.md#gegenprüfung-durch-claude).
+
+**Kurzbericht Design und Touch:** PUG-Farben und Schrift wie in den Spielen, neue Knöpfe mit mindestens 48 Pixel Höhe, Warnungen als Text. Angesehen in Chromium, nicht auf einem iPad.
