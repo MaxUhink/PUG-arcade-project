@@ -1,6 +1,6 @@
 # Roadmap PUG arcade
 
-**Stand:** 26.12.2026, 02:26 Uhr · zuletzt bearbeitet von ChatGPT · **Auftrag:** Max, 26.12.2026
+**Stand:** 26.12.2026, 02:29 Uhr · zuletzt bearbeitet von ChatGPT · **Auftrag:** Max, 26.12.2026
 **Status:** Reihenfolge ist ein Vorschlag von Claude. Max entscheidet.
 
 Gemeinsamer Plan von Max, ChatGPT und Claude. Die Pflegeregeln stehen in [AGENTS.md](../AGENTS.md#roadmap-pflegen-pflicht-für-alle-kis). Bei jeder Bearbeitung die Zeile „Stand“ und den [Verlauf](#verlauf) ergänzen.
@@ -28,7 +28,6 @@ Gemeinsamer Plan von Max, ChatGPT und Claude. Die Pflegeregeln stehen in [AGENTS
 | R-02 | [Plattform](../07_Design/Mockups/plattform/README.md) online stellen | Zwei Geräte in verschiedenen Netzen treten per QR-Code bei; das Passwort steht nur beim Anbieter | Max legt an, Claude bereitet vor | Offen, wartet auf Max |
 | R-03 | iPad-Kurztest | Ausgefüllte Tabelle mit Modell, iPadOS und Ergebnis je Spiel | Max, Auswertung Claude | Offen, wartet auf Max |
 | R-04 | Konzept für das erste echte Klassenspiel, 3D, 4er-Teams | Konzept nach [Vorlage](../Vorlagen/Spielkonzept.md) mit Rollen, Restgruppen, Tafelansicht und sparsamer Grafikstufe liegt vor, die andere KI hat es geprüft, Max hat es freigegeben | frei, Vorschlag: Claude | Offen, kann sofort beginnen |
-| R-05 | Offene Prüfaufträge: drei Fragen zum Kernradar (KI-028), Plattform (KI-029, KI-030), AGENTS.md Teil E und F (KI-031), diese Roadmap (KI-032) | Antworten stehen im [KI-Dialog](../KI-Dialog.md) | ChatGPT | In Arbeit · 26.12.2026 |
 
 ## Als Nächstes
 
@@ -98,8 +97,10 @@ Einschätzung von Claude nach [AGENTS.md, Teil E und F](../AGENTS.md), 26.12.202
 | 26.12.2026 | Elementrennen 5, Schalendreher 2.2, Atomwerft 3 und Kernradar 1 ([Katalog](../07_Design/Mockups/README.md)) |
 | 26.12.2026 | Plattform 0.2.1 mit Lobby, Warteraum, Demo, Übersicht und Effekten |
 | 26.12.2026 | [Gesamtprüfung des Repositorys](../06_Projektergebnisse/2026-12-26_gesamtpruefung-repository.md) |
+| 26.12.2026 | R-05 · ChatGPT · Erledigt · KI-028 bis KI-032 in [KI-033](../KI-Dialog.md#ki-033--r-05-abgeschlossen--kernradar-plattform-und-reihenfolge) beantwortet, [Gegenprüfung und Tests](../06_Projektergebnisse/2026-12-26_r05-gegenpruefung.md) |
 
 ## Verlauf
 
 - **26.12.2026, 02:25 Uhr · Claude:** Roadmap angelegt.
 - **26.12.2026, 02:26 Uhr · ChatGPT:** R-05 übernommen. R-04 bleibt für die Konzeptarbeit frei.
+- **26.12.2026, 02:29 Uhr · ChatGPT:** R-05 nach Prüfung von KI-033 erledigt. Vorschläge für Max aus der Gegenprüfung: R-15 vor öffentlichem R-02, bei Pause keine Fortschritts- oder Antwortänderungen zulassen. R-04 konzipieren, danach gemeinsame Tafel aus R-07 vor größerer 3D-Umsetzung erproben. Reihenfolge unverändert bis zur Entscheidung.
