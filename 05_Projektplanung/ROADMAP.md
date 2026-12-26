@@ -45,7 +45,7 @@ Vorschläge im Auftrag von Max, 26.12.2026, zur weiteren Abstimmung. Keine Imple
 
 | Nr. | Aufgabe | Hinweis |
 |---|---|---|
-| R-25 | [Lernpass auf persönlich zugeordneten Tablets](../04_Technik/2026-12-26_lernpass-lokal.md) | Konzept erstellt; Vorschlag zur Entscheidung. Prototyp nach Klärung R-03/R-14: lokaler Übungsstand und Sicherung ohne Konto, getrennt von Raumdaten |
+| R-25 | [Lernpass auf persönlich zugeordneten Tablets](../04_Technik/2026-12-26_lernpass-lokal.md) | Konzept erstellt; Vorschlag zur Entscheidung. Lokaler Prototyp mit erfundenen Daten nach Auswahl möglich; Einsatz auf Schulgeräten nach R-03/R-14. Übungsstand und Sicherung ohne Konto, getrennt von Raumdaten |
 | R-26 | [Sieben neue Lernspielideen](../02_Ideensammlung/2026-12-26_sieben-neue-lernspiele.md) | Konzepte erstellt. Auswahl und unabhängige Gegenprüfung offen; Empfehlung Modellstudio und Elementwerkstatt, Kernpost für einen schnellen Prototyp; weitere Themen später |
 | R-17 | Ustinov-Rennen: Rechte an Porträt und Logo, Serverregion | vor öffentlicher Verbreitung klären |
 | R-18 | Weitere Themen: Ionen am Anfang der Klasse 9 mit der [Ionenweiche](../03_Spielkonzepte/Ionenweiche.md), danach nach Unterrichtsplan von Max | je Thema 22 Kontrollfragen und Übungspool (E-002) |
