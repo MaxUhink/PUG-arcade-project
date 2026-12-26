@@ -67,3 +67,5 @@ Keine Namen, identifizierenden Bilder oder personenbezogenen Leistungsdaten von 
 [Atomwerft v3 – Gestaltung, Hilfen und Regressionstest](2026-12-26_atomwerft-v3.md) · Geprüfter Entwurf · 26.12.2026 · ChatGPT
 
 [Durchlauftest Kernradar](tests/test_kernradar.js) · Skript mit schließendem und blind spielendem Bot, Ergebnisse im [Mockup-Katalog](../07_Design/Mockups/README.md#kernradar) · Claude · 26.12.2026 · Entwurf
+
+[Datenschutz-Vorlage für die Schule](2026-12-26_datenschutz-vorlage.md) · Was die Plattform verarbeitet und was noch zu klären ist (R-14) · Claude · 26.12.2026 · Entwurf

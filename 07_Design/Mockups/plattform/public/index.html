@@ -9,7 +9,14 @@
 <form id="form"><div id="codefeld"><label for="code">Raumcode</label><input id="code" type="text" maxlength="5" autocapitalize="characters" autocomplete="off"></div>
 <label for="name">Dein Vorname (ohne Nachnamen)</label><input id="name" type="text" maxlength="20" autocomplete="off" required>
 <label>Deine Farbe · <span id="farbname" aria-live="polite"></span></label><div class="farben" id="farben" role="group" aria-label="Farbe wählen"></div>
-<div class="row"><button class="big">Beitreten</button></div></form></section>
+<div class="row"><button class="big">Beitreten</button></div></form>
+<details class="daten"><summary>Was passiert mit meinem Namen?</summary><ul>
+<li>Der Server merkt sich deinen Vornamen, deine Farbe und deinen Spielstand, aber nur, solange der Raum offen ist.</li>
+<li>Deine Lehrkraft, die Tafel und in Gruppenspielen deine Gruppe sehen deinen Vornamen. Auf der Tafel stehen keine Antworten einzelner Personen.</li>
+<li>Gelöscht wird alles, wenn die Lehrkraft den Raum schließt, spätestens zwei Stunden nachdem sie weg ist.</li>
+<li>Dein iPad merkt sich Rekorde und „Einfache Sprache“. Es gibt keine Werbung und keine Cookies.</li>
+<li>Die Seite läuft bei der Firma Render aus den USA. Sie erhält dabei technische Daten wie die IP-Adresse.</li>
+</ul></details></section>
 <section id="warten" hidden><h1 id="ich"></h1><p id="info"></p><p>Warte, bis deine Lehrkraft das Spiel startet.</p><div class="row"><button class="big" id="ueben" hidden>Schon mal ausprobieren</button></div><button id="aendern">Name oder Farbe ändern</button></section>
 <p class="fehler" id="fehler" role="status"></p>
 </main>
