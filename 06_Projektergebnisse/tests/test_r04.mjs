@@ -1,4 +1,4 @@
-// R-04 · ChatGPT · 26.12.2026 · Gegenprobe für Sternenschmiede 0.1 bis 0.3
+// R-04 · ChatGPT · 26.12.2026 · Gegenprobe für Sternenschmiede 0.1 bis 0.4
 import assert from 'node:assert/strict';
 import * as R from '../../07_Design/Mockups/gemeinsam/sternenschmiede-regeln.mjs';
 
@@ -29,6 +29,7 @@ function probe(z,p,n,ringe,platz) {
   R.sgStart(g);
   const c=g.crews[0];
   c.auftrag.z=z;
+  c.auftrag.karten.forEach(k=>k.zu=false);
   c.atom={p,n,ringe,platz};
   R.sgZug(g,'a',{art:'halten',an:true});
   return c.meldung.art;
@@ -117,5 +118,6 @@ if(typeof R.sgPruefung==='function') {
     R.sgZug(g,'a',{art:'halten',an:true});
     if(c.atome) ohneGrund++;
   }
+  assert.equal(ohneGrund,0);
   console.log('Zündungen ohne Begründung bei bekannter Masse',ohneGrund,'von 18');
 }
