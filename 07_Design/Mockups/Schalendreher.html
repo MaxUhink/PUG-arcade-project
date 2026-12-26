@@ -313,6 +313,10 @@ function neueSchale(){if(mode!=='run'||S.schuss)return;const k=aussen(),n=S.ring
  entschieden();S.ringe.push([]);S.ziel.push([]);S.neuT=0;sag(T('Das nächste Elektron besetzt eine neue Schale. Dann beginnt die nächste Periode.','Das nächste Elektron kommt in die neue Schale. Dann beginnt eine neue Zeile.'));ui()}
 function atomFertig(){if(mode!=='run'||S.schuss||S.art!=='auftrag')return;const a=S.auftraege[S.i],n=nE();
  if(n!==a.z)return falsch(a.typ==='platz'?T('Noch nicht. Vergleiche Schalen und Außenelektronen mit dem Auftrag.','Noch nicht. Zähle die Schalen. Zähle die Elektronen ganz außen.'):T('Noch nicht. Neutral ist es mit gleich vielen Protonen und Elektronen.','Noch nicht. Es fehlen Elektronen.'),'Wann das Atom fertig ist');
+ if(klStand){
+  if(klStand.auftrag.art==='ableiten')return klSenden(klStand.auftrag.periode,klStand.auftrag.hauptgruppe);
+  return platz(a.z);
+ }
  entschieden();mode='warte';ui();if(a.typ!=='platz')return platz(a.z);sag(`Stimmt! Du hast ${NA[a.z]} gebaut.`);setTimeout(()=>{if(mode==='warte')gelandet(a.z)},1500)}
 
 // ---------- Platz im Periodensystem ----------
@@ -321,6 +325,14 @@ function platz(z){mode='platz';let versuch=0;const da=S.gelandet;
  let h='<b></b>'+ROM.slice(1).map(r=>`<b>${r}</b>`).join('');
  for(let p=1;p<=3;p++){h+=`<b>${p}</b>`;for(let g=1;g<=8;g++){if(p===1&&g>1&&g<8){h+='<i></i>';continue}const f=da.find(x=>{const o=ort(x);return o[0]===p&&o[1]===g&&x!==z});h+=`<button data-p="${p}" data-g="${g}" class="${f?'d':''}" ${f?'disabled':''} aria-label="Periode ${p}, Hauptgruppe ${ROM[g]}">${f?SY[f]:''}</button>`}}
  auf(`<p>${kopf}</p><h2>Wo steht ${SY[z]} im Periodensystem?</h2><div class="platz">${h}</div><div id="fb" role="status"></div>${hilfeKarte(PLATZHILFE)}`,true);
+ if(klStand){
+  const folge=S.ringe.map(r=>r.length).join(' · ');
+  auf('<h2>'+T('Tippe auf den Platz im Periodensystem.','Tippe auf das richtige Feld.')+'</h2><p>Schalen: '+folge+'</p>'+
+    (klBonus?'<p>Tipp: Jede besetzte Schale zählt für die Zeile.</p>':'')+
+    '<div style="overflow:auto"><div class="platz" style="min-width:414px">'+h+'</div></div><p id="fb" role="status"></p>'+hilfeKarte(PLATZHILFE),true);
+  document.querySelectorAll('.platz button').forEach(b=>b.onclick=()=>klSenden(+b.dataset.p,+b.dataset.g));
+  return;
+ }
  const[zp,zg]=ort(z),bs=[...document.querySelectorAll('.platz button')];
  bs.forEach(b=>b.onclick=()=>{const p=+b.dataset.p,g=+b.dataset.g;
   if(p===zp&&g===zg||versuch){const r=bs.find(x=>+x.dataset.p===zp&&+x.dataset.g===zg),ok=p===zp&&g===zg;bs.forEach(x=>x.disabled=true);r.classList.add('ok');r.textContent=SY[z];entschieden();
@@ -337,14 +349,14 @@ function weiter(t){mode='run';zu();ui();if(t)sag(t)}
 function waehle(ziele){const z=S.offen.length?S.offen[0]:wahl(ziele),q=POOL.filter(x=>nr(x)===z),f=q.filter(x=>!S.weg.includes(x[0]));return wahl(f.length?f:q)}
 function ladung(ziele,dann){mode='quiz';const wieder=S.offen.length,q=waehle(ziele),z=nr(q),schluss=S.art==='reise'&&S.z===18;S.weg.push(q[0]);S.qN++;
  frage(q,`Energieladung${wieder?' · zweiter Versuch':''}. ${T('Das Spiel wartet, lies in Ruhe.','Du hast Zeit.')}`,ok=>ok?(schluss?'100 Punkte mitnehmen':'Weiter mit Zeitlupe'):'Weiter',ok=>{S.offen=S.offen.filter(x=>x!==z);if(ok){S.qOk++;schluss?S.punkte+=100:S.langsam=10}else S.offen.push(z);dann();if(mode==='run')sag(ok?'Zehn Sekunden Zeitlupe!':'Später kommt eine ähnliche Frage.')})}
-function runde(ids,i=0,r=0){mode='menu';if(i===ids.length){auf(`<h1 class="voll">${r} von ${ids.length} richtig</h1><p>Die Übungsrunde ist beendet.</p><button class="big" id="mn">Zur Startseite</button>`);$('mn').onclick=menu;return}
+function runde(ids,i=0,r=0){mode='menu';if(i===ids.length){auf(`<h1 class="voll">${r} von ${ids.length} richtig</h1><p>Die Übungsrunde ist beendet.</p><button class="big" id="mn">Zur Startseite</button>`);$('mn').onclick=()=>{if(!klStand)return menu();const g=klStand;klStand=null;klZeige(g)};return}
  frage(POOL.find(q=>q[0]===ids[i]),`Übung ${i+1} von ${ids.length}`,()=>'Weiter',ok=>runde(ids,i+1,r+ok))}
 
 // ---------- Anzeige ----------
 const auf=(h,halb)=>{$('dlg').hidden=false;$('dlg').classList.toggle('halb',!!halb);$('dc').innerHTML=h;kopfLogo();$('dlg').scrollTop=0;$('msg').classList.remove('on');msgT=0;knoepfe(false)},zu=()=>{$('dlg').hidden=true;knoepfe(true)};
 const knoepfe=an=>{$('neu').hidden=$('top').hidden=!an;$('fertig').hidden=!an||S?.art!=='auftrag'};
 $('pse').innerHTML=Array.from({length:24},(_,c)=>{const z=c===0?1:c===7?2:c<8?0:c-5;return z?`<span data-z="${z}"></span>`:'<span class="x"></span>'}).join('');
-function ui(){if(!S)return;const n=nE(),st=Math.min(8,S.art==='reise'?S.ent:S.ent>>1);steine(st,`Fortschritt: ${st} von 8 Steinen`);
+function ui(){if(!S)return;if(klStand)return klAnzeige();const n=nE(),st=Math.min(8,S.art==='reise'?S.ent:S.ent>>1);steine(st,`Fortschritt: ${st} von 8 Steinen`);
  if(S.art==='reise')$('order').innerHTML=S.z===18?'Ziel erreicht: Argon':`Reise von Wasserstoff zu Argon<small>Dein Atom: ${NA[S.z]} (${S.z})</small>`;
  else{const a=S.auftraege[Math.min(S.i,4)],[p,g]=ort(a.z);$('order').innerHTML=(a.typ==='zahl'?`Baue ${NA[a.z]}: ${a.z} Protonen im Kern`:a.typ==='symbol'?`Baue ${SY[a.z]} mit der Ordnungszahl ${a.z}`:T(`Baue: ${p}. Periode, Hauptgruppe ${ROM[g]}`,`Baue: Zeile ${p} (Periode), Spalte ${ROM[g]} (Hauptgruppe)`))+`<small>Auftrag ${Math.min(S.i,4)+1} von 5</small>`}
  document.querySelectorAll('#pse [data-z]').forEach(c=>{const z=+c.dataset.z,d=S.gelandet.includes(z),j=S.art==='reise'&&z===S.z&&d;c.className=j?'c':d?'d':'';c.textContent=d?SY[z]:''});
@@ -369,7 +381,7 @@ const FLUG=.16;
 function schritt(dt){const f=S.langsam>0?.45:1;if(mode==='run')S.langsam=Math.max(0,S.langsam-dt);S.neuT=Math.min(1,S.neuT+dt*3);
  S.ringe.forEach((r,i)=>{S.phase[i]+=dt*f*TEMPO[tempo]*(i%2?-1:1)*(i===aussen()?1.05+.035*nE():.35);r.forEach((a,j)=>{const z=S.ziel[i][j];if(z!==undefined)r[j]+=(z-a)*Math.min(1,dt*9)})});
  if(S.abprall&&(S.abprall.t+=dt)>.45)S.abprall=null;if(S.schuss&&(S.schuss.t+=dt)>=FLUG)ankunft()}
-let letzte=0;function takt(ms){if(klStand)return;const dt=Math.min(.05,(ms-letzte)/1000);letzte=ms;if(mode==='run'||mode==='warte')schritt(dt);if(msgT>0&&(msgT-=dt)<=0)$('msg').classList.remove('on');malen();requestAnimationFrame(takt)}
+let letzte=0;function takt(ms){const dt=Math.min(.05,(ms-letzte)/1000);letzte=ms;if(mode==='run'||mode==='warte')schritt(dt);if(msgT>0&&(msgT-=dt)<=0)$('msg').classList.remove('on');malen();requestAnimationFrame(takt)}
 
 // ---------- Menüs ----------
 const PROFI1=()=>profi('Wohin kommt Elektron 19?',T('In die dritte Schale passen insgesamt 18 Elektronen. Trotzdem beginnt Kalium mit seinem 19. Elektron schon die vierte Schale, weil das energetisch günstiger ist. Die dritte Schale füllt sich erst ab Scandium weiter. Dort beginnen die Nebengruppen.','Die dritte Schale hat Platz für 18 Elektronen. Kalium hat 19 Elektronen. Sein letztes Elektron geht trotzdem auf Schale 4. Das braucht weniger Energie.'));
@@ -390,62 +402,100 @@ function ende(){mode='ende';ui();const alt=lies(S.art),neu=S.punkte>alt;if(neu)s
  <details><summary>Was im Spiel anders ist als in echt</summary><ul><li>${T('Elektronen kreisen nicht auf festen Bahnen. Die Ringe stehen für Schalen.','Elektronen fliegen nicht im Kreis. Die Ringe sind nur ein Bild.')}</li><li>${T('Atome entstehen nicht durch Abschießen von Elektronen. In der Reise bekommt der Kern bei jedem Treffer auch ein Proton dazu.','Man baut echte Atome nicht so. In der Reise bekommt auch der Kern ein Proton dazu.')}</li><li>${T('Neutronen sind weggelassen, und der Kern ist viel zu groß gezeichnet.','Neutronen fehlen im Bild. Der Kern ist in echt viel kleiner.')}</li></ul></details>`,false,true);
  const art=S.art;$('b1').onclick=()=>start(art);$('mn').onclick=menu;if($('b4'))$('b4').onclick=()=>runde(S.offen.map(z=>waehle([z])[0]))}
 function anhalten(h){if(mode!=='run')return false;mode='pause';auf(h);$('go').onclick=()=>{mode='run';zu()};return true}
-$('pause').onclick=()=>{if(anhalten(`<h1>Pause</h1><div class="row"><button class="big" id="go">Weiterspielen</button>${ENDE_KNOPF}</div>${ENDE_FRAGE}`))haltenKnopf(menu)};
+$('pause').onclick=()=>{if(klStand)return anhalten('<h1>Pause</h1><button class="big" id="go">Weiterspielen</button>');if(anhalten(`<h1>Pause</h1><div class="row"><button class="big" id="go">Weiterspielen</button>${ENDE_KNOPF}</div>${ENDE_FRAGE}`))haltenKnopf(menu)};
 $('hilfe').onclick=()=>anhalten(`<h1>Hilfe</h1><div class="karte hi">${dreiStufen(SPIELHILFE())}</div><div class="row"><button class="big" id="go">Weiterspielen</button></div>`);
 $('cv').addEventListener('pointerdown',schiessen);$('neu').onclick=neueSchale;$('fertig').onclick=atomFertig;
-addEventListener('keydown',e=>{if(klStand)return;if(e.target.tagName==='BUTTON'&&(e.key===' '||e.key==='Enter'))return;if(e.key===' '){e.preventDefault();schiessen()}if(e.key==='n')neueSchale();if(e.key==='f')atomFertig();if(e.key==='Escape')$('pause').click()});
+addEventListener('keydown',e=>{if(e.target.tagName==='BUTTON'&&(e.key===' '||e.key==='Enter'))return;if(e.key===' '){e.preventDefault();schiessen()}if(e.key==='n')neueSchale();if(e.key==='f')atomFertig();if(e.key==='Escape')$('pause').click()});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)$('pause').click()});
 sprache();menu();requestAnimationFrame(takt);
 
-// R-07 · Klassenmodus im vorhandenen Schalendreher, keine eigene Verbindung.
-let klStand, klDemo=false;
+// R-24 · Eigene Aufträge, gemeinsame Tafel. Keine zusätzliche Verbindung.
+let klStand,klDemo=false,klNummer=0,klFragen=[],klOffen=[],klBonus=false;
 function klDemoStart(){
  klDemo=true;
- klZeige({phase:'spiel',anzahl:1,fertig:0,auftrag:{nr:1,art:'bauen',ordnungszahl:11}});
+ klZeige({phase:'spiel',anzahl:1,fertig:0,felder:[],auftrag:{nr:1,art:'bauen',ordnungszahl:3}});
+}
+function klZiel(a){
+ if(a.art==='bauen')return a.ordnungszahl;
+ if(a.art==='orten')return a.schalen.reduce((sum,n)=>sum+n,0);
+ return Array.from({length:18},(_,i)=>i+1).find(z=>ort(z)[0]===a.periode&&ort(z)[1]===a.hauptgruppe);
+}
+function klAnzeige(){
+ const a=klStand.auftrag;
+ if(!a)return;
+ const t=a.art==='bauen'?T('Baue ein neutrales Atom mit Ordnungszahl '+a.ordnungszahl,'Baue ein Atom. Der Kern hat '+a.ordnungszahl+' Protonen.'):
+ a.art==='orten'?'Schalen: '+a.schalen.join(' · '):T('Baue ein Atom der Periode '+a.periode+', Hauptgruppe '+ROM[a.hauptgruppe],'Baue das Atom. Zeile '+a.periode+', Spalte '+ROM[a.hauptgruppe]);
+ $('order').innerHTML=t+'<small>'+(klDemo?'Proberunde':'Klasse · '+klStand.fertig+' von '+klStand.anzahl+' Beiträgen')+'</small>';
+ $('pt').textContent='Elektronen: '+nE()+' · '+S.ringe.map(r=>r.length).join(' / ');
+ $('se').textContent='';
+ document.querySelectorAll('#pse [data-z]').forEach(c=>{
+  const symbol=klStand.felder[+c.dataset.z-1];
+  c.className=symbol?'d':'';
+  c.textContent=symbol||'';
+ });
+}
+function klSenden(p,g){
+ const a=klStand.auftrag,[k,l=0,m=0]=S.ringe.map(r=>r.length);
+ const zug={nr:a.nr,k,l,m,periode:p,hauptgruppe:g,ordnungszahl:nE()};
+ if(klDemo){
+  const [zeile,gruppe]=ort(klZiel(a));
+  if(p!==zeile||g!==gruppe){$('fb').textContent='Zähle die besetzten Schalen und die Elektronen außen.';return}
+  auf('<h1 class="voll">Probe geschafft!</h1><p>Deine Probe zählt nicht für die Klasse.</p><button id="nochmal">Noch einmal</button>');
+  $('nochmal').onclick=()=>{klStand=null;klDemoStart()};
+  return;
+ }
+ melde({pug:'zug',zug});
+}
+function klAuftrag(a){
+ const z=klZiel(a);
+ S=neuesSpiel('auftrag');
+ S.auftraege=[{z,typ:a.art==='bauen'?'zahl':'platz'}];
+ S.ringe=a.art==='orten'?a.schalen.map(n=>Array.from({length:n},(_,i)=>i*2*Math.PI/n)):[[]];
+ S.ziel=S.ringe.map(r=>[...r]);
+ S.weg=klFragen;S.offen=klOffen;
+ const los=()=>{
+  klOffen=S.offen;
+  if(a.art==='orten'){klBonus=S.langsam>0;klAnzeige();platz(z);return}
+  mode='run';zu();ui();
+  sag((klStand.meldung?.ok?'✓ Beitrag übernommen! ':'')+T('Tippe, wenn unten eine Lücke ist. Öffne bei Bedarf eine neue Schale.','Unten ist eine Lücke? Tippe jetzt. Fülle zuerst die innere Schale.'),3);
+ };
+ klBonus=false;
+ if(!klDemo&&klNummer++%2===0){
+  mode='quiz';
+  const q=waehle(a.art==='bauen'?[15,19]:[2,20,21]),ziel=nr(q);
+  klFragen.push(q[0]);
+  frage(q,(klStand.meldung?.ok?'✓ Beitrag übernommen! ':'')+'Energieladung · '+T('Dein Auftrag wartet.','Du hast Zeit.'),ok=>ok?(a.art==='orten'?'Weiter mit Tipp':'Weiter mit Zeitlupe'):'Weiter',ok=>{
+   S.offen=S.offen.filter(x=>x!==ziel);
+   if(ok)S.langsam=10;else S.offen.push(ziel);
+   los();
+  });
+ }else los();
 }
 function klZeige(g){
- const a=g.auftrag, m=g.meldung;
- const gleich=klStand && klStand.phase===g.phase && klStand.auftrag?.nr===a?.nr;
+ const a=g.auftrag,alt=klStand;
+ const gleich=alt&&alt.phase===g.phase&&alt.auftrag?.nr===a?.nr;
  klStand=g;
- if(!gleich){
-  mode='klasse';
-  $('app').hidden=true;
-  const auswahl=(id,titel,max,min=1)=>'<label style="display:grid;gap:4px">'+titel+'<select required style="font:inherit;min-height:48px;min-width:64px;border:2px solid var(--sky);border-radius:10px;background:white;color:var(--ink)" id="'+id+'"><option value="">–</option>'+Array.from({length:max-min+1},(_,i)=>'<option>'+(min+i)+'</option>').join('')+'</select></label>';
-  const ende=g.phase==='ende', warten=g.phase==='sammeln';
-  let inhalt='';
+ if(gleich){
   if(a){
-   const ort=a.art==='orten', rueck=a.art==='ableiten';
-   const ziel=ort?'Schalenbelegung '+a.schalen.join(' · '):rueck?'Periode '+a.periode+' · Hauptgruppe '+a.hauptgruppe:'Ordnungszahl '+a.ordnungszahl;
-   inhalt='<form id="klForm" class="karte"><h2 id="klZiel">'+ziel+'</h2>'+
-    (ort?T('Ordne dieses neutrale Atom im Periodensystem ein.','Finde die Zeile und die Hauptgruppe.'):
-    T('Verteile die Elektronen des neutralen Atoms von innen nach außen. Trage für leere Schalen 0 ein.','Baue die Hülle. Beginne innen. Leer heißt 0.')+
-    '<div class="row">'+['K','L','M'].map((l,i)=>auswahl('kl'+l,l+'-Schale',i?8:2,0)).join('')+'</div>')+
-    '<div class="row">'+(rueck?auswahl('klZ','Ordnungszahl',18):auswahl('klP','Periode',3)+auswahl('klG','Hauptgruppe',8))+'</div>'+
-    '<button class="big" type="submit">Beitrag prüfen</button></form>';
-  }
-  auf('<h1 class="'+(ende||warten?'voll':'')+'">'+(ende?'Alle 18 Felder gefüllt!':klDemo?'Proberunde':'Klassenlabor')+'</h1>'+
-    '<p id="klZahl"></p><p role="status" id="klInfo"></p>'+inhalt+
-    (!a&&!ende?'<p>'+ (warten?'Die Lehrkraft startet die Runde.':'Dein Teil ist fertig. Schau auf die Tafel. Falls du einspringst, erscheint hier ein neuer Auftrag.')+'</p>':'')+
-    (a?hilfeKarte([T('Die Ordnungszahl entspricht beim neutralen Atom der Elektronenzahl. Zähle nur besetzte Schalen.','Neutral heißt hier gleich viele Protonen und Elektronen. Zähle die vollen und die teilweise gefüllten Schalen.'),
-    '<p>K ●● &nbsp; L ●●●●●●●● &nbsp; M ●●●●●●●●</p>So verteilst du bis zu 18 Elektronen. Die Ringe sind ein Modell.',
-    'Kalium hat 19 Elektronen mit der Verteilung 2 · 8 · 8 · 1. Vier besetzte Schalen ergeben Periode 4, ein äußeres Elektron Hauptgruppe I. Bei Helium ist die erste Schale voll. Es gehört zu den Edelgasen in Hauptgruppe VIII.'],false)+profi('Warum nur 18 Elemente?','Die dritte Schale kann mehr als acht Elektronen enthalten. Wir betrachten hier nur Wasserstoff bis Argon.'):'')+
-    (ende?'<button id="klQuiz">22 Fragen üben</button>':''));
-  if(ende) $('klQuiz').onclick=()=>runde(mix(BASIS));
-  if(a) $('klForm').onsubmit=e=>{
-   e.preventDefault();
-   const wert=id=>Number($('kl'+id)?.value||0), schalen=['K','L','M'].map(wert);
-   while(schalen.at(-1)===0) schalen.pop();
-   const zug={nr:a.nr,k:wert('K'),l:wert('L'),m:wert('M'),periode:wert('P'),hauptgruppe:wert('G'),ordnungszahl:wert('Z')};
-   if(!klDemo) return melde({pug:'zug',zug});
-   const ok=schalen.join()==='2,8,1'&&zug.periode===3&&zug.hauptgruppe===1;
-   $('klInfo').textContent=ok?'✓ Natrium passt. Die Probe zählt nicht für die Klasse.':'Prüfe die Summe, die Zahl der besetzten Schalen und die äußere Schale.';
-  };
+   klAnzeige();
+   if(g.meldung&&!g.meldung.ok&&g.meldung.folge!==alt.meldung?.folge){
+    const t='↻ '+g.meldung.folge+' · '+g.meldung.hinweis;
+    if(mode==='platz')$('fb').textContent=t;else sag(t);
+   }
+  }else if($('klZahl'))$('klZahl').textContent=g.fertig+' von '+g.anzahl+' Beiträgen';
+  return;
  }
- if($('klZahl')) $('klZahl').textContent=klDemo?'Einzelübung ohne Punkte':g.phase==='sammeln'?'Gemeinsam von Wasserstoff bis Argon':g.fertig+' von '+g.anzahl+' Beiträgen';
- if(m && $('klInfo') && $('klInfo').dataset.nr!==String(m.folge)){
-  $('klInfo').dataset.nr=m.folge;
-  $('klInfo').textContent=(m.ok?'✓ ':'Versuch '+m.folge+' · ')+m.hinweis;
- }
+ if(!alt||alt.phase!=='spiel'){klNummer=0;klFragen=[];klOffen=[]}
+ if(a){klAuftrag(a);return}
+ mode='klasse';
+ const ende=g.phase==='ende',warten=g.phase==='sammeln';
+ auf('<h1 class="voll">'+(ende?'Alle 18 Felder gefüllt!':warten?'Klassenlabor':'Dein Beitrag zählt!')+'</h1>'+
+ (warten?'<p>'+T('Baut gemeinsam das Periodensystem. Die Lehrkraft startet die Runde.','Ihr füllt die Tabelle zusammen. Warte auf den Start.')+'</p>':
+ '<p id="klZahl">'+g.fertig+' von '+g.anzahl+' Beiträgen</p>'+
+ (!ende?'<p>'+T('Du kannst sofort üben. Ein Ersatzauftrag erscheint automatisch.','Übe weiter. Vielleicht bekommst du noch eine Aufgabe.')+'</p>':'')+
+ '<button class="big" id="klQuiz">22 Fragen üben</button>')+
+ '<p>'+T('Die Ringe sind ein Modell. Elektronen fliegen nicht auf festen Kreisbahnen.','Die Ringe sind nur ein Bild für die Schalen.')+'</p>'+PROFI1());
+ if(!warten)$('klQuiz').onclick=()=>runde(mix(BASIS));
 }
 addEventListener('message',e=>{
  if(e.source!==parent||parent===window||e.origin!==location.origin||e.data?.pug!=='crew'||!e.data.sicht?.felder) return;
