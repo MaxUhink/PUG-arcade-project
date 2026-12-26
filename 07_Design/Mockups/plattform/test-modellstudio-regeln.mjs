@@ -22,7 +22,7 @@ for(const n of[1,2,3]){const g=neu(n);for(let s=0;s<3;s++){crew(g).saal=s;for(co
  assert(zug(g,r,{art:'urteil',u:'keins'}));assert.equal(c.phase,'test');assert.equal(zug(g,l,{art:'test',v:'wiegen'}),false);
  assert(!M.zug(g,l,{art:'test',v:'roehre',nr:c.schritt-1}),'veralteter Tipp')}
 const spieleSaal=(g,c)=>{const i=c.saal,v=M.MS_SAELE[i].angebot[0];assert(zug(g,hat(g,c,0),{art:'test',v}));assert(zug(g,hat(g,c,2),{art:'urteil',u:'alt'}));assert(zug(g,hat(g,c,1),{art:'bau',...M.MS_MODELLE[i+1]}));
- for(const id of c.ids){assert(M.zug(g,id,{art:'quiz',ok:true}));assert(!M.zug(g,id,{art:'quiz',ok:true}))}
+ for(const id of c.ids){assert(M.zug(g,id,{art:'quiz',nr:c.schritt,ok:true}));assert(!M.zug(g,id,{art:'quiz',nr:c.schritt,ok:true}))}
  const nr=c.schritt;for(const id of c.ids)M.zug(g,id,{art:'weiter',nr})};
 const bediene=(g,c)=>{const z=c.besuch.ziel,nr=c.schritt;for(const id of c.ids)M.zug(g,id,{art:'wahl',m:z,nr});assert.equal(c.phase,'antwort');const n2=c.schritt;for(const id of c.ids)M.zug(g,id,{art:'weiter',nr:n2})};
 // Vollständige Partien
@@ -47,4 +47,16 @@ const blind=(k,modus)=>{let f=0,sterne=0,sofort=0;for(let x=0;x<k;x++){const g=n
 console.log('Blindes Tippen, im Mittel: Sterne von 9 und Besucher von 5 beim ersten Versuch',blind(1000,'ausstellung'));
 // Unsinnige Nachrichten
 {const g=neu(3);for(const m of[{},{art:'x'},{art:'bau',plus:'1',el:null},{art:'test',v:'__proto__'},{art:'wahl',m:-1},{art:'quiz',ok:1}])for(const id of g.leute.keys())assert.equal(zug(g,id,m),false);assert.equal(M.zug(g,'fremd',{art:'test'}),false)}
+// ChatGPT, R-28: Regressionen der Gegenprüfung.
+{const g=neu(3);assert.equal(M.takt(g,15*60000-1),false);assert.equal(g.phase,'spiel');
+ assert(M.takt(g,1));assert.equal(g.phase,'ende');assert.equal(g.endgrund,'zeit');assert.equal(g.ms,900000);
+ assert.equal(crew(g).phase,'teilstand');assert.equal(M.tafel(g).minuten,15);
+ assert.equal(M.sicht(g,crew(g).ids[0]).stand,0);assert(!zug(g,crew(g).ids[0],{art:'test',v:'roehre'}));
+ assert(!M.dazu(g,'spaet'));assert(M.sicht(g,'spaet').spaet);}
+{const g=neu(6);for(const id of [...crew(g).ids])M.weg(g,id);for(let i=0;i<3;i++)M.dazu(g,'spaet'+i);
+ assert.equal(new Set(g.crews.map(c=>c.nr)).size,g.crews.length);}
+{const g=neu(3),c=crew(g);zug(g,hat(g,c,0),{art:'test',v:'roehre'});zug(g,hat(g,c,2),{art:'urteil',u:'alt'});zug(g,hat(g,c,1),{art:'bau',plus:1,el:1});const id=c.ids[0];
+ assert(!M.zug(g,id,{art:'quiz',nr:c.schritt-1,ok:true}));assert(!M.zug(g,id,{art:'quiz',ok:true}));assert.equal(c.tipps,1);
+ assert(zug(g,id,{art:'quiz',ok:true}));assert.equal(c.tipps,2);}
+{const g=neu(6,'besuch'),a=crew(g);for(let i=0;i<5;i++)bediene(g,a);assert.equal(a.phase,'fertig');assert.equal(g.phase,'spiel');assert(!zug(g,a.ids[0],{art:'mehr'}));}
 console.log('Regeltest Modellstudio bestanden');
