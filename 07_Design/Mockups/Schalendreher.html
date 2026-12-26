@@ -369,7 +369,7 @@ const FLUG=.16;
 function schritt(dt){const f=S.langsam>0?.45:1;if(mode==='run')S.langsam=Math.max(0,S.langsam-dt);S.neuT=Math.min(1,S.neuT+dt*3);
  S.ringe.forEach((r,i)=>{S.phase[i]+=dt*f*TEMPO[tempo]*(i%2?-1:1)*(i===aussen()?1.05+.035*nE():.35);r.forEach((a,j)=>{const z=S.ziel[i][j];if(z!==undefined)r[j]+=(z-a)*Math.min(1,dt*9)})});
  if(S.abprall&&(S.abprall.t+=dt)>.45)S.abprall=null;if(S.schuss&&(S.schuss.t+=dt)>=FLUG)ankunft()}
-let letzte=0;function takt(ms){const dt=Math.min(.05,(ms-letzte)/1000);letzte=ms;if(mode==='run'||mode==='warte')schritt(dt);if(msgT>0&&(msgT-=dt)<=0)$('msg').classList.remove('on');malen();requestAnimationFrame(takt)}
+let letzte=0;function takt(ms){if(klStand)return;const dt=Math.min(.05,(ms-letzte)/1000);letzte=ms;if(mode==='run'||mode==='warte')schritt(dt);if(msgT>0&&(msgT-=dt)<=0)$('msg').classList.remove('on');malen();requestAnimationFrame(takt)}
 
 // ---------- Menüs ----------
 const PROFI1=()=>profi('Wohin kommt Elektron 19?',T('In die dritte Schale passen insgesamt 18 Elektronen. Trotzdem beginnt Kalium mit seinem 19. Elektron schon die vierte Schale, weil das energetisch günstiger ist. Die dritte Schale füllt sich erst ab Scandium weiter. Dort beginnen die Nebengruppen.','Die dritte Schale hat Platz für 18 Elektronen. Kalium hat 19 Elektronen. Sein letztes Elektron geht trotzdem auf Schale 4. Das braucht weniger Energie.'));
@@ -393,7 +393,65 @@ function anhalten(h){if(mode!=='run')return false;mode='pause';auf(h);$('go').on
 $('pause').onclick=()=>{if(anhalten(`<h1>Pause</h1><div class="row"><button class="big" id="go">Weiterspielen</button>${ENDE_KNOPF}</div>${ENDE_FRAGE}`))haltenKnopf(menu)};
 $('hilfe').onclick=()=>anhalten(`<h1>Hilfe</h1><div class="karte hi">${dreiStufen(SPIELHILFE())}</div><div class="row"><button class="big" id="go">Weiterspielen</button></div>`);
 $('cv').addEventListener('pointerdown',schiessen);$('neu').onclick=neueSchale;$('fertig').onclick=atomFertig;
-addEventListener('keydown',e=>{if(e.target.tagName==='BUTTON'&&(e.key===' '||e.key==='Enter'))return;if(e.key===' '){e.preventDefault();schiessen()}if(e.key==='n')neueSchale();if(e.key==='f')atomFertig();if(e.key==='Escape')$('pause').click()});
+addEventListener('keydown',e=>{if(klStand)return;if(e.target.tagName==='BUTTON'&&(e.key===' '||e.key==='Enter'))return;if(e.key===' '){e.preventDefault();schiessen()}if(e.key==='n')neueSchale();if(e.key==='f')atomFertig();if(e.key==='Escape')$('pause').click()});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)$('pause').click()});
 sprache();menu();requestAnimationFrame(takt);
+
+// R-07 · Klassenmodus im vorhandenen Schalendreher, keine eigene Verbindung.
+let klStand, klDemo=false;
+function klDemoStart(){
+ klDemo=true;
+ klZeige({phase:'spiel',anzahl:1,fertig:0,auftrag:{nr:1,art:'bauen',ordnungszahl:11}});
+}
+function klZeige(g){
+ const a=g.auftrag, m=g.meldung;
+ const gleich=klStand && klStand.phase===g.phase && klStand.auftrag?.nr===a?.nr;
+ klStand=g;
+ if(!gleich){
+  mode='klasse';
+  $('app').hidden=true;
+  const auswahl=(id,titel,max,min=1)=>'<label style="display:grid;gap:4px">'+titel+'<select required style="font:inherit;min-height:48px;min-width:64px;border:2px solid var(--sky);border-radius:10px;background:white;color:var(--ink)" id="'+id+'"><option value="">–</option>'+Array.from({length:max-min+1},(_,i)=>'<option>'+(min+i)+'</option>').join('')+'</select></label>';
+  const ende=g.phase==='ende', warten=g.phase==='sammeln';
+  let inhalt='';
+  if(a){
+   const ort=a.art==='orten', rueck=a.art==='ableiten';
+   const ziel=ort?'Schalenbelegung '+a.schalen.join(' · '):rueck?'Periode '+a.periode+' · Hauptgruppe '+a.hauptgruppe:'Ordnungszahl '+a.ordnungszahl;
+   inhalt='<form id="klForm" class="karte"><h2 id="klZiel">'+ziel+'</h2>'+
+    (ort?T('Ordne dieses neutrale Atom im Periodensystem ein.','Finde die Zeile und die Hauptgruppe.'):
+    T('Verteile die Elektronen des neutralen Atoms von innen nach außen. Trage für leere Schalen 0 ein.','Baue die Hülle. Beginne innen. Leer heißt 0.')+
+    '<div class="row">'+['K','L','M'].map((l,i)=>auswahl('kl'+l,l+'-Schale',i?8:2,0)).join('')+'</div>')+
+    '<div class="row">'+(rueck?auswahl('klZ','Ordnungszahl',18):auswahl('klP','Periode',3)+auswahl('klG','Hauptgruppe',8))+'</div>'+
+    '<button class="big" type="submit">Beitrag prüfen</button></form>';
+  }
+  auf('<h1 class="'+(ende||warten?'voll':'')+'">'+(ende?'Alle 18 Felder gefüllt!':klDemo?'Proberunde':'Klassenlabor')+'</h1>'+
+    '<p id="klZahl"></p><p role="status" id="klInfo"></p>'+inhalt+
+    (!a&&!ende?'<p>'+ (warten?'Die Lehrkraft startet die Runde.':'Dein Teil ist fertig. Schau auf die Tafel. Falls du einspringst, erscheint hier ein neuer Auftrag.')+'</p>':'')+
+    (a?hilfeKarte([T('Die Ordnungszahl entspricht beim neutralen Atom der Elektronenzahl. Zähle nur besetzte Schalen.','Neutral heißt hier gleich viele Protonen und Elektronen. Zähle die vollen und die teilweise gefüllten Schalen.'),
+    '<p>K ●● &nbsp; L ●●●●●●●● &nbsp; M ●●●●●●●●</p>So verteilst du bis zu 18 Elektronen. Die Ringe sind ein Modell.',
+    'Kalium hat 19 Elektronen mit der Verteilung 2 · 8 · 8 · 1. Vier besetzte Schalen ergeben Periode 4, ein äußeres Elektron Hauptgruppe I. Bei Helium ist die erste Schale voll. Es gehört zu den Edelgasen in Hauptgruppe VIII.'],false)+profi('Warum nur 18 Elemente?','Die dritte Schale kann mehr als acht Elektronen enthalten. Wir betrachten hier nur Wasserstoff bis Argon.'):'')+
+    (ende?'<button id="klQuiz">22 Fragen üben</button>':''));
+  if(ende) $('klQuiz').onclick=()=>runde(mix(BASIS));
+  if(a) $('klForm').onsubmit=e=>{
+   e.preventDefault();
+   const wert=id=>Number($('kl'+id)?.value||0), schalen=['K','L','M'].map(wert);
+   while(schalen.at(-1)===0) schalen.pop();
+   const zug={nr:a.nr,k:wert('K'),l:wert('L'),m:wert('M'),periode:wert('P'),hauptgruppe:wert('G'),ordnungszahl:wert('Z')};
+   if(!klDemo) return melde({pug:'zug',zug});
+   const ok=schalen.join()==='2,8,1'&&zug.periode===3&&zug.hauptgruppe===1;
+   $('klInfo').textContent=ok?'✓ Natrium passt. Die Probe zählt nicht für die Klasse.':'Prüfe die Summe, die Zahl der besetzten Schalen und die äußere Schale.';
+  };
+ }
+ if($('klZahl')) $('klZahl').textContent=klDemo?'Einzelübung ohne Punkte':g.phase==='sammeln'?'Gemeinsam von Wasserstoff bis Argon':g.fertig+' von '+g.anzahl+' Beiträgen';
+ if(m && $('klInfo') && $('klInfo').dataset.nr!==String(m.folge)){
+  $('klInfo').dataset.nr=m.folge;
+  $('klInfo').textContent=(m.ok?'✓ ':'Versuch '+m.folge+' · ')+m.hinweis;
+ }
+}
+addEventListener('message',e=>{
+ if(e.source!==parent||parent===window||e.origin!==location.origin||e.data?.pug!=='crew'||!e.data.sicht?.felder) return;
+ klDemo=false;
+ klZeige(e.data.sicht);
+});
+melde({pug:'bereit'});
+
 </script></body></html>
