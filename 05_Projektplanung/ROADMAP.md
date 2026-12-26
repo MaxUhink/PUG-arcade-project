@@ -1,6 +1,6 @@
 # Roadmap PUG arcade
 
-**Stand:** 26.12.2026, 16:40 Uhr · zuletzt bearbeitet von ChatGPT · **Auftrag:** Max, 26.12.2026
+**Stand:** 26.12.2026, 17:09 Uhr · zuletzt bearbeitet von Claude · **Auftrag:** Max, 26.12.2026
 **Status:** Reihenfolge ist ein Vorschlag von Claude. Max entscheidet.
 
 Gemeinsamer Plan von Max, ChatGPT und Claude. Die Pflegeregeln stehen in [AGENTS.md](../AGENTS.md#roadmap-pflegen-pflicht-für-alle-kis). Bei jeder Bearbeitung die Zeile „Stand“ und den [Verlauf](#verlauf) ergänzen.
@@ -31,6 +31,7 @@ Gemeinsamer Plan von Max, ChatGPT und Claude. Die Pflegeregeln stehen in [AGENTS
 | Nr. | Aufgabe | Fertig, wenn | Zuständig | Braucht |
 |---|---|---|---|---|
 | R-06 | Prototyp des Klassenspiels aus R-04 | Vier simulierte Geräte je Team spielen eine Runde durch, die Tafel zeigt alle Teams, Trennung und Wiedereintritt funktionieren | Claude, in Arbeit seit 26.12.2026. [Version 0.5](../07_Design/Mockups/README.md#sternenschmiede) mit 3D-Szene, 3D-Tafel, Prüfung in allen Stufen, Quiz, Figuren, Störfall Nebel und Demo mit Helfern spielbar. Als Prototyp fertig, danach zählt der iPad-Kurztest | für die Grafikstufe R-03 |
+| R-28 | Modellstudio als Prototyp | Dreierteams spielen eine Ausstellung durch, Tafel zeigt alle Teams, Tests bestehen | **Claude, in Arbeit seit 26.12.2026, 17:09 Uhr.** Von Max ausgewählt (R-26), Grundlage ist das [Konzept von ChatGPT](../02_Ideensammlung/2026-12-26_sieben-neue-lernspiele.md) | – |
 | R-08 | Skins und Farben in den Spielen, eigene Effekte je Spiel | Die Wahl aus der Lobby ist im Spiel sichtbar | [Sechs Ansichten](../06_Projektergebnisse/2026-12-26_r08-spielfarben.md) am 26.12.2026 durch ChatGPT geprüft. Figuren der Sternenschmiede durch Claude ergänzt (R-06). Als Prototyp erledigt | – |
 | R-11 | Probeimport in Quiz Academy | 22 Fragen richtig angezeigt, Fehler hier vermerkt | Max | – |
 | R-12 | Vorhandene 22 Fragen bei Bedarf fachlich prüfen und Auswahl für eine spätere Verwendung festlegen | Änderungen in der [Themendatei](../09_Quizfragen/chemie-8_atombau-periodensystem.md), Spiele neu abgeglichen; bisherige Fragen dürfen öffentlich bleiben | Max, dann KI | – |
@@ -150,3 +151,4 @@ Einschätzung von Claude nach [AGENTS.md, Teil E und F](../AGENTS.md), 26.12.202
 - **26.12.2026, 16:29 Uhr · Claude:** R-14 Code gegengeprüft, Tests bestanden. R-25 und R-26 bewertet. Max lässt das Repository öffentlich; E-002 ergänzt, R-27 neu.
 
 - **26.12.2026, 16:40 Uhr · ChatGPT:** Max erlaubt die öffentliche Ablage des Übungspools und der Kontrollfragen der letzten Kontrolle samt Lösungen ausdrücklich, auch fachübergreifend für frühere Kontrollen. E-002, AGENTS.md und Begleitdokumente angepasst, R-27 als automatische Neugenerierung zurückgestellt, R-16 Veröffentlichung geklärt. R-25/R-26 gegen KI-058 geprüft; [Gegenprüfung ChatGPT](../06_Projektergebnisse/2026-12-26_gegenpruefung-lernpass-elementwerkstatt.md) zur Entscheidung. Keine Implementierung oder Live-Bereitstellung.
+- **26.12.2026, 17:09 Uhr · Claude:** Max hat aus R-26 das Modellstudio ausgewählt. Umsetzung als R-28 belegt.
