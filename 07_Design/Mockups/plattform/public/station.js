@@ -10,12 +10,12 @@ function stationBild(g,start){
   for(const x of g.crews){const k=e('div',null,'crew');k.style.borderColor=x.farbe;k.append(e('b','Crew '+x.name),e('span',x.leute.join(', ')));c.append(k)}d.append(c)}
  else{
   const kopf=e('div',null,'stkopf');kopf.append(e('span',`Runde ${g.runde}: ${g.gebaut} von ${g.ziel} Atomen`));
-  if(g.phase==='spiel'){if(g.rest===null)kopf.append(e('span','Ohne Zeitdruck'));else{stBis=performance.now()+g.rest*1000;const u=e('span');u.id='stuhr';kopf.append(u);stZeit=setInterval(stUhr,500);setTimeout(stUhr)}}
+  if(g.phase==='spiel'){if(g.rest===null)kopf.append(e('span','Ohne Zeitdruck'));else if(g.steht)kopf.append(e('span','☄ Der Sturm wartet: Quiz'));else{stBis=performance.now()+g.rest*1000;const u=e('span');u.id='stuhr';kopf.append(u);stZeit=setInterval(stUhr,500);setTimeout(stUhr)}}
   else kopf.append(e('span',g.ergebnis==='geschafft'?'Geschafft!':g.ergebnis==='zeit'?'Schichtende.':'Der Sonnensturm ist da.'));
   d.append(kopf);
   const b=e('div',null,'module');b.setAttribute('role','img');b.setAttribute('aria-label',`Raumstation: ${g.station.filter(x=>x).length} von 18 Plätzen besetzt`);
   g.station.forEach((n,i)=>{const z=i+1,m=e('div',null,'modul'+(n?' voll':'')+(g.familien.some(f=>f.includes(z))?' familie':'')),per=z<3?1:z<11?2:3,sp=z===1?1:z===2?8:(z-3)%8+1;m.style.gridRow=per;m.style.gridColumn=sp;m.append(e('small',z),e('b',ST_SY[z]),e('i',n>1?'×'+n:n?'✓':''));b.append(m)});
   d.append(b);
-  const c=e('div',null,'crews');for(const x of g.crews){const k=e('div',null,'crew');k.style.borderColor=x.farbe;k.append(e('b',x.name),e('span',`${x.atome} ${x.atome===1?'Atom':'Atome'} · ${x.sauber} beim ersten Zünden`));if(x.hilfe)k.append(e('span','nutzt gerade Hilfe','nurlehrkraft'));c.append(k)}d.append(c)}
+  const c=e('div',null,'crews');for(const x of g.crews){const k=e('div',null,'crew');k.style.borderColor=x.farbe;k.append(e('b',x.name),e('span',`${x.atome} ${x.atome===1?'Atom':'Atome'} · ${x.sauber} beim ersten Zünden`));if(x.quiz)k.append(e('span','kühlt ab: Quiz'));if(x.hilfe)k.append(e('span','nutzt gerade Hilfe','nurlehrkraft'));c.append(k)}d.append(c)}
  if(g.phase!=='spiel'){const k=e('button',g.phase==='sammeln'?'Runde 1 starten':g.fertig?'Neue Station beginnen':`Runde ${g.runde+1} starten`,'big');k.onclick=start;d.append(k)}
  return d}

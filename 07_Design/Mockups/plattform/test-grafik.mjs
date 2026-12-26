@@ -15,9 +15,12 @@ async function partie(stufe, runden) {
     for (let i = 0; i < 3; i++) {
       const z = await p.evaluate(() => lokal.crews[0].auftrag.z);
       await p.evaluate(z => { for (let i = 0; i < z; i++) zug({ art: 'kern', d: 1 }); sgSchalen(z).forEach((e, i) => { if (i) zug({ art: 'schale', neu: true }); for (; e; e--) zug({ art: 'schale', d: 1 }); }); }, z);
-      await p.locator(`[data-z="${z}"]`).click(); assert.equal(await p.locator('.zettel.zu').count(), 0, 'Massenzahl bleibt verdeckt');
+      await p.locator(`[data-z="${z}"]`).click();
+      if (await p.locator('.pruef').count()) await p.evaluate(() => document.querySelectorAll('.pruef button')[lokal.crews[0].auftrag.pruefung.richtig].click());
+      assert.equal(await p.locator('.zettel.zu').count(), 0, 'Massenzahl bleibt verdeckt');
       await p.evaluate(z => { for (let n = SG_MASSE[z] - z; n; n--) zug({ art: 'masse', d: 1 }); }, z);
       const k = await p.locator('#zuend').boundingBox(); await p.mouse.move(k.x + 9, k.y + 9); await p.mouse.down(); await p.getByText('ist fertig').waitFor(); await p.mouse.up();
+      if (i === 1) { await p.locator('.ans button').first().click(); await p.locator('#nx').click(); }
       if (i < 2) await p.waitForFunction(() => s.atom.p === 0 && !s.gesperrt);
     }
     await p.getByText('Station geschafft!').waitFor();

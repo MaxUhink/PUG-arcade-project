@@ -11,6 +11,8 @@ const SG_CREWS = [['Sirius', '#2D6F9D'], ['Wega', '#D64317'], ['Rigel', '#84A717
 const SG_RUNDE = 270, SG_RUNDE1 = 360, SG_ZIEL = 3, SG_ENERGIE = 3, SG_AUSFALL = 10000;
 // Eine Partie endet nach drei Runden oder 15 Minuten Spielzeit, damit sie mit Einführung unter 20 Minuten bleibt
 const SG_RUNDEN = 3, SG_PARTIE = 15 * 60000, SG_BONUS = 15000;
+// „Abkühlen“: nach jedem zweiten Atom einer Crew eine Quizfrage je Person, der Sonnensturm wartet so lange
+const SG_QUIZ = 90000;
 
 const sgSchalen = z => [Math.min(z, 2), Math.min(8, z - 2), z - 10].filter(x => x > 0);
 const sgOrt = z => { const s = sgSchalen(z); return [s.length, z === 2 ? 8 : s.at(-1)]; };
@@ -29,10 +31,24 @@ function sgGroessen(n) {
   return g;
 }
 
+// Stufe 4 nennt nur den Unterschied. So kann kein Pult seine Zahl abschreiben, alle brauchen beide Karten.
+const sgUnterschied = d => d ? `${Math.abs(d)} ${Math.abs(d) === 1 ? 'Neutron' : 'Neutronen'} ${d > 0 ? 'mehr' : 'weniger'} als Protonen` : 'Gleich viele Neutronen und Protonen';
+// Aufgabe für das Neutronen-Pult, solange die Massenzahl verdeckt ist: Warum steht das gebaute Atom dort?
+function sgPruefung(z, zufall) {
+  const [per, hg] = sgOrt(z), s = sgSchalen(z), aussen = s.at(-1), e = n => `${n} ${n === 1 ? 'Elektron' : 'Elektronen'}`, sch = n => `${n} ${n === 1 ? 'Schale' : 'Schalen'}`;
+  const arten = [
+    [`Warum steht das Atom in der ${per}. Periode?`, `Weil ${sch(per)} besetzt ${per === 1 ? 'ist' : 'sind'}.`, `Weil ganz außen ${e(aussen)} ${aussen === 1 ? 'ist' : 'sind'}.`, `Weil es insgesamt ${e(z)} hat.`],
+    [`Warum steht das Atom in Hauptgruppe ${SG_ROM[hg]}?`, z === 2 ? 'Weil die äußerste Schale voll ist.' : `Weil ganz außen ${e(aussen)} ${aussen === 1 ? 'ist' : 'sind'}.`, `Weil ${sch(per)} besetzt ${per === 1 ? 'ist' : 'sind'}.`, `Weil es insgesamt ${e(z)} hat.`],
+    ['Warum ist das Atom neutral?', 'Weil es gleich viele Protonen und Elektronen hat.', 'Weil es gleich viele Protonen und Neutronen hat.', 'Weil Neutronen keine Ladung haben.']];
+  // Bei Wasserstoff und Helium ist die äußerste Schale zugleich die einzige, falsche Gründe wären dort nicht eindeutig falsch
+  const [frage, ...a] = arten[z <= 2 ? 2 : Math.floor(zufall() * 3)], reihe = [0, 1, 2].map(i => [i, zufall()]).sort((x, y) => x[1] - y[1]).map(x => x[0]);
+  return { frage, antworten: reihe.map(i => a[i]), richtig: reihe.indexOf(0), z };
+}
+
 // Ein Auftrag besteht aus drei Karten. fuer = Pult, das die Karte braucht; dort soll sie nicht liegen.
 function sgKarten(stufe, z, zufall) {
   const A = SG_MASSE[z], [per, hg] = sgOrt(z), wahl = a => a[Math.floor(zufall() * a.length)], nenne = x => `${SG_NAME[x]} (${SG_SY[x]})`;
-  // Jede Massenzahl kommt nur bei einem Element vor. Die Karte bleibt deshalb zu, bis die Crew Element, Hülle und Platz selbst bestimmt hat (KI-036).
+  // Jede Massenzahl kommt nur bei einem Element vor. Die Karte bleibt deshalb zu, bis die Crew Element, Hülle und Platz selbst bestimmt und das Neutronen-Pult die Begründung geprüft hat (KI-036, KI-038).
   const masse = { fuer: 'masse', text: `Massenzahl ${A}`, zu: true };
   if (stufe === 1) return [masse, { fuer: 'kern', text: `Protonenzahl ${z}` }, { fuer: 'lotse', text: `Symbol ${SG_SY[z]}` }];
   if (stufe === 2) return [masse, { fuer: 'lotse', text: `${per}. Periode` }, { fuer: 'lotse', text: `Hauptgruppe ${SG_ROM[hg]}` }];
@@ -41,7 +57,7 @@ function sgKarten(stufe, z, zufall) {
     const reihe = Array.from({ length: 18 }, (_, i) => i + 1).filter(x => sgOrt(x)[0] === per);
     return [masse, { fuer: 'lotse', text: `Gleiche Familie wie ${nenne(wahl(sgFamilie(z)))}` }, { fuer: 'lotse', text: `So viele Schalen wie ${nenne(wahl(reihe))}` }];
   }
-  return [{ fuer: 'kern', text: `Massenzahl ${A}` }, { fuer: 'masse', text: `Neutronenzahl ${A - z}` }, { fuer: 'lotse', text: `Außenelektronen: ${sgSchalen(z).at(-1)}` }];
+  return [{ fuer: 'kern', text: `Massenzahl ${A}` }, { fuer: 'masse', text: sgUnterschied(A - 2 * z) }, { fuer: 'lotse', text: `Außenelektronen: ${sgSchalen(z).at(-1)}` }];
 }
 const sgErlaubt = (stufe, z) => stufe === 3 ? z > 1 : true;
 
@@ -82,7 +98,7 @@ function sgNeu(ids, { modus = 'steigend', ohneZeit = false, zufall = Math.random
 }
 function sgCrew(g, ids) {
   const [name, farbe] = SG_CREWS[g.crews.length % SG_CREWS.length];
-  const c = { nr: g.crews.length, name, farbe, ids, schicht: 0, nummer: 0, atome: 0, sauber: 0, energie: SG_ENERGIE, versuche: 0, haelt: new Set(), atom: sgLeer(), auftrag: null, meldung: null, weiterIn: 0, sperre: 0, hilfe: false };
+  const c = { nr: g.crews.length, name, farbe, ids, schicht: 0, nummer: 0, atome: 0, sauber: 0, energie: SG_ENERGIE, versuche: 0, haelt: new Set(), atom: sgLeer(), auftrag: null, meldung: null, weiterIn: 0, sperre: 0, hilfe: false, frei: false, quiz: null, quizIn: 0 };
   g.crews.push(c);
   for (const id of ids) g.personen.set(id, { crew: c, da: true, wegSeit: 0 });
   return c;
@@ -109,11 +125,12 @@ function sgStart(g) {
   if (g.phase === 'ende') g.runde++;
   if (sgFertig(g)) Object.assign(g, { runde: 1, gesamt: 0, station: Array(19).fill(0), familien: [] });
   Object.assign(g, { phase: 'spiel', rest: (g.runde === 1 ? SG_RUNDE1 : SG_RUNDE) * 1000, gebaut: 0, ergebnis: null, endeIn: 0 });
-  for (const c of g.crews) { Object.assign(c, { nummer: 0, atome: 0, sauber: 0, energie: SG_ENERGIE, meldung: null }); sgAuftrag(g, c); }
+  for (const c of g.crews) { Object.assign(c, { nummer: 0, atome: 0, sauber: 0, energie: SG_ENERGIE, meldung: null, frei: false, quiz: null, quizIn: 0 }); sgAuftrag(g, c); }
 }
 const sgZiel = g => Math.max(1, g.crews.length) * SG_ZIEL;
 function sgAuftrag(g, c) {
   const ids = c.ids.filter(id => g.personen.get(id).da); if (!ids.length) { c.auftrag = null; return; }
+  c.quiz = null; c.quizIn = 0;
   const stufe = sgStufe(g.modus, g.runde, c.nummer), belegt = g.crews.filter(x => x !== c && x.auftrag).map(x => x.auftrag.z);
   // Am wenigsten gefüllte Plätze zuerst, möglichst nicht dasselbe Element wie eine andere Crew oder wie eben
   const kosten = z => g.station[z] * 3 + (belegt.includes(z) ? 2 : 0) + (c.auftrag?.z === z ? 9 : 0) + g.zufall();
@@ -131,8 +148,8 @@ function sgBesitz(g, c) {
   return { pult, karten };
 }
 
-// Neutral, richtig gefüllt und mit Platz: Dann öffnet die Waage. Ob es das bestellte Atom ist, verrät sie nicht.
-const sgStimmig = a => { const e = a.ringe.reduce((x, y) => x + y, 0), soll = sgSchalen(e), ringe = a.ringe.filter(x => x > 0); return e > 0 && e <= 18 && e === a.p && a.platz > 0 && ringe.length === soll.length && ringe.every((x, i) => x === soll[i]); };
+// Passt alles zusammen? Ob es das bestellte Atom ist, zeigt erst die Prüfung.
+const sgStimmig = a => { const e = a.ringe.reduce((x, y) => x + y, 0), soll = sgSchalen(e), ringe = a.ringe.filter(x => x > 0); return e > 0 && e <= 18 && e === a.p && a.platz === a.p && ringe.length === soll.length && ringe.every((x, i) => x === soll[i]); };
 function sgFehler(a, atom) {
   const soll = sgSchalen(atom.ringe.reduce((x, y) => x + y, 0)), e = atom.ringe.reduce((x, y) => x + y, 0), ringe = atom.ringe.filter(x => x > 0);
   if (!atom.p || !atom.platz) return 'unfertig';
@@ -142,20 +159,24 @@ function sgFehler(a, atom) {
   if (ringe.length !== soll.length || ringe.some((x, i) => x !== soll[i])) return 'schale';
   if (e !== atom.p) return e < atom.p ? 'plus' : 'minus';
   if (atom.p !== a.z) return 'auftrag';
-  if (atom.p + atom.n !== SG_MASSE[a.z]) return 'masse';
-  return atom.platz === a.z ? null : a.z === 2 ? 'helium' : 'platz';
+  if (atom.platz !== a.z) return a.z === 2 ? 'helium' : 'platz';
+  if (atom.p + atom.n === SG_MASSE[a.z]) return null;
+  return !atom.n && a.karten?.some(k => k.zu) ? 'pruefung' : 'masse';
+}
+function sgFehlversuch(c, fehler) {
+  c.versuche++; c.sperre = 3000;
+  // Der Freiversuch aus dem Quiz schützt die Energie einmal
+  const frei = c.frei; if (frei) c.frei = false; else c.energie--;
+  // Leere Energie bedeutet Hilfe statt Ausscheiden
+  if (c.energie <= 0) { c.energie = SG_ENERGIE; c.hilfe = true; }
+  c.meldung = { art: fehler, nr: Math.random(), hilfe: c.hilfe, frei };
 }
 function sgZuenden(g, c) {
   const fehler = sgFehler(c.auftrag, c.atom);
   c.haelt.clear();
-  if (fehler === 'unfertig' || fehler === 'leer') { c.meldung = { art: fehler, nr: Math.random() }; c.sperre = 1500; return; }
+  if (['unfertig', 'leer', 'pruefung'].includes(fehler)) { c.meldung = { art: fehler, nr: Math.random() }; c.sperre = 1500; return; }
+  if (fehler) return sgFehlversuch(c, fehler);
   c.versuche++;
-  if (fehler) {
-    c.energie--; c.sperre = 3000;
-    // Leere Energie bedeutet Hilfe statt Ausscheiden
-    if (c.energie <= 0) { c.energie = SG_ENERGIE; c.hilfe = true; }
-    c.meldung = { art: fehler, nr: Math.random(), hilfe: c.hilfe }; return;
-  }
   const z = c.auftrag.z;
   c.atome++; g.gebaut++; g.station[z]++; if (c.versuche === 1) c.sauber++;
   let familie = null;
@@ -170,6 +191,12 @@ function sgZuenden(g, c) {
 function sgZug(g, id, m) {
   const c = g.personen.get(id)?.crew;
   if (!c || g.phase !== 'spiel' || !c.auftrag || c.weiterIn > 0) return false;
+  if (c.quiz) {
+    const q = c.quiz.get(id) || { ok: null, fertig: false };
+    if (m.art === 'quiz' && q.ok === null) q.ok = m.ok === true; else if (m.art === 'quizfertig' && q.ok !== null && !q.fertig) q.fertig = true; else return false;
+    c.quiz.set(id, q); if (sgVerbunden(g, c).every(x => c.quiz.get(x)?.fertig)) sgNachQuiz(g, c);
+    return true;
+  }
   if (m.art === 'halten') {
     if (m.an === true && c.sperre <= 0) c.haelt.add(id); else if (!c.haelt.delete(id)) return false;
     if (sgVerbunden(g, c).every(x => c.haelt.has(x))) sgZuenden(g, c);
@@ -177,6 +204,14 @@ function sgZug(g, id, m) {
   }
   if (m.art === 'hilfe') { if (c.hilfe) return false; c.hilfe = true; return true; }
   const { pult } = sgBesitz(g, c), a = c.atom, d = [1, -1, 5, -5].includes(m.d) ? m.d : 0, vorher = JSON.stringify(a);
+  if (m.art === 'pruefen') {
+    const f = c.auftrag.pruefung; if (pult.masse !== id || !f || c.sperre > 0 || ![0, 1, 2].includes(m.i)) return false;
+    c.haelt.clear();
+    if (m.i !== f.richtig) { c.auftrag.pruefung = sgPruefung(f.z, g.zufall); c.sperre = 3000; c.meldung = { art: 'grund', nr: Math.random() }; }
+    else if (f.z !== c.auftrag.z) { c.auftrag.pruefung = null; sgFehlversuch(c, 'auftrag'); }
+    else { c.auftrag.pruefung = null; for (const k of c.auftrag.karten) k.zu = false; c.meldung = { art: 'offen', nr: Math.random() }; }
+    return true;
+  }
   if (pult[m.art] !== id) return false;
   if (m.art === 'kern') a.p = Math.min(20, Math.max(0, a.p + d));
   if (m.art === 'masse') a.n = Math.min(30, Math.max(0, a.n + d));
@@ -189,9 +224,16 @@ function sgZug(g, id, m) {
   }
   if (JSON.stringify(a) === vorher) return false;
   c.haelt.clear();
-  // Einmal geöffnet, bleibt die Karte offen
-  if (sgStimmig(a)) for (const k of c.auftrag.karten) k.zu = false;
+  // Neue Prüfung, sobald ein anderes stimmiges Atom dasteht
+  if (m.art !== 'masse' && c.auftrag.karten.some(k => k.zu)) c.auftrag.pruefung = sgStimmig(a) ? sgPruefung(a.p, g.zufall) : null;
   return true;
+}
+
+// Mindestens zwei richtige Antworten (in Zweiercrews und allein eine) ergeben einen Freiversuch
+function sgNachQuiz(g, c) {
+  const richtig = [...c.quiz.values()].filter(q => q.ok).length, frei = richtig >= (sgVerbunden(g, c).length > 2 ? 2 : 1);
+  sgAuftrag(g, c); if (frei) c.frei = true;
+  c.meldung = { art: frei ? 'frei' : 'schicht', nr: Math.random() };
 }
 
 // Zeit läuft in Schritten von ms. Liefert true, wenn alle eine neue Ansicht brauchen.
@@ -202,25 +244,31 @@ function sgTakt(g, ms) {
   g.gesamt += ms;
   if (g.endeIn > 0) { if ((g.endeIn -= ms) > 0) return neu; g.phase = 'ende'; g.ergebnis = 'geschafft'; return true; }
   if (g.gesamt >= SG_PARTIE) { g.phase = 'ende'; g.ergebnis = 'zeit'; return true; }
-  if (!g.ohneZeit && (g.rest -= ms) <= 0) { g.rest = 0; g.phase = 'ende'; g.ergebnis = 'sturm'; return true; }
+  if (!g.ohneZeit && !g.crews.some(c => c.quiz) && (g.rest -= ms) <= 0) { g.rest = 0; g.phase = 'ende'; g.ergebnis = 'sturm'; return true; }
   for (const c of g.crews) {
     if (c.sperre > 0 && (c.sperre -= ms) <= 0) neu = true;
-    if (c.weiterIn > 0 && (c.weiterIn -= ms) <= 0) { sgAuftrag(g, c); c.meldung = { art: 'schicht', nr: Math.random() }; neu = true; }
+    if (c.quiz) { if ((c.quizIn -= ms) <= 0 || sgVerbunden(g, c).length && sgVerbunden(g, c).every(x => c.quiz.get(x)?.fertig)) { sgNachQuiz(g, c); neu = true; } continue; }
+    if (c.weiterIn > 0) {
+      if ((c.weiterIn -= ms) > 0) continue;
+      if (c.nummer % 2 === 0 && !(g.endeIn > 0)) { c.quiz = new Map(); c.quizIn = sgVerbunden(g, c).length < 2 ? Infinity : g.ohneZeit ? 2 * SG_QUIZ : SG_QUIZ; } else { sgAuftrag(g, c); c.meldung = { art: 'schicht', nr: Math.random() }; }
+      neu = true;
+    }
     else if (!c.auftrag && sgVerbunden(g, c).length) { sgAuftrag(g, c); neu = true; }
   }
   return neu;
 }
 
-const sgGemeinsam = g => ({ phase: g.phase, runde: g.runde, rest: g.ohneZeit ? null : Math.ceil(g.rest / 1000), gebaut: g.gebaut, ziel: sgZiel(g), station: g.station.slice(1), ergebnis: g.ergebnis, fertig: g.phase === 'ende' && sgFertig(g, g.runde + 1) });
+const sgGemeinsam = g => ({ phase: g.phase, runde: g.runde, rest: g.ohneZeit ? null : Math.ceil(g.rest / 1000), gebaut: g.gebaut, ziel: sgZiel(g), steht: g.crews.some(c => c.quiz), station: g.station.slice(1), ergebnis: g.ergebnis, fertig: g.phase === 'ende' && sgFertig(g, g.runde + 1) });
 // Ansicht einer Person. Enthält nur die eigenen Karten und nie das gesuchte Element.
 function sgSicht(g, id, namen = {}) {
   const c = g.personen.get(id)?.crew; if (!c) return null;
   const b = c.auftrag && sgBesitz(g, c), du = id;
-  return { ...sgGemeinsam(g), crew: c.name, farbe: c.farbe, atome: c.atome, sauber: c.sauber, energie: c.energie, meldung: c.meldung, hilfe: c.hilfe, stufe: c.auftrag?.stufe, masseZu: !!c.auftrag?.karten.some(k => k.zu), atom: c.atom, gesperrt: c.sperre > 0 || c.weiterIn > 0,
+  return { ...sgGemeinsam(g), crew: c.name, farbe: c.farbe, atome: c.atome, sauber: c.sauber, energie: c.energie, meldung: c.meldung, hilfe: c.hilfe, stufe: c.auftrag?.stufe, masseZu: !!c.auftrag?.karten.some(k => k.zu), atom: c.atom, gesperrt: c.sperre > 0 || c.weiterIn > 0 || !!c.quiz, frei: c.frei, quiz: c.quiz && { offen: !c.quiz.get(id)?.fertig, beantwortet: c.quiz.get(id)?.ok != null, warten: sgVerbunden(g, c).filter(x => !c.quiz.get(x)?.fertig).length },
+    pruefung: b?.pult.masse === du && c.auftrag.pruefung ? { frage: c.auftrag.pruefung.frage, antworten: c.auftrag.pruefung.antworten } : null,
     pulte: b ? SG_PULTE.filter(p => b.pult[p] === du) : [], karten: b ? c.auftrag.karten.filter((_, i) => b.karten[i] === du).map(k => k.zu ? { text: 'Massenzahl', zu: true } : { text: k.text }) : [],
     leute: c.ids.map(x => ({ name: namen[x] || '', du: x === du, da: g.personen.get(x).da, haelt: c.haelt.has(x), pulte: b ? SG_PULTE.filter(p => b.pult[p] === x) : [] })) };
 }
 // Ansicht für Tafel und Lehrkraft: Crews, keine Fehler einzelner Personen
-const sgTafel = (g, namen = {}) => ({ ...sgGemeinsam(g), familien: g.familien.map(i => SG_FAMILIEN[i]), crews: g.crews.map(c => ({ name: c.name, farbe: c.farbe, atome: c.atome, sauber: c.sauber, hilfe: c.hilfe, leute: c.ids.map(x => namen[x] || '') })) });
+const sgTafel = (g, namen = {}) => ({ ...sgGemeinsam(g), familien: g.familien.map(i => SG_FAMILIEN[i]), crews: g.crews.map(c => ({ name: c.name, farbe: c.farbe, atome: c.atome, sauber: c.sauber, hilfe: c.hilfe, quiz: !!c.quiz, leute: c.ids.map(x => namen[x] || '') })) });
 // REGELN-ENDE
-export { SG_ZIEL, sgFertig, SG_MASSE, SG_PULTE, SG_RUNDE, sgSchalen, sgOrt, sgGroessen, sgNeu, sgStart, sgZug, sgTakt, sgSicht, sgTafel, sgDazu, sgDa, sgWeg, sgKarten, sgErlaubt, sgZiel };
+export { sgPruefung, SG_ZIEL, sgFertig, SG_MASSE, SG_PULTE, SG_RUNDE, sgSchalen, sgOrt, sgGroessen, sgNeu, sgStart, sgZug, sgTakt, sgSicht, sgTafel, sgDazu, sgDa, sgWeg, sgKarten, sgErlaubt, sgZiel };

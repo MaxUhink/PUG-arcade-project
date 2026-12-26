@@ -7,7 +7,7 @@ const { chromium } = createRequire(import.meta.url)('playwright');
 const PW = 'test-' + Math.random().toString(36).slice(2), PORT = 8766, URL_ = `http://localhost:${PORT}`;
 const server = spawn('node', ['server.mjs'], { env: { ...process.env, PORT, LEHRKRAFT_PASSWORT: PW }, stdio: 'inherit' });
 const b = await chromium.launch(), fehler = [], bild = process.env.PUG_BILDER;
-const seite = async (w, h) => { const c = await b.newContext({ viewport: { width: w, height: h }, hasTouch: true }), p = await c.newPage(); p.setDefaultTimeout(8000); p.on('pageerror', e => fehler.push(e.message)); return p; };
+const seite = async (w, h, reducedMotion) => { const c = await b.newContext({ viewport: { width: w, height: h }, hasTouch: true, reducedMotion }), p = await c.newPage(); p.setDefaultTimeout(8000); p.on('pageerror', e => fehler.push(e.message)); return p; };
 const shot = (p, n) => bild && p.screenshot({ path: `${bild}/${n}.png` });
 const MASSEN = [0, 1, 4, 7, 9, 11, 12, 14, 16, 19, 20, 23, 24, 27, 28, 31, 32, 35, 40], ROM = ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII'];
 const schalen = z => [Math.min(z, 2), Math.min(8, z - 2), z - 10].filter(x => x > 0), ort = z => { const s = schalen(z); return [s.length, z === 2 ? 8 : s.at(-1)]; };
@@ -17,7 +17,7 @@ try {
   await lk.getByRole('button', { name: /^Sternenschmiede/ }).click(); await lk.getByRole('button', { name: 'Periode und Hauptgruppe' }).click(); await lk.getByText('Sonnensturm, 4:30').waitFor(); await shot(lk, 'c1-lobby');
   const link = await lk.textContent('#adresse');
   const GR = [[1180, 820], [820, 1180], [390, 780], [1024, 768], [1180, 820], [768, 1024], [900, 700]];
-  const leute = await Promise.all(GR.map(async ([w, h], i) => { const p = await seite(w, h); await p.goto(link); await p.fill('#name', `Komet ${i + 1}`); await p.click('#form .big'); await p.locator('#warten').waitFor(); return p; }));
+  const leute = await Promise.all(GR.map(async ([w, h], i) => { const p = await seite(w, h, i > 1 ? 'reduce' : 'no-preference'); await p.goto(link); await p.fill('#name', `Komet ${i + 1}`); await p.click('#form .big'); await p.locator('#warten').waitFor(); return p; }));
   // Warteraum: allein kennenlernen
   await leute[2].getByRole('button', { name: 'Schon mal ausprobieren' }).click(); await leute[2].frameLocator('iframe').getByText('Lotsen-Pult').waitFor(); await shot(leute[2], 'c2-ueben');
   await lk.getByText('7 dabei').waitFor(); await lk.getByRole('button', { name: 'Spiel starten' }).click();
@@ -30,6 +30,7 @@ try {
   const crews = Object.values(Object.groupBy(await Promise.all(leute.map(async p => ({ p, c: (await S(p)).crew }))), x => x.c)).map(x => x.map(y => y.p));
   assert.deepEqual(crews.map(c => c.length).sort(), [3, 4]);
   const wer = async (crew, pult) => { for (const p of crew) if ((await S(p)).pulte.includes(pult)) return p; };
+  const bereit = async p => { for (let i = 0; i < 60; i++) { const x = await S(p); if (!x.gesperrt && !x.atom.p) return; await p.waitForTimeout(200); } throw Error('Kein neuer Auftrag'); };
   async function baue(crew, foto) {
     const lies = async () => (await Promise.all(crew.map(p => F(p).locator('.zettel:not(.leer):not(.zu) b').allTextContents()))).flat(), karten = await lies(); assert.equal(karten.length, 2, karten.join());
     const per = +karten.find(k => /Periode/.test(k))[0], hg = ROM.indexOf(karten.find(k => /Hauptgruppe/.test(k)).split(' ')[1]);
@@ -39,6 +40,8 @@ try {
     const sp = await wer(crew, 'schale'), sk = F(sp).locator('[data-p=schale]'), r = schalen(z);
     for (let i = 0; i < r.length; i++) { if (i) await sk.locator('.neu').click(); for (let j = 0; j < r[i]; j++) await sk.locator('[data-d="1"]').click(); }
     await F(await wer(crew, 'lotse')).locator(`[data-z="${z}"]`).click(); await crew[0].waitForTimeout(200);
+    const mp = await wer(crew, 'masse'), grund = await F(mp).locator('.pruef b').textContent(); if (foto) await shot(mp, foto + '-pruefung');
+    await F(mp).locator('.pruef button', { hasText: /Periode/.test(grund) ? /Schalen? besetzt/ : /Hauptgruppe/.test(grund) ? /ganz außen|voll/ : /Protonen und Elektronen/ }).click(); await crew[0].waitForTimeout(200);
     const A = +(await lies()).find(k => /Massenzahl/.test(k)).match(/\d+/)[0]; assert.equal(MASSEN[z], A); await stelle('masse', A - z); await crew[0].waitForTimeout(150);
     if (foto) for (const [i, p] of crew.entries()) await shot(p, `${foto}-${i}`);
     const zuend = async an => { for (const p of crew) { const k = await F(p).locator('#zuend').boundingBox(); await p.mouse.move(k.x + 20, k.y + 20); an ? await p.mouse.down() : await p.mouse.up(); } };
@@ -47,7 +50,7 @@ try {
   }
   const z1 = await Promise.all(crews.map((c, i) => baue(c, 'c5-crew' + i)));
   await tafel.getByText('2 von 6 Atomen').waitFor(); assert.equal(await tafel.locator('.modul.voll').count(), new Set(z1).size); await shot(tafel, 'c6-tafel');
-  for (const c of crews) await F(c[0]).getByText('Schichtwechsel').waitFor();
+  for (const c of crews) await bereit(c[0]);
   // Eine Person fällt aus und kommt zurück, ihr Pult wandert und kehrt zurück
   const c0 = crews.find(c => c.length === 4), k = await wer(c0, 'kern'), rest = c0.filter(p => p !== k); await F(k).locator('[data-p=kern] [data-d="5"]').click();
   await k.waitForTimeout(300); await k.context().setOffline(true); await k.evaluate(() => ws.close()); await rest[0].waitForTimeout(11000); assert(await wer(rest, 'kern'), 'Pult nicht übernommen'); assert.equal((await S(rest[0])).atom.p, 5);
@@ -56,7 +59,11 @@ try {
   // Alle zur Tafel: Zeit und Spielstand stehen still
   await lk.getByRole('button', { name: 'Alle zur Tafel' }).click(); await k.getByText('Schau nach vorne').waitFor(); const vor = await S(k); await k.evaluate(() => ws.send(JSON.stringify({ t: 'zug', art: 'kern', d: 1 }))); await k.waitForTimeout(400); assert.equal((await S(k)).atom.p, vor.atom.p);
   await lk.getByRole('button', { name: 'Weiterspielen lassen' }).click(); await k.locator('.decke').waitFor({ state: 'detached' });
-  for (let i = 0; i < 2; i++) { await Promise.all(crews.map(c => baue(c))); if (!i) for (const c of crews) await F(c[0]).getByText('Schichtwechsel').waitFor(); }
+  for (let i = 0; i < 2; i++) { await Promise.all(crews.map(c => baue(c))); if (i) continue;
+    // Abkühlen: jede Person der Crew bekommt eine andere Frage, der Sturm wartet
+    for (const c of crews) { const fragen = await Promise.all(c.map(p => F(p).locator('#dc h2').first().textContent())); for (const p of c) await F(p).locator('.ans button').first().waitFor(); assert.equal(new Set(await Promise.all(c.map(p => F(p).locator('#dc h2').first().textContent()))).size, c.length, fragen.join()); }
+    await tafel.getByText('Der Sturm wartet').waitFor(); await shot(tafel, 'c9-tafel-quiz'); await shot(crews[0][0], 'c9-quiz');
+    for (const c of crews) { const wahl = await Promise.all(c.map(async p => { const t = await F(p).locator('#dc h2').first().textContent(); return p.frames().at(-1).evaluate(t => { const q = POOL.find(q => q[1] === t), k = [...document.querySelectorAll('.ans button')]; k.find(x => x.textContent.slice(3) === q[2][q[3]]).click(); return q[0]; }, t); })); assert.equal(new Set(wahl).size, c.length); for (const p of c) await F(p).locator('#nx').click(); await F(c[0]).getByText('Freiversuch').first().waitFor(); assert((await S(c[0])).frei); } }
   for (const p of leute) await F(p).getByText('Station geschafft!').waitFor(); await shot(leute[0], 'c7-ende'); await lk.getByRole('button', { name: 'Runde 2 starten' }).waitFor(); await shot(lk, 'c8-ende');
   await lk.getByRole('button', { name: 'Runde 2 starten' }).click(); await tafel.getByText('Runde 2: 0 von 6').waitFor(); await F(leute[0]).locator('#zuend').waitFor();
   await lk.getByRole('button', { name: 'Zurück zur Lobby' }).click(); await leute[0].locator('#warten').waitFor();
