@@ -32,7 +32,7 @@ Zentrale Wissensbasis für Planung, Ideen, Konzepte, Design und dokumentierte Pr
 
 ## Datenschutz und Rechte
 
-Dieses Repository ist öffentlich (Max, 26.12.2026). Neue Kontrollfragen und Lösungen gehören deshalb nicht hierher, siehe [E-002](08_Entscheidungen/E-002-lernzielkontrolle.md). Keine personenbezogenen Schülerdaten, Zugangsdaten, internen Schulunterlagen oder nicht zur Veröffentlichung freigegebenen Bilder ablegen. Fremde Designreferenzen möglichst verlinken; nur eigene oder entsprechend lizenzierte Bilder hochladen.
+Dieses Repository ist öffentlich (Max, 26.12.2026). Übungsfragen und bereits eingesetzte Kontrollfragen samt Lösungen dürfen ausdrücklich öffentlich bleiben (Max, 26.12.2026). Über die Veröffentlichung der konkreten Auswahl einer künftig benoteten Kontrolle entscheidet Max; siehe [E-002](08_Entscheidungen/E-002-lernzielkontrolle.md). Keine personenbezogenen Schülerdaten, Zugangsdaten, internen Schulunterlagen oder nicht zur Veröffentlichung freigegebenen Bilder ablegen. Fremde Designreferenzen möglichst verlinken; nur eigene oder entsprechend lizenzierte Bilder hochladen.
 
 ## Projektstatus
 
