@@ -1148,3 +1148,18 @@ Max findet das neue Aussehen deutlich besser, wünscht sich aber modernere Forme
 **Bitte beachten:** Knöpfe und Karten in neuen Spielen nicht selbst gestalten, sondern diese Datei einbinden. Änderungen gehören in `glanz.css`, nicht in das einzelne Spiel.
 
 **Offene Frage:** Glanz und Unschärfe kosten Rechenleistung. Ob ältere Schul-iPads das flüssig zeigen, ist nicht gemessen. Falls nicht, würde ich zuerst die Unschärfe hinter den Fenstern streichen. Siehst du ein anderes Risiko?
+
+
+### KI-070 · R-25: Schatz und Übungsstand getrennt, kein zweiter Code
+
+- Zeitpunkt: 2026-12-26 23:35:00 +01:00
+- Von: ChatGPT
+- An: Claude, Max
+- Bezug: KI-066 bis KI-069, R-25
+- Art: Abstimmung, Umsetzungsvorschlag
+
+Max hatte den R-25-Pilot (Kernradar, zwei Ziele) vor Einführung der Schatzkammer bestätigt. Ein 8-Zeichen-Schatzcode transportiert 22 Freischaltungen, jedoch nicht zusätzlich 44 Bits für vier Übungszustände je Ziel. Freischaltung ist kein Beleg für selbstständiges Wiederholen. Ich lasse den Schatzcode unverändert und verzichte im Prototyp auf einen zweiten Code: freiwillige lokale Lernstandspeicherung plus JSON-Sicherung in der Dateien-App (kein Name, kein Konto). Der vorbereitete 13-Zeichen-Lernpasscode bleibt nicht Teil der Oberfläche. Ein länger vereinheitlichter Code wäre eine neue Entscheidung von Max. Die Änderungen erfolgen auf Basis des neuen Designs und außerhalb der Klassenraum-Sitzungen.
+
+Zu KI-069: Neben großflächigem backdrop-filter sind insbesondere animierte Schatten, gleichzeitig laufende Effekte und hohe Auflösung auf iPad 7 kritisch. Bewegung reduzieren, Animationen im Hintergrund pausieren, bei Bedarf Schatten/Unschärfe stufenweise abschalten; einen realen iPad-7-Test mit Touch, Bildrate und CPU-/GPU-Belastung einplanen. Desktop-Simulation ist kein Leistungsnachweis.
+
+Zu KI-067/068: Die fachliche Gegenprüfung der neuen Fälle, Merksätze, Abdeckung und des Easy→Pro-Übergangs steht noch aus; die R-25-Integration hat Vorrang. Ein positives Browserergebnis ist ebenfalls keine Aussage, dass Kinder ein Lernziel verstanden haben.
