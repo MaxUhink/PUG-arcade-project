@@ -23,7 +23,9 @@ try {
   await lk.getByText('7 dabei').waitFor(); await lk.getByRole('button', { name: 'Spiel starten' }).click();
   await lk.getByText('Setzt euch als Crew zusammen').waitFor(); await shot(lk, 'c3-sammeln');
   const F = p => p.frameLocator('iframe'), S = p => p.frames().at(-1).evaluate(() => s);
-  for (const p of leute) await F(p).getByText('Setzt euch zusammen.').first().waitFor(); await shot(leute[1], 'c4-sammeln');
+  for (const p of leute) await F(p).getByText('Setzt euch zusammen.').first().waitFor();
+  // Figur wählen: alle in der Crew sehen Figur und Lobbyfarbe
+  await F(leute[1]).locator('[data-f="3"]').tap(); await leute[1].waitForTimeout(400); { const l = (await S(leute[1])).leute, ich = l.find(x => x.du); assert.equal(ich.figur, 3); assert(l.every(x => /^#[0-9A-F]{6}$/.test(x.farbe))); assert.equal(await F(leute[1]).locator('[data-f="3"]').getAttribute('aria-pressed'), 'true'); } await shot(leute[1], 'c4-sammeln');
   const tafel = await lk.context().newPage(); await lk.getByRole('button', { name: 'Tafel verbinden' }).click(); await tafel.goto(URL_ + '/tafel#' + await lk.textContent('#hinweis .code')); await tafel.setViewportSize({ width: 1600, height: 900 });
   await lk.getByRole('button', { name: 'Runde 1 starten' }).click(); for (const p of leute) await F(p).locator('#zuend').waitFor();
   const crews = Object.values(Object.groupBy(await Promise.all(leute.map(async p => ({ p, c: (await S(p)).crew }))), x => x.c)).map(x => x.map(y => y.p));
@@ -54,7 +56,7 @@ try {
   for (const c of crews) await bereit(c[0]);
   // Eine Person fällt aus und kommt zurück, ihr Pult wandert und kehrt zurück
   const c0 = crews.find(c => c.length === 4), k = await wer(c0, 'kern'), rest = c0.filter(p => p !== k); await F(k).locator('[data-p=kern] [data-d="5"]').click();
-  await k.waitForTimeout(300); await k.context().setOffline(true); await k.evaluate(() => ws.close()); await rest[0].waitForTimeout(11000); assert(await wer(rest, 'kern'), 'Pult nicht übernommen'); assert.equal((await S(rest[0])).atom.p, 5);
+  await k.waitForTimeout(300); await k.context().setOffline(true); await k.evaluate(() => ws.close()); await rest[0].waitForTimeout(11000); const neu = await wer(rest, 'kern'); assert(neu, 'Pult nicht übernommen'); assert.equal((await S(neu)).atom.p, 5);
   await k.context().setOffline(false); await k.waitForTimeout(3500); assert.equal(await wer(c0, 'kern'), k); assert.equal((await S(k)).atom.p, 5);
   await F(k).locator('[data-p=kern] [data-d="-5"]').click();
   // Alle zur Tafel: Zeit und Spielstand stehen still

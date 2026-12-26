@@ -79,7 +79,7 @@ function verbinde(){ws=new WebSocket((location.protocol==='https:'?'wss://':'ws:
   if(m.t==='lobby'){probe=m.ueben;if(FARBEN.includes(m.ich.farbe))bestaetigt=m.ich.farbe;$('ueben').hidden=!probe;$('ich').textContent=`Du bist dabei, ${m.ich.name}!`;$('ich').style.color='var(--ink)';$('ich').style.borderBottom='8px solid '+m.ich.farbe;$('info').textContent=`${m.anzahl} im Raum${m.spiel?' · Gleich: '+m.spiel:''}`}
   if(m.t==='start')starte(m);
   if(m.t==='crew'){crew=m.sicht;crewWeiter()}
-  if(m.t==='effekt'){if(m.art==='halt')halt(true);else if(m.art==='weiter')halt(false);else {if(m.art==='jubel')spielJubel();effekt(m)}}
+  if(m.t==='effekt'){if(m.art==='halt')halt(true);else if(m.art==='weiter')halt(false);else {if(m.art==='jubel'){spielJubel();rahmen?.contentWindow.postMessage({pug:'jubel'},location.origin)}effekt(m)}}
   if(m.t==='zurueck'){spielWeg();zeig('warten')}
   if(m.t==='entfernt'||m.t==='ende'){drin=null;spielWeg();zeig('eintritt');$('fehler').textContent=m.t==='ende'?'Die Runde ist beendet.':'Du wurdest aus dem Raum entfernt.'}
   if(m.t==='fehler'){drin=null;zeig('eintritt');$('fehler').textContent=m.text}}}

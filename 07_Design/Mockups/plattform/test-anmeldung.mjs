@@ -3,7 +3,10 @@ import { spawn } from 'node:child_process';
 import assert from 'node:assert/strict';
 import { WebSocket } from 'ws';
 const PORT = 8095, PW = 'nur-fuer-den-test', warte = ms => new Promise(r => setTimeout(r, ms));
-const server = spawn(process.execPath, [new URL('server.mjs', import.meta.url).pathname], { env: { ...process.env, PORT, LEHRKRAFT_PASSWORT: PW, PUG_FRIST: 6000 }, stdio: ['ignore', 'pipe', 'inherit'] });
+// Testuhr: Nur dieser Test stellt die Uhr des Servers vor. Der Server selbst enthält dafür keinen Schalter.
+const UHR = 'data:text/javascript,' + encodeURIComponent('const echt=Date.now;let vor=0;Date.now=()=>echt()+vor;process.on("message",ms=>{vor+=ms;process.send(vor)});process.channel?.unref()');
+const server = spawn(process.execPath, ['--import', UHR, new URL('server.mjs', import.meta.url).pathname], { env: { ...process.env, PORT, LEHRKRAFT_PASSWORT: PW, PUG_FRIST: 6000 }, stdio: ['ignore', 'pipe', 'inherit', 'ipc'] });
+const vorstellen = ms => new Promise(r => { server.once('message', r); server.send(ms); });
 await new Promise(r => server.stdout.once('data', r));
 const auf = (origin) => new Promise((ok, nein) => { const ws = new WebSocket(`ws://localhost:${PORT}/ws`, origin ? { origin } : {}), post = []; ws.zu = false;
   ws.on('message', d => post.push(JSON.parse(d))); ws.on('close', () => (ws.zu = true)); ws.on('error', nein);
@@ -34,6 +37,13 @@ try {
   const vor = JSON.stringify(a.letzte('raum')); for (const x of [{ t: 'start' }, { t: 'wahl', spiel: 'pse' }, { t: 'schliessen' }, { t: 'effekt', art: 'halt' }, { t: 'tafelcode' }, { t: 'entfernen', id: a.letzte('raum').leute[0].id }]) { t.sag(x); k.sag(x); } await warte(200);
   assert.equal(JSON.stringify(a.letzte('raum')), vor, 'Tafel oder Kind hat etwas verändert'); assert(!t.letzte('tafelcode') && !k.letzte('tafelcode'));
   const t2 = await rein({ t: 'weiter', token: t.antwort.token }); await warte(30); t2.sag({ t: 'start' }); await warte(100); assert.equal(a.letzte('raum').laeuft, false, 'Tafel-Sitzung darf nach Neuladen steuern');
+  // Ein neuer Tafelcode ersetzt den alten. Er gilt 15 Minuten: kurz davor noch, danach nicht mehr (Hinweis aus KI-044)
+  const neuerCode = async () => { const p = a.bis('tafelcode'); a.sag({ t: 'tafelcode' }); return (await p).code; };
+  const alt = await neuerCode(), neu = await neuerCode(); assert.notEqual(alt, neu); assert.equal((await rein({ t: 'tafel', code: alt })).antwort.t, 'fehler'); assert.equal((await rein({ t: 'tafel', code: neu })).antwort.t, 'angemeldet');
+  const knapp = await neuerCode(); await vorstellen(15 * 60000 - 5000); assert.equal((await rein({ t: 'tafel', code: knapp })).antwort.t, 'angemeldet');
+  const spaet = await neuerCode(); await vorstellen(15 * 60000 + 1); assert.equal((await rein({ t: 'tafel', code: spaet })).antwort.t, 'fehler');
+  // Nach der Sperrzeit öffnet die richtige PIN den Raum wieder
+  assert.equal((await rein({ ...leitung, pin })).antwort.t, 'angemeldet');
   // Pause: kein Zähler ändert sich
   a.sag({ t: 'start' }); await a.bis('raum'); a.sag({ t: 'effekt', art: 'halt' }); await a.bis('raum'); k.sag({ t: 'antwort', ok: true }); k.sag({ t: 'stand', steine: 5 }); await warte(150); assert.equal(a.letzte('raum').fragen, 0); assert.equal(a.letzte('raum').leute[0].steine, 0);
   // Fremde Seiten dürfen sich nicht verbinden, eigene schon

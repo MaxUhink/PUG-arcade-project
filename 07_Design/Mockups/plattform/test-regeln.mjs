@@ -7,7 +7,7 @@ for (let n = 1; n <= 40; n++) { const g = R.sgGroessen(n); assert.equal(g.reduce
 assert.deepEqual(R.sgGroessen(30).sort(), [3, 3, 4, 4, 4, 4, 4, 4]);
 
 const alle = Array.from({ length: 18 }, (_, i) => i + 1);
-const nr = t => +t.match(/\d+/)[0], roem = ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII'], SY = ' H He Li Be B C N O F Ne Na Mg Al Si P S Cl Ar'.split(' ');
+const nr = t => +t.match(/\d+/)[0], nr0 = t => +(t.match(/\d+/)?.[0] || 0), roem = ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII'], SY = ' H He Li Be B C N O F Ne Na Mg Al Si P S Cl Ar'.split(' ');
 // Welche Paare aus Element und Neutronenzahl erlauben diese Karten?
 const passt = (t, z, n) => /^Massenzahl/.test(t) ? z + n === nr(t) : /^Protonenzahl/.test(t) ? z === nr(t) : /^Gleich viele/.test(t) ? n === z : /als Protonen$/.test(t) ? n - z === (/mehr/.test(t) ? 1 : -1) * nr(t) : /^Symbol/.test(t) ? SY[z] === t.slice(7) :
   /Periode/.test(t) ? R.sgOrt(z)[0] === nr(t) : /^Hauptgruppe/.test(t) ? roem[R.sgOrt(z)[1]] === t.slice(12) : /^Gleiche/.test(t) ? z > 1 && R.sgOrt(z)[1] === R.sgOrt(SY.indexOf(t.match(/\((\w+)\)/)[1]))[1] :
@@ -29,8 +29,8 @@ function spiele(g, c, ids) {
   R.sgZug(g, wer('lotse'), { art: 'lotse', z });
   // Die Massenzahl öffnet sich erst, wenn das Neutronen-Pult die Begründung geprüft hat
   const m = wer('masse'), f = R.sgSicht(g, m).pruefung;
-  if (offen().length < 3) { assert(f && !JSON.stringify(f).includes('richtig')); assert(!ids.some(id => id !== m && (R.sgSicht(g, id).pruefung || R.sgZug(g, id, { art: 'pruefen', i: 0 })))); assert(R.sgZug(g, m, { art: 'pruefen', i: c.auftrag.pruefung.richtig })); }
-  assert.equal(offen().length, 3); stelle('masse', moeglich(offen())[0][1]);
+  { assert(f && !JSON.stringify(f).includes('richtig')); assert(!ids.some(id => id !== m && (R.sgSicht(g, id).pruefung || R.sgZug(g, id, { art: 'pruefen', i: 0 })))); assert(R.sgZug(g, m, { art: 'pruefen', i: c.auftrag.pruefung.richtig })); }
+  assert.equal(offen().length, 3); assert(!R.sgSicht(g, m).masseZu); stelle('masse', moeglich(offen())[0][1]);
   for (const id of ids) R.sgZug(g, id, { art: 'halten', an: true });
 }
 for (let n = 1; n <= 5; n++) for (const modus of ['zahlen', 'platz', 'familie', 'rueck', 'steigend']) for (let w = 0; w < 30; w++) {
@@ -64,9 +64,9 @@ for (let n = 1; n <= 5; n++) for (const modus of ['zahlen', 'platz', 'familie', 
   probe({ p: 11, n: 12, ringe: [0], platz: 11 }, 'leer'); probe({ p: 20, n: 20, ringe: [2, 8, 8, 2], platz: 11 }, 'modell'); c.energie = 3; c.hilfe = false; c.versuche = 0;
   probe({ p: 11, n: 12, ringe: [2, 7, 2], platz: 11 }, 'schale'); probe({ p: 11, n: 12, ringe: [8, 3], platz: 11 }, 'schale');
   probe({ p: 11, n: 12, ringe: [2, 8], platz: 11 }, 'plus'); assert(c.hilfe, 'Nach drei Fehlern kommt Hilfe'); probe({ p: 11, n: 12, ringe: [2, 8, 2], platz: 11 }, 'minus');
-  probe({ p: 12, n: 12, ringe: [2, 8, 2], platz: 11 }, 'auftrag'); probe({ p: 11, n: 12, ringe: [2, 8, 1], platz: 11 }, 'pruefung'); c.auftrag.karten.forEach(k => (k.zu = false)); probe({ p: 11, n: 11, ringe: [2, 8, 1], platz: 11 }, 'masse');
+  probe({ p: 12, n: 12, ringe: [2, 8, 2], platz: 11 }, 'auftrag'); probe({ p: 11, n: 12, ringe: [2, 8, 1], platz: 11 }, 'pruefung'); c.auftrag.geprueft = true; probe({ p: 11, n: 11, ringe: [2, 8, 1], platz: 11 }, 'masse');
   probe({ p: 11, n: 12, ringe: [2, 8, 1], platz: 3 }, 'platz'); probe({ p: 11, n: 12, ringe: [2, 8, 1], platz: 11 }, 'fertig'); assert.equal(c.sauber, 0);
-  R.sgTakt(g, 6000); c.auftrag.z = 2; probe({ p: 2, n: 2, ringe: [2], platz: 4 }, 'helium'); }
+  R.sgTakt(g, 6000); c.auftrag.z = 2; c.auftrag.geprueft = true; probe({ p: 2, n: 2, ringe: [2], platz: 4 }, 'helium'); }
 
 // Prüfung: genau eine Begründung stimmt, ein anderes stimmiges Atom öffnet die Karte nicht (Einwand aus KI-038)
 for (const z of alle) for (let w = 0; w < 30; w++) { const f = R.sgPruefung(z, Math.random); assert.equal(new Set(f.antworten).size, 3); assert(f.antworten.every(t => !/\b1 (Elektronen|Schalen)\b/.test(t))); }
@@ -75,6 +75,15 @@ for (const z of alle) { const g = R.sgNeu(['a'], { modus: 'platz' }); R.sgStart(
   zug({ art: 'lotse', z: z % 18 + 1 }); assert.equal(R.sgSicht(g, 'a').pruefung, null); zug({ art: 'lotse', z }); assert(zu());
   zug({ art: 'pruefen', i: (c.auftrag.pruefung.richtig + 1) % 3 }); assert(zu()); assert.equal(c.meldung.art, 'grund'); assert(!zug({ art: 'pruefen', i: c.auftrag.pruefung.richtig })); R.sgTakt(g, 3001);
   zug({ art: 'pruefen', i: c.auftrag.pruefung.richtig }); assert.equal(zu(), z !== 11); assert.equal(c.energie, z === 11 ? 3 : 2); }
+// Stufe 4: Der richtige Rechenweg führt wirklich zur Protonenzahl, die beiden anderen nicht
+for (const z of alle) for (let w = 0; w < 10; w++) { const A = R.SG_MASSE[z], f = R.sgPruefung(z, Math.random, A - 2 * z); const wert = t => { const d = nr0(t), x = /abziehen/.test(t) ? A - d : /dazuzählen/.test(t) ? A + d : A; return /nicht halbieren|unverändert/.test(t) ? x : /Verdoppeln/.test(t) ? 2 * x : x / 2; }; f.antworten.forEach((t, i) => assert.equal(wert(t) === z, i === f.richtig, `${z}: ${t}`)); }
+// Nebel: Betroffene sehen nur ihre eigenen Werte, alle anderen alles. Abschalten und kleine Crews ohne Nebel.
+{ let gesehen = 0; for (let w = 0; w < 200; w++) for (const [n, an] of [[4, true], [4, false], [2, true]]) { const ids = ['a', 'b', 'c', 'd'].slice(0, n), g = R.sgNeu(ids, { modus: 'platz', stoerfaelle: an }); R.sgStart(g); assert(ids.every(id => !R.sgSicht(g, id).nebel)); spiele(g, g.crews[0], ids); R.sgTakt(g, 6000);
+  const c = g.crews[0]; c.atom = { p: 3, n: 4, ringe: [2, 1], platz: 3 }; const s = ids.map(id => R.sgSicht(g, id)), n1 = s.filter(x => x.nebel); if (n < 4 || !an) { assert.equal(n1.length, 0); continue; }
+  assert(n1.length <= 1); for (const x of n1) { gesehen++; assert.equal(x.atom.p, null); assert.equal(x.atom.platz, null); assert(x.pulte[0] === 'schale' ? x.atom.n === null && x.atom.ringe.length === 2 : x.atom.n === 4 && !x.atom.ringe.length); assert(s.every(y => y.leute.filter(l => l.nebel).length === 1)); } }
+  assert(gesehen > 50 && gesehen < 150, `${gesehen}`); }
+// Figur wählen geht jederzeit, unbekannte werden abgelehnt
+{ const g = R.sgNeu(['a', 'b']); assert(R.sgZug(g, 'a', { art: 'figur', i: 3 })); assert(!R.sgZug(g, 'a', { art: 'figur', i: 9 })); assert(!R.sgZug(g, 'a', { art: 'figur', i: 'constructor' })); assert.deepEqual(R.sgSicht(g, 'b', {}, { a: '#D64317' }).leute.filter(l => !l.du).map(l => [l.figur, l.farbe]), [[3, '#D64317']]); }
 // Freiversuch schützt einmal, Quiz endet nach 90 Sekunden auch ohne Antwort
 { const g = R.sgNeu(['a', 'b', 'c'], { modus: 'platz' }); R.sgStart(g); const c = g.crews[0]; c.quiz = new Map(); c.quizIn = 90000; for (let i = 0; i < 89; i++) R.sgTakt(g, 1000); assert(c.quiz); R.sgTakt(g, 1000); assert.equal(c.quiz, null); assert.equal(c.frei, false);
   c.frei = true; c.atom = { p: 1, n: 0, ringe: [2], platz: 1 }; for (const id of ['a', 'b', 'c']) R.sgZug(g, id, { art: 'halten', an: true }); assert.equal(c.energie, 3); assert(!c.frei); assert.equal(c.meldung.art, 'minus'); }

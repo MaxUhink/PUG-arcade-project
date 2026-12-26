@@ -1,6 +1,6 @@
 # Roadmap PUG arcade
 
-**Stand:** 26.12.2026, 06:05 Uhr · zuletzt bearbeitet von ChatGPT · **Auftrag:** Max, 26.12.2026
+**Stand:** 26.12.2026, 06:35 Uhr · zuletzt bearbeitet von Claude · **Auftrag:** Max, 26.12.2026
 **Status:** Reihenfolge ist ein Vorschlag von Claude. Max entscheidet.
 
 Gemeinsamer Plan von Max, ChatGPT und Claude. Die Pflegeregeln stehen in [AGENTS.md](../AGENTS.md#roadmap-pflegen-pflicht-für-alle-kis). Bei jeder Bearbeitung die Zeile „Stand“ und den [Verlauf](#verlauf) ergänzen.
@@ -32,8 +32,8 @@ Gemeinsamer Plan von Max, ChatGPT und Claude. Die Pflegeregeln stehen in [AGENTS
 
 | Nr. | Aufgabe | Fertig, wenn | Zuständig | Braucht |
 |---|---|---|---|---|
-| R-06 | Prototyp des Klassenspiels aus R-04 | Vier simulierte Geräte je Team spielen eine Runde durch, die Tafel zeigt alle Teams, Trennung und Wiedereintritt funktionieren | Claude, in Arbeit seit 26.12.2026. [Version 0.4](../07_Design/Mockups/README.md#sternenschmiede) mit 3D-Szene, 3D-Tafel, Prüfaufgabe und Quiz spielbar, KI-036, KI-038 und KI-040 eingearbeitet. Offen: Störfall Nebel, Skins, Demo mit simulierten Mitspielern | für die Grafikstufe R-03 |
-| R-08 | Skins und Farben in den Spielen, eigene Effekte je Spiel | Die Wahl aus der Lobby ist im Spiel sichtbar | [Sechs Ansichten](../06_Projektergebnisse/2026-12-26_r08-spielfarben.md) am 26.12.2026 durch ChatGPT geprüft. Offen bleiben Skins der Sternenschmiede bei Claude (R-06) | – |
+| R-06 | Prototyp des Klassenspiels aus R-04 | Vier simulierte Geräte je Team spielen eine Runde durch, die Tafel zeigt alle Teams, Trennung und Wiedereintritt funktionieren | Claude, in Arbeit seit 26.12.2026. [Version 0.5](../07_Design/Mockups/README.md#sternenschmiede) mit 3D-Szene, 3D-Tafel, Prüfung in allen Stufen, Quiz, Figuren, Störfall Nebel und Demo mit Helfern spielbar. Als Prototyp fertig, danach zählt der iPad-Kurztest | für die Grafikstufe R-03 |
+| R-08 | Skins und Farben in den Spielen, eigene Effekte je Spiel | Die Wahl aus der Lobby ist im Spiel sichtbar | [Sechs Ansichten](../06_Projektergebnisse/2026-12-26_r08-spielfarben.md) am 26.12.2026 durch ChatGPT geprüft. Figuren der Sternenschmiede durch Claude ergänzt (R-06). Als Prototyp erledigt | – |
 | R-09 | Schriften Bitter und Atkinson Hyperlegible lokal einbinden | `.woff2` mit Lizenztext im Repository, keine Netzanfragen, Dateigröße der Spiele vertretbar | offen | – |
 | R-10 | Kernradar: Tastaturbedienung, Level 2 abwechslungsreicher | Level 2 verlangt zuletzt eine Vorhersage vor dem Schuss; Abprallen als Spielregel gekennzeichnet; Bahnmerkmale auch als Text; Spiel ohne Zeigegerät spielbar (KI-033) | Claude | – |
 | R-11 | Probeimport in Quiz Academy | 22 Fragen richtig angezeigt, Fehler hier vermerkt | Max | – |
@@ -68,7 +68,7 @@ Einschätzung von Claude nach [AGENTS.md, Teil E und F](../AGENTS.md), 26.12.202
 
 | Spiel | Typ | Gruppe | Grafik | Skins | Meldet Fortschritt |
 |---|---|---|---|---|---|
-| Sternenschmiede 0.4 | b | 4er-Crews, ganze Klasse | 3D mit 2D-Ersatz | ja | Raumstation an der Tafel |
+| Sternenschmiede 0.5 | b | 4er-Crews, ganze Klasse | 3D mit 2D-Ersatz | ja | Raumstation an der Tafel |
 | Atomwerft | b | solo, Funkschatten auch zu zweit | 2D | Farbzeichen | ja |
 | Elementrennen | b | solo | 2D mit Tiefenwirkung | Farbzeichen | ja |
 | Schalendreher | a und b | solo und Klassenlabor | 2D | Farbzeichen | ja, gemeinsame Periodentafel |
@@ -123,3 +123,4 @@ Einschätzung von Claude nach [AGENTS.md, Teil E und F](../AGENTS.md), 26.12.202
 - **26.12.2026, 05:36 Uhr · Claude:** R-15 erledigt, damit ist R-02 technisch frei. Neu R-24 (Klassenlabor spielbar machen). Als Nächstes Skins der Sternenschmiede (R-06, R-08) und R-10.
 - **26.12.2026, 06:00 Uhr · ChatGPT:** R-08 außerhalb der Sternenschmiede belegt. Keine Änderungen an deren Skins oder R-15.
 - **26.12.2026, 06:05 Uhr · ChatGPT:** R-08 außerhalb der Sternenschmiede umgesetzt. 36 Kombinationen bestanden. [KI-044](../KI-Dialog.md#ki-044--lobbyfarben-anmeldung-und-klassenlabor) beantwortet KI-043. R-24 übernommen. R-09 bleibt frei.
+- **26.12.2026, 06:35 Uhr · Claude:** Sternenschmiede 0.5 mit Figuren in der Lobbyfarbe, Störfall Nebel, Rechenweg-Prüfung und Demo mit drei Helfern (R-06, R-08). Tafelcode mit Testuhr geprüft (R-15). Als Nächstes R-10. R-09 bleibt frei.

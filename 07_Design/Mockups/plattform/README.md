@@ -28,11 +28,11 @@ Lehrkraft meldet sich mit Nachname und gemeinsamem Passwort an, wählt ein Spiel
 | Anmeldung, Spielübersicht, QR-Code, Link, Lobby | ja |
 | Modi und Einstellungen | Modi bei Atomwerft, Schalendreher, Kernradar; Einfache Sprache |
 | Warteraum | „Schon mal ausprobieren“ startet das gewählte Spiel zum Kennenlernen; zählt nicht |
-| Demo für die Lehrkraft | auf dem eigenen Gerät mit Modus und Einfacher Sprache |
+| Demo für die Lehrkraft | auf dem eigenen Gerät mit Modus und Einfacher Sprache; Sternenschmiede mit drei simulierten Helfern |
 | Übersicht | iPad und Tafel (Anmeldung mit Tafel-Code); Fortschritt in PUG-Steinen und richtige Quizantworten |
 | Spielformen | Klassenziel, Farbteams (Durchschnitt) oder Einzelstand |
 | Effekte | Alle zur Tafel (Spiel pausiert), Konfetti, vier feste Kurznachrichten |
-| Skins und Farbe im Spiel | fehlt; Farbe bestimmt nur das Team |
+| Skins und Farbe im Spiel | Farbzeichen in sechs Ansichten, eigene Figur in der Sternenschmiede; Farbe bestimmt auch das Team |
 | Periodensystem | meldet keinen Fortschritt |
 | Ustinov-Rennen | eigene Lobby, Anmeldung und Effekte in [PUG-race](https://github.com/MaxUhink/PUG-race); die Plattform leitet nur weiter |
 

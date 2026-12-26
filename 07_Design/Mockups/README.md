@@ -8,7 +8,7 @@ Stand 26.12.2026, 02:25 Uhr (Claude). Diese Tabelle nennt immer die gültige Fas
 
 | Spiel | Fassung | Beschreibung |
 |---|---|---|
-| [Sternenschmiede](Sternenschmiede.html) | 0.1 | [Klassenspiel für 4er-Crews](#sternenschmiede) |
+| [Sternenschmiede](Sternenschmiede.html) | 0.5 | [Klassenspiel für 4er-Crews](#sternenschmiede) |
 | [Atomwerft](Atomwerft.html) | 3 | [Frachtflug, Dock 18, Funkschatten](#atomwerft-version-3) |
 | [Elementrennen](Elementrennen.html) | 5 | [Rennen mit Boxenstopps](#elementrennen-version-5) |
 | [Schalendreher](Schalendreher.html) | 2.2 | [Reise und Aufträge](#schalendreher-version-2) |
@@ -177,18 +177,22 @@ Im Schalendreher steht das Voll-Logo jetzt auch nach der Übungsrunde (Hinweis a
 
 ## Sternenschmiede
 
-**26.12.2026 · 04:52 Uhr (Europe/Berlin) · Claude · Status Entwurf, Version 0.4 (3D-Tafel ergänzt, Störfälle, Skins und Demo-Mitspieler fehlen)**
+**26.12.2026 · 06:35 Uhr (Europe/Berlin) · Claude · Status Entwurf, Version 0.5 (Figuren, Störfall Nebel, Demo mit Helfern)**
 
 [Sternenschmiede.html](Sternenschmiede.html) · [Konzept](../../03_Spielkonzepte/Sternenschmiede.md) · [Spielregeln](gemeinsam/sternenschmiede-regeln.mjs), dieselbe Datei für Server und Browser · [3D-Szene](gemeinsam/schmiede-3d.js) · [3D-Tafel](gemeinsam/station-3d.js)
 
-- **Fertig:** 4er-Crews mit eigenen Karten und Pulten, gemeinsames Zünden, Rollenwechsel nach jedem Atom, vier Auftragsarten, Sonnensturm oder ohne Zeitdruck, Raumstation an der Tafel, Crews mit zwei bis fünf Personen, Ausfall und Rückkehr mitten im Atom, Pause bei „Alle zur Tafel“. Allein geöffnet steuert man alle Pulte (Warteraum und Demo).
+- **Fertig:** 4er-Crews mit eigenen Karten und Pulten, gemeinsames Zünden, Rollenwechsel nach jedem Atom, vier Auftragsarten, Sonnensturm oder ohne Zeitdruck, Raumstation an der Tafel, Crews mit zwei bis fünf Personen, Ausfall und Rückkehr mitten im Atom, Pause bei „Alle zur Tafel“. Im Warteraum steuert man allein alle Pulte.
 - **3D:** Glaskugel mit Atom, ein Zündarm je Person, der beim Halten leuchtet, fertige Atome fliegen zur Raumstation. Drei Stufen unter „Hilfe“: 3D, 3D ohne Bewegung, Zeichnung. Bei „Bewegung reduzieren“ startet die ruhige Stufe. Ruckelt es, sinkt zuerst die Auflösung, danach übernimmt die Zeichnung, ebenso ohne WebGL.
 - **Neu nach [KI-036](../../KI-Dialog.md):** In den Stufen 1 bis 3 bleibt die Massenzahl zunächst verdeckt. Eine Partie hat höchstens drei Runden und 15 Minuten Spielzeit, auch ohne Zeitdruck. Die erste Runde dauert 6:00 statt 4:30 Minuten. Eigene Meldungen für leere Hülle, zu viele Teilchen und Helium.
 - **Prüfen (0.3, nach KI-038):** Passen Protonen, Hülle und Platz zusammen, wählt das Neutronen-Pult die richtige von drei Begründungen, zum Beispiel für die Periode. Erst dann und nur beim bestellten Element öffnet sich die Massenzahl. Ein falsches Element kostet Energie. Seit 0.4 ist die Prüfung auch vor dem Zünden Pflicht (KI-040). In Stufe 4 nennt die Karte statt der Neutronenzahl nur den Unterschied zu den Protonen, so kann kein Pult abschreiben.
 - **Quiz „Abkühlen“ (0.3):** Nach jedem zweiten Atom bekommt jede Person der Crew eine andere Poolfrage zur Auftragsart, höchstens 90 Sekunden. Der Sturm wartet. Zwei richtige Antworten ergeben einen Freiversuch.
 - **Tafel (0.4):** Raumstation in Form des Periodensystems, neue Module fliegen ein und docken an, vollständige Familien leuchten golden, der Sonnensturm wächst mit ablaufender Zeit. Auf dem Lehrkraft-iPad lässt sich die Station auf die flache Zeichnung umstellen. Ohne WebGL oder bei Ruckeln geschieht das von selbst.
-- **Fehlt:** Störfälle Nebel und Doppelprüfung, Skins, Demo mit simulierten Mitspielern, Wahl der Crew nach Sitzplatz.
-- **Schwachstellen:** Wer die 18 Massenzahlen auswendig kennt, löst Stufe 4 weiter mit einer Karte. Die Prüfung lässt sich mit Glück raten, eins zu drei. Der Sturm wartet für alle, sobald eine Crew im Quiz ist. In Stufe 1 genügt eine Karte, sie ist die Einführung.
+- **Figuren (0.5):** Vor dem Start wählt jede Person Astro, Robo, Katze oder Alien. Die Figur steht in der Lobbyfarbe neben der Schmiede und in der Namensleiste, die eigene vorn links. Sie hüpft beim Halten, nach einem fertigen Atom und bei „Konfetti“ der Lehrkraft. Auch Zündarm und Strahl tragen die Farbe. Figur und Farbe sieht nur die eigene Crew, gespeichert wird nichts.
+- **Störfall Nebel (0.5):** Ab dem zweiten Atom sieht in etwa jedem zweiten Auftrag eine Person am Schalen- oder Neutronen-Pult das Atom nicht, nur die eigenen Werte. Die anderen müssen es beschreiben. Nur in Crews ab drei Personen. Die Lehrkraft kann Nebel abschalten.
+- **Prüfung in Stufe 4 (0.5):** Das Neutronen-Pult wählt den Rechenweg, zum Beispiel „Erst 1 abziehen, dann halbieren“. Damit ist jede Stufe vor dem Zünden geprüft (KI-042).
+- **Demo (0.5):** Drei vom Computer gesteuerte Helfer lesen ihre Karten vor, warten, bis man die eigene mit „Vorlesen“ teilt, und bedienen nur ihre Pulte. So lernt eine Lehrkraft das Spiel ohne Klasse kennen, und Einzelne können üben. Grenze: Die Helfer kennen die Lösung aus dem Spielstand und machen keine Fehler. Echte Absprachen ersetzt das nicht.
+- **Fehlt:** Störfall Doppelprüfung (zum Teil durch die Prüfung ersetzt), Farbe und Form der Schmiede je Crew, Wahl der Crew nach Sitzplatz.
+- **Schwachstellen:** Wer die 18 Massenzahlen auswendig kennt, findet in Stufe 4 das Element weiter mit einer Karte. Die Prüfung lässt sich mit Glück raten, eins zu drei. Der Sturm wartet für alle, sobald eine Crew im Quiz ist. In Stufe 1 genügt eine Karte, sie ist die Einführung.
 - **Design und Touch:** helle Bedienflächen, dunkle Spielszene, Logo auf Start- und Schlussseite, drei Hilfestufen je Pult, Einfache Sprache, Profi-Wissen. Gedrückthalten zählt weiter. Protonen tragen ein Plus, Elektronen ein Minus, alle Zahlen stehen auch als Text da. Im Hochformat füllt die Szene den freien Platz. Farbsteine für den Fortschritt fehlen noch.
-- **Test:** [Regeltest](plattform/test-regeln.mjs): Alle Karten jeder Stufe ergeben zusammen genau ein Atom. Wer in Stufe 2 oder 3 nur die eigenen offenen Karten und die 18 Atome des Spiels kennt, hat am Anfang immer mehrere Möglichkeiten (ab drei Personen). Die frühere Aussage, nur Wasserstoff sei eindeutig, war falsch: Jede Massenzahl kommt nur einmal vor. Zufälliges Tippen schaffte in 200 simulierten Runden kein Atom. [Crewtest](plattform/test-crew.mjs) mit sieben simulierten Personen, Lehrkraft und Tafel und [Grafiktest](plattform/test-grafik.mjs) in Chromium bestanden.
+- **Test:** [Regeltest](plattform/test-regeln.mjs): Alle Karten jeder Stufe ergeben zusammen genau ein Atom. Wer in Stufe 2 oder 3 nur die eigenen offenen Karten und die 18 Atome des Spiels kennt, hat am Anfang immer mehrere Möglichkeiten (ab drei Personen). Die frühere Aussage, nur Wasserstoff sei eindeutig, war falsch: Jede Massenzahl kommt nur einmal vor. Zufälliges Tippen schaffte in 200 simulierten Runden kein Atom. [Crewtest](plattform/test-crew.mjs) mit sieben simulierten Personen, Lehrkraft und Tafel [Grafiktest](plattform/test-grafik.mjs) und [Demotest](plattform/test-demo.mjs) (drei Durchgänge, einer mit Nebel) in Chromium bestanden.
 - **Nicht getestet:** Safari, iPads und damit die Bildrate in 3D, 30 Geräte in diesem Spiel, echte Rundendauer und ob es Menschen Spaß macht. Zeiten und drei Atome je Crew sind Schätzungen.

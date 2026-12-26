@@ -34,14 +34,17 @@ function sgGroessen(n) {
 // Stufe 4 nennt nur den Unterschied. So kann kein Pult seine Zahl abschreiben, alle brauchen beide Karten.
 const sgUnterschied = d => d ? `${Math.abs(d)} ${Math.abs(d) === 1 ? 'Neutron' : 'Neutronen'} ${d > 0 ? 'mehr' : 'weniger'} als Protonen` : 'Gleich viele Neutronen und Protonen';
 // Aufgabe für das Neutronen-Pult, solange die Massenzahl verdeckt ist: Warum steht das gebaute Atom dort?
-function sgPruefung(z, zufall) {
+const SG_FIGUREN = ['Astro', 'Robo', 'Katze', 'Alien'];
+function sgPruefung(z, zufall, rechenweg = null) {
   const [per, hg] = sgOrt(z), s = sgSchalen(z), aussen = s.at(-1), e = n => `${n} ${n === 1 ? 'Elektron' : 'Elektronen'}`, sch = n => `${n} ${n === 1 ? 'Schale' : 'Schalen'}`;
   const arten = [
     [`Warum steht das Atom in der ${per}. Periode?`, `Weil ${sch(per)} besetzt ${per === 1 ? 'ist' : 'sind'}.`, `Weil ganz außen ${e(aussen)} ${aussen === 1 ? 'ist' : 'sind'}.`, `Weil es insgesamt ${e(z)} hat.`],
     [`Warum steht das Atom in Hauptgruppe ${SG_ROM[hg]}?`, z === 2 ? 'Weil die äußerste Schale voll ist.' : `Weil ganz außen ${e(aussen)} ${aussen === 1 ? 'ist' : 'sind'}.`, `Weil ${sch(per)} besetzt ${per === 1 ? 'ist' : 'sind'}.`, `Weil es insgesamt ${e(z)} hat.`],
     ['Warum ist das Atom neutral?', 'Weil es gleich viele Protonen und Elektronen hat.', 'Weil es gleich viele Protonen und Neutronen hat.', 'Weil Neutronen keine Ladung haben.']];
   // Bei Wasserstoff und Helium ist die äußerste Schale zugleich die einzige, falsche Gründe wären dort nicht eindeutig falsch
-  const [frage, ...a] = arten[z <= 2 ? 2 : Math.floor(zufall() * 3)], reihe = [0, 1, 2].map(i => [i, zufall()]).sort((x, y) => x[1] - y[1]).map(x => x[0]);
+  // Stufe 4: Die Massenzahl ist offen, geprüft wird der Rechenweg des Auftrags (KI-042)
+  const d = Math.abs(rechenweg), weg = ['Wie kommt ihr von der Massenzahl zur Protonenzahl?', ...(!rechenweg ? ['Halbieren.', 'Verdoppeln.', 'Die Zahl unverändert übernehmen.'] : [`Erst ${d} ${rechenweg > 0 ? 'abziehen' : 'dazuzählen'}, dann halbieren.`, `Erst ${d} ${rechenweg > 0 ? 'dazuzählen' : 'abziehen'}, dann halbieren.`, `Nur ${d} ${rechenweg > 0 ? 'abziehen' : 'dazuzählen'}, nicht halbieren.`])];
+  const [frage, ...a] = rechenweg !== null ? weg : arten[z <= 2 ? 2 : Math.floor(zufall() * 3)], reihe = [0, 1, 2].map(i => [i, zufall()]).sort((x, y) => x[1] - y[1]).map(x => x[0]);
   return { frage, antworten: reihe.map(i => a[i]), richtig: reihe.indexOf(0), z };
 }
 
@@ -89,8 +92,8 @@ function sgStufe(modus, runde, nummer) {
   return Math.min(4, runde + (nummer > 0 ? 1 : 0));
 }
 
-function sgNeu(ids, { modus = 'steigend', ohneZeit = false, zufall = Math.random } = {}) {
-  const g = { modus, ohneZeit, zufall, phase: 'sammeln', runde: 1, rest: SG_RUNDE1 * 1000, gesamt: 0, station: Array(19).fill(0), gebaut: 0, familien: [], crews: [], personen: new Map(), ergebnis: null };
+function sgNeu(ids, { modus = 'steigend', ohneZeit = false, stoerfaelle = true, zufall = Math.random } = {}) {
+  const g = { modus, ohneZeit, stoerfaelle, zufall, phase: 'sammeln', runde: 1, rest: SG_RUNDE1 * 1000, gesamt: 0, station: Array(19).fill(0), gebaut: 0, familien: [], crews: [], personen: new Map(), ergebnis: null };
   const misch = [...ids];
   for (let i = misch.length - 1; i > 0; i--) { const j = Math.floor(zufall() * (i + 1)); [misch[i], misch[j]] = [misch[j], misch[i]]; }
   for (const n of sgGroessen(misch.length)) sgCrew(g, misch.splice(0, n));
@@ -100,14 +103,14 @@ function sgCrew(g, ids) {
   const [name, farbe] = SG_CREWS[g.crews.length % SG_CREWS.length];
   const c = { nr: g.crews.length, name, farbe, ids, schicht: 0, nummer: 0, atome: 0, sauber: 0, energie: SG_ENERGIE, versuche: 0, haelt: new Set(), atom: sgLeer(), auftrag: null, meldung: null, weiterIn: 0, sperre: 0, hilfe: false, frei: false, quiz: null, quizIn: 0 };
   g.crews.push(c);
-  for (const id of ids) g.personen.set(id, { crew: c, da: true, wegSeit: 0 });
+  for (const id of ids) g.personen.set(id, { crew: c, da: true, wegSeit: 0, figur: ids.indexOf(id) % SG_FIGUREN.length });
   return c;
 }
 // Später dazugekommen: kleinste Crew, sonst eine neue. Ein Pult gibt es ab dem nächsten Atom.
 function sgDazu(g, id) {
   if (g.personen.has(id)) return sgDa(g, id, true);
   const c = [...g.crews].sort((a, b) => a.ids.length - b.ids.length)[0];
-  if (c && c.ids.length < 5) { c.ids.push(id); g.personen.set(id, { crew: c, da: true, wegSeit: 0 }); if (!c.auftrag && g.phase === 'spiel') sgAuftrag(g, c); } else { const neu = sgCrew(g, [id]); if (g.phase === 'spiel') sgAuftrag(g, neu); }
+  if (c && c.ids.length < 5) { c.ids.push(id); g.personen.set(id, { crew: c, da: true, wegSeit: 0, figur: (c.ids.length - 1) % SG_FIGUREN.length }); if (!c.auftrag && g.phase === 'spiel') sgAuftrag(g, c); } else { const neu = sgCrew(g, [id]); if (g.phase === 'spiel') sgAuftrag(g, neu); }
 }
 function sgWeg(g, id) {
   const p = g.personen.get(id); if (!p) return;
@@ -137,7 +140,9 @@ function sgAuftrag(g, c) {
   const kosten = z => g.station[z] * 3 + (belegt.includes(z) ? 2 : 0) + (c.auftrag?.z === z ? 9 : 0) + g.zufall();
   const z = Array.from({ length: 18 }, (_, i) => [i + 1, kosten(i + 1)]).filter(x => sgErlaubt(stufe, x[0])).sort((a, b) => a[1] - b[1])[0][0];
   const pult = sgPulte(ids, c.schicht), karten = sgKarten(stufe, z, g.zufall), bei = sgVerteile(karten, ids, pult, g.zufall);
-  Object.assign(c, { auftrag: { z, stufe, pult, karten: karten.map((k, i) => ({ text: k.text, zu: !!k.zu, bei: bei[i] })) }, atom: sgLeer(), haelt: new Set(), versuche: 0, hilfe: false, weiterIn: 0, sperre: 0 });
+  // Störfall Nebel: ab dem zweiten Atom sieht manchmal das Schalen- oder Neutronen-Pult das Atom nicht und lässt es sich beschreiben
+  const nebel = g.stoerfaelle && ids.length > 2 && c.nummer > 0 && g.zufall() < .5 ? pult[g.zufall() < .5 ? 'schale' : 'masse'] : null;
+  Object.assign(c, { auftrag: { z, stufe, pult, nebel, geprueft: false, karten: karten.map((k, i) => ({ text: k.text, zu: !!k.zu, bei: bei[i] })) }, atom: sgLeer(), haelt: new Set(), versuche: 0, hilfe: false, weiterIn: 0, sperre: 0 });
 }
 // Fällt jemand länger aus, übernimmt die Person mit der wenigsten Arbeit. Wer zurückkommt, erhält alles zurück.
 function sgBesitz(g, c) {
@@ -162,7 +167,7 @@ function sgFehler(a, atom) {
   if (atom.p !== a.z) return 'auftrag';
   if (atom.platz !== a.z) return a.z === 2 ? 'helium' : 'platz';
   // Die Prüfung ist Pflicht, auch wenn jemand die Massenzahl auswendig weiß (KI-040)
-  if (a.karten?.some(k => k.zu)) return 'pruefung';
+  if (a.geprueft === false) return 'pruefung';
   return atom.p + atom.n === SG_MASSE[a.z] ? null : 'masse';
 }
 function sgFehlversuch(c, fehler) {
@@ -189,9 +194,12 @@ function sgZuenden(g, c) {
   if (g.gebaut >= sgZiel(g) && !g.endeIn) g.endeIn = 3000;
 }
 
+const sgFrage = (g, c, z) => sgPruefung(z, g.zufall, c.auftrag.stufe === 4 ? SG_MASSE[c.auftrag.z] - 2 * c.auftrag.z : null);
+
 // Ein Bedienschritt. Liefert true, wenn sich etwas geändert hat.
 function sgZug(g, id, m) {
   const c = g.personen.get(id)?.crew;
+  if (m.art === 'figur' && c && Number.isInteger(m.i) && SG_FIGUREN[m.i]) { const p = g.personen.get(id); if (p.figur === m.i) return false; p.figur = m.i; return true; }
   if (!c || g.phase !== 'spiel' || !c.auftrag || c.weiterIn > 0) return false;
   if (c.quiz) {
     const q = c.quiz.get(id) || { ok: null, fertig: false };
@@ -209,9 +217,9 @@ function sgZug(g, id, m) {
   if (m.art === 'pruefen') {
     const f = c.auftrag.pruefung; if (pult.masse !== id || !f || c.sperre > 0 || ![0, 1, 2].includes(m.i)) return false;
     c.haelt.clear();
-    if (m.i !== f.richtig) { c.auftrag.pruefung = sgPruefung(f.z, g.zufall); c.sperre = 3000; c.meldung = { art: 'grund', nr: Math.random() }; }
+    if (m.i !== f.richtig) { c.auftrag.pruefung = sgFrage(g, c, f.z); c.sperre = 3000; c.meldung = { art: 'grund', nr: Math.random() }; }
     else if (f.z !== c.auftrag.z) { c.auftrag.pruefung = null; sgFehlversuch(c, 'auftrag'); }
-    else { c.auftrag.pruefung = null; for (const k of c.auftrag.karten) k.zu = false; c.meldung = { art: 'offen', nr: Math.random() }; }
+    else { c.auftrag.pruefung = null; c.auftrag.geprueft = true; for (const k of c.auftrag.karten) k.zu = false; c.meldung = { art: 'offen', nr: Math.random() }; }
     return true;
   }
   if (pult[m.art] !== id) return false;
@@ -227,7 +235,7 @@ function sgZug(g, id, m) {
   if (JSON.stringify(a) === vorher) return false;
   c.haelt.clear();
   // Neue Prüfung, sobald ein anderes stimmiges Atom dasteht
-  if (m.art !== 'masse' && c.auftrag.karten.some(k => k.zu)) c.auftrag.pruefung = sgStimmig(a) ? sgPruefung(a.p, g.zufall) : null;
+  if (m.art !== 'masse' && !c.auftrag.geprueft) c.auftrag.pruefung = sgStimmig(a) ? sgFrage(g, c, a.p) : null;
   return true;
 }
 
@@ -261,18 +269,24 @@ function sgTakt(g, ms) {
 }
 
 const sgGemeinsam = g => ({ phase: g.phase, runde: g.runde, rest: g.ohneZeit ? null : Math.ceil(g.rest / 1000), gebaut: g.gebaut, ziel: sgZiel(g), steht: g.crews.some(c => c.quiz), station: g.station.slice(1), ergebnis: g.ergebnis, fertig: g.phase === 'ende' && sgFertig(g, g.runde + 1) });
+// Im Nebel sieht man nur, was man selbst einstellt. Ist das Atom fertig, lichtet er sich.
+function sgBlick(c, b, id) {
+  if (!b || c.auftrag.nebel !== id || c.weiterIn > 0 || c.quiz) return { atom: c.atom, nebel: false };
+  const mein = p => b.pult[p] === id;
+  return { nebel: true, atom: { p: mein('kern') ? c.atom.p : null, n: mein('masse') ? c.atom.n : null, ringe: mein('schale') ? c.atom.ringe : [], platz: mein('lotse') ? c.atom.platz : null } };
+}
 // Ansicht einer Person. Enthält nur die eigenen Karten und nie das gesuchte Element.
-function sgSicht(g, id, namen = {}) {
+function sgSicht(g, id, namen = {}, farben = {}) {
   const c = g.personen.get(id)?.crew; if (!c) return null;
   const b = c.auftrag && sgBesitz(g, c), du = id;
-  return { ...sgGemeinsam(g), crew: c.name, farbe: c.farbe, atome: c.atome, sauber: c.sauber, energie: c.energie, meldung: c.meldung, hilfe: c.hilfe, stufe: c.auftrag?.stufe, masseZu: !!c.auftrag?.karten.some(k => k.zu), atom: c.atom, gesperrt: c.sperre > 0 || c.weiterIn > 0 || !!c.quiz, frei: c.frei, quiz: c.quiz && { offen: !c.quiz.get(id)?.fertig, beantwortet: c.quiz.get(id)?.ok != null, warten: sgVerbunden(g, c).filter(x => !c.quiz.get(x)?.fertig).length },
+  return { ...sgGemeinsam(g), crew: c.name, farbe: c.farbe, atome: c.atome, sauber: c.sauber, energie: c.energie, meldung: c.meldung, hilfe: c.hilfe, stufe: c.auftrag?.stufe, masseZu: !!c.auftrag && !c.auftrag.geprueft, ...sgBlick(c, b, id), gesperrt: c.sperre > 0 || c.weiterIn > 0 || !!c.quiz, frei: c.frei, quiz: c.quiz && { offen: !c.quiz.get(id)?.fertig, beantwortet: c.quiz.get(id)?.ok != null, warten: sgVerbunden(g, c).filter(x => !c.quiz.get(x)?.fertig).length },
     pruefung: b?.pult.masse === du && c.auftrag.pruefung ? { frage: c.auftrag.pruefung.frage, antworten: c.auftrag.pruefung.antworten } : null,
     pulte: b ? SG_PULTE.filter(p => b.pult[p] === du) : [], karten: b ? c.auftrag.karten.filter((_, i) => b.karten[i] === du).map(k => k.zu ? { text: 'Massenzahl', zu: true } : { text: k.text }) : [],
-    leute: c.ids.map(x => ({ name: namen[x] || '', du: x === du, da: g.personen.get(x).da, haelt: c.haelt.has(x), pulte: b ? SG_PULTE.filter(p => b.pult[p] === x) : [] })) };
+    leute: c.ids.map(x => ({ name: namen[x] || '', du: x === du, da: g.personen.get(x).da, farbe: farben[x], figur: g.personen.get(x).figur, nebel: !!b && c.auftrag.nebel === x && c.weiterIn <= 0, haelt: c.haelt.has(x), pulte: b ? SG_PULTE.filter(p => b.pult[p] === x) : [] })) };
 }
 // Ansicht für Tafel und Lehrkraft: Crews, keine Fehler einzelner Personen
 const sgTafel = (g, namen = {}) => ({ ...sgGemeinsam(g), familien: g.familien.map(i => SG_FAMILIEN[i]), crews: g.crews.map(c => ({ name: c.name, farbe: c.farbe, atome: c.atome, sauber: c.sauber, hilfe: c.hilfe, quiz: !!c.quiz, leute: c.ids.map(x => namen[x] || '') })) });
 // REGELN-ENDE
-export { sgPruefung, SG_ZIEL, sgFertig, SG_MASSE, SG_PULTE, SG_RUNDE, sgSchalen, sgOrt, sgGroessen, sgNeu, sgStart, sgZug, sgTakt, sgSicht, sgTafel, sgDazu, sgDa, sgWeg, sgKarten, sgErlaubt, sgZiel };
+export { SG_FIGUREN, sgPruefung, SG_ZIEL, sgFertig, SG_MASSE, SG_PULTE, SG_RUNDE, sgSchalen, sgOrt, sgGroessen, sgNeu, sgStart, sgZug, sgTakt, sgSicht, sgTafel, sgDazu, sgDa, sgWeg, sgKarten, sgErlaubt, sgZiel };
 // Einheitliche Namen für den Server. Jedes Klassenspiel liefert dieselben Funktionen (KI-039).
 export { sgNeu as neu, sgStart as start, sgZug as zug, sgTakt as takt, sgSicht as sicht, sgTafel as tafel, sgDazu as dazu, sgDa as da, sgWeg as weg };

@@ -42,11 +42,11 @@ body{display:grid;grid-template-rows:auto minmax(0,1fr) auto;padding:env(safe-ar
 .schale{display:grid;grid-template-columns:1fr 1fr;gap:6px}.schale output{grid-column:1/-1;font:700 25px/1.2 var(--titel);text-align:center}.schale .neu{grid-column:1/-1}
 .pse{display:grid;grid-template-columns:18px repeat(8,minmax(0,1fr));gap:3px;text-align:center;align-items:center;font-size:14px}.pse button{padding:2px 0;min-height:46px;border-radius:7px;border-color:var(--ink2);border-width:1px;font-size:18px}.pse small{display:block;font-size:12px;font-weight:400}.pse button[aria-pressed=true]{background:var(--petrol);color:#fff}
 #unten{display:flex;gap:10px;align-items:center;padding:8px 12px;background:var(--flaeche);border-top:1px solid var(--rand)}
-#leute{display:flex;flex-wrap:wrap;gap:6px;flex:1;font-size:15px;line-height:1.2}#leute span{border:2px solid var(--rand);border-radius:10px;padding:4px 9px}#leute .an{background:var(--gelbT);border-color:var(--amber)}#leute .weg{opacity:.5}#leute small{display:block}
+#leute{display:flex;flex-wrap:wrap;gap:6px;flex:1;font-size:15px;line-height:1.2}#leute span{display:flex;align-items:center;gap:6px;border:2px solid var(--rand);border-radius:10px;padding:4px 9px}#leute .an{background:var(--gelbT);border-color:var(--amber)}#leute .weg{opacity:.5}#leute small{display:block}
 #zuend{flex:0 0 min(38%,260px);min-height:62px;font-size:20px;touch-action:none}#zuend.an{background:var(--amber);border-color:var(--amber);color:var(--ink)}#zuend:disabled{background:var(--ruhig);border-color:var(--rand);color:var(--ink2)}
 .ring{fill:none;stroke:#8fc3e6;stroke-width:2}.ring.leer{stroke-dasharray:5 6;opacity:.6}.dreh{transform-origin:200px 170px;animation:dreh 14s linear infinite}.dreh.r1{animation-duration:20s;animation-direction:reverse}.dreh.r2{animation-duration:27s}@keyframes dreh{to{transform:rotate(360deg)}}
 #blitz{position:absolute;inset:0;background:radial-gradient(circle,#fff,#F2B40999 40%,transparent 70%);opacity:0;pointer-events:none}#blitz.an{animation:blitz .9s ease-out}@keyframes blitz{0%{opacity:0}15%{opacity:.9}100%{opacity:0}}
-#grafik [aria-pressed=true]{background:var(--petrol);color:#fff}.sammeln{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}.sammeln span{border:3px solid var(--crew);border-radius:14px;padding:12px;font-weight:700;text-align:center;background:#fff}
+#grafik [aria-pressed=true]{background:var(--petrol);color:#fff}.figur{flex:none;display:block}.figuren{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;max-width:440px;margin-bottom:12px}.figuren button{display:grid;justify-items:center;gap:4px;padding:8px 2px}.figuren [aria-pressed=true]{background:var(--petrolT);border:3px solid var(--petrol)}.funkspruch{display:flex;gap:10px;align-items:center;background:var(--flaeche);border-color:var(--sky);padding:4px 12px}.funkspruch small{color:var(--ink2)}.funkspruch b{font-size:19px}.zettel .big{margin-top:6px}.sammeln .figur{margin:0 auto 4px}.sammeln{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}.sammeln span{border:3px solid var(--crew);border-radius:14px;padding:12px;font-weight:700;text-align:center;background:#fff}
 @media(max-aspect-ratio:1/1){#mitte{grid-template-columns:1fr;grid-template-rows:minmax(34%,1fr) minmax(0,auto)}}
 </style></head><body>
 <div id="oben"><b id="crew"></b><span id="atomNr"></span><span id="zeit"></span><span id="energie"></span><button id="hilfe">Hilfe</button></div>
@@ -4130,14 +4130,17 @@ function sgGroessen(n) {
 // Stufe 4 nennt nur den Unterschied. So kann kein Pult seine Zahl abschreiben, alle brauchen beide Karten.
 const sgUnterschied = d => d ? `${Math.abs(d)} ${Math.abs(d) === 1 ? 'Neutron' : 'Neutronen'} ${d > 0 ? 'mehr' : 'weniger'} als Protonen` : 'Gleich viele Neutronen und Protonen';
 // Aufgabe für das Neutronen-Pult, solange die Massenzahl verdeckt ist: Warum steht das gebaute Atom dort?
-function sgPruefung(z, zufall) {
+const SG_FIGUREN = ['Astro', 'Robo', 'Katze', 'Alien'];
+function sgPruefung(z, zufall, rechenweg = null) {
   const [per, hg] = sgOrt(z), s = sgSchalen(z), aussen = s.at(-1), e = n => `${n} ${n === 1 ? 'Elektron' : 'Elektronen'}`, sch = n => `${n} ${n === 1 ? 'Schale' : 'Schalen'}`;
   const arten = [
     [`Warum steht das Atom in der ${per}. Periode?`, `Weil ${sch(per)} besetzt ${per === 1 ? 'ist' : 'sind'}.`, `Weil ganz außen ${e(aussen)} ${aussen === 1 ? 'ist' : 'sind'}.`, `Weil es insgesamt ${e(z)} hat.`],
     [`Warum steht das Atom in Hauptgruppe ${SG_ROM[hg]}?`, z === 2 ? 'Weil die äußerste Schale voll ist.' : `Weil ganz außen ${e(aussen)} ${aussen === 1 ? 'ist' : 'sind'}.`, `Weil ${sch(per)} besetzt ${per === 1 ? 'ist' : 'sind'}.`, `Weil es insgesamt ${e(z)} hat.`],
     ['Warum ist das Atom neutral?', 'Weil es gleich viele Protonen und Elektronen hat.', 'Weil es gleich viele Protonen und Neutronen hat.', 'Weil Neutronen keine Ladung haben.']];
   // Bei Wasserstoff und Helium ist die äußerste Schale zugleich die einzige, falsche Gründe wären dort nicht eindeutig falsch
-  const [frage, ...a] = arten[z <= 2 ? 2 : Math.floor(zufall() * 3)], reihe = [0, 1, 2].map(i => [i, zufall()]).sort((x, y) => x[1] - y[1]).map(x => x[0]);
+  // Stufe 4: Die Massenzahl ist offen, geprüft wird der Rechenweg des Auftrags (KI-042)
+  const d = Math.abs(rechenweg), weg = ['Wie kommt ihr von der Massenzahl zur Protonenzahl?', ...(!rechenweg ? ['Halbieren.', 'Verdoppeln.', 'Die Zahl unverändert übernehmen.'] : [`Erst ${d} ${rechenweg > 0 ? 'abziehen' : 'dazuzählen'}, dann halbieren.`, `Erst ${d} ${rechenweg > 0 ? 'dazuzählen' : 'abziehen'}, dann halbieren.`, `Nur ${d} ${rechenweg > 0 ? 'abziehen' : 'dazuzählen'}, nicht halbieren.`])];
+  const [frage, ...a] = rechenweg !== null ? weg : arten[z <= 2 ? 2 : Math.floor(zufall() * 3)], reihe = [0, 1, 2].map(i => [i, zufall()]).sort((x, y) => x[1] - y[1]).map(x => x[0]);
   return { frage, antworten: reihe.map(i => a[i]), richtig: reihe.indexOf(0), z };
 }
 
@@ -4185,8 +4188,8 @@ function sgStufe(modus, runde, nummer) {
   return Math.min(4, runde + (nummer > 0 ? 1 : 0));
 }
 
-function sgNeu(ids, { modus = 'steigend', ohneZeit = false, zufall = Math.random } = {}) {
-  const g = { modus, ohneZeit, zufall, phase: 'sammeln', runde: 1, rest: SG_RUNDE1 * 1000, gesamt: 0, station: Array(19).fill(0), gebaut: 0, familien: [], crews: [], personen: new Map(), ergebnis: null };
+function sgNeu(ids, { modus = 'steigend', ohneZeit = false, stoerfaelle = true, zufall = Math.random } = {}) {
+  const g = { modus, ohneZeit, stoerfaelle, zufall, phase: 'sammeln', runde: 1, rest: SG_RUNDE1 * 1000, gesamt: 0, station: Array(19).fill(0), gebaut: 0, familien: [], crews: [], personen: new Map(), ergebnis: null };
   const misch = [...ids];
   for (let i = misch.length - 1; i > 0; i--) { const j = Math.floor(zufall() * (i + 1)); [misch[i], misch[j]] = [misch[j], misch[i]]; }
   for (const n of sgGroessen(misch.length)) sgCrew(g, misch.splice(0, n));
@@ -4196,14 +4199,14 @@ function sgCrew(g, ids) {
   const [name, farbe] = SG_CREWS[g.crews.length % SG_CREWS.length];
   const c = { nr: g.crews.length, name, farbe, ids, schicht: 0, nummer: 0, atome: 0, sauber: 0, energie: SG_ENERGIE, versuche: 0, haelt: new Set(), atom: sgLeer(), auftrag: null, meldung: null, weiterIn: 0, sperre: 0, hilfe: false, frei: false, quiz: null, quizIn: 0 };
   g.crews.push(c);
-  for (const id of ids) g.personen.set(id, { crew: c, da: true, wegSeit: 0 });
+  for (const id of ids) g.personen.set(id, { crew: c, da: true, wegSeit: 0, figur: ids.indexOf(id) % SG_FIGUREN.length });
   return c;
 }
 // Später dazugekommen: kleinste Crew, sonst eine neue. Ein Pult gibt es ab dem nächsten Atom.
 function sgDazu(g, id) {
   if (g.personen.has(id)) return sgDa(g, id, true);
   const c = [...g.crews].sort((a, b) => a.ids.length - b.ids.length)[0];
-  if (c && c.ids.length < 5) { c.ids.push(id); g.personen.set(id, { crew: c, da: true, wegSeit: 0 }); if (!c.auftrag && g.phase === 'spiel') sgAuftrag(g, c); } else { const neu = sgCrew(g, [id]); if (g.phase === 'spiel') sgAuftrag(g, neu); }
+  if (c && c.ids.length < 5) { c.ids.push(id); g.personen.set(id, { crew: c, da: true, wegSeit: 0, figur: (c.ids.length - 1) % SG_FIGUREN.length }); if (!c.auftrag && g.phase === 'spiel') sgAuftrag(g, c); } else { const neu = sgCrew(g, [id]); if (g.phase === 'spiel') sgAuftrag(g, neu); }
 }
 function sgWeg(g, id) {
   const p = g.personen.get(id); if (!p) return;
@@ -4233,7 +4236,9 @@ function sgAuftrag(g, c) {
   const kosten = z => g.station[z] * 3 + (belegt.includes(z) ? 2 : 0) + (c.auftrag?.z === z ? 9 : 0) + g.zufall();
   const z = Array.from({ length: 18 }, (_, i) => [i + 1, kosten(i + 1)]).filter(x => sgErlaubt(stufe, x[0])).sort((a, b) => a[1] - b[1])[0][0];
   const pult = sgPulte(ids, c.schicht), karten = sgKarten(stufe, z, g.zufall), bei = sgVerteile(karten, ids, pult, g.zufall);
-  Object.assign(c, { auftrag: { z, stufe, pult, karten: karten.map((k, i) => ({ text: k.text, zu: !!k.zu, bei: bei[i] })) }, atom: sgLeer(), haelt: new Set(), versuche: 0, hilfe: false, weiterIn: 0, sperre: 0 });
+  // Störfall Nebel: ab dem zweiten Atom sieht manchmal das Schalen- oder Neutronen-Pult das Atom nicht und lässt es sich beschreiben
+  const nebel = g.stoerfaelle && ids.length > 2 && c.nummer > 0 && g.zufall() < .5 ? pult[g.zufall() < .5 ? 'schale' : 'masse'] : null;
+  Object.assign(c, { auftrag: { z, stufe, pult, nebel, geprueft: false, karten: karten.map((k, i) => ({ text: k.text, zu: !!k.zu, bei: bei[i] })) }, atom: sgLeer(), haelt: new Set(), versuche: 0, hilfe: false, weiterIn: 0, sperre: 0 });
 }
 // Fällt jemand länger aus, übernimmt die Person mit der wenigsten Arbeit. Wer zurückkommt, erhält alles zurück.
 function sgBesitz(g, c) {
@@ -4258,7 +4263,7 @@ function sgFehler(a, atom) {
   if (atom.p !== a.z) return 'auftrag';
   if (atom.platz !== a.z) return a.z === 2 ? 'helium' : 'platz';
   // Die Prüfung ist Pflicht, auch wenn jemand die Massenzahl auswendig weiß (KI-040)
-  if (a.karten?.some(k => k.zu)) return 'pruefung';
+  if (a.geprueft === false) return 'pruefung';
   return atom.p + atom.n === SG_MASSE[a.z] ? null : 'masse';
 }
 function sgFehlversuch(c, fehler) {
@@ -4285,9 +4290,12 @@ function sgZuenden(g, c) {
   if (g.gebaut >= sgZiel(g) && !g.endeIn) g.endeIn = 3000;
 }
 
+const sgFrage = (g, c, z) => sgPruefung(z, g.zufall, c.auftrag.stufe === 4 ? SG_MASSE[c.auftrag.z] - 2 * c.auftrag.z : null);
+
 // Ein Bedienschritt. Liefert true, wenn sich etwas geändert hat.
 function sgZug(g, id, m) {
   const c = g.personen.get(id)?.crew;
+  if (m.art === 'figur' && c && Number.isInteger(m.i) && SG_FIGUREN[m.i]) { const p = g.personen.get(id); if (p.figur === m.i) return false; p.figur = m.i; return true; }
   if (!c || g.phase !== 'spiel' || !c.auftrag || c.weiterIn > 0) return false;
   if (c.quiz) {
     const q = c.quiz.get(id) || { ok: null, fertig: false };
@@ -4305,9 +4313,9 @@ function sgZug(g, id, m) {
   if (m.art === 'pruefen') {
     const f = c.auftrag.pruefung; if (pult.masse !== id || !f || c.sperre > 0 || ![0, 1, 2].includes(m.i)) return false;
     c.haelt.clear();
-    if (m.i !== f.richtig) { c.auftrag.pruefung = sgPruefung(f.z, g.zufall); c.sperre = 3000; c.meldung = { art: 'grund', nr: Math.random() }; }
+    if (m.i !== f.richtig) { c.auftrag.pruefung = sgFrage(g, c, f.z); c.sperre = 3000; c.meldung = { art: 'grund', nr: Math.random() }; }
     else if (f.z !== c.auftrag.z) { c.auftrag.pruefung = null; sgFehlversuch(c, 'auftrag'); }
-    else { c.auftrag.pruefung = null; for (const k of c.auftrag.karten) k.zu = false; c.meldung = { art: 'offen', nr: Math.random() }; }
+    else { c.auftrag.pruefung = null; c.auftrag.geprueft = true; for (const k of c.auftrag.karten) k.zu = false; c.meldung = { art: 'offen', nr: Math.random() }; }
     return true;
   }
   if (pult[m.art] !== id) return false;
@@ -4323,7 +4331,7 @@ function sgZug(g, id, m) {
   if (JSON.stringify(a) === vorher) return false;
   c.haelt.clear();
   // Neue Prüfung, sobald ein anderes stimmiges Atom dasteht
-  if (m.art !== 'masse' && c.auftrag.karten.some(k => k.zu)) c.auftrag.pruefung = sgStimmig(a) ? sgPruefung(a.p, g.zufall) : null;
+  if (m.art !== 'masse' && !c.auftrag.geprueft) c.auftrag.pruefung = sgStimmig(a) ? sgFrage(g, c, a.p) : null;
   return true;
 }
 
@@ -4357,14 +4365,20 @@ function sgTakt(g, ms) {
 }
 
 const sgGemeinsam = g => ({ phase: g.phase, runde: g.runde, rest: g.ohneZeit ? null : Math.ceil(g.rest / 1000), gebaut: g.gebaut, ziel: sgZiel(g), steht: g.crews.some(c => c.quiz), station: g.station.slice(1), ergebnis: g.ergebnis, fertig: g.phase === 'ende' && sgFertig(g, g.runde + 1) });
+// Im Nebel sieht man nur, was man selbst einstellt. Ist das Atom fertig, lichtet er sich.
+function sgBlick(c, b, id) {
+  if (!b || c.auftrag.nebel !== id || c.weiterIn > 0 || c.quiz) return { atom: c.atom, nebel: false };
+  const mein = p => b.pult[p] === id;
+  return { nebel: true, atom: { p: mein('kern') ? c.atom.p : null, n: mein('masse') ? c.atom.n : null, ringe: mein('schale') ? c.atom.ringe : [], platz: mein('lotse') ? c.atom.platz : null } };
+}
 // Ansicht einer Person. Enthält nur die eigenen Karten und nie das gesuchte Element.
-function sgSicht(g, id, namen = {}) {
+function sgSicht(g, id, namen = {}, farben = {}) {
   const c = g.personen.get(id)?.crew; if (!c) return null;
   const b = c.auftrag && sgBesitz(g, c), du = id;
-  return { ...sgGemeinsam(g), crew: c.name, farbe: c.farbe, atome: c.atome, sauber: c.sauber, energie: c.energie, meldung: c.meldung, hilfe: c.hilfe, stufe: c.auftrag?.stufe, masseZu: !!c.auftrag?.karten.some(k => k.zu), atom: c.atom, gesperrt: c.sperre > 0 || c.weiterIn > 0 || !!c.quiz, frei: c.frei, quiz: c.quiz && { offen: !c.quiz.get(id)?.fertig, beantwortet: c.quiz.get(id)?.ok != null, warten: sgVerbunden(g, c).filter(x => !c.quiz.get(x)?.fertig).length },
+  return { ...sgGemeinsam(g), crew: c.name, farbe: c.farbe, atome: c.atome, sauber: c.sauber, energie: c.energie, meldung: c.meldung, hilfe: c.hilfe, stufe: c.auftrag?.stufe, masseZu: !!c.auftrag && !c.auftrag.geprueft, ...sgBlick(c, b, id), gesperrt: c.sperre > 0 || c.weiterIn > 0 || !!c.quiz, frei: c.frei, quiz: c.quiz && { offen: !c.quiz.get(id)?.fertig, beantwortet: c.quiz.get(id)?.ok != null, warten: sgVerbunden(g, c).filter(x => !c.quiz.get(x)?.fertig).length },
     pruefung: b?.pult.masse === du && c.auftrag.pruefung ? { frage: c.auftrag.pruefung.frage, antworten: c.auftrag.pruefung.antworten } : null,
     pulte: b ? SG_PULTE.filter(p => b.pult[p] === du) : [], karten: b ? c.auftrag.karten.filter((_, i) => b.karten[i] === du).map(k => k.zu ? { text: 'Massenzahl', zu: true } : { text: k.text }) : [],
-    leute: c.ids.map(x => ({ name: namen[x] || '', du: x === du, da: g.personen.get(x).da, haelt: c.haelt.has(x), pulte: b ? SG_PULTE.filter(p => b.pult[p] === x) : [] })) };
+    leute: c.ids.map(x => ({ name: namen[x] || '', du: x === du, da: g.personen.get(x).da, farbe: farben[x], figur: g.personen.get(x).figur, nebel: !!b && c.auftrag.nebel === x && c.weiterIn <= 0, haelt: c.haelt.has(x), pulte: b ? SG_PULTE.filter(p => b.pult[p] === x) : [] })) };
 }
 // Ansicht für Tafel und Lehrkraft: Crews, keine Fehler einzelner Personen
 const sgTafel = (g, namen = {}) => ({ ...sgGemeinsam(g), familien: g.familien.map(i => SG_FAMILIEN[i]), crews: g.crews.map(c => ({ name: c.name, farbe: c.farbe, atome: c.atome, sauber: c.sauber, hilfe: c.hilfe, quiz: !!c.quiz, leute: c.ids.map(x => namen[x] || '') })) });
@@ -4412,11 +4426,32 @@ function schmiede3d(platz, { ruhig = false, fest = false, weg = () => {} } = {})
   // Zündarme: einer je Person. Die Spitze leuchtet, solange diese Person hält.
   const arme = new D.Group(); schmiede.add(arme);
   const armGeo = new D.TorusGeometry(R + .16, .085, 12, 40, 1.15), spitzeGeo = new D.SphereGeometry(.19, 24, 16), strahlGeo = new D.CylinderGeometry(.03, .07, 1, 10, 1, true); strahlGeo.translate(0, .5, 0);
-  let anzahl = 0;
-  function baueArme(n) { anzahl = n; for (const a of [...arme.children]) { a.userData.licht.dispose(); a.userData.strahl.material.dispose(); arme.remove(a); }
-    for (let i = 0; i < n; i++) { const a = new D.Group(), bogen = new D.Mesh(armGeo, metall); bogen.rotation.z = -Math.PI / 2; const w = 1.15 - Math.PI / 2, x = Math.cos(w) * (R + .16), y = Math.sin(w) * (R + .16), licht = new D.MeshStandardMaterial({ color: 0x33415e, emissive: 0xffc640, emissiveIntensity: 0, metalness: .4, roughness: .3 }), s = new D.Mesh(spitzeGeo, licht); s.position.set(x, y, 0);
-      const strahl = new D.Mesh(strahlGeo, new D.MeshBasicMaterial({ color: 0xffc95a, transparent: true, opacity: 0, blending: D.AdditiveBlending, depthWrite: false })); strahl.position.copy(s.position); strahl.quaternion.setFromUnitVectors(new D.Vector3(0, 1, 0), s.position.clone().normalize().negate()); strahl.scale.y = s.position.length() - .6;
+  let anzahl = 0, besetzung = '';
+  function baueArme(leute) { const n = leute.length; anzahl = n; for (const a of [...arme.children]) { a.userData.licht.dispose(); a.userData.strahl.material.dispose(); arme.remove(a); }
+    for (let i = 0; i < n; i++) { const a = new D.Group(), bogen = new D.Mesh(armGeo, metall); bogen.rotation.z = -Math.PI / 2; const w = 1.15 - Math.PI / 2, x = Math.cos(w) * (R + .16), y = Math.sin(w) * (R + .16), licht = new D.MeshStandardMaterial({ color: 0x33415e, emissive: new D.Color(leute[i].farbe || 0xffc640), emissiveIntensity: 0, metalness: .4, roughness: .3 }), s = new D.Mesh(spitzeGeo, licht); s.position.set(x, y, 0);
+      const strahl = new D.Mesh(strahlGeo, new D.MeshBasicMaterial({ color: new D.Color(leute[i].farbe || 0xffc95a), transparent: true, opacity: 0, blending: D.AdditiveBlending, depthWrite: false })); strahl.position.copy(s.position); strahl.quaternion.setFromUnitVectors(new D.Vector3(0, 1, 0), s.position.clone().normalize().negate()); strahl.scale.y = s.position.length() - .6;
       a.add(bogen, s, strahl); a.userData = { licht, strahl, an: 0 }; a.rotation.y = -Math.PI / 2 + (i + .5 - n / 2) * (n > 2 ? 2 * Math.PI / n : 2); arme.add(a); } }
+
+  // Figuren: eine je Person, selbst gewählt und in der Farbe aus der Lobby. Die eigene steht vorn links.
+  const crewGruppe = new D.Group(); schmiede.add(crewGruppe); const ORTE = [[-1.45, 2.5], [1.45, 2.5], [-2.95, .3], [2.95, .3], [0, 2.9]];
+  const FG = { kugel: new D.SphereGeometry(1, 24, 18), rumpf: new D.CapsuleGeometry(.2, .22, 6, 16), kasten: new D.BoxGeometry(1, 1, 1), kegel: new D.CylinderGeometry(0, 1, 1, 20), stab: new D.CylinderGeometry(.022, .022, 1, 8), ring: new D.TorusGeometry(.27, .035, 8, 28), fuss: new D.CylinderGeometry(.36, .42, .1, 32) };
+  const weiss = new D.MeshStandardMaterial({ color: 0xf3f6fb, roughness: .35, metalness: .1 }), schwarz = new D.MeshStandardMaterial({ color: 0x101828, roughness: .12, metalness: .6 }), auge = new D.MeshBasicMaterial({ color: 0xbff3ff });
+  function figur(art, farbe) {
+    const f = new D.Group(), m = new D.MeshStandardMaterial({ color: new D.Color(farbe || '#4F90B0'), roughness: .38, metalness: .15, emissive: new D.Color(farbe || '#4F90B0'), emissiveIntensity: .22 });
+    const t = (g, mat, x, y, z, sx = 1, sy = sx, sz = sx, rz = 0) => { const k = new D.Mesh(g, mat); k.position.set(x, y, z); k.scale.set(sx, sy, sz); k.rotation.z = rz; f.add(k); return k; };
+    if (art === 1) { t(FG.kasten, m, 0, .36, 0, .42, .4, .32); t(FG.kasten, m, 0, .78, 0, .5, .36, .36); t(FG.kasten, schwarz, 0, .79, .17, .4, .2, .05); t(FG.kugel, auge, -.1, .79, .2, .045); t(FG.kugel, auge, .1, .79, .2, .045); t(FG.stab, metall, 0, 1.05, 0, 1, .2, 1); t(FG.kugel, weiss, 0, 1.17, 0, .05); for (const x of [-1, 1]) { t(FG.kasten, metall, x * .12, .08, 0, .13, .16, .18); t(FG.rumpf, metall, x * .28, .4, 0, .28, .55, .28); } }
+    else if (art === 2) { t(FG.rumpf, m, 0, .34, 0, .95); t(FG.kugel, m, 0, .82, .02, .27, .24, .25); for (const x of [-1, 1]) { t(FG.kegel, m, x * .16, 1.07, 0, .09, .2, .07, -x * .25); t(FG.kugel, auge, x * .1, .85, .24, .04, .06, .03); t(FG.kugel, weiss, x * .1, .08, .1, .09, .07, .12); } t(FG.kugel, weiss, 0, .3, .13, .12, .2, .1); t(FG.kugel, schwarz, 0, .77, .27, .03); t(FG.rumpf, m, .24, .42, -.18, .22, .85, .22, -.5); }
+    else if (art === 3) { t(FG.kegel, m, 0, .36, 0, .3, .72, .26); t(FG.kugel, m, 0, .84, 0, .32, .25, .26); for (const [x, y] of [[-.15, .84], [0, .92], [.15, .84]]) { t(FG.kugel, weiss, x, y, .22, .07); t(FG.kugel, schwarz, x, y, .28, .035); } for (const x of [-1, 1]) { t(FG.stab, m, x * .16, 1.14, 0, 1, .26, 1, -x * .35); t(FG.kugel, auge, x * .21, 1.27, 0, .055); } }
+    else { t(FG.rumpf, weiss, 0, .36, 0, 1.02); t(FG.kasten, m, 0, .4, -.22, .34, .4, .18); t(FG.kasten, m, 0, .42, .19, .2, .12, .06); t(FG.kugel, weiss, 0, .83, 0, .28); t(FG.kugel, schwarz, 0, .84, .12, .2, .15, .19); t(FG.ring, m, 0, .66, 0, .8, .8, 1).rotation.x = Math.PI / 2; for (const x of [-1, 1]) { t(FG.rumpf, m, x * .27, .42, 0, .36, .62, .36, x * .35); t(FG.kasten, m, x * .11, .06, .03, .15, .12, .24); } }
+    f.userData = { m, hopp: 0, an: 0 }; return f;
+  }
+  function baueFiguren(leute) { for (const p of crewGruppe.children) { p.userData.licht.dispose(); p.children[0].userData.m.dispose(); } crewGruppe.clear(); const du = Math.max(0, leute.findIndex(l => l.du)), n = leute.length;
+    leute.forEach((l, i) => { const [x, z] = n === 1 ? ORTE[0] : ORTE[(i - du + n) % n], p = new D.Group(), f = figur(l.figur, l.farbe), licht = new D.MeshBasicMaterial({ color: new D.Color(l.farbe || '#4F90B0') }); f.scale.setScalar(l.du ? 1.12 : .95); f.rotation.y = -x * .16; const s = new D.Mesh(FG.fuss, licht); s.position.y = -.05; p.add(f, s); p.position.set(x, -3.2 + z * .1, z); p.userData = { licht }; crewGruppe.add(p); }); }
+
+  // Störfall Nebel: Schwaden vor der Kugel, solange diese Person das Atom nicht sehen darf
+  const nebelMat = new D.SpriteMaterial({ map: punkt, color: 0x9fb2cc, transparent: true, opacity: 0, depthWrite: false, depthTest: false }), nebel = new D.Group(); nebel.visible = false; welt.add(nebel);
+  for (let i = 0; i < 16; i++) { const w = i * 2.4, a = .62 * Math.sqrt(i), s = new D.Sprite(nebelMat); s.position.set(Math.cos(w) * a, Math.sin(w) * a, 2.4); s.scale.setScalar(3.4); s.renderOrder = 8; nebel.add(s); }
+  let dunst = 0, jubel = 0;
 
   // Atom: Kernteilchen als Kugeln, Protonen tragen ein Plus. Elektronen auf Schalen, die Bahnen sind ein Modell.
   const atom = new D.Group(); welt.add(atom); const kern = new D.Group(), huelle = new D.Group(); huelle.rotation.x = NEIGUNG; atom.add(kern, huelle);
@@ -4454,7 +4489,8 @@ function schmiede3d(platz, { ruhig = false, fest = false, weg = () => {} } = {})
 
   function setze(s) {
     crewLicht.color.set(s.farbe).multiplyScalar(1.6); glasFarbe.set(0x8fd0ff).lerp(new D.Color(s.farbe), .35);
-    if (s.leute.length !== anzahl) baueArme(s.leute.length);
+    const wer = s.leute.map(l => [l.figur, l.farbe, l.du].join()).join('|'); if (wer !== besetzung) { besetzung = wer; baueArme(s.leute); baueFiguren(s.leute); }
+    crewGruppe.children.forEach((p, i) => { p.visible = s.leute[i].da; p.userData.soll = s.leute[i].haelt ? 1 : 0; });
     arme.children.forEach((a, i) => (a.userData.soll = s.leute[i].haelt ? 1 : 0));
     const fliegt = s.meldung?.art === 'fertig';
     if (!fliegt) { flug = -1; atom.visible = true; atom.position.set(0, 0, 0); atom.scale.setScalar(1); }
@@ -4463,11 +4499,13 @@ function schmiede3d(platz, { ruhig = false, fest = false, weg = () => {} } = {})
       for (; ist > soll; ist--) teilchen.splice(teilchen.map(x => x.p).lastIndexOf(art), 1); }
     ePlatz = s.atom.ringe; ringe.forEach((m, i) => { m.visible = i < ePlatz.length; m.material.opacity = ePlatz[i] ? .75 : .3; });
     setzeStation(s.ziel, fliegt && !ruhig && flug >= 0 && flug < 2.6 ? s.gebaut - 1 : s.gebaut); letzte = s;
-    if (ruhig) { for (let i = 0; i < 150; i++) kernSchritt(.016); arme.children.forEach(a => leuchte(a, a.userData.soll)); male(); }
+    if (ruhig) { for (let i = 0; i < 150; i++) kernSchritt(.016); arme.children.forEach(a => leuchte(a, a.userData.soll)); nebelSetzen(s.nebel ? 1 : 0); male(); }
   }
+  const nebelSetzen = x => { dunst = x; nebel.visible = x > .01; nebelMat.opacity = x * .8; };
   function blitz(m) {
     if (ruhig) return;
-    if (m.art === 'fertig') { flug = 0; wZeit = 0; spruehe(0xffd27a); if (letzte) setzeStation(letzte.ziel, letzte.gebaut - 1); }
+    if (m.art === 'jubel') { jubel = 2.6; spruehe(0xffd27a); return; }
+    if (m.art === 'fertig') { jubel = 3; flug = 0; wZeit = 0; spruehe(0xffd27a); if (letzte) setzeStation(letzte.ziel, letzte.gebaut - 1); }
     else if (m.art === 'plus' || m.art === 'minus') { spruehe(m.art === 'plus' ? 0xff7a45 : 0x58b9ff); zittern = .6; }
     else if (m.art !== 'schicht' && m.art !== 'unfertig' && m.art !== 'leer') zittern = .5;
   }
@@ -4480,6 +4518,8 @@ function schmiede3d(platz, { ruhig = false, fest = false, weg = () => {} } = {})
     winkel = winkel.map((w, i) => w + dt * [.55, -.4, .3, -.22][i]); kern.rotation.set(Math.sin(zeit * .5) * .12, Math.sin(zeit * .7) * .16, 0);
     let summe = 0; for (const a of arme.children) { const d = a.userData; leuchte(a, d.an + ((d.soll || 0) - d.an) * Math.min(1, dt * 9)); summe += d.an; }
     const teilAn = anzahl ? summe / anzahl : 0; glas.material.uniforms.kraft.value = 1 + teilAn * 1.1; glut.intensity = 4 + teilchen.length * .25 + teilAn * 22 + Math.sin(zeit * 9) * teilAn * 4;
+    jubel = Math.max(0, jubel - dt); crewGruppe.children.forEach((p, i) => { const f = p.children[0], d = f.userData; d.an += ((p.userData.soll || 0) - d.an) * Math.min(1, dt * 9); f.position.y = Math.sin(zeit * 1.7 + i * 1.3) * .025 + .04 + d.an * Math.abs(Math.sin(zeit * 11 + i)) * .09 + (jubel > 0 ? Math.abs(Math.sin(zeit * 6 + i * .8)) * .5 * Math.min(1, jubel) : 0); f.rotation.z = Math.sin(zeit * 1.1 + i * 2) * .05; });
+    nebelSetzen(dunst + ((letzte?.nebel ? 1 : 0) - dunst) * Math.min(1, dt * 2.5)); nebel.children.forEach((s, i) => { const w = i * 2.4 + zeit * .12, a = .62 * Math.sqrt(i); s.position.set(Math.cos(w) * a, Math.sin(w) * a, 2.4); });
     station.rotation.z += dt * .06; sterne.forEach((x, i) => (x.position.x = Math.sin(zeit * .05) * (i + 1) * .25));
     if (fZeit > 0) { fZeit -= dt; fv.forEach((v, i) => { fo[i * 3] += v.x * dt; fo[i * 3 + 1] += v.y * dt; fo[i * 3 + 2] += v.z * dt; }); fGeo.attributes.position.needsUpdate = true; fMat.opacity = Math.max(0, fZeit); }
     wZeit += dt; welle.material.opacity = Math.max(0, .9 - wZeit); welle.scale.setScalar(1 + wZeit * 7);
@@ -4509,14 +4549,50 @@ const PULT={kern:['Protonen-Pult','Protonen'],masse:['Neutronen-Pult','Neutronen
 const auf=h=>{$('dc').innerHTML=h;$('dlg').hidden=false;$('dlg').scrollTop=0;kopfLogo();sprache()},zu=()=>{$('dlg').hidden=true};
 const zeigeDialog=auf;let nachAntwort=()=>{};
 const imNetz=parent!==window;
-let s=null,lokal=null,letzteMeldung=null,pultStand='',restUm=0;
+let s=null,lokal=null,bots=null,meineFigur=0,letzteMeldung=null,pultStand='',restUm=0;
 
 // ---------- Verbindung: Plattform oder Übung auf diesem Gerät ----------
-const zug=z=>{if(lokal){if(sgZug(lokal,'ich',z))neu(sgSicht(lokal,'ich',{ich:'Du'}))}else melde({pug:'zug',zug:z})};
+const zug=z=>{if(lokal){if(sgZug(lokal,'ich',z))zeigLokal()}else melde({pug:'zug',zug:z})};
+const zeigLokal=()=>neu(sgSicht(lokal,'ich',{ich:'Du',...BOTS},{ich:'#D64317',nova:'#EA9300',blitz:'#84A717',pixel:'#4F90B0'}));
+addEventListener('message',e=>{if(imNetz&&e.source===parent&&e.data?.pug==='jubel'&&s?.phase==='spiel')szene?.blitz({art:'jubel'})});
 addEventListener('message',e=>{if(imNetz&&e.source===parent&&e.data?.pug==='crew'&&e.data.sicht){lokal=null;neu(e.data.sicht)}});
 let takt0=0;
-setInterval(()=>{const t=performance.now(),ms=t-takt0;takt0=t;if(lokal&&!document.hidden&&sgTakt(lokal,Math.min(ms,1000)))neu(sgSicht(lokal,'ich',{ich:'Du'}));uhr()},250);
-function uebung(modus){lokal=sgNeu(['ich'],{modus:typeof modus==='string'&&modus!=='frei'?modus:'steigend',ohneZeit:true});sgStart(lokal);takt0=performance.now();letzteMeldung=null;neu(sgSicht(lokal,'ich',{ich:'Du'}))}
+setInterval(()=>{const t=performance.now(),ms=t-takt0;takt0=t;if(lokal&&!document.hidden&&sgTakt(lokal,Math.min(ms,1000)))zeigLokal();if(bots&&lokal&&!document.hidden&&($('dlg').hidden||s?.quiz)&&(bots.zeit+=ms)>700){bots.zeit=0;botSchritt()}uhr()},250);
+const BOTS={nova:'Nova',blitz:'Blitz',pixel:'Pixel'};
+function lokalStart(ids,modus){lokal=sgNeu(ids,{modus:typeof modus==='string'&&modus!=='frei'?modus:'steigend',ohneZeit:true});sgZug(lokal,'ich',{art:'figur',i:meineFigur});let f=0;for(const id of ids)if(id!=='ich'){if(f===meineFigur)f++;sgZug(lokal,id,{art:'figur',i:f++})}sgStart(lokal);takt0=performance.now();letzteMeldung=null;zeigLokal()}
+function uebung(modus){bots=null;lokalStart(['ich'],modus)}
+// Demo und Einzelübung mit drei simulierten Helfern. Sie lesen ihre Karten vor, warten auf deine und bedienen nur ihre eigenen Pulte.
+function demo(modus){bots={zeit:0,sagt:{}};lokalStart(['ich',...Object.keys(BOTS)],modus)}
+// Zu jedem neuen Auftrag gehört ein neues Gespräch
+function botStand(){const a=lokal.crews[0].auftrag;if(bots.a!==a)Object.assign(bots,{a,gelesen:new Set(),gesagt:new Set(),sagt:{}})}
+function botSchritt(){const g=lokal,c=g.crews[0],a=c.auftrag;if(g.phase!=='spiel'||!a||c.weiterIn>0)return;
+ const ids=Object.keys(BOTS);
+ if(c.quiz){for(const id of ids){sgZug(g,id,{art:'quiz',ok:Math.random()<.8});sgZug(g,id,{art:'quizfertig'})}return zeigLokal()}
+ botStand();
+ const {pult,karten}=sgBesitz(g,c),x=c.atom,ziel=sgSchalen(a.z),[per,hg]=sgOrt(a.z);
+ const sag=(id,was,t)=>{if(bots.gesagt.has(was))return false;bots.gesagt.add(was);bots.sagt[id]=t;return true};
+ for(let i=0;i<a.karten.length;i++)if(!a.karten[i].zu&&karten[i]!=='ich'&&sag(karten[i],'k'+i,`„${a.karten[i].text}“`))return zeigLokal();
+ if(a.karten.some((k,i)=>!k.zu&&karten[i]==='ich'&&!bots.gelesen.has(i))){if(sag('nova','frage'+a.geprueft,'Was steht auf deiner Karte?'))zeigLokal();return}
+ let fertig=0,neuesBild=false;const tu=(id,m)=>{if(sgZug(g,id,m))neuesBild=true},hin=(ist,soll)=>Math.abs(soll-ist)>=5?5*Math.sign(soll-ist):Math.sign(soll-ist);
+ for(const p of SG_PULTE){const id=pult[p];if(id==='ich'){fertig++;continue}
+  if(p==='kern'){if(x.p!==a.z)tu(id,{art:p,d:hin(x.p,a.z)});else{fertig++;neuesBild=sag(id,p,`Fertig: ${a.z} ${a.z===1?'Proton':'Protonen'}.`)||neuesBild}}
+  if(p==='lotse'){if(x.platz!==a.z)tu(id,{art:p,z:a.z});else{fertig++;neuesBild=sag(id,p,`Fertig: Periode ${per}, Hauptgruppe ${SG_ROM[hg]}.`)||neuesBild}}
+  if(p==='schale'){const k=x.ringe.length-1;if(x.ringe[k]<ziel[k])tu(id,{art:p,d:1});else if(x.ringe.length<ziel.length)tu(id,{art:p,neu:true});else{fertig++;neuesBild=sag(id,p,`Fertig: Schalen ${ziel.join(' · ')}.`)||neuesBild}}
+  if(p==='masse'){const n=SG_MASSE[a.z]-a.z,f=a.pruefung;
+   if(f&&c.sperre<=0&&f.z===a.z){const t=f.antworten[f.richtig];tu(id,{art:'pruefen',i:f.richtig});neuesBild=sag(id,'grund',`Geprüft: ${t}`)||neuesBild}
+   else if(f&&f.z!==a.z)neuesBild=sag(id,'anders'+f.z,'Das ist noch nicht das bestellte Atom.')||neuesBild;
+   else if(a.geprueft&&x.n!==n)tu(id,{art:p,d:hin(x.n,n)});else if(a.geprueft){fertig++;neuesBild=sag(id,p,`Fertig: ${n} ${n===1?'Neutron':'Neutronen'}.`)||neuesBild}}}
+ if(fertig===4&&c.sperre<=0)for(const id of ids)if(!c.haelt.has(id))tu(id,{art:'halten',an:true});
+ if(neuesBild)zeigLokal()}
+// Figuren als Zeichnung für Auswahl und Namensleiste. Im 3D-Bild stehen dieselben Figuren neben der Schmiede.
+const FIGUR=[
+ f=>`<rect x="7" y="26" width="26" height="20" rx="6" fill="${f}"/><rect x="11" y="24" width="18" height="24" rx="8" fill="#F3F6FB"/><circle cx="20" cy="15" r="12" fill="#F3F6FB" stroke="#475569" stroke-width="1.5"/><ellipse cx="20" cy="16" rx="9" ry="7" fill="#101828"/><path d="M14 13q3-3 6-3" stroke="#BFF3FF" stroke-width="2" fill="none"/><rect x="15" y="31" width="10" height="6" rx="2" fill="${f}"/>`,
+ f=>`<path d="M20 6V2" stroke="#475569" stroke-width="2"/><circle cx="20" cy="2.5" r="2.5" fill="#475569"/><rect x="7" y="6" width="26" height="18" rx="4" fill="${f}"/><rect x="10" y="10" width="20" height="9" rx="3" fill="#101828"/><circle cx="15" cy="14.5" r="2.4" fill="#BFF3FF"/><circle cx="25" cy="14.5" r="2.4" fill="#BFF3FF"/><rect x="10" y="26" width="20" height="16" rx="3" fill="${f}"/><path d="M14 42v5M26 42v5" stroke="#475569" stroke-width="5"/>`,
+ f=>`<path d="M9 12V1l8 6h6l8-6v11z" fill="${f}"/><circle cx="20" cy="16" r="12" fill="${f}"/><ellipse cx="15" cy="14.5" rx="2.2" ry="3.2" fill="#fff"/><ellipse cx="25" cy="14.5" rx="2.2" ry="3.2" fill="#fff"/><circle cx="20" cy="19.5" r="1.8" fill="#101828"/><rect x="10" y="27" width="20" height="20" rx="9" fill="${f}"/><ellipse cx="20" cy="37" rx="5" ry="7" fill="#fff"/><path d="M30 43q8-2 5-12" stroke="${f}" stroke-width="4" fill="none" stroke-linecap="round"/>`,
+ f=>`<path d="M13 8 9 2M27 8l4-6" stroke="${f}" stroke-width="2.5"/><circle cx="8.500" cy="2.500" r="2.500" fill="#475569"/><circle cx="31.500" cy="2.500" r="2.500" fill="#475569"/><path d="M20 20 33 47H7z" fill="${f}"/><ellipse cx="20" cy="17" rx="15" ry="11" fill="${f}"/>${[[12,17],[20,13],[28,17]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="3.600" fill="#fff"/><circle cx="${x}" cy="${y}" r="1.800" fill="#101828"/>`).join('')}`];
+const figurBild=(i,f,b=40)=>`<svg class="figur" width="${b}" height="${b*1.2}" viewBox="0 0 40 48" aria-hidden="true">${(FIGUR[i]||FIGUR[0])(f||'#4F90B0')}</svg>`;
+const figurWahl=(i,f)=>`<h2>Deine Figur</h2><div class="figuren" role="group" aria-label="Figur wählen">${SG_FIGUREN.map((n,k)=>`<button data-f="${k}" aria-pressed="${k===i}">${figurBild(k,f,44)}${n}</button>`).join('')}</div>`;
+$('dlg').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;meineFigur=+b.dataset.f;document.querySelectorAll('[data-f]').forEach(x=>x.setAttribute('aria-pressed',x===b));if(!lokal&&s)zug({art:'figur',i:meineFigur})});
 function halten(){loslassen()}
 
 // ---------- Anzeige ----------
@@ -4531,12 +4607,14 @@ const MELDUNG={
  auftrag:T('Ein neutrales Atom, aber nicht das bestellte. Lest euch die Karten noch einmal vor.','Das ist ein anderes Atom. Lest die Karten noch einmal vor.'),
  masse:T('Die Waage kippt. Protonen und Neutronen ergeben zusammen nicht die bestellte Massenzahl.','Die Masse stimmt nicht. Protonen und Neutronen zusammen ergeben die Zahl auf der Karte.'),
  platz:T('Das Modul prallt ab. Zählt die Schalen und die Außenelektronen für den Platz.','Falscher Platz. Zählt die Schalen. Zählt die Elektronen außen.'),
- pruefung:T('Die Massenzahl ist noch verdeckt. Das Neutronen-Pult muss erst prüfen.','Halt. Zuerst prüft das Neutronen-Pult.'),
+ pruefung:T('Noch nicht zünden. Das Neutronen-Pult muss erst prüfen.','Halt. Zuerst prüft das Neutronen-Pult.'),
  grund:T('Diese Begründung passt nicht. Schaut euch die Hülle gemeinsam an.','Der Grund stimmt nicht. Schaut auf die Schalen.'),
+ weg:T('Dieser Rechenweg passt nicht. Vergleicht noch einmal die Karten zu Massenzahl und Neutronen.','Der Rechenweg stimmt nicht. Lest die Karten noch einmal.'),
+ wegOffen:T('Geprüft! Euer Rechenweg stimmt.','Richtig. So rechnet man das.'),
  offen:T('Geprüft! Die Massenzahl ist jetzt offen.','Richtig. Jetzt seht ihr die Massenzahl.'),
  frei:T('Gut abgekühlt! Ihr habt einen Freiversuch. Und Schichtwechsel: Schau auf dein Pult.','Super! Ein Fehler ist jetzt frei. Schau auf dein neues Pult.'),
  schicht:T('Schichtwechsel! Schau nach, welches Pult du jetzt hast.','Neue Aufgabe! Schau auf dein Pult.')};
-function meldeText(m){if(m.art!=='fertig')return MELDUNG[m.art]+(m.frei?T(' Der Freiversuch ist verbraucht.',' Der freie Versuch ist weg.'):'');
+function meldeText(m){if(s.stufe===4&&m.art==='grund')return MELDUNG.weg;if(s.stufe===4&&m.art==='offen')return MELDUNG.wegOffen;if(m.art!=='fertig')return MELDUNG[m.art]+(m.frei?T(' Der Freiversuch ist verbraucht.',' Der freie Versuch ist weg.'):'');
  return `${SG_NAME[m.z]} ist fertig${m.sauber?' – gleich beim ersten Zünden!':'!'} ${m.familie?T(`Die Familie ${m.familie.map(x=>SG_SY[x]).join(', ')} ist vollständig.`,`Eine Familie ist voll: ${m.familie.map(x=>SG_SY[x]).join(', ')}.`):''}`}
 let funkZeit=0;
 function funk(m){const f=$('funk');clearTimeout(funkZeit);f.innerHTML=meldeText(m);f.className=['fertig','offen','frei'].includes(m.art)?'gut':m.art==='schicht'?'':'noch';f.hidden=false;if(m.art==='fertig'){$('blitz').className='';void $('blitz').offsetWidth;if(!szene)$('blitz').className='an'}funkZeit=setTimeout(()=>f.hidden=true,m.art==='schicht'?4000:7000)}
@@ -4549,7 +4627,7 @@ function atomSvg(a){const cx=200,cy=170;let h='';
 let grafik=matchMedia('(prefers-reduced-motion: reduce)').matches?'ruhig':'auto',szene=null,szeneNoetig=true;
 function zeichne(){
  if(szeneNoetig){szeneNoetig=false;szene?.ende();szene=null;if(grafik!=='2d')try{szene=schmiede3d($('szene'),{ruhig:grafik==='ruhig',fest:grafik==='fest',weg:()=>{szene=null;grafik='2d';if(s?.phase==='spiel')zeichne()}})}catch(e){console.warn(e);document.querySelectorAll('.drei').forEach(x=>x.remove())}}
- $('atom').style.display=szene?'none':'';if(szene)szene.setze(s);else $('atom').innerHTML=atomSvg(s.atom)}
+ $('atom').style.display=szene?'none':'';if(szene)szene.setze(s);else $('atom').innerHTML=s.nebel?`<g fill="#9fb2cc">${Array.from({length:16},(_,i)=>`<circle cx="${200+34*Math.sqrt(i)*Math.cos(i*2.4)}" cy="${170+26*Math.sqrt(i)*Math.sin(i*2.4)}" r="52" opacity=".3"/>`).join('')}</g>`:atomSvg(s.atom)}
 const grafikWahl=()=>`<h2>Grafik</h2><div class="row" id="grafik">${[['auto','3D'],['ruhig','3D ohne Bewegung'],['2d','Zeichnung']].map(([g,n])=>`<button data-g="${g}" aria-pressed="${g===grafik}">${n}</button>`).join('')}</div>`;
 const grafikKnoepfe=()=>document.querySelectorAll('#grafik button').forEach(b=>b.onclick=()=>{grafik=b.dataset.g;szeneNoetig=true;document.querySelectorAll('#grafik button').forEach(x=>x.setAttribute('aria-pressed',x===b));if(s?.phase==='spiel')zeichne()});
 const pultListe=p=>p.map(x=>PULT[x][1]).join(' + ')||'Funk';
@@ -4560,13 +4638,20 @@ function neu(x){const vor=s;s=x;restUm=performance.now()+(s.rest||0)*1000;docume
  if(!vor||vor.phase!=='spiel'){zu();letzteMeldung=s.meldung?.nr;$('funk').hidden=true}
  $('crew').textContent='Crew '+s.crew;$('atomNr').textContent=`Station: ${s.gebaut} von ${s.ziel}`;$('energie').textContent='⚡'.repeat(s.energie)+(s.frei?' ★':'');$('energie').setAttribute('aria-label',`Energie ${s.energie} von 3${s.frei?' und ein Freiversuch':''}`);uhr();
  zeichne();const e=s.atom.ringe.reduce((a,b)=>a+b,0);
- $('werte').textContent=`Protonen ${s.atom.p} · Neutronen ${s.atom.n} · Elektronen ${e} (${s.atom.ringe.join(' · ')}) · Platz ${s.atom.platz?SG_SY[s.atom.platz]:'offen'}`;
- $('zettel').innerHTML=s.karten.length?s.karten.map(k=>k.zu?`<div class="zettel zu"><small>Massenzahl, noch verdeckt</small><b>${T('Baut Protonen, Hülle und Platz. Dann prüft das Neutronen-Pult.','Baut Protonen, Elektronen und Platz. Dann prüft das Neutronen-Pult.')}</b></div>`:`<div class="zettel"><small>${T(s.leute.length>1?'Deine Karte. Lies sie den anderen vor.':'Karte','Lies laut vor:')}</small><b>${k.text}</b></div>`).join(''):`<div class="zettel leer">${s.pulte.length?T('Du hast keine Karte. Frag die anderen, was auf ihren steht.','Frag die anderen: Was steht auf euren Karten?'):T('Du steigst beim nächsten Atom ein. Hilf solange mit und halte beim Zünden.','Du bist gleich dran. Hilf den anderen.')}</div>`;
+ $('werte').innerHTML=s.nebel?T('Störfall Nebel! Du siehst das Atom nicht. Lass es dir beschreiben.','Nebel! Du siehst das Atom nicht. Frag die anderen.'):`Protonen ${s.atom.p} · Neutronen ${s.atom.n} · Elektronen ${e} (${s.atom.ringe.join(' · ')}) · Platz ${s.atom.platz?SG_SY[s.atom.platz]:'offen'}`;
+ zettel(s.karten.length?s.karten.map(k=>k.zu?`<div class="zettel zu"><small>Massenzahl, noch verdeckt</small><b>${T('Baut Protonen, Hülle und Platz. Dann prüft das Neutronen-Pult.','Baut Protonen, Elektronen und Platz. Dann prüft das Neutronen-Pult.')}</b></div>`:`<div class="zettel"><small>${T(s.leute.length>1?'Deine Karte. Lies sie den anderen vor.':'Karte','Lies laut vor:')}</small><b>${k.text}</b>${vorlesen(k.text)}</div>`).join(''):`<div class="zettel leer">${s.pulte.length?T('Du hast keine Karte. Frag die anderen, was auf ihren steht.','Frag die anderen: Was steht auf euren Karten?'):T('Du steigst beim nächsten Atom ein. Hilf solange mit und halte beim Zünden.','Du bist gleich dran. Hilf den anderen.')}</div>`);
  const stand=s.pulte.join()+(s.stufe||'')+JSON.stringify(s.pruefung);if(stand!==pultStand||!$('pulte').children.length&&s.pulte.length){pultStand=stand;baue()}werte();
- $('leute').innerHTML='';for(const l of s.leute){const d=document.createElement('span'),k=document.createElement('small');d.textContent=(l.haelt?'✓ ':'')+(l.name||'?')+(l.du&&l.name!=='Du'?' (du)':'');k.textContent=l.da?pultListe(l.pulte):'Verbindung weg';d.className=(l.haelt?'an':'')+(l.da?'':' weg');d.append(k);$('leute').append(d)}
- $('zuend').disabled=s.gesperrt;if(s.gesperrt)$('zuend').classList.remove('an');
+ $('leute').innerHTML='';for(const l of s.leute){const d=document.createElement('span'),k=document.createElement('small'),t=document.createElement('div');d.innerHTML=figurBild(l.figur,l.farbe,26);t.textContent=(l.haelt?'✓ ':'')+(l.name||'?')+(l.du&&l.name!=='Du'?' (du)':'');k.textContent=l.da?pultListe(l.pulte)+(l.nebel?' · im Nebel':''):'Verbindung weg';d.className=(l.haelt?'an':'')+(l.da?'':' weg');t.append(k);d.append(t);$('leute').append(d)}
+ $('zuend').disabled=s.gesperrt;if(s.gesperrt){$('zuend').classList.remove('an');haelt=false}
  abkuehlen();
- if(s.meldung&&s.meldung.nr!==letzteMeldung){letzteMeldung=s.meldung.nr;szene?.blitz(s.meldung);funk(s.meldung);if(s.meldung.hilfe)hilfe(true)}}
+ if(s.meldung&&s.meldung.nr!==letzteMeldung){letzteMeldung=s.meldung.nr;szene?.blitz(s.meldung);funk(s.meldung);if(s.meldung.hilfe)hilfe(true)}
+ // Ändert jemand noch etwas, hebt das alle Hände auf. Wer den Finger liegen lässt, hält danach wieder mit.
+ if(haelt&&!s.gesperrt&&!s.leute.find(l=>l.du)?.haelt)zug({art:'halten',an:true})}
+// Nur bei Änderungen neu zeichnen, sonst verschwindet „Vorlesen“ unter dem Finger
+let zettelStand='';
+function zettel(h){if(bots)h+=Object.entries(bots.sagt).map(([id,t])=>`<div class="zettel funkspruch">${figurBild(s.leute.find(l=>l.name===BOTS[id])?.figur,s.leute.find(l=>l.name===BOTS[id])?.farbe,30)}<div><small>${BOTS[id]}</small><b>${t}</b></div></div>`).join('');if(h!==zettelStand)$('zettel').innerHTML=zettelStand=h}
+const vorlesen=text=>{if(!bots)return'';botStand();const i=bots.a.karten.findIndex(k=>k.text===text);return bots.gelesen.has(i)?'':`<button class="big" data-lies="${i}">Vorlesen</button>`};
+$('zettel').onclick=e=>{const b=e.target.closest('[data-lies]');if(b){bots.gelesen.add(+b.dataset.lies);zeigLokal()}};
 // Quiz nach jedem zweiten Atom: jede Person der Crew bekommt eine andere Frage, passend zur Auftragsart
 const QZIEL=[,[12,14,15,16],[2,17,19,20,21],[4,19,22],[16,17,20]];
 let imQuiz=false;const gefragt=new Set();
@@ -4587,7 +4672,7 @@ function baue(){$('pulte').innerHTML=s.pulte.map(p=>{const kopf=`<h2>${PULT[p][0
   if(b.dataset.z||b.dataset.neu||b.dataset.i){b.onclick=tu;return}
   // Gedrückt halten zählt weiter
   let t=0,i=0;const los=()=>{clearTimeout(t);clearInterval(i)};b.onpointerdown=()=>{los();tu();t=setTimeout(()=>i=setInterval(tu,150),450)};b.onpointerup=b.onpointerleave=b.onpointercancel=los;b.oncontextmenu=e=>e.preventDefault();b.onclick=e=>{if(!e.detail)tu()}})}
-function werte(){for(const d of document.querySelectorAll('.pult')){const p=d.dataset.p,o=d.querySelector('output');if(p==='kern')o.textContent=s.atom.p;if(p==='masse'){o.textContent=s.atom.n;const h=d.querySelector('.tipp');if(h){h.hidden=!s.masseZu;h.innerHTML=T('Du prüfst gleich: Sobald Protonen, Hülle und Platz zusammenpassen, wählst du die richtige Begründung. Das öffnet die Massenzahl.','Du bist Prüfer. Sind Protonen, Elektronen und Platz fertig? Dann bekommst du eine Frage.')}d.querySelectorAll('.pruef button').forEach(b=>b.disabled=s.gesperrt)}if(p==='schale')o.textContent=s.atom.ringe.join(' · ');if(p==='lotse')d.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.z===s.atom.platz))}}
+function werte(){for(const d of document.querySelectorAll('.pult')){const p=d.dataset.p,o=d.querySelector('output');if(p==='kern')o.textContent=s.atom.p;if(p==='masse'){o.textContent=s.atom.n;const h=d.querySelector('.tipp');if(h){h.hidden=!s.masseZu;h.innerHTML=T(`Du prüfst gleich: Sobald Protonen, Hülle und Platz zusammenpassen, wählst du ${s.stufe===4?'den richtigen Rechenweg.':'die richtige Begründung. Das öffnet die Massenzahl.'}`,'Du bist Prüfer. Sind Protonen, Elektronen und Platz fertig? Dann bekommst du eine Frage.')}d.querySelectorAll('.pruef button').forEach(b=>b.disabled=s.gesperrt)}if(p==='schale')o.textContent=s.atom.ringe.join(' · ');if(p==='lotse')d.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.z===s.atom.platz))}}
 
 // ---------- Gemeinsam zünden ----------
 let haelt=false;
@@ -4604,15 +4689,15 @@ const PULTHILFE={
 function hilfe(von){const p=s?.pulte.length?s.pulte:['kern'];auf(`<h2>${von?T('Die Energie war leer. Hier ist Hilfe, danach geht es mit voller Energie weiter.','Keine Energie mehr. Lies die Hilfe. Dann geht es weiter.'):'Hilfe für dein Pult'}</h2>${p.map(x=>`<h2>${PULT[x][0]}</h2>${hilfeKarte(PULTHILFE[x],true)}`).join('')}${grafikWahl()}<button class="big" id="z">Weiter</button>`);$('z').onclick=zu;grafikKnoepfe()}
 $('hilfe').onclick=()=>{zug({art:'hilfe'});hilfe()};
 const ANLEITUNG=()=>`<ul><li>${T('Ihr baut zusammen <b>ein neutrales Atom</b>. Jede Person steuert einen Teil.','Ihr baut zusammen <b>ein Atom</b>. Jeder macht einen Teil.')}</li><li>${T('Auf deiner Karte steht, was <b>jemand anderes</b> braucht. Lies sie vor.','Lies deine Karte laut vor. Ein anderer braucht sie.')}</li><li>${T('Fertig? Dann haltet alle gleichzeitig <b>Zünden</b> gedrückt.','Fertig? Alle drücken zusammen <b>Zünden</b>.')}</li></ul>`;
-function sammeln(){pultStand='';auf(`<h1>Crew ${s.crew}</h1><p>${T('Setzt euch zusammen. Die Lehrkraft startet gleich die Runde.','Setzt euch zusammen. Gleich geht es los.')}</p><div class="sammeln" id="sam"></div>${ANLEITUNG()}`);for(const l of s.leute){const d=document.createElement('span');d.textContent=l.name+(l.du?' (du)':'');$('sam').append(d)}}
+function sammeln(){pultStand='';auf(`<h1>Crew ${s.crew}</h1><p>${T('Setzt euch zusammen. Die Lehrkraft startet gleich die Runde.','Setzt euch zusammen. Gleich geht es los.')}</p><div class="sammeln" id="sam"></div>${figurWahl(s.leute.find(l=>l.du)?.figur,s.leute.find(l=>l.du)?.farbe)}${ANLEITUNG()}`);for(const l of s.leute){const d=document.createElement('span');d.innerHTML=figurBild(l.figur,l.farbe);d.append(l.name+(l.du?' (du)':''));$('sam').append(d)}}
 function ende(erst){loslassen();imQuiz=false;pultStand='';if(!erst&&$('dc').querySelector('#nochmal,.fertig'))return;const g=s.ergebnis==='geschafft';if(erst&&g&&s.meldung)$('blitz').className='an';
- auf(`<h1 class="voll">${g?'Station geschafft!':s.ergebnis==='zeit'?'Schichtende!':'Der Sonnensturm ist da!'}</h1><p class="fertig">${T(`Zusammen habt ihr ${s.gebaut} von ${s.ziel} Atomen gebaut.`,`Ihr habt ${s.gebaut} von ${s.ziel} Atomen gebaut.`)}</p><p><b>${lokal?'Du':'Crew '+s.crew}:</b> ${s.atome} ${s.atome===1?'Atom':'Atome'}, ${s.sauber} davon gleich beim ersten Zünden.</p>${g?'':`<p>${s.fertig?T('Die Module sind sicher verstaut.','Eure Atome bleiben.'):T('Die Module sind sicher verstaut. In der nächsten Runde baut ihr weiter.','Eure Atome bleiben. Ihr baut in der nächsten Runde weiter.')}</p>`}
+ auf(`<h1 class="voll">${g?'Station geschafft!':s.ergebnis==='zeit'?'Schichtende!':'Der Sonnensturm ist da!'}</h1><p class="fertig">${T(`Zusammen habt ihr ${s.gebaut} von ${s.ziel} Atomen gebaut.`,`Ihr habt ${s.gebaut} von ${s.ziel} Atomen gebaut.`)}</p><p><b>${lokal&&!bots?'Du':'Crew '+s.crew}:</b> ${s.atome} ${s.atome===1?'Atom':'Atome'}, ${s.sauber} davon gleich beim ersten Zünden.</p>${g?'':`<p>${s.fertig?T('Die Module sind sicher verstaut.','Eure Atome bleiben.'):T('Die Module sind sicher verstaut. In der nächsten Runde baut ihr weiter.','Eure Atome bleiben. Ihr baut in der nächsten Runde weiter.')}</p>`}
  ${profi('Schmieden Sterne wirklich Atome?',T('Ja, aber anders. In Sternen verschmelzen Atomkerne, meist aus Wasserstoff wird Helium. Schwere Sterne bilden Elemente bis zum Eisen. Viele schwerere entstehen, wenn Sterne explodieren oder Neutronensterne verschmelzen. Im heißen Stern fehlen den Kernen die Elektronen, dort gibt es also keine neutralen Atome wie im Spiel.','Ja, aber anders. In Sternen verbinden sich Atomkerne. Aus Wasserstoff wird Helium. Schwere Sterne machen Elemente bis Eisen. Im Stern sind die Atome nicht neutral.'))}
  ${lokal?`<div class="row"><button class="big" id="nochmal">${s.fertig?'Neue Station beginnen':'Noch eine Runde'}</button><button id="menue">Menü</button></div>`:'<p>Schau zur Tafel. Dort steht eure Raumstation.</p>'}`);
- if(lokal){$('nochmal').onclick=()=>{sgStart(lokal);neu(sgSicht(lokal,'ich',{ich:'Du'}))};$('menue').onclick=menu}}
-function menu(){s=null;lokal=null;auf(`<h1 class="voll">Sternenschmiede</h1><p>${T('Eine Crew baut gemeinsam Atome für eine Raumstation. Im Unterricht spielt ihr zu viert, jede Person am eigenen iPad.','Ihr baut zusammen Atome. Jeder hat ein eigenes iPad.')}</p>${ANLEITUNG()}
- <div class="row"><button class="big" id="b1">Allein kennenlernen</button><button id="b2">22 Fragen üben</button></div><p>${T('Allein steuerst du alle vier Pulte und siehst alle Karten. Der Bau ist ein Modell: Echte Sterne bauen Atome nicht Teilchen für Teilchen, und die Größen stimmen nicht.','Allein machst du alles selbst. Das Spiel ist nur ein Modell. Echte Sterne arbeiten anders.')}</p>`);
- $('b1').onclick=()=>uebung();$('b2').onclick=()=>basis(0,0)}
+ if(lokal){$('nochmal').onclick=()=>{sgStart(lokal);zeigLokal()};$('menue').onclick=menu}}
+function menu(){s=null;lokal=bots=null;auf(`<h1 class="voll">Sternenschmiede</h1><p>${T('Eine Crew baut gemeinsam Atome für eine Raumstation. Im Unterricht spielt ihr zu viert, jede Person am eigenen iPad.','Ihr baut zusammen Atome. Jeder hat ein eigenes iPad.')}</p>${figurWahl(meineFigur,'#D64317')}${ANLEITUNG()}
+ <div class="row"><button class="big" id="b0">Mit drei Helfern bauen</button><button id="b1">Allein alle Pulte steuern</button><button id="b2">22 Fragen üben</button></div><p>${T('Die Helfer steuert der Computer. Sie lesen ihre Karten vor und bauen mit. Allein steuerst du alle vier Pulte und siehst alle Karten. Der Bau ist ein Modell: Echte Sterne bauen Atome nicht Teilchen für Teilchen, und die Größen stimmen nicht.','Drei Helfer spielen mit. Sie sind vom Computer. Allein machst du alles selbst. Das Spiel ist nur ein Modell. Echte Sterne arbeiten anders.')}</p>`);
+ $('b0').onclick=()=>demo();$('b1').onclick=()=>uebung();$('b2').onclick=()=>basis(0,0)}
 function basis(i,gut){if(i>=BASIS.length){auf(`<h1 class="voll">${gut} von ${BASIS.length} richtig</h1><button class="big" id="m">Menü</button>`);$('m').onclick=menu;return}
  frage(POOL.find(q=>q[0]===BASIS[i]),`Frage ${i+1} von ${BASIS.length}`,()=>'Weiter',ok=>basis(i+1,gut+ok))}
 sprache();menu();if(imNetz)melde({pug:'bereit'});

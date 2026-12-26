@@ -40,11 +40,32 @@ function schmiede3d(platz, { ruhig = false, fest = false, weg = () => {} } = {})
   // Zündarme: einer je Person. Die Spitze leuchtet, solange diese Person hält.
   const arme = new D.Group(); schmiede.add(arme);
   const armGeo = new D.TorusGeometry(R + .16, .085, 12, 40, 1.15), spitzeGeo = new D.SphereGeometry(.19, 24, 16), strahlGeo = new D.CylinderGeometry(.03, .07, 1, 10, 1, true); strahlGeo.translate(0, .5, 0);
-  let anzahl = 0;
-  function baueArme(n) { anzahl = n; for (const a of [...arme.children]) { a.userData.licht.dispose(); a.userData.strahl.material.dispose(); arme.remove(a); }
-    for (let i = 0; i < n; i++) { const a = new D.Group(), bogen = new D.Mesh(armGeo, metall); bogen.rotation.z = -Math.PI / 2; const w = 1.15 - Math.PI / 2, x = Math.cos(w) * (R + .16), y = Math.sin(w) * (R + .16), licht = new D.MeshStandardMaterial({ color: 0x33415e, emissive: 0xffc640, emissiveIntensity: 0, metalness: .4, roughness: .3 }), s = new D.Mesh(spitzeGeo, licht); s.position.set(x, y, 0);
-      const strahl = new D.Mesh(strahlGeo, new D.MeshBasicMaterial({ color: 0xffc95a, transparent: true, opacity: 0, blending: D.AdditiveBlending, depthWrite: false })); strahl.position.copy(s.position); strahl.quaternion.setFromUnitVectors(new D.Vector3(0, 1, 0), s.position.clone().normalize().negate()); strahl.scale.y = s.position.length() - .6;
+  let anzahl = 0, besetzung = '';
+  function baueArme(leute) { const n = leute.length; anzahl = n; for (const a of [...arme.children]) { a.userData.licht.dispose(); a.userData.strahl.material.dispose(); arme.remove(a); }
+    for (let i = 0; i < n; i++) { const a = new D.Group(), bogen = new D.Mesh(armGeo, metall); bogen.rotation.z = -Math.PI / 2; const w = 1.15 - Math.PI / 2, x = Math.cos(w) * (R + .16), y = Math.sin(w) * (R + .16), licht = new D.MeshStandardMaterial({ color: 0x33415e, emissive: new D.Color(leute[i].farbe || 0xffc640), emissiveIntensity: 0, metalness: .4, roughness: .3 }), s = new D.Mesh(spitzeGeo, licht); s.position.set(x, y, 0);
+      const strahl = new D.Mesh(strahlGeo, new D.MeshBasicMaterial({ color: new D.Color(leute[i].farbe || 0xffc95a), transparent: true, opacity: 0, blending: D.AdditiveBlending, depthWrite: false })); strahl.position.copy(s.position); strahl.quaternion.setFromUnitVectors(new D.Vector3(0, 1, 0), s.position.clone().normalize().negate()); strahl.scale.y = s.position.length() - .6;
       a.add(bogen, s, strahl); a.userData = { licht, strahl, an: 0 }; a.rotation.y = -Math.PI / 2 + (i + .5 - n / 2) * (n > 2 ? 2 * Math.PI / n : 2); arme.add(a); } }
+
+  // Figuren: eine je Person, selbst gewählt und in der Farbe aus der Lobby. Die eigene steht vorn links.
+  const crewGruppe = new D.Group(); schmiede.add(crewGruppe); const ORTE = [[-1.45, 2.5], [1.45, 2.5], [-2.95, .3], [2.95, .3], [0, 2.9]];
+  const FG = { kugel: new D.SphereGeometry(1, 24, 18), rumpf: new D.CapsuleGeometry(.2, .22, 6, 16), kasten: new D.BoxGeometry(1, 1, 1), kegel: new D.CylinderGeometry(0, 1, 1, 20), stab: new D.CylinderGeometry(.022, .022, 1, 8), ring: new D.TorusGeometry(.27, .035, 8, 28), fuss: new D.CylinderGeometry(.36, .42, .1, 32) };
+  const weiss = new D.MeshStandardMaterial({ color: 0xf3f6fb, roughness: .35, metalness: .1 }), schwarz = new D.MeshStandardMaterial({ color: 0x101828, roughness: .12, metalness: .6 }), auge = new D.MeshBasicMaterial({ color: 0xbff3ff });
+  function figur(art, farbe) {
+    const f = new D.Group(), m = new D.MeshStandardMaterial({ color: new D.Color(farbe || '#4F90B0'), roughness: .38, metalness: .15, emissive: new D.Color(farbe || '#4F90B0'), emissiveIntensity: .22 });
+    const t = (g, mat, x, y, z, sx = 1, sy = sx, sz = sx, rz = 0) => { const k = new D.Mesh(g, mat); k.position.set(x, y, z); k.scale.set(sx, sy, sz); k.rotation.z = rz; f.add(k); return k; };
+    if (art === 1) { t(FG.kasten, m, 0, .36, 0, .42, .4, .32); t(FG.kasten, m, 0, .78, 0, .5, .36, .36); t(FG.kasten, schwarz, 0, .79, .17, .4, .2, .05); t(FG.kugel, auge, -.1, .79, .2, .045); t(FG.kugel, auge, .1, .79, .2, .045); t(FG.stab, metall, 0, 1.05, 0, 1, .2, 1); t(FG.kugel, weiss, 0, 1.17, 0, .05); for (const x of [-1, 1]) { t(FG.kasten, metall, x * .12, .08, 0, .13, .16, .18); t(FG.rumpf, metall, x * .28, .4, 0, .28, .55, .28); } }
+    else if (art === 2) { t(FG.rumpf, m, 0, .34, 0, .95); t(FG.kugel, m, 0, .82, .02, .27, .24, .25); for (const x of [-1, 1]) { t(FG.kegel, m, x * .16, 1.07, 0, .09, .2, .07, -x * .25); t(FG.kugel, auge, x * .1, .85, .24, .04, .06, .03); t(FG.kugel, weiss, x * .1, .08, .1, .09, .07, .12); } t(FG.kugel, weiss, 0, .3, .13, .12, .2, .1); t(FG.kugel, schwarz, 0, .77, .27, .03); t(FG.rumpf, m, .24, .42, -.18, .22, .85, .22, -.5); }
+    else if (art === 3) { t(FG.kegel, m, 0, .36, 0, .3, .72, .26); t(FG.kugel, m, 0, .84, 0, .32, .25, .26); for (const [x, y] of [[-.15, .84], [0, .92], [.15, .84]]) { t(FG.kugel, weiss, x, y, .22, .07); t(FG.kugel, schwarz, x, y, .28, .035); } for (const x of [-1, 1]) { t(FG.stab, m, x * .16, 1.14, 0, 1, .26, 1, -x * .35); t(FG.kugel, auge, x * .21, 1.27, 0, .055); } }
+    else { t(FG.rumpf, weiss, 0, .36, 0, 1.02); t(FG.kasten, m, 0, .4, -.22, .34, .4, .18); t(FG.kasten, m, 0, .42, .19, .2, .12, .06); t(FG.kugel, weiss, 0, .83, 0, .28); t(FG.kugel, schwarz, 0, .84, .12, .2, .15, .19); t(FG.ring, m, 0, .66, 0, .8, .8, 1).rotation.x = Math.PI / 2; for (const x of [-1, 1]) { t(FG.rumpf, m, x * .27, .42, 0, .36, .62, .36, x * .35); t(FG.kasten, m, x * .11, .06, .03, .15, .12, .24); } }
+    f.userData = { m, hopp: 0, an: 0 }; return f;
+  }
+  function baueFiguren(leute) { for (const p of crewGruppe.children) { p.userData.licht.dispose(); p.children[0].userData.m.dispose(); } crewGruppe.clear(); const du = Math.max(0, leute.findIndex(l => l.du)), n = leute.length;
+    leute.forEach((l, i) => { const [x, z] = n === 1 ? ORTE[0] : ORTE[(i - du + n) % n], p = new D.Group(), f = figur(l.figur, l.farbe), licht = new D.MeshBasicMaterial({ color: new D.Color(l.farbe || '#4F90B0') }); f.scale.setScalar(l.du ? 1.12 : .95); f.rotation.y = -x * .16; const s = new D.Mesh(FG.fuss, licht); s.position.y = -.05; p.add(f, s); p.position.set(x, -3.2 + z * .1, z); p.userData = { licht }; crewGruppe.add(p); }); }
+
+  // Störfall Nebel: Schwaden vor der Kugel, solange diese Person das Atom nicht sehen darf
+  const nebelMat = new D.SpriteMaterial({ map: punkt, color: 0x9fb2cc, transparent: true, opacity: 0, depthWrite: false, depthTest: false }), nebel = new D.Group(); nebel.visible = false; welt.add(nebel);
+  for (let i = 0; i < 16; i++) { const w = i * 2.4, a = .62 * Math.sqrt(i), s = new D.Sprite(nebelMat); s.position.set(Math.cos(w) * a, Math.sin(w) * a, 2.4); s.scale.setScalar(3.4); s.renderOrder = 8; nebel.add(s); }
+  let dunst = 0, jubel = 0;
 
   // Atom: Kernteilchen als Kugeln, Protonen tragen ein Plus. Elektronen auf Schalen, die Bahnen sind ein Modell.
   const atom = new D.Group(); welt.add(atom); const kern = new D.Group(), huelle = new D.Group(); huelle.rotation.x = NEIGUNG; atom.add(kern, huelle);
@@ -82,7 +103,8 @@ function schmiede3d(platz, { ruhig = false, fest = false, weg = () => {} } = {})
 
   function setze(s) {
     crewLicht.color.set(s.farbe).multiplyScalar(1.6); glasFarbe.set(0x8fd0ff).lerp(new D.Color(s.farbe), .35);
-    if (s.leute.length !== anzahl) baueArme(s.leute.length);
+    const wer = s.leute.map(l => [l.figur, l.farbe, l.du].join()).join('|'); if (wer !== besetzung) { besetzung = wer; baueArme(s.leute); baueFiguren(s.leute); }
+    crewGruppe.children.forEach((p, i) => { p.visible = s.leute[i].da; p.userData.soll = s.leute[i].haelt ? 1 : 0; });
     arme.children.forEach((a, i) => (a.userData.soll = s.leute[i].haelt ? 1 : 0));
     const fliegt = s.meldung?.art === 'fertig';
     if (!fliegt) { flug = -1; atom.visible = true; atom.position.set(0, 0, 0); atom.scale.setScalar(1); }
@@ -91,11 +113,13 @@ function schmiede3d(platz, { ruhig = false, fest = false, weg = () => {} } = {})
       for (; ist > soll; ist--) teilchen.splice(teilchen.map(x => x.p).lastIndexOf(art), 1); }
     ePlatz = s.atom.ringe; ringe.forEach((m, i) => { m.visible = i < ePlatz.length; m.material.opacity = ePlatz[i] ? .75 : .3; });
     setzeStation(s.ziel, fliegt && !ruhig && flug >= 0 && flug < 2.6 ? s.gebaut - 1 : s.gebaut); letzte = s;
-    if (ruhig) { for (let i = 0; i < 150; i++) kernSchritt(.016); arme.children.forEach(a => leuchte(a, a.userData.soll)); male(); }
+    if (ruhig) { for (let i = 0; i < 150; i++) kernSchritt(.016); arme.children.forEach(a => leuchte(a, a.userData.soll)); nebelSetzen(s.nebel ? 1 : 0); male(); }
   }
+  const nebelSetzen = x => { dunst = x; nebel.visible = x > .01; nebelMat.opacity = x * .8; };
   function blitz(m) {
     if (ruhig) return;
-    if (m.art === 'fertig') { flug = 0; wZeit = 0; spruehe(0xffd27a); if (letzte) setzeStation(letzte.ziel, letzte.gebaut - 1); }
+    if (m.art === 'jubel') { jubel = 2.6; spruehe(0xffd27a); return; }
+    if (m.art === 'fertig') { jubel = 3; flug = 0; wZeit = 0; spruehe(0xffd27a); if (letzte) setzeStation(letzte.ziel, letzte.gebaut - 1); }
     else if (m.art === 'plus' || m.art === 'minus') { spruehe(m.art === 'plus' ? 0xff7a45 : 0x58b9ff); zittern = .6; }
     else if (m.art !== 'schicht' && m.art !== 'unfertig' && m.art !== 'leer') zittern = .5;
   }
@@ -108,6 +132,8 @@ function schmiede3d(platz, { ruhig = false, fest = false, weg = () => {} } = {})
     winkel = winkel.map((w, i) => w + dt * [.55, -.4, .3, -.22][i]); kern.rotation.set(Math.sin(zeit * .5) * .12, Math.sin(zeit * .7) * .16, 0);
     let summe = 0; for (const a of arme.children) { const d = a.userData; leuchte(a, d.an + ((d.soll || 0) - d.an) * Math.min(1, dt * 9)); summe += d.an; }
     const teilAn = anzahl ? summe / anzahl : 0; glas.material.uniforms.kraft.value = 1 + teilAn * 1.1; glut.intensity = 4 + teilchen.length * .25 + teilAn * 22 + Math.sin(zeit * 9) * teilAn * 4;
+    jubel = Math.max(0, jubel - dt); crewGruppe.children.forEach((p, i) => { const f = p.children[0], d = f.userData; d.an += ((p.userData.soll || 0) - d.an) * Math.min(1, dt * 9); f.position.y = Math.sin(zeit * 1.7 + i * 1.3) * .025 + .04 + d.an * Math.abs(Math.sin(zeit * 11 + i)) * .09 + (jubel > 0 ? Math.abs(Math.sin(zeit * 6 + i * .8)) * .5 * Math.min(1, jubel) : 0); f.rotation.z = Math.sin(zeit * 1.1 + i * 2) * .05; });
+    nebelSetzen(dunst + ((letzte?.nebel ? 1 : 0) - dunst) * Math.min(1, dt * 2.5)); nebel.children.forEach((s, i) => { const w = i * 2.4 + zeit * .12, a = .62 * Math.sqrt(i); s.position.set(Math.cos(w) * a, Math.sin(w) * a, 2.4); });
     station.rotation.z += dt * .06; sterne.forEach((x, i) => (x.position.x = Math.sin(zeit * .05) * (i + 1) * .25));
     if (fZeit > 0) { fZeit -= dt; fv.forEach((v, i) => { fo[i * 3] += v.x * dt; fo[i * 3 + 1] += v.y * dt; fo[i * 3 + 2] += v.z * dt; }); fGeo.attributes.position.needsUpdate = true; fMat.opacity = Math.max(0, fZeit); }
     wZeit += dt; welle.material.opacity = Math.max(0, .9 - wZeit); welle.scale.setScalar(1 + wZeit * 7);

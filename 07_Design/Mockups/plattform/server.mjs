@@ -31,7 +31,7 @@ const TYP = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=ut
 // crew = echtes Gruppenspiel: der Server führt den gemeinsamen Spielstand
 export const KATALOG = [
   { id: 'klassenlabor', name: 'Schalendreher · Klassenlabor', datei: 'Schalendreher', crew: true, ueben: ['klDemoStart'], text: 'Gemeinsam das Periodensystem füllen', modi: [['klasse','Klassentafel','klDemoStart']] },
-  { id: 'sternenschmiede', name: 'Sternenschmiede', datei: 'Sternenschmiede', crew: true, ueben: ['uebung'], text: 'Klassenspiel in 4er-Crews: gemeinsam Atome bauen', modi: [['steigend', 'Wird schwerer', 'uebung', 'steigend'], ['zahlen', 'Zahlen', 'uebung', 'zahlen'], ['platz', 'Periode und Hauptgruppe', 'uebung', 'platz'], ['familie', 'Elementfamilien', 'uebung', 'familie'], ['rueck', 'Rückwärts rechnen', 'uebung', 'rueck']] },
+  { id: 'sternenschmiede', name: 'Sternenschmiede', datei: 'Sternenschmiede', crew: true, ueben: ['uebung'], text: 'Klassenspiel in 4er-Crews: gemeinsam Atome bauen', modi: [['steigend', 'Wird schwerer', 'demo', 'steigend'], ['zahlen', 'Zahlen', 'demo', 'zahlen'], ['platz', 'Periode und Hauptgruppe', 'demo', 'platz'], ['familie', 'Elementfamilien', 'demo', 'familie'], ['rueck', 'Rückwärts rechnen', 'demo', 'rueck']] },
   { id: 'atomwerft', name: 'Atomwerft', datei: 'Atomwerft', ueben: ['pairMenu'], text: 'Teilchen, Schalen und Elementfamilien', modi: [['frei', 'Freie Wahl'], ['flug', 'Frachtflug', 'chooseFlight'], ['dock', 'Dock 18', 'dockStart'], ['paare', 'Funkschatten', 'pairMenu']] },
   { id: 'elementrennen', name: 'Elementrennen', datei: 'Elementrennen', ueben: [], text: 'Protonen, Neutronen, Elektronen im Rennen', modi: [['frei', 'Freie Wahl']] },
   { id: 'schalendreher', name: 'Schalendreher', datei: 'Schalendreher', ueben: ['start', 'reise'], text: 'Elektronen auf Schalen und Periodensystem', modi: [['frei', 'Freie Wahl'], ['reise', 'Reise von H bis Ar', 'start', 'reise'], ['auftrag', 'Fünf Aufträge', 'start', 'auftrag']] },
@@ -57,7 +57,7 @@ const anLeitung = (r, d) => { for (const ws of r.lehrkraefte) sende(ws, d); for 
 function stand(r) {
   const leute = [...r.leute.values()].map(p => ({ id: p.id, name: p.name, farbe: p.farbe, da: !!p.ws, steine: p.steine, richtig: p.richtig, fragen: p.fragen }));
   const richtig = leute.reduce((n, p) => n + p.richtig, 0), fragen = leute.reduce((n, p) => n + p.fragen, 0);
-  const d = { t: 'raum', code: r.code, nachname: r.nachname, richtig, fragen, leute, spiel: r.spiel, modus: r.modus, form: r.form, ohneZeit: !!r.ohneZeit, leicht: r.leicht, laeuft: r.laeuft, halt: r.halt };
+  const d = { t: 'raum', code: r.code, nachname: r.nachname, richtig, fragen, leute, spiel: r.spiel, modus: r.modus, form: r.form, ohneZeit: !!r.ohneZeit, stoerfaelle: r.stoerfaelle !== false, leicht: r.leicht, laeuft: r.laeuft, halt: r.halt };
   for (const ws of r.lehrkraefte) sende(ws, d);
   // Die Tafel sieht die ganze Klasse: keine Antworten einzelner Personen, keine Kennungen
   const offen = { ...d, leute: leute.map(({ name, farbe, da, steine }) => ({ name, farbe, da, steine })) };
@@ -70,13 +70,13 @@ function stand(r) {
 import * as Klassenlabor from '../gemeinsam/schalendreher-klasse.mjs';
 const KLASSENSPIELE = { klassenlabor: Klassenlabor, sternenschmiede: Sternenschmiede };
 const R = r => KLASSENSPIELE[r.spiel];
-const neuePartie = r => R(r).neu([...r.leute.values()].filter(p => p.ws).map(p => p.id), { modus: r.modus, ohneZeit: r.ohneZeit });
+const neuePartie = r => R(r).neu([...r.leute.values()].filter(p => p.ws).map(p => p.id), { modus: r.modus, ohneZeit: r.ohneZeit, stoerfaelle: r.stoerfaelle !== false });
 const namen = r => Object.fromEntries([...r.leute.values()].map(p => [p.id, p.name]));
 // Jede Person bekommt nur ihre eigene Ansicht, die Lehrkraft die Tafel
 function crewStand(r, alle) {
   if (!r.partie) return;
-  const n = namen(r);
-  for (const p of r.leute.values()) if (p.ws) sende(p.ws, { t: 'crew', sicht: R(r).sicht(r.partie, p.id, n) });
+  const n = namen(r), farben = Object.fromEntries([...r.leute.values()].map(p => [p.id, p.farbe]));
+  for (const p of r.leute.values()) if (p.ws) sende(p.ws, { t: 'crew', sicht: R(r).sicht(r.partie, p.id, n, farben) });
   // Die Tafel nur bei echten Änderungen neu zeichnen, sonst verschwinden Knöpfe unter dem Finger
   const tafel = R(r).tafel(r.partie, n), kern = JSON.stringify({ ...tafel, rest: Math.floor((tafel.rest || 0) / 30) });
   if (alle || kern !== r.tafelStand) { r.tafelStand = kern; anLeitung(r, { t: 'tafel', stand: tafel }); }
@@ -227,6 +227,7 @@ wss.on('connection', ws => {
       r.leicht = !!m.leicht;
       r.form = FORMEN.includes(m.form) ? m.form : 'klasse';
       r.ohneZeit = !!m.ohneZeit;
+      if (typeof m.stoerfaelle === 'boolean') r.stoerfaelle = m.stoerfaelle;
     } else if (m.t === 'start' && r.spiel) {
       r.laeuft = true; r.halt = false;
       for (const p of r.leute.values()) p.steine = p.richtig = p.fragen = 0;
