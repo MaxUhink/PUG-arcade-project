@@ -14,7 +14,7 @@ Pro Unterrichtsthema gibt es hier **eine Datei** mit dem Fragenpool für die Spi
 |---|---|---|---|---|
 | Atombau und Periodensystem, Klasse 8 | [chemie-8_atombau-periodensystem.md](chemie-8_atombau-periodensystem.md) | 136, dazu 10 Zusatzfragen | 22 | Entwurf v4 |
 
-**Öffentlich lesbar:** Die Dateien enthalten die ersten 22 Kontrollfragen mit Lösungen. Max lässt das Repository öffentlich (26.12.2026). Für die benotete Kontrolle braucht es neue Fragen außerhalb des Repositorys ([E-002](../08_Entscheidungen/E-002-lernzielkontrolle.md)).
+**Öffentlich lesbar:** Laut Max beziehen sich die vorhandenen 22 Kontrollfragen auf die letzte Kontrolle. Die Fragen, Lösungen und Importdateien dürfen öffentlich bleiben; ebenso der Übungspool und frühere Kontrollen anderer Themen. Max entscheidet über die Auswahl für künftig benotete Kontrollen ([E-002](../08_Entscheidungen/E-002-lernzielkontrolle.md), Klarstellung vom 26.12.2026).
 
 ## Kontrolle in Quiz Academy anlegen
 
@@ -68,7 +68,7 @@ Das Programm prüft nur die Form. Ob eine Frage fachlich stimmt, muss ein Mensch
 - **Das Periodensystem ist bei jeder Frage aufklappbar**, ohne Elementnamen, wie in der Kontrolle.
 - **Zusatzfragen** (18 Isotope, 24 Mol) kommen nicht in die Spiele.
 - **Alle 22 Lernziele sind im Übungsmenü erreichbar**, auch ohne gut zu spielen.
-- **Speicherung** · In der Atomwerft bleiben Spielstände im Arbeitsspeicher. Das Elementrennen merkt sich bei verfügbarem Browserspeicher die Bestzeit und Nummern zuletzt richtig beantworteter Lernziele auf dem Gerät. Im Menü löschbar. Kein Export von Lerndaten. Schalendreher und Kernradar merken sich den Punkterekord. Alle vier Spiele merken sich den Schalter „Einfache Sprache“.
+- **Speicherung** · Die folgenden Angaben gelten für eigenständige HTML-Dateien. In der gehosteten Plattform sind Klassendaten und Spielwerte nach Raumschluss flüchtig (R-14). In der Atomwerft bleiben Spielstände im Arbeitsspeicher. Das Elementrennen merkt sich bei verfügbarem Browserspeicher die Bestzeit und Nummern zuletzt richtig beantworteter Lernziele auf dem Gerät. Im Menü löschbar. Kein Export von Lerndaten. Schalendreher und Kernradar merken sich den Punkterekord. Alle vier Spiele merken sich den Schalter „Einfache Sprache“.
 - **Einfache Sprache** · Die Quizfragen behalten ihren Wortlaut (Entscheidung von Max, 26.12.2026). Vereinfacht sind nur die Texte darum herum, und die Hilfe öffnet sich von selbst.
 
 | Spiel | Wann kommt die Frage? | Was bringt die richtige Antwort? | Lernziele |
@@ -90,7 +90,7 @@ Das Programm prüft nur die Form. Ob eine Frage fachlich stimmt, muss ein Mensch
 
 ## Die aktuelle Fassung in die Spiele übernehmen
 
-Die [Themendatei](chemie-8_atombau-periodensystem.md) bleibt die gemeinsame Quelle. Teil 1 enthält die Übungen. Teil 2 enthält den vertraulichen Auswahlentwurf der Lehrkraft. Die letzte Spalte weist jeder Kontrollfrage eine konkrete Parallelaufgabe zu. Für eine neue Variante den Denkschritt, das Niveau und die Erklärung prüfen. Lernziele 19 und 22 prüfen unterschiedliche Begründungen für Zeile und Spalte. Eine zufällige Spielrunde allein garantiert keine vollständige Vorbereitung.
+Die [Themendatei](chemie-8_atombau-periodensystem.md) bleibt die gemeinsame Quelle. Teil 1 enthält die Übungen. Teil 2 enthält die laut Max zur letzten Kontrolle gehörenden, ausdrücklich zur öffentlichen Dokumentation freigegebenen Fragen. Für eine künftig benotete Kontrolle trifft Max die Auswahl. Die letzte Spalte weist jeder Kontrollfrage eine konkrete Parallelaufgabe zu. Für eine neue Variante den Denkschritt, das Niveau und die Erklärung prüfen. Lernziele 19 und 22 prüfen unterschiedliche Begründungen für Zeile und Spalte. Eine zufällige Spielrunde allein garantiert keine vollständige Vorbereitung.
 
 Für die Übernahme im Ordner `09_Quizfragen` ausführen und die Änderungen an den HTML-Dateien gemeinsam mit der Themendatei prüfen.
 
