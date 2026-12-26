@@ -56,3 +56,63 @@ try {
   assert.equal(zweite.tafel().fertig,0);
   console.log('1–40 Sitzungen OK. HTTP: 30 Beiträge, 18 Felder, Pause, Wiederabruf, Doppelzug und Raumtrennung OK.');
 } finally {server.close();}
+
+// KI-039: direkte Prüfung der Schnittstelle ohne den alten HTTP-Adapter.
+import * as K from '../../07_Design/Mockups/gemeinsam/schalendreher-klasse.mjs';
+function loese(g,id) {
+  const a=K.sicht(g,id).auftrag;
+  assert(K.zug(g,id,antwort(a)));
+  assert(K.sicht(g,id).meldung.ok);
+  assert(!K.zug(g,id,antwort(a)));
+}
+for(const rueckkehr of ['vorher','nachher','entfernt']) {
+  const g=K.neu(ids,{modus:'klasse'});
+  assert.equal(K.tafel(g).phase,'sammeln');
+  assert(K.start(g)); assert(!K.start(g));
+  const [a,b]=ids, alt=K.sicht(g,a).auftrag;
+  assert(K.zug(g,a,{nr:alt.nr}));
+  assert.equal(K.sicht(g,a).meldung.ok,false);
+  assert.equal(K.sicht(g,b).meldung,null);
+  assert(!JSON.stringify(K.tafel(g)).includes(a));
+  for(const id of ids.slice(1)) loese(g,id);
+  assert(K.da(g,a,false));
+  assert(!K.zug(g,a,antwort(alt)));
+  assert(!K.takt(g,9999));
+  assert.equal(K.sicht(g,b).auftrag,null);
+  assert(!K.da(g,a,false));
+  assert(K.takt(g,1));
+  assert.deepEqual(K.sicht(g,b).auftrag,alt);
+  if(rueckkehr==='vorher') {
+    K.dazu(g,a);
+    assert.deepEqual(K.sicht(g,a).auftrag,alt);
+    assert(!K.zug(g,b,antwort(alt)));
+    loese(g,a);
+  } else {
+    loese(g,b);
+    if(rueckkehr==='nachher') {
+      K.da(g,a,true);
+      assert.equal(K.sicht(g,a).auftrag,null);
+    } else assert(K.weg(g,a));
+  }
+  assert.equal(K.tafel(g).phase,'ende');
+  assert.equal(K.tafel(g).fertig,30);
+  assert.equal(K.tafel(g).felder.filter(Boolean).length,18);
+}
+{
+  const g=K.neu(['a','b']);
+  K.start(g);
+  loese(g,'a');
+  const vorher=K.tafel(g);
+  assert(K.dazu(g,'c'));
+  assert(K.sicht(g,'c').auftrag);
+  assert.deepEqual(K.tafel(g).felder,vorher.felder);
+  assert(K.weg(g,'a'));
+  assert(K.weg(g,'b'));
+  K.da(g,'c',false);
+  K.takt(g,10000);
+  assert(K.dazu(g,'c'));
+  while(K.sicht(g,'c').auftrag) loese(g,'c');
+  assert.equal(K.tafel(g).fertig,19);
+  assert.equal(K.tafel(g).phase,'ende');
+}
+console.log('KI-039: Übergabe bei 10 s, Rückkehr, Entfernung, später Beitritt und Komplettausfall OK.');
