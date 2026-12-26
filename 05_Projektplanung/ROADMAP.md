@@ -34,7 +34,7 @@ Gemeinsamer Plan von Max, ChatGPT und Claude. Die Pflegeregeln stehen in [AGENTS
 
 | Nr. | Aufgabe | Fertig, wenn | Zuständig | Braucht |
 |---|---|---|---|---|
-| R-06 | Prototyp des Klassenspiels aus R-04 | Vier simulierte Geräte je Team spielen eine Runde durch, die Tafel zeigt alle Teams, Trennung und Wiedereintritt funktionieren | offen | R-04, für die Grafikstufe R-03 |
+| R-06 | Prototyp des Klassenspiels aus R-04 | Vier simulierte Geräte je Team spielen eine Runde durch, die Tafel zeigt alle Teams, Trennung und Wiedereintritt funktionieren | Claude, in Arbeit seit 26.12.2026 | für die Grafikstufe R-03 |
 | R-07 | Schalendreher als Klassenspiel: gemeinsam das Periodensystem an der Tafel füllen | Der Server führt den gemeinsamen Stand, jede Person hat eine eigene Aufgabe | offen | am besten nach R-06, um dessen Technik zu nutzen |
 | R-08 | Skins und Farben in den Spielen, eigene Effekte je Spiel | Die Wahl aus der Lobby ist im Spiel sichtbar | offen | – |
 | R-09 | Schriften Bitter und Atkinson Hyperlegible lokal einbinden | `.woff2` mit Lizenztext im Repository, keine Netzanfragen, Dateigröße der Spiele vertretbar | offen | – |
