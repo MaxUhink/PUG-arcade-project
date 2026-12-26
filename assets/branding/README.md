@@ -32,3 +32,5 @@ Die ruhigen Grundflächen, Tints, Hover- und kontrastgesicherten Textfarben stam
 ## Verwendung
 
 Die SVG-Dateien, die Designreferenz und die Vorgaben in [AGENTS.md](../../AGENTS.md) sind die Grundlage für künftige Mockups und die spätere produktive Übernahme. Schriftdateien Bitter/Atkinson Hyperlegible inklusive Lizenz werden erst bei der technischen Umsetzung lokal eingerichtet; sie wurden hier nicht hinzugefügt. Bestehende Mockups bleiben unverändert.
+
+**Nachtrag, 26.12.2026, Claude:** Die Schriften liegen jetzt samt Lizenzen in [gemeinsam/schriften](../../07_Design/Mockups/gemeinsam/schriften) und sind in allen Spielentwürfen und der Plattform eingebaut (R-09).

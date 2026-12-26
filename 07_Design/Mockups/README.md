@@ -4,7 +4,7 @@ Eigene UI-Entwürfe und Prototyp-Screenshots; Versionsnummer und Datum im Datein
 
 ## Aktuelle spielbare Entwürfe
 
-Stand 26.12.2026, 02:25 Uhr (Claude). Diese Tabelle nennt immer die gültige Fassung; die Abschnitte darunter sind der Verlauf.
+Stand 26.12.2026, 07:55 Uhr (Claude). Alle Spiele enthalten seit R-09 die Schriften Bitter und Atkinson Hyperlegible, ohne Netzanfrage. Diese Tabelle nennt immer die gültige Fassung; die Abschnitte darunter sind der Verlauf.
 
 | Spiel | Fassung | Beschreibung |
 |---|---|---|
@@ -13,7 +13,7 @@ Stand 26.12.2026, 02:25 Uhr (Claude). Diese Tabelle nennt immer die gültige Fas
 | [Elementrennen](Elementrennen.html) | 5 | [Rennen mit Boxenstopps](#elementrennen-version-5) |
 | [Schalendreher](Schalendreher.html) | 2.2 | [Reise und Aufträge](#schalendreher-version-2) |
 | [Kernradar](Kernradar.html) | 2 | [fünf Level](#kernradar) |
-| [Periodensystem](Periodensystem.html) | 1, Farben nach E-004 | [Nachschlagen und Übung](#interaktives-periodensystem) |
+| [Periodensystem](Periodensystem.html) | 1.1, Schuldesign | [Nachschlagen und Übung](#interaktives-periodensystem) |
 | [Plattform](plattform/README.md) | 0.3 | Anmeldung, Lobby, Übersicht, Effekte |
 
 ## Plattformansichten
@@ -83,6 +83,8 @@ Eigene Vektorgrafiken für PUG arcade, keine externen Medien. Die Illustration z
 ## Interaktives Periodensystem
 
 **25.12.2026 · 17:44 Uhr (Europe/Berlin) · Claude, nach dem vereinfachten Periodensystem von Max · Status Entwurf, Version 1**
+
+**Version 1.1, 26.12.2026, 07:55 Uhr, Claude:** Schriften, Farben, Knöpfe und Logo nach AGENTS.md. Elementnamen sind bei 1024 px Breite nicht mehr abgeschnitten. Inhalte und Stoffeinteilung unverändert. Der Druck passt in Chromium weiter auf eine Seite A4 quer.
 
 [Periodensystem.html](Periodensystem.html) · [farbiges Druckblatt](../Unterrichtsblaetter/periodensystem-hauptgruppen-farbig.pdf) · [Blatt für die Kontrolle, ohne Namen](../../09_Quizfragen/periodensystem-kontrolle.pdf)
 

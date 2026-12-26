@@ -21,10 +21,11 @@ const PORT = process.env.PORT || 8090;
 const DATEIEN = new Map([
   ['/', path.join(HIER, 'public/index.html')], ['/lehrkraft', path.join(HIER, 'public/lehrkraft.html')], ['/tafel', path.join(HIER, 'public/lehrkraft.html')],
   ['/plattform.css', path.join(HIER, 'public/plattform.css')], ['/effekte.js', path.join(HIER, 'public/effekte.js')], ['/station.js', path.join(HIER, 'public/station.js')], ['/station-3d.js', path.join(SPIELE, 'gemeinsam/station-3d.js')], ['/drei.js', path.join(SPIELE, 'gemeinsam/drei/drei.min.js')], ['/stil.css', path.join(SPIELE, 'gemeinsam/stil.css')],
+  ['/schriften/bitter-700.woff2', path.join(SPIELE, 'gemeinsam/schriften/bitter-700.woff2')], ['/schriften/atkinson-400.woff2', path.join(SPIELE, 'gemeinsam/schriften/atkinson-400.woff2')], ['/schriften/atkinson-700.woff2', path.join(SPIELE, 'gemeinsam/schriften/atkinson-700.woff2')],
   ['/logo.svg', path.join(HIER, '../../../assets/branding/PUG_Logo.svg')], ['/kreis.svg', path.join(HIER, '../../../assets/branding/PUG_Farbkreis.svg')],
   ...['Atomwerft', 'Elementrennen', 'Kernradar', 'Schalendreher', 'Sternenschmiede', 'Periodensystem'].map(n => [`/spiele/${n}.html`, path.join(SPIELE, n + '.html')])
 ]);
-const TYP = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.svg': 'image/svg+xml' };
+const TYP = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.svg': 'image/svg+xml', '.woff2': 'font/woff2' };
 
 // Spiele und ihre Modi. Dritter und vierter Wert: Funktion im Spiel, die nach dem Laden aufgerufen wird.
 // ueben = Modus für den Warteraum (Kennenlernen, zählt nicht für die Übersicht).

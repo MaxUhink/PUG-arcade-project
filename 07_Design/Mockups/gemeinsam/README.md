@@ -7,6 +7,7 @@ Damit Hilfen, Farben und Einfache Sprache in allen Spielen gleich bleiben, stehe
 | Datei | Inhalt |
 |---|---|
 | [stil.css](stil.css) | PUG-Farben, Schriften, Knöpfe, Schalter, Reiter, Hilfe- und Quizkarten |
+| [schriften/](schriften/) | Bitter 700, Atkinson Hyperlegible 400 und 700 als `.woff2`, nur lateinische Zeichen, aus `@fontsource` 6.0.0 von npm. Beide unter SIL OFL 1.1, Lizenztexte liegen daneben. Zusammen 51 KB, eingebettet etwa 69 KB je Spiel. Markierungen `/* SCHRIFT-ANFANG */` und `/* SCHRIFT-ENDE */` am Anfang des ersten `<style>`. Die CSP braucht `font-src data:`. Die Plattform lädt die Dateien unter `/schriften/` vom eigenen Server |
 | [bausteine.js](bausteine.js) | Logos, Schalter „Einfache Sprache“, dreistufige Hilfe zu allen 22 Lernzielen, Zeichnungen, Quizfrage, Fortschritt mit PUG-Steinen, Halten zum Beenden |
 | [sternenschmiede-regeln.mjs](sternenschmiede-regeln.mjs) | Spielregeln der Sternenschmiede für Server und Browser |
 | [schmiede-3d.js](schmiede-3d.js) | 3D-Szene der Sternenschmiede, Markierungen `// SZENE-ANFANG` und `// SZENE-ENDE` |

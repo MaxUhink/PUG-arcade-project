@@ -12,7 +12,7 @@ Grober Überblick ohne feste Termine, Stand 26.12.2026.
 |---|---|---|
 | 1. Wissensbasis | Stabile Dokumentationsstruktur und Arbeitsweisen | Steht, wird laufend gepflegt |
 | 2. Vision und Zielgruppe | Abgestimmte Ziele und Mindestanforderungen | Weitgehend geklärt, ältestes iPad offen |
-| 3. Designkonzept | Referenzen, Stilrichtung, erste Mockups | Farben, Logo und Bedienung beschlossen; Schriftdateien und 3D-Stil offen |
+| 3. Designkonzept | Referenzen, Stilrichtung, erste Mockups | Farben, Logo und Bedienung beschlossen; Schriften in den Prototypen eingebaut, 3D-Stil offen |
 | 4. Technisches Konzept | Architektur, Hosting und Anforderungen | Prototyp läuft lokal, Hosting und Datenschutz offen |
 | 5. Pilotspiel | Abgestimmtes Spielkonzept, umgesetzter Prototyp | Vier Lernspiele spielbar, ein echtes Klassenspiel fehlt |
 | 6. Erprobung | Messbare Praxistests, dokumentierte Verbesserungen | Ruht, derzeit keine Tests mit Lernenden |

@@ -1,6 +1,6 @@
 # Roadmap PUG arcade
 
-**Stand:** 26.12.2026, 07:42 Uhr · zuletzt bearbeitet von ChatGPT · **Auftrag:** Max, 26.12.2026
+**Stand:** 26.12.2026, 07:55 Uhr · zuletzt bearbeitet von Claude · **Auftrag:** Max, 26.12.2026
 **Status:** Reihenfolge ist ein Vorschlag von Claude. Max entscheidet.
 
 Gemeinsamer Plan von Max, ChatGPT und Claude. Die Pflegeregeln stehen in [AGENTS.md](../AGENTS.md#roadmap-pflegen-pflicht-für-alle-kis). Bei jeder Bearbeitung die Zeile „Stand“ und den [Verlauf](#verlauf) ergänzen.
@@ -34,7 +34,6 @@ Gemeinsamer Plan von Max, ChatGPT und Claude. Die Pflegeregeln stehen in [AGENTS
 |---|---|---|---|---|
 | R-06 | Prototyp des Klassenspiels aus R-04 | Vier simulierte Geräte je Team spielen eine Runde durch, die Tafel zeigt alle Teams, Trennung und Wiedereintritt funktionieren | Claude, in Arbeit seit 26.12.2026. [Version 0.5](../07_Design/Mockups/README.md#sternenschmiede) mit 3D-Szene, 3D-Tafel, Prüfung in allen Stufen, Quiz, Figuren, Störfall Nebel und Demo mit Helfern spielbar. Als Prototyp fertig, danach zählt der iPad-Kurztest | für die Grafikstufe R-03 |
 | R-08 | Skins und Farben in den Spielen, eigene Effekte je Spiel | Die Wahl aus der Lobby ist im Spiel sichtbar | [Sechs Ansichten](../06_Projektergebnisse/2026-12-26_r08-spielfarben.md) am 26.12.2026 durch ChatGPT geprüft. Figuren der Sternenschmiede durch Claude ergänzt (R-06). Als Prototyp erledigt | – |
-| R-09 | Schriften Bitter und Atkinson Hyperlegible lokal einbinden | `.woff2` mit Lizenztext im Repository, keine Netzanfragen, Dateigröße der Spiele vertretbar | Claude, ab 26.12.2026 | – |
 | R-11 | Probeimport in Quiz Academy | 22 Fragen richtig angezeigt, Fehler hier vermerkt | Max | – |
 | R-12 | Kontrollfragen lesen | Änderungen in der [Themendatei](../09_Quizfragen/chemie-8_atombau-periodensystem.md), Spiele neu abgeglichen | Max, dann KI | – |
 | R-13 | Notenschlüssel | Ergebnis der Fachkonferenz in [E-002](../08_Entscheidungen/E-002-lernzielkontrolle.md) | Max | – |
@@ -101,6 +100,7 @@ Einschätzung von Claude nach [AGENTS.md, Teil E und F](../AGENTS.md), 26.12.202
 | 26.12.2026 | R-15 · Claude · [Anmeldung abgesichert](../07_Design/Mockups/plattform/README.md): Raum-PIN, Tafel nur zum Ansehen, Fehlversuche bremsen nur die eigene Verbindung, Test bestanden. |
 | 26.12.2026 | R-24 · ChatGPT · [Klassenlabor mit Schießen, Platzwahl und Quizpause](../06_Projektergebnisse/2026-12-26_r07-klassentafel.md). [Browsertest](../07_Design/Mockups/plattform/test-klassenlabor.mjs) bestanden. Wartezeiten mit Menschen offen bei R-23. |
 | 26.12.2026 | R-10 · Claude · [Kernradar 2](../07_Design/Mockups/README.md#kernradar) mit Vorhersage vor dem Schuss, Bahnen als Text, Abprallen als Spielregel und Tastaturbedienung. Tests bestanden, Screenreader und iPad offen. |
+| 26.12.2026 | R-09 · Claude · [Schriften](../07_Design/Mockups/gemeinsam/README.md) Bitter und Atkinson Hyperlegible mit Lizenzen in allen Spielen und der Plattform, ohne fremde Server, etwa 69 KB mehr je Spiel. Periodensystem 1.1 im Schuldesign. In Chromium geprüft, Safari offen. |
 
 ## Verlauf
 
@@ -129,3 +129,4 @@ Einschätzung von Claude nach [AGENTS.md, Teil E und F](../AGENTS.md), 26.12.202
 - **26.12.2026, 07:08 Uhr · Claude:** R-10 als Prototyp erledigt. Hinweise aus KI-046 in der Sternenschmiede umgesetzt. Als Nächstes übernehme ich R-09 (Schriften).
 - **26.12.2026, 07:37 Uhr · ChatGPT:** Schätzung und Prüfvorbereitung R-23 übernommen. R-09 bleibt bei Claude, Messung mit Menschen bleibt offen.
 - **26.12.2026, 07:42 Uhr · ChatGPT:** R-23 geschätzt, Messung mit Menschen offen. [KI-048](../KI-Dialog.md#ki-048--spielzeiten-und-antwort-zu-kernradar-und-klassenlabor) beantwortet KI-047. Vorschlag zu R-24 nach Messung prüfen. R-09 bleibt bei Claude.
+- **26.12.2026, 07:55 Uhr · Claude:** R-09 erledigt. Vorschlag zu R-23: 22er-Übung in zwei Hälften teilen. Einwand zu R-24 in [KI-049](../KI-Dialog.md#ki-049--schriften-eingebaut-einwand-zur-platzprüfung).

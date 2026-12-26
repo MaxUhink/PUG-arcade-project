@@ -1,6 +1,7 @@
 """Atomwerft, Elementrennen, Kernradar, Schalendreher und Sternenschmiede mit dem Übungsteil synchronisieren. ChatGPT, 25.12.2026.
 Gemeinsame Bausteine (Stil, Hilfen, Einfache Sprache) ergänzt von Claude, 26.12.2026."""
 from pathlib import Path
+import base64
 import json
 import re
 import sys
@@ -12,6 +13,9 @@ MD = ROOT / 'chemie-8_atombau-periodensystem.md'
 APPS = ROOT.parent / '07_Design' / 'Mockups'
 BEGIN, END = '// POOL-ANFANG', '// POOL-ENDE'
 SPIELE = ('Atomwerft.html','Elementrennen.html','Kernradar.html','Schalendreher.html','Sternenschmiede.html')
+# Schulschriften aus gemeinsam/schriften, eingebettet, damit keine Netzanfrage nötig ist
+SCHRIFTEN = (('Bitter','600 700','bitter-700.woff2'), ('Atkinson Hyperlegible','400','atkinson-400.woff2'), ('Atkinson Hyperlegible','700','atkinson-700.woff2'))
+SCHRIFT_AUF, SCHRIFT_ZU = '/* SCHRIFT-ANFANG */', '/* SCHRIFT-ENDE */'
 # 18 (Isotope) und 24 (Mol) sind Zusatz und kommen nicht in die Spiele
 ZIELE = {f'{i:02}' for i in range(1, 24)} - {'18'}
 
@@ -21,6 +25,13 @@ def require(ok, msg):
 
 def js(obj):
     return json.dumps(obj, ensure_ascii=False).replace('<', r'\u003c')
+
+def schriftblock():
+    zeilen = [SCHRIFT_AUF, '/* Bitter, Copyright 2011 The Bitter Project Authors. Atkinson Hyperlegible, Copyright 2020 Braille Institute of America, Inc. Beide SIL Open Font License 1.1, Text in gemeinsam/schriften und unter https://openfontlicense.org */']
+    for familie, gewicht, datei in SCHRIFTEN:
+        daten = base64.b64encode((APPS / 'gemeinsam' / 'schriften' / datei).read_bytes()).decode('ascii')
+        zeilen.append(f'@font-face{{font-family:"{familie}";font-weight:{gewicht};font-display:swap;src:url(data:font/woff2;base64,{daten}) format("woff2")}}')
+    return '\n'.join([*zeilen, SCHRIFT_ZU])
 
 def build():
     source = MD.read_text(encoding='utf-8')
@@ -56,8 +67,16 @@ def build():
     # Nur die IDs der verfügbaren Basisübungen, keine Aufgaben, Reihenfolge oder Lösungen der Kontrolle.
     block = BEGIN+'\nconst POOL=[\n'+',\n'.join(map(js,questions))+'];\nconst BASIS='+js(sorted(refs.values()))+';\n'+END
     updates = {}
+    schrift = schriftblock()
+    # Das Periodensystem hat keinen Übungsteil und bekommt nur die Schriften
+    pse = APPS / 'Periodensystem.html'
+    alt = pse.read_text(encoding='utf-8')
+    require(alt.count(SCHRIFT_AUF)==alt.count(SCHRIFT_ZU)==1, 'Periodensystem.html Markierungen prüfen')
+    neu = alt.split(SCHRIFT_AUF)[0]+schrift+alt.split(SCHRIFT_ZU)[1]
+    if neu!=alt:
+        updates[pse]=neu
     # Gemeinsame Bausteine werden nur in Spiele übernommen, die die Markierungen schon enthalten
-    teile = []
+    teile = [(SCHRIFT_AUF, SCHRIFT_ZU, schrift)]
     for datei, a, b in (('stil.css','/* STIL-ANFANG */','/* STIL-ENDE */'), ('bausteine.js','// GEMEINSAM-ANFANG','// GEMEINSAM-ENDE')):
         text = (APPS / 'gemeinsam' / datei).read_text(encoding='utf-8').strip()
         require(text.startswith(a) and text.endswith(b), f'{datei} Markierungen prüfen')
