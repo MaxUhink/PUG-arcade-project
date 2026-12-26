@@ -64,7 +64,7 @@ for (let n = 1; n <= 5; n++) for (const modus of ['zahlen', 'platz', 'familie', 
   probe({ p: 11, n: 12, ringe: [0], platz: 11 }, 'leer'); probe({ p: 20, n: 20, ringe: [2, 8, 8, 2], platz: 11 }, 'modell'); c.energie = 3; c.hilfe = false; c.versuche = 0;
   probe({ p: 11, n: 12, ringe: [2, 7, 2], platz: 11 }, 'schale'); probe({ p: 11, n: 12, ringe: [8, 3], platz: 11 }, 'schale');
   probe({ p: 11, n: 12, ringe: [2, 8], platz: 11 }, 'plus'); assert(c.hilfe, 'Nach drei Fehlern kommt Hilfe'); probe({ p: 11, n: 12, ringe: [2, 8, 2], platz: 11 }, 'minus');
-  probe({ p: 12, n: 12, ringe: [2, 8, 2], platz: 11 }, 'auftrag'); probe({ p: 11, n: 0, ringe: [2, 8, 1], platz: 11 }, 'pruefung'); probe({ p: 11, n: 11, ringe: [2, 8, 1], platz: 11 }, 'masse');
+  probe({ p: 12, n: 12, ringe: [2, 8, 2], platz: 11 }, 'auftrag'); probe({ p: 11, n: 12, ringe: [2, 8, 1], platz: 11 }, 'pruefung'); c.auftrag.karten.forEach(k => (k.zu = false)); probe({ p: 11, n: 11, ringe: [2, 8, 1], platz: 11 }, 'masse');
   probe({ p: 11, n: 12, ringe: [2, 8, 1], platz: 3 }, 'platz'); probe({ p: 11, n: 12, ringe: [2, 8, 1], platz: 11 }, 'fertig'); assert.equal(c.sauber, 0);
   R.sgTakt(g, 6000); c.auftrag.z = 2; probe({ p: 2, n: 2, ringe: [2], platz: 4 }, 'helium'); }
 

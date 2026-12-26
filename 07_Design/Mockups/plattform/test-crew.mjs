@@ -49,7 +49,9 @@ try {
     return z;
   }
   const z1 = await Promise.all(crews.map((c, i) => baue(c, 'c5-crew' + i)));
-  await tafel.getByText('2 von 6 Atomen').waitFor(); assert.equal(await tafel.locator('.modul.voll').count(), new Set(z1).size); await shot(tafel, 'c6-tafel');
+  await tafel.getByText('2 von 6 Atomen').waitFor(); await tafel.getByRole('img', { name: `Raumstation: ${new Set(z1).size} von 18` }).waitFor(); await tafel.waitForTimeout(2500);
+  // Lehrkraft-iPad: zwischen 3D und Zeichnung wechseln
+  if (await lk.locator('.drei-station').count()) { await lk.getByRole('button', { name: 'Station als Zeichnung' }).click(); } assert.equal(await lk.locator('.modul.voll').count(), new Set(z1).size); assert.equal(await lk.locator('.drei-station').count(), 0); await shot(tafel, 'c6-tafel');
   for (const c of crews) await bereit(c[0]);
   // Eine Person fällt aus und kommt zurück, ihr Pult wandert und kehrt zurück
   const c0 = crews.find(c => c.length === 4), k = await wer(c0, 'kern'), rest = c0.filter(p => p !== k); await F(k).locator('[data-p=kern] [data-d="5"]').click();

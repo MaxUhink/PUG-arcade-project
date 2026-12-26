@@ -12,6 +12,8 @@ Lehrkraft meldet sich mit Nachname und gemeinsamem Passwort an, wählt ein Spiel
 
 **Ergänzung 0.3.1, 26.12.2026 · 03:29 Uhr (Claude).** Dateien gehen gepackt über das Netz, die Sternenschmiede mit 3D braucht so 187 statt 672 KB je iPad. Partien enden nach drei Runden oder 15 Minuten. Neuer Test: `node test-grafik.mjs`.
 
+**Ergänzung 0.3.2, 26.12.2026 · 04:52 Uhr (Claude).** Der Server ist nicht mehr an die Sternenschmiede gebunden. Ein Klassenspiel braucht ein Regelmodul mit `neu`, `start`, `zug`, `takt`, `sicht`, `tafel`, `dazu`, `da` und `weg` ([KI-039](../../../KI-Dialog.md)), einen Eintrag in `KLASSENSPIELE` und einen im `KATALOG` mit `crew: true`. Liefert `start` nach einer beendeten Runde `false`, legt der Server eine neue Partie an.
+
 **Korrektur 0.2.1, 26.12.2026 · 02:25 Uhr (Claude).** Drei Arten kaputter Anfragen beendeten den ganzen Server und damit alle Räume. Behoben und im Lasttest abgesichert.
 
 | Anforderung | Stand |

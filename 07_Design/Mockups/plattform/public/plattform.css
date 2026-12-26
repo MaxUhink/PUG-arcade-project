@@ -26,3 +26,5 @@ iframe.unterleiste{top:56px;height:calc(100% - 56px)}
 .crews{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px;margin:10px 0}.crew{border:3px solid;border-radius:12px;background:#fff;padding:6px 12px}.crew b,.crew span{display:block}
 .tafel .nurlehrkraft{display:none}.tafel .zwei:has(.station){grid-template-columns:minmax(0,200px) minmax(0,1fr)}
 .tafel main{max-width:1700px}
+.drei-station{position:relative;height:clamp(260px,46vh,620px);border-radius:16px;overflow:hidden;margin:8px 0;background:#0a0f1d}.drei-station canvas{position:absolute;inset:0;width:100%;height:100%;display:block}.tafel .drei-station{height:clamp(300px,58vh,900px)}
+.station>button{margin:4px 8px 4px 0}

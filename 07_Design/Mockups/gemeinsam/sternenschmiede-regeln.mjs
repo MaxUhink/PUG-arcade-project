@@ -121,11 +121,12 @@ const sgVerbunden = (g, c) => c.ids.filter(id => g.personen.get(id).da);
 // Unter zwei Minuten Restzeit lohnt keine neue Runde mehr
 const sgFertig = (g, runde = g.runde) => runde > SG_RUNDEN || g.gesamt > SG_PARTIE - 120000;
 function sgStart(g) {
-  if (g.phase === 'spiel') return;
+  if (g.phase === 'spiel') return false;
   if (g.phase === 'ende') g.runde++;
   if (sgFertig(g)) Object.assign(g, { runde: 1, gesamt: 0, station: Array(19).fill(0), familien: [] });
   Object.assign(g, { phase: 'spiel', rest: (g.runde === 1 ? SG_RUNDE1 : SG_RUNDE) * 1000, gebaut: 0, ergebnis: null, endeIn: 0 });
   for (const c of g.crews) { Object.assign(c, { nummer: 0, atome: 0, sauber: 0, energie: SG_ENERGIE, meldung: null, frei: false, quiz: null, quizIn: 0 }); sgAuftrag(g, c); }
+  return true;
 }
 const sgZiel = g => Math.max(1, g.crews.length) * SG_ZIEL;
 function sgAuftrag(g, c) {
@@ -160,8 +161,9 @@ function sgFehler(a, atom) {
   if (e !== atom.p) return e < atom.p ? 'plus' : 'minus';
   if (atom.p !== a.z) return 'auftrag';
   if (atom.platz !== a.z) return a.z === 2 ? 'helium' : 'platz';
-  if (atom.p + atom.n === SG_MASSE[a.z]) return null;
-  return !atom.n && a.karten?.some(k => k.zu) ? 'pruefung' : 'masse';
+  // Die Prüfung ist Pflicht, auch wenn jemand die Massenzahl auswendig weiß (KI-040)
+  if (a.karten?.some(k => k.zu)) return 'pruefung';
+  return atom.p + atom.n === SG_MASSE[a.z] ? null : 'masse';
 }
 function sgFehlversuch(c, fehler) {
   c.versuche++; c.sperre = 3000;
@@ -272,3 +274,5 @@ function sgSicht(g, id, namen = {}) {
 const sgTafel = (g, namen = {}) => ({ ...sgGemeinsam(g), familien: g.familien.map(i => SG_FAMILIEN[i]), crews: g.crews.map(c => ({ name: c.name, farbe: c.farbe, atome: c.atome, sauber: c.sauber, hilfe: c.hilfe, quiz: !!c.quiz, leute: c.ids.map(x => namen[x] || '') })) });
 // REGELN-ENDE
 export { sgPruefung, SG_ZIEL, sgFertig, SG_MASSE, SG_PULTE, SG_RUNDE, sgSchalen, sgOrt, sgGroessen, sgNeu, sgStart, sgZug, sgTakt, sgSicht, sgTafel, sgDazu, sgDa, sgWeg, sgKarten, sgErlaubt, sgZiel };
+// Einheitliche Namen für den Server. Jedes Klassenspiel liefert dieselben Funktionen (KI-039).
+export { sgNeu as neu, sgStart as start, sgZug as zug, sgTakt as takt, sgSicht as sicht, sgTafel as tafel, sgDazu as dazu, sgDa as da, sgWeg as weg };

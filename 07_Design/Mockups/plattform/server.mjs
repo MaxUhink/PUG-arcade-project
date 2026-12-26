@@ -9,7 +9,7 @@ import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { WebSocketServer } from 'ws';
 import QRCode from 'qrcode';
-import * as SG from '../gemeinsam/sternenschmiede-regeln.mjs';
+import * as Sternenschmiede from '../gemeinsam/sternenschmiede-regeln.mjs';
 
 const HIER = path.dirname(fileURLToPath(import.meta.url));
 const SPIELE = path.join(HIER, '..');
@@ -20,7 +20,7 @@ const PORT = process.env.PORT || 8090;
 // Nur diese Dateien werden ausgeliefert
 const DATEIEN = new Map([
   ['/', path.join(HIER, 'public/index.html')], ['/lehrkraft', path.join(HIER, 'public/lehrkraft.html')],
-  ['/plattform.css', path.join(HIER, 'public/plattform.css')], ['/effekte.js', path.join(HIER, 'public/effekte.js')], ['/station.js', path.join(HIER, 'public/station.js')], ['/stil.css', path.join(SPIELE, 'gemeinsam/stil.css')],
+  ['/plattform.css', path.join(HIER, 'public/plattform.css')], ['/effekte.js', path.join(HIER, 'public/effekte.js')], ['/station.js', path.join(HIER, 'public/station.js')], ['/station-3d.js', path.join(SPIELE, 'gemeinsam/station-3d.js')], ['/drei.js', path.join(SPIELE, 'gemeinsam/drei/drei.min.js')], ['/stil.css', path.join(SPIELE, 'gemeinsam/stil.css')],
   ['/logo.svg', path.join(HIER, '../../../assets/branding/PUG_Logo.svg')], ['/kreis.svg', path.join(HIER, '../../../assets/branding/PUG_Farbkreis.svg')],
   ...['Atomwerft', 'Elementrennen', 'Kernradar', 'Schalendreher', 'Sternenschmiede', 'Periodensystem'].map(n => [`/spiele/${n}.html`, path.join(SPIELE, n + '.html')])
 ]);
@@ -59,14 +59,18 @@ function stand(r) {
   const ueben = s?.ueben && (s.extern ? { extern: s.ueben } : { url: `/spiele/${s.datei}.html`, funktion: s.ueben[0], wert: s.ueben[1], leicht: r.leicht });
   for (const p of r.leute.values()) sende(p.ws, { t: 'lobby', ich: { name: p.name, farbe: p.farbe }, anzahl: leute.length, spiel: s?.name, ueben });
 }
+// Klassenspiele: Der Server führt die Partie. Jedes Regelmodul liefert neu, start, zug, takt, sicht, tafel, dazu, da und weg (KI-039).
+const KLASSENSPIELE = { sternenschmiede: Sternenschmiede };
+const R = r => KLASSENSPIELE[r.spiel];
+const neuePartie = r => R(r).neu([...r.leute.values()].filter(p => p.ws).map(p => p.id), { modus: r.modus, ohneZeit: r.ohneZeit });
 const namen = r => Object.fromEntries([...r.leute.values()].map(p => [p.id, p.name]));
 // Jede Person bekommt nur ihre eigene Ansicht, die Lehrkraft die Tafel
 function crewStand(r, alle) {
   if (!r.partie) return;
   const n = namen(r);
-  for (const p of r.leute.values()) if (p.ws) sende(p.ws, { t: 'crew', sicht: SG.sgSicht(r.partie, p.id, n) });
+  for (const p of r.leute.values()) if (p.ws) sende(p.ws, { t: 'crew', sicht: R(r).sicht(r.partie, p.id, n) });
   // Die Tafel nur bei echten Änderungen neu zeichnen, sonst verschwinden Knöpfe unter dem Finger
-  const tafel = SG.sgTafel(r.partie, n), kern = JSON.stringify({ ...tafel, rest: Math.floor((tafel.rest || 0) / 30) });
+  const tafel = R(r).tafel(r.partie, n), kern = JSON.stringify({ ...tafel, rest: Math.floor((tafel.rest || 0) / 30) });
   if (alle || kern !== r.tafelStand) { r.tafelStand = kern; anLeitung(r, { t: 'tafel', stand: tafel }); }
 }
 function startNachricht(r) {
@@ -167,7 +171,7 @@ wss.on('connection', ws => {
       raum = r; ich = p;
       sende(ws, { t: 'drin' });
       stand(r);
-      if (r.partie) SG.sgDazu(r.partie, p.id);
+      if (r.partie) R(r).dazu(r.partie, p.id);
       if (r.laeuft) sende(ws, startNachricht(r));
       crewStand(r);
       return;
@@ -175,7 +179,7 @@ wss.on('connection', ws => {
 
     if (ich && raum?.partie && ich.ws === ws && m.t === 'zug') {
       // Während „Alle zur Tafel“ ändert sich nichts
-      if (!raum.halt && SG.sgZug(raum.partie, ich.id, m)) crewStand(raum);
+      if (!raum.halt && R(raum).zug(raum.partie, ich.id, m)) crewStand(raum);
       return;
     }
     if (ich && raum?.laeuft && !raum.halt && ich.ws === ws) {
@@ -195,11 +199,12 @@ wss.on('connection', ws => {
     } else if (m.t === 'start' && r.spiel) {
       r.laeuft = true; r.halt = false;
       for (const p of r.leute.values()) p.steine = p.richtig = p.fragen = 0;
-      r.partie = spiel(r.spiel).crew ? SG.sgNeu([...r.leute.values()].filter(p => p.ws).map(p => p.id), { modus: r.modus, ohneZeit: r.ohneZeit }) : null;
+      r.partie = spiel(r.spiel).crew ? neuePartie(r) : null;
       for (const p of r.leute.values()) sende(p.ws, startNachricht(r));
       crewStand(r, true);
     } else if (m.t === 'runde' && r.partie && !r.halt) {
-      SG.sgStart(r.partie);
+      // Manche Spiele legen je Runde eine neue Partie an
+      if (!R(r).start(r.partie) && R(r).tafel(r.partie).phase === 'ende') { r.partie = neuePartie(r); R(r).start(r.partie); }
       return crewStand(r);
     } else if (m.t === 'zurueck') {
       r.partie = null;
@@ -213,7 +218,7 @@ wss.on('connection', ws => {
       anLeitung(r, d);
     } else if (m.t === 'entfernen') {
       const p = r.leute.get(m.id);
-      if (p) { sende(p.ws, { t: 'entfernt' }); r.leute.delete(p.id); if (r.partie) { SG.sgWeg(r.partie, p.id); crewStand(r); } }
+      if (p) { sende(p.ws, { t: 'entfernt' }); r.leute.delete(p.id); if (r.partie) { R(r).weg(r.partie, p.id); crewStand(r); } }
     } else if (m.t === 'schliessen') {
       schliesse(r);
       return;
@@ -223,7 +228,7 @@ wss.on('connection', ws => {
   ws.on('close', () => {
     if (!raum || !raeume.has(raum.code)) return;
     if (leitung) { raum.lehrkraefte.delete(ws); raum.seit = Date.now(); }
-    else if (ich && ich.ws === ws) { ich.ws = null; if (raum.partie) { SG.sgDa(raum.partie, ich.id, false); crewStand(raum); } stand(raum); }
+    else if (ich && ich.ws === ws) { ich.ws = null; if (raum.partie) { R(raum).da(raum.partie, ich.id, false); crewStand(raum); } stand(raum); }
   });
 });
 
@@ -231,7 +236,7 @@ wss.on('connection', ws => {
 let vorher = performance.now(), schlag = 0;
 setInterval(() => {
   const jetzt = performance.now(), ms = jetzt - vorher; vorher = jetzt; schlag++;
-  for (const r of raeume.values()) if (r.partie && !r.halt && (SG.sgTakt(r.partie, ms) || schlag % 40 === 0)) crewStand(r);
+  for (const r of raeume.values()) if (r.partie && !r.halt && (R(r).takt(r.partie, ms) || schlag % 40 === 0)) crewStand(r);
 }, 250).unref();
 
 setInterval(() => {

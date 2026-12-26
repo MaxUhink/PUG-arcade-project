@@ -15,7 +15,7 @@
 <div><div id="klasse"></div><div id="einstellungen"></div><h2 id="zahl"></h2><ul class="leute" id="leute"></ul><div class="row" id="knoepfe"></div></div></div></section>
 <p class="fehler" id="fehler" role="status"></p>
 </main>
-<script src="/effekte.js"></script><script src="/station.js"></script>
+<script src="/effekte.js"></script><script src="/drei.js"></script><script src="/station-3d.js"></script><script src="/station.js"></script>
 <script>
 'use strict';
 const $=i=>document.getElementById(i);
@@ -45,7 +45,7 @@ const wahlKnopf=(text,an,tu)=>{const b=knopf(text,tu,an?'aktiv':'');b.setAttribu
 const FORM=[['klasse','Gemeinsam als Klasse'],['teams','Farbteams gegeneinander'],['einzeln','Jede Person für sich']],TEAM={'#D64317':'Rot','#84A717':'Grün','#4F90B0':'Blau','#00809A':'Petrol','#EA9300':'Orange','#AA2A8A':'Beere'};
 const balken=(anteil,farbe)=>{const b=el('div',null,'balken'),f=el('div');f.style.width=Math.round(anteil*100)+'%';if(farbe)f.style.background=farbe;b.append(f);b.setAttribute('role','progressbar');b.setAttribute('aria-valuenow',Math.round(anteil*100));return b};
 function uebersicht(s){const k=$('klasse');k.replaceChildren();if(!raum.laeuft||s.extern)return;
- if(s.crew){if(station)k.append(stationBild(station,()=>sende({t:'runde'})));return}
+ if(s.crew){if(station)k.append(stationBild(station,()=>sende({t:'runde'}),male));return}
  if(s.id==='pse')return k.append(el('p','Dieses Spiel meldet noch keinen Fortschritt.'));
  const l=raum.leute,summe=(a,x)=>a.reduce((n,p)=>n+p[x],0),anteil=a=>a.length?summe(a,'steine')/(a.length*8):0;
  if(raum.form==='klasse'){k.append(el('h2','Unser Klassenziel'),el('p',`${summe(l,'steine')} von ${l.length*8} PUG-Steinen`,'gross'),balken(anteil(l)))}
