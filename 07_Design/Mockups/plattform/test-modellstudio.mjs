@@ -99,6 +99,37 @@ try {
     await wechseln(); await sprachcheck(karten,true,false);
   }
   console.log('20 Besucherkarten und 20 Erklärungen in beiden Sprachfassungen geprüft');
+  // R-28/ChatGPT: jede der drei möglichen falschen Ideen bewusst durchspielen,
+  // beide Sprachfassungen der Rückmeldung im echten UI prüfen (nicht nur zufällige Säle).
+  const versuche=['laden','roehre','folie'], normal=['Atom ist neutral','Elektronen','positiv geladenen Kern'], einfach=['Atom ist neutral','Atome enthalten also Elektronen','Kern mit Plus-Ladung'];
+  for(const [i,v] of versuche.entries()){
+    const p=await seite(1024,768); await p.goto(URL_+'/spiele/Modellstudio.html'); await p.locator('#b0').tap();
+    await p.evaluate(i=>{const c=lokal.crews[0];c.falschSaal=i;msSaal(lokal,c,i);zeige(msSicht(lokal,'ich',{ich:'Du'},{ich:'#D64317'}));},i);
+    // Auf dem Versuchs-Knopf steht die Fragestellung, nicht schon die beobachtete Antwort.
+    if(i===0){assert(!/neutral|null|ausgleichen/i.test(await p.locator('[data-v="laden"]').innerText()));}
+    await p.locator(`[data-v="${v}"]`).tap();await p.locator('#los').tap();await p.waitForFunction(()=>S.schritt==='pruefen');
+    await p.locator('[data-u="alt"]').tap();await p.getByText('Noch nicht.', {exact:false}).filter({visible:true}).first().waitFor();
+    await p.locator('[data-u="neu"]').tap();await p.waitForFunction(()=>S.schritt==='test');
+    let t=await p.locator('#meld').innerText();assert(t.includes('Wir hatten sie erfunden')&&t.includes(normal[i])&&t.includes('bleibt stehen'));
+    assert.equal(await p.evaluate(()=>lokal.crews[0].fehler),1); // die falsche Antwort kostet, das Widerlegen nicht.
+    assert.equal(await p.evaluate(()=>S.sterne.filter(Boolean).length),0);
+    await p.locator('button.schalter:visible').first().tap();t=await p.locator('#meld').innerText();
+    assert(t.includes('Wir haben sie erfunden')&&t.includes(einfach[i])&&t.includes('bleibt.'));
+    assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth-innerWidth),0);
+    assert.deepEqual(await p.evaluate(()=>[...document.querySelectorAll('button,summary')].filter(x=>x.offsetParent&&(x.offsetWidth<44||x.offsetHeight<44)).map(x=>x.innerText)),[]);
+    const richtig=['roehre','folie','trennen'][i];await p.locator(`[data-v="${richtig}"]`).tap();await p.locator('#los').tap();await p.locator('[data-u="alt"]').tap();await p.waitForFunction(()=>S.schritt==='bauen');
+    await p.context().close();
+  }
+  console.log('3 erfundene Ideen, korrekte Widerlegung, beide Sprachfassungen und Fortsetzung geprüft');
+  // Simulierter Visibility-Zustand, nicht echter Sperrbildschirm: Solo-Takt pausiert.
+  const zeit=await seite(1024,768);await zeit.goto(URL_+'/spiele/Modellstudio.html');await zeit.locator('#b0').tap();
+  const vorher=await zeit.evaluate(()=>{Object.defineProperty(document,'hidden',{configurable:true,get:()=>true});document.dispatchEvent(new Event('visibilitychange'));return lokal.ms;});
+  await zeit.waitForTimeout(2100);assert.equal(await zeit.evaluate(()=>lokal.ms),vorher);
+  await zeit.evaluate(()=>{Object.defineProperty(document,'hidden',{configurable:true,get:()=>false});document.dispatchEvent(new Event('visibilitychange'));});
+  await zeit.waitForFunction(v=>lokal.ms>v,vorher);assert(await zeit.evaluate(v=>lokal.ms-v<=2000,vorher));
+  await zeit.evaluate(()=>{delete document.hidden;document.dispatchEvent(new Event('visibilitychange'));});
+  await zeit.context().close();console.log('Solo-Takt bei simuliert verborgenem Dokument pausiert');
+
   assert.deepEqual(fehler, []); console.log('Browsertest Modellstudio bestanden');
 } finally { await b.close(); server.kill(); }
 async function F2(p) { await p.frameLocator('iframe').getByText('Deine drei Karten:').filter({ visible: true }).first().waitFor(); }
