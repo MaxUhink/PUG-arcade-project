@@ -41,7 +41,7 @@ try {
     await tipp(labor, `[data-v="${richtig[i]}"]`); await tipp(labor, '#los'); await bisSchritt(c, 'pruefen');
     if (c === t) { await passt(labor, 'Ergebnis ' + i); await passt(red, 'Urteil ' + i); await shot(labor, `m3-ergebnis${i}`); if (!i) await shot(red, 'm3-urteil'); }
     await tipp(red, '[data-u="alt"]'); await bisSchritt(c, 'bauen');
-    if (c === t && i === 1) { await tipp(bauer, '[data-p="1"]'); await tipp(bauer, '[data-e="1"]'); await tipp(bauer, '#stell'); await F(bauer).getByText('An dünnem Teig prallt nichts zurück').filter({ visible: true }).first().waitFor(); }
+    if (c === t && i === 1) { await tipp(bauer, '[data-p="1"]'); await tipp(bauer, '[data-e="1"]'); await tipp(bauer, '#stell'); await F(bauer).getByText('Verteilte positive Ladung erklärt keine starke Rückstreuung').filter({ visible: true }).first().waitFor(); }
     await tipp(bauer, `[data-p="${bau[i][0]}"]`); await tipp(bauer, `[data-e="${bau[i][1]}"]`); if (c === t) { await passt(bauer, 'Bauen ' + i); await shot(bauer, `m4-bauen${i}`); } await tipp(bauer, '#stell'); await bisSchritt(c, 'schau');
     if (c === t) { for (const p of c) await passt(p, 'Schau ' + i); await shot(c[i], `m5-schau${i}`); if (i === 1) await shot(tafel, 'm5-tafel'); }
     await weiter(c, true, (await st(c[0])).nr);
@@ -67,6 +67,30 @@ try {
   await sol.getByText('Besuchertag geschafft!').waitFor();await sol.locator('#mehr').tap();await sol.waitForFunction(()=>S.schritt==='besuch'&&S.besuche===1);
   await sol.evaluate(()=>{msTakt(lokal,900000);zeige(msSicht(lokal,'ich',{ich:'Du'},{ich:'#D64317'}))});
   await sol.getByText('Runde beendet',{exact:true}).waitFor();await sol.getByText('0 von 5 Besuchen geschafft.').waitFor();await sol.locator('#menue').tap();await sol.locator('#b0').waitFor();
+  // R-28/ChatGPT: vollständige Sprachabdeckung der Besucherkarten im echten Einzelspieler-UI.
+  const sp = await seite(1024, 768); await sp.goto(URL_ + '/spiele/Modellstudio.html'); await sp.locator('#b1').tap();
+  const ids = await sp.evaluate(() => Object.keys(KARTE)); assert.equal(ids.length, 20);
+  const sprachcheck = async (karten, antwort, einfach) => {
+    const aus = await sp.evaluate(({antwort, einfach}) => [...document.querySelectorAll('#amt .info')].map(info => {
+      const paar = el => ({n:el.querySelector(':scope > .n')?.textContent,e:el.querySelector(':scope > .e')?.textContent,
+        nv:getComputedStyle(el.querySelector(':scope > .n')).display!=='none',ev:getComputedStyle(el.querySelector(':scope > .e')).display!=='none'});
+      return antwort ? [paar(info.querySelector('b')),paar(info)] : [paar(info)];
+    }), {antwort, einfach});
+    assert.equal(aus.length,karten.length);
+    for(const gruppe of aus) for(const {n,e,nv,ev} of gruppe){assert(n?.trim()&&e?.trim()&&n!==e); assert.equal(nv,!einfach); assert.equal(ev,einfach);}
+    assert.equal(await sp.evaluate(()=>document.documentElement.scrollWidth-innerWidth),0);
+    assert.deepEqual(await sp.evaluate(()=>[...document.querySelectorAll('button,summary')].filter(x=>x.offsetParent&&(x.offsetWidth<44||x.offsetHeight<44)).map(x=>x.innerText)),[]);
+  };
+  const wechseln = () => sp.locator('button.schalter:visible').first().tap();
+  for(let i=0;i<ids.length;i+=3){
+    const karten=ids.slice(i,i+3); if(karten.length<3) karten.push(...ids.slice(0,3-karten.length));
+    const ziel=Math.max(...karten.map(k=>+k[0]));
+    await sp.evaluate(({karten,ziel})=>{const c=lokal.crews[0];c.besuch.karten=karten;c.besuch.ziel=ziel;c.besuch.wahl.clear();c.phase='besuch';c.schritt++;zeige(msSicht(lokal,'ich',{ich:'Du'},{ich:'#D64317'}));},{karten,ziel});
+    await sprachcheck(karten,false,false); await wechseln(); await sprachcheck(karten,false,true);
+    await sp.locator(`[data-m="${ziel}"]`).tap(); await sp.waitForFunction(()=>S.schritt==='antwort'); await sprachcheck(karten,true,true);
+    await wechseln(); await sprachcheck(karten,true,false);
+  }
+  console.log('20 Besucherkarten und 20 Erklärungen in beiden Sprachfassungen geprüft');
   assert.deepEqual(fehler, []); console.log('Browsertest Modellstudio bestanden');
 } finally { await b.close(); server.kill(); }
 async function F2(p) { await p.frameLocator('iframe').getByText('Deine drei Karten:').filter({ visible: true }).first().waitFor(); }
