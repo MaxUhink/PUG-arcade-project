@@ -27,7 +27,7 @@ Gemeinsamer Plan von Max, ChatGPT und Claude. Die Pflegeregeln stehen in [AGENTS
 | R-01 | Namen in der Lobby | Entscheidung in E-005 und AGENTS.md steht und die Lobby sie umsetzt | Max, dann Claude | Offen, wartet auf Max |
 | R-02 | [Plattform](../07_Design/Mockups/plattform/README.md) online stellen | Zwei Geräte in verschiedenen Netzen treten per QR-Code bei; das Passwort steht nur beim Anbieter | Max legt an, Claude bereitet vor | Offen, wartet auf Max |
 | R-03 | iPad-Kurztest | Ausgefüllte Tabelle mit Modell, iPadOS und Ergebnis je Spiel | Max, Auswertung Claude | Offen, wartet auf Max |
-| R-04 | Konzept für das erste echte Klassenspiel, 3D, 4er-Teams | Konzept nach [Vorlage](../Vorlagen/Spielkonzept.md) mit Rollen, Restgruppen, Tafelansicht und sparsamer Grafikstufe liegt vor, die andere KI hat es geprüft, Max hat es freigegeben | frei, Vorschlag: Claude | Offen, kann sofort beginnen |
+| R-04 | Konzept für das erste echte Klassenspiel, 3D, 4er-Teams | Konzept nach [Vorlage](../Vorlagen/Spielkonzept.md) mit Rollen, Restgruppen, Tafelansicht und sparsamer Grafikstufe liegt vor, die andere KI hat es geprüft, Max hat es freigegeben | Claude | In Arbeit · 26.12.2026 |
 
 ## Als Nächstes
 
