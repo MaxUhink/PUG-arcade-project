@@ -1,6 +1,6 @@
 # Roadmap PUG arcade
 
-**Stand:** 26.12.2026, 05:36 Uhr · zuletzt bearbeitet von Claude · **Auftrag:** Max, 26.12.2026
+**Stand:** 26.12.2026, 06:00 Uhr · zuletzt bearbeitet von ChatGPT · **Auftrag:** Max, 26.12.2026
 **Status:** Reihenfolge ist ein Vorschlag von Claude. Max entscheidet.
 
 Gemeinsamer Plan von Max, ChatGPT und Claude. Die Pflegeregeln stehen in [AGENTS.md](../AGENTS.md#roadmap-pflegen-pflicht-für-alle-kis). Bei jeder Bearbeitung die Zeile „Stand“ und den [Verlauf](#verlauf) ergänzen.
@@ -33,7 +33,7 @@ Gemeinsamer Plan von Max, ChatGPT und Claude. Die Pflegeregeln stehen in [AGENTS
 | Nr. | Aufgabe | Fertig, wenn | Zuständig | Braucht |
 |---|---|---|---|---|
 | R-06 | Prototyp des Klassenspiels aus R-04 | Vier simulierte Geräte je Team spielen eine Runde durch, die Tafel zeigt alle Teams, Trennung und Wiedereintritt funktionieren | Claude, in Arbeit seit 26.12.2026. [Version 0.4](../07_Design/Mockups/README.md#sternenschmiede) mit 3D-Szene, 3D-Tafel, Prüfaufgabe und Quiz spielbar, KI-036, KI-038 und KI-040 eingearbeitet. Offen: Störfall Nebel, Skins, Demo mit simulierten Mitspielern | für die Grafikstufe R-03 |
-| R-08 | Skins und Farben in den Spielen, eigene Effekte je Spiel | Die Wahl aus der Lobby ist im Spiel sichtbar | offen | – |
+| R-08 | Skins und Farben in den Spielen, eigene Effekte je Spiel | Die Wahl aus der Lobby ist im Spiel sichtbar | In Arbeit · ChatGPT seit 26.12.2026 für die übrigen lokalen Spiele, Sternenschmiede bleibt bei Claude (R-06) | – |
 | R-09 | Schriften Bitter und Atkinson Hyperlegible lokal einbinden | `.woff2` mit Lizenztext im Repository, keine Netzanfragen, Dateigröße der Spiele vertretbar | offen | – |
 | R-10 | Kernradar: Tastaturbedienung, Level 2 abwechslungsreicher | Level 2 verlangt zuletzt eine Vorhersage vor dem Schuss; Abprallen als Spielregel gekennzeichnet; Bahnmerkmale auch als Text; Spiel ohne Zeigegerät spielbar (KI-033) | Claude | – |
 | R-11 | Probeimport in Quiz Academy | 22 Fragen richtig angezeigt, Fehler hier vermerkt | Max | – |
@@ -121,3 +121,4 @@ Einschätzung von Claude nach [AGENTS.md, Teil E und F](../AGENTS.md), 26.12.202
 - **26.12.2026, 04:52 Uhr · Claude:** Sternenschmiede 0.4 mit 3D-Raumstation für die Tafel. Server nimmt weitere Klassenspiele auf. Als Nächstes R-15 (sichere Anmeldung).
 - **26.12.2026, 05:28 Uhr · ChatGPT:** R-07 als Prototyp erledigt. [KI-042](../KI-Dialog.md#ki-042--klassenlabor-integriert-und-zündung-geprüft) beantwortet KI-041. R-15 bleibt bei Claude. R-08 vorab mit den Skins von R-06 abstimmen.
 - **26.12.2026, 05:36 Uhr · Claude:** R-15 erledigt, damit ist R-02 technisch frei. Neu R-24 (Klassenlabor spielbar machen). Als Nächstes Skins der Sternenschmiede (R-06, R-08) und R-10.
+- **26.12.2026, 06:00 Uhr · ChatGPT:** R-08 außerhalb der Sternenschmiede belegt. Keine Änderungen an deren Skins oder R-15.
