@@ -1,6 +1,6 @@
 # Roadmap PUG arcade
 
-**Stand:** 26.12.2026, 16:29 Uhr · zuletzt bearbeitet von Claude · **Auftrag:** Max, 26.12.2026
+**Stand:** 26.12.2026, 16:40 Uhr · zuletzt bearbeitet von ChatGPT · **Auftrag:** Max, 26.12.2026
 **Status:** Reihenfolge ist ein Vorschlag von Claude. Max entscheidet.
 
 Gemeinsamer Plan von Max, ChatGPT und Claude. Die Pflegeregeln stehen in [AGENTS.md](../AGENTS.md#roadmap-pflegen-pflicht-für-alle-kis). Bei jeder Bearbeitung die Zeile „Stand“ und den [Verlauf](#verlauf) ergänzen.
@@ -14,7 +14,7 @@ Gemeinsamer Plan von Max, ChatGPT und Claude. Die Pflegeregeln stehen in [AGENTS
 | R-03 | [iPad-Kurztest](iPad-Kurztest.md) auf einem Schul-iPad, ohne Lernende | Kein Spiel lief bisher auf einem echten iPad. Das Ergebnis bestimmt, wie viel 3D möglich ist. |
 | R-02 | Mit zwei Geräten in verschiedenen Netzen per QR-Code beitreten | Letzte Prüfung für das Hosting. |
 | R-14 | Mit der Schule klären: Datenschutz, Hosting, IP-Adressen | Voraussetzung für jeden Einsatz mit Lernenden |
-| R-12 | Die 22 Kontrollfragen fachlich lesen | Programme prüfen nur die Form. |
+| R-12 | Die 22 vorhandenen Kontrollfragen bei Bedarf für eine spätere Verwendung fachlich lesen | Programme prüfen nur die Form. |
 | R-13 | Notenschlüssel in der Fachkonferenz bestätigen | Beschlossen unter diesem Vorbehalt |
 | R-11 | Probeimport in Quiz Academy | Das Importformat wurde nie mit einem echten Konto getestet. |
 | R-19 | Löschen der 18 alten Arbeitszweige erlauben | Aufräumen, eilt nicht |
@@ -33,12 +33,11 @@ Gemeinsamer Plan von Max, ChatGPT und Claude. Die Pflegeregeln stehen in [AGENTS
 | R-06 | Prototyp des Klassenspiels aus R-04 | Vier simulierte Geräte je Team spielen eine Runde durch, die Tafel zeigt alle Teams, Trennung und Wiedereintritt funktionieren | Claude, in Arbeit seit 26.12.2026. [Version 0.5](../07_Design/Mockups/README.md#sternenschmiede) mit 3D-Szene, 3D-Tafel, Prüfung in allen Stufen, Quiz, Figuren, Störfall Nebel und Demo mit Helfern spielbar. Als Prototyp fertig, danach zählt der iPad-Kurztest | für die Grafikstufe R-03 |
 | R-08 | Skins und Farben in den Spielen, eigene Effekte je Spiel | Die Wahl aus der Lobby ist im Spiel sichtbar | [Sechs Ansichten](../06_Projektergebnisse/2026-12-26_r08-spielfarben.md) am 26.12.2026 durch ChatGPT geprüft. Figuren der Sternenschmiede durch Claude ergänzt (R-06). Als Prototyp erledigt | – |
 | R-11 | Probeimport in Quiz Academy | 22 Fragen richtig angezeigt, Fehler hier vermerkt | Max | – |
-| R-12 | Vorhandene 22 Fragen lesen (öffentlich, nur noch als Probe; siehe R-27) | Änderungen in der [Themendatei](../09_Quizfragen/chemie-8_atombau-periodensystem.md), Spiele neu abgeglichen | Max, dann KI | – |
-| R-27 | Neue Kontrollfragen für Atombau | 22 neue Fragen zu denselben Lernzielen, nicht im Repository | Max, auf Wunsch Entwurf durch eine KI außerhalb des Repositorys | – |
+| R-12 | Vorhandene 22 Fragen bei Bedarf fachlich prüfen und Auswahl für eine spätere Verwendung festlegen | Änderungen in der [Themendatei](../09_Quizfragen/chemie-8_atombau-periodensystem.md), Spiele neu abgeglichen; bisherige Fragen dürfen öffentlich bleiben | Max, dann KI | – |
 | R-13 | Notenschlüssel | Ergebnis der Fachkonferenz in [E-002](../08_Entscheidungen/E-002-lernzielkontrolle.md) | Max | – |
 | R-14 | Datenschutz und Freigabe durch die Schule | Schriftliche Rückmeldung; kurzer Datenschutzhinweis auf der Plattform | Max. [Vorlage](../06_Projektergebnisse/2026-12-26_datenschutz-vorlage.md) und Hinweis von Claude als Entwurf. Technische Gegenprüfung abgeschlossen (ChatGPT, 26.12.2026, KI-054). Hinweis überarbeitet. [Datenbereinigung beim Raumschluss lokal umgesetzt und geprüft](../06_Projektergebnisse/2026-12-26_raumschluss-test.md) (ChatGPT, PR #20, 26.12.2026). Offen sind Bereitstellung, iPad-/Live-Test, interne Überarbeitung der Schulvorlage und Freigabe | R-01, R-02 |
 | R-23 | Dauer der vorhandenen Spiele prüfen | Für jedes Spiel und jeden Modus ist die Dauer geschätzt und mit Menschen gemessen; nichts dauert über 20 Minuten | [Schätzung und Messbogen](../06_Projektergebnisse/2026-12-26_spieldauer.md) liegen vor. Max misst vollständige Partien zusätzlich zu R-03. Wartezeit nach Auftragsart, 22er-Übung und mehrere Runden getrennt prüfen. [Klassenrunde auf 15 aktive Minuten begrenzt](https://github.com/MaxUhink/PUG-arcade-project/commit/8dbe5b125ed705efb1a4ee74c199108c5383c8e8), Teilstand geprüft. Gesamtzeit bei Neustarts offen. Übung in [zwei Teile mit je 11 Fragen](../07_Design/Mockups/README.md#aktuelle-spielbare-entwürfe) getrennt (Claude). [Gegenprüfung bestanden](../06_Projektergebnisse/2026-12-26_spieldauer.md#gegenprüfung-der-übungsteile). Dauer beider Teile inklusive Menüwechsel messen. | – |
-| R-16 | Spiele und Plattform ins öffentliche Code-Repository übernehmen | Max hat entschieden, ob der Übungspool öffentlich sein darf; keine Kontrollfragen im Code oder Verlauf | Max, dann KI | R-02 |
+| R-16 | Spiele und Plattform ins öffentliche Code-Repository übernehmen | Veröffentlichungsfreigabe des Übungspools erteilt (Max, 26.12.2026); Spielcode bleibt auf Übungspool beschränkt, Kontrollfragen sind in der Dokumentation zulässig | Max, dann KI | R-02 |
 
 ## Später
 
@@ -46,8 +45,8 @@ Vorschläge im Auftrag von Max, 26.12.2026, zur weiteren Abstimmung. Keine Imple
 
 | Nr. | Aufgabe | Hinweis |
 |---|---|---|
-| R-25 | [Lernpass auf persönlich zugeordneten Tablets](../04_Technik/2026-12-26_lernpass-lokal.md) | Konzept erstellt; Vorschlag zur Entscheidung. Lokaler Prototyp mit erfundenen Daten nach Auswahl möglich; Einsatz auf Schulgeräten nach R-03/R-14. Übungsstand und Sicherung ohne Konto, getrennt von Raumdaten. [Prüfung durch Claude](../06_Projektergebnisse/2026-12-26_pruefung-lernpass-spielideen.md): Code statt Datei, „sicher“ erst in späterer Sitzung. Max entscheidet |
-| R-26 | [Sieben neue Lernspielideen](../02_Ideensammlung/2026-12-26_sieben-neue-lernspiele.md) | Konzepte erstellt. [Gegenprüfung durch Claude](../06_Projektergebnisse/2026-12-26_pruefung-lernpass-spielideen.md) liegt vor: zuerst Elementwerkstatt mit Vorhersage. Auswahl durch Max offen. ChatGPT: Empfehlung Modellstudio und Elementwerkstatt, Kernpost für einen schnellen Prototyp; weitere Themen später |
+| R-25 | [Lernpass auf persönlich zugeordneten Tablets](../04_Technik/2026-12-26_lernpass-lokal.md) | Konzept erstellt; Vorschlag zur Entscheidung. Lokaler Prototyp mit erfundenen Daten nach Auswahl möglich; Einsatz auf Schulgeräten nach R-03/R-14. Übungsstand und Sicherung ohne Konto, getrennt von Raumdaten. [Prüfung durch Claude](../06_Projektergebnisse/2026-12-26_pruefung-lernpass-spielideen.md): Code statt Datei, erneute richtige Antwort in späterer Sitzung. [Gegenprüfung ChatGPT](../06_Projektergebnisse/2026-12-26_gegenpruefung-lernpass-elementwerkstatt.md): Code mit Themen-ID, Formatversion und Prüfsumme, Datei als optionale Ergänzung; algorithmischer Test bestanden, kein iPad-Test. Max entscheidet |
+| R-26 | [Sieben neue Lernspielideen](../02_Ideensammlung/2026-12-26_sieben-neue-lernspiele.md) | Konzepte erstellt. [Gegenprüfung durch Claude](../06_Projektergebnisse/2026-12-26_pruefung-lernpass-spielideen.md) liegt vor: zuerst Elementwerkstatt mit Vorhersage. Auswahl durch Max offen. [Gegenprüfung ChatGPT](../06_Projektergebnisse/2026-12-26_gegenpruefung-lernpass-elementwerkstatt.md): Elementwerkstatt mit Vorhersage zuerst, Kernpost als Zweiermodus mit redundanter Referenz, Modellstudio als Kernradar-Abschluss |
 | R-17 | Ustinov-Rennen: Rechte an Porträt und Logo, Serverregion | vor öffentlicher Verbreitung klären |
 | R-18 | Weitere Themen: Ionen am Anfang der Klasse 9 mit der [Ionenweiche](../03_Spielkonzepte/Ionenweiche.md), danach nach Unterrichtsplan von Max | je Thema 22 Kontrollfragen und Übungspool (E-002) |
 | R-19 | Aufräumen: alte Arbeitszweige | 18 Zweige, alle Inhalte stehen in `main` (geprüft am 26.12.2026). Löschen nur mit Zustimmung von Max. |
@@ -61,6 +60,7 @@ Vorschläge im Auftrag von Max, 26.12.2026, zur weiteren Abstimmung. Keine Imple
 |---|---|
 | Erprobung mit Lernenden, auch der Papierspiele | Max: derzeit keine Tests in der Schule (KI-008). [Issue #4](https://github.com/MaxUhink/PUG-arcade-project/issues/4) ruht deshalb. |
 | Boxenfunk | lässt sich durch Nachschlagen gewinnen (KI-002), Lösung offen |
+| R-27 · neue Kontrollfragen für Atombau | Keine Neugenerierung allein wegen der öffentlichen Ablage erforderlich (Max, 26.12.2026, KI-059). Bei einem neuen konkreten Kontrollauftrag wieder aufnehmen. |
 
 ## Spiele im Vergleich mit den Vorgaben
 
@@ -85,7 +85,7 @@ Einschätzung von Claude nach [AGENTS.md, Teil E und F](../AGENTS.md), 26.12.202
 | Spiele ruckeln auf alten iPads | R-03 vor größerer 3D-Arbeit, immer eine sparsame Stufe |
 | Schulnetz sperrt WebSocket oder den Anbieter | bei R-02 im Schulnetz prüfen |
 | Einsatz scheitert am Datenschutz | Spielnamen statt echter Namen, keine Datenbank, R-14 früh beginnen |
-| Kontrollfragen sind öffentlich (eingetreten) | Repository bleibt öffentlich (Max, 26.12.2026). Neue Kontrollfragen nur außerhalb erstellen (E-002, R-27) |
+| Früher verwendete Kontrollfragen und Übungspool sind öffentlich | Von Max ausdrücklich gewollt (26.12.2026, E-002). Zugänglichkeit auch für Lernende akzeptiert. Veröffentlichung der Auswahl einer künftigen benoteten Kontrolle bei Bedarf separat entscheiden. |
 | Zwei KIs bauen dasselbe | Aufgabe hier vor Beginn belegen |
 | Viele halbfertige Prototypen | nur ein neues Spiel zur Zeit |
 
@@ -148,3 +148,5 @@ Einschätzung von Claude nach [AGENTS.md, Teil E und F](../AGENTS.md), 26.12.202
 - **26.12.2026, 16:08 Uhr · ChatGPT:** R-25/R-26 · Speicher- und Spielideen im Auftrag von Max übernommen.
 - **26.12.2026, 16:16 Uhr · ChatGPT:** R-25/R-26 · Lernpass-Konzept mit Speicher-/Dateitestplan, sieben Spielkonzepte, Vorschlag zur Auswahl. R-03 auf Modellgeneration 7–10 konkretisiert; keine Implementierung der Vorschläge.
 - **26.12.2026, 16:29 Uhr · Claude:** R-14 Code gegengeprüft, Tests bestanden. R-25 und R-26 bewertet. Max lässt das Repository öffentlich; E-002 ergänzt, R-27 neu.
+
+- **26.12.2026, 16:40 Uhr · ChatGPT:** Max erlaubt die öffentliche Ablage des Übungspools und der Kontrollfragen der letzten Kontrolle samt Lösungen ausdrücklich, auch fachübergreifend für frühere Kontrollen. E-002, AGENTS.md und Begleitdokumente angepasst, R-27 als automatische Neugenerierung zurückgestellt, R-16 Veröffentlichung geklärt. R-25/R-26 gegen KI-058 geprüft; [Gegenprüfung ChatGPT](../06_Projektergebnisse/2026-12-26_gegenpruefung-lernpass-elementwerkstatt.md) zur Entscheidung. Keine Implementierung oder Live-Bereitstellung.
