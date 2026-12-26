@@ -1,4 +1,4 @@
-// R-04 · ChatGPT · 26.12.2026 · Gegenprobe für Sternenschmiede 0.1 bis 0.4
+// R-04 · ChatGPT · 26.12.2026 · Gegenprobe für Sternenschmiede 0.5
 import assert from 'node:assert/strict';
 import * as R from '../../07_Design/Mockups/gemeinsam/sternenschmiede-regeln.mjs';
 
@@ -29,6 +29,7 @@ function probe(z,p,n,ringe,platz) {
   R.sgStart(g);
   const c=g.crews[0];
   c.auftrag.z=z;
+  c.auftrag.geprueft=true; // Fachfehler nach bestandener Begründung isolieren
   c.auftrag.karten.forEach(k=>k.zu=false);
   c.atom={p,n,ringe,platz};
   R.sgZug(g,'a',{art:'halten',an:true});
@@ -72,6 +73,14 @@ for(const modus of ['zahlen','platz','familie','rueck']) {
       setze('masse',A[z]-z);
       schalen(z).forEach((e,i)=>{if(i) zug('schale',{neu:true}); setze('schale',e)});
       if(c.atom.platz!==z) zug('lotse',{z});
+      if(modus==='rueck'){
+        const f=R.sgSicht(g,c.auftrag.pult.masse).pruefung;
+        // Für A = 2Z + d erst d ausgleichen, dann halbieren.
+        const d=A[z]-2*z;
+        const i=f.antworten.findIndex(t=>d?t.startsWith('Erst '+Math.abs(d)+' '+(d>0?'abziehen':'dazuzählen'))&&t.endsWith('dann halbieren.'):t==='Halbieren.');
+        assert(i>=0);
+        assert(R.sgZug(g,c.auftrag.pult.masse,{art:'pruefen',i}));
+      }
       c.ids.forEach(id=>R.sgZug(g,id,{art:'halten',an:true}));
       assert.equal(c.meldung.art,'fertig');
     }
@@ -93,7 +102,7 @@ for(const modus of ['zahlen','platz','familie','rueck']) {
   }
   if(blockiert) { console.log(modus,'Gesperrte Proben',blockiert); continue; }
   assert.equal(g.ergebnis,'geschafft');
-  console.log(modus,g.gebaut,R.sgTafel(g).crews.map(c=>c.sauber));
+  console.log(modus,'mit Rechenweg',g.gebaut,R.sgTafel(g).crews.map(c=>c.sauber));
 }
 
 // Muss die Begründung tatsächlich beantwortet werden, wenn die Masse bekannt ist?
