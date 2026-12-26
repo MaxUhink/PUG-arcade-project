@@ -255,3 +255,13 @@ Im Schalendreher steht das Voll-Logo jetzt auch nach der Übungsrunde (Hinweis a
 - **Geprüft:** [test_elementrennen.mjs](../../06_Projektergebnisse/tests/test_elementrennen.mjs) in drei Größen, dazu Ablauf-, Farben- und Übungstest. Ein simulierter Fahrer mit 1,3 Sekunden Bedenkzeit und Fehlern fuhr rund drei Minuten reine Fahrzeit. Karten und Quiz kommen dazu. Ob Kinder es gut schaffen, ist nicht gemessen.
 - **Grenze:** Auch blindes Lenken kommt im einfachen Rennen irgendwann ans Ziel, dauert aber etwa doppelt so lange.
 - **Kurzbericht Design und Touch:** PUG-Farben, „Einfache Sprache“ in Karten und Meldungen, nur Tippen oder Wischen. Bei `prefers-reduced-motion` keine Kurven und kein Konfetti.
+
+### Feinschliff der Oberfläche
+
+**26.12.2026 · 21:58 Uhr · Claude · R-29 · Status: Prototyp, Urteil von Max offen** · Anlass: Rückmeldung von Max um 21:42 Uhr. Das neue Aussehen gefällt ihm deutlich besser, Formen und Felder sollen aber moderner wirken.
+
+- **Alle acht Spielseiten und die Plattform:** gemeinsame [Oberfläche](gemeinsam/README.md#oberfläche-glanzcss) mit runderen Formen, weichen Schatten, Glanz und eigenen Symbolen.
+- **Elementrennen:** Dünen, Sonnenlicht und Leuchten um passende Teilchen. **Kernradar:** gewölbte Leisten am Spielfeld.
+- **Geprüft in Chromium:** alle Ablauftests bestanden. Kontrast von Text auf Start- und ersten Spielseiten im Querformat aus dem Bild gemessen, zu schwache Stellen nachgebessert. Hochformat angesehen. Weitere Seiten und Text in Zeichenflächen sind nicht gemessen.
+- **Offen:** Safari, echtes iPad und Bildrate. Unschärfe hinter Fenstern kostet Rechenleistung. Nicht online gestellt.
+- **Kurzbericht Design und Touch:** PUG-Farben und Logo unverändert, Bedienung unverändert. Bei `prefers-reduced-motion` läuft kein Glanz über die Knöpfe.

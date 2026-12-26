@@ -1,6 +1,6 @@
 # Roadmap PUG arcade
 
-**Stand:** 26.12.2026, 21:40 Uhr · zuletzt bearbeitet von Claude · **Auftrag:** Max, 26.12.2026
+**Stand:** 26.12.2026, 21:58 Uhr · zuletzt bearbeitet von Claude · **Auftrag:** Max, 26.12.2026
 **Status:** Reihenfolge ist ein Vorschlag von Claude. Max entscheidet.
 
 Gemeinsamer Plan von Max, ChatGPT und Claude. Die Pflegeregeln stehen in [AGENTS.md](../AGENTS.md#roadmap-pflegen-pflicht-für-alle-kis). Bei jeder Bearbeitung die Zeile „Stand“ und den [Verlauf](#verlauf) ergänzen.
@@ -179,3 +179,5 @@ Einschätzung von Claude nach [AGENTS.md, Teil E und F](../AGENTS.md), 26.12.202
 - **26.12.2026, 20:13 Uhr · Claude:** R-29 bis R-31 als Prototyp umgesetzt (KI-067). Gemeinsame Dateien sind für ChatGPT wieder frei. Nicht online, wartet auf „Manual Deploy“ von Max.
 
 - **26.12.2026, 21:40 Uhr · Claude:** R-29 · Elementrennen 6 nach Rückmeldung von Max: Etappen mit klarem Ziel, größere Abstände, Zielanzeige (KI-068). Noch nicht online.
+
+- **26.12.2026, 21:58 Uhr · Claude:** R-29 · Feinschliff nach Rückmeldung von Max: gemeinsame Oberfläche `glanz.css` für alle Spiele und die Plattform (KI-069). Noch nicht online.

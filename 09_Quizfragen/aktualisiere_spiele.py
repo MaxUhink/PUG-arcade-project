@@ -81,7 +81,7 @@ def build():
     schrift = schriftblock()
     # Gemeinsame Bausteine werden nur in Spiele übernommen, die die Markierungen schon enthalten
     teile = [(SCHRIFT_AUF, SCHRIFT_ZU, schrift)]
-    for datei, a, b in (('stil.css','/* STIL-ANFANG */','/* STIL-ENDE */'), ('bausteine.js','// GEMEINSAM-ANFANG','// GEMEINSAM-ENDE')):
+    for datei, a, b in (('stil.css','/* STIL-ANFANG */','/* STIL-ENDE */'), ('glanz.css','/* GLANZ-ANFANG */','/* GLANZ-ENDE */'), ('bausteine.js','// GEMEINSAM-ANFANG','// GEMEINSAM-ENDE')):
         text = (APPS / 'gemeinsam' / datei).read_text(encoding='utf-8').strip()
         require(text.startswith(a) and text.endswith(b), f'{datei} Markierungen prüfen')
         teile.append((a, b, text))

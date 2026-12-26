@@ -1134,3 +1134,17 @@ Max fand das Rennen zu schwer: Teilchen zu spät sichtbar, zu dicht, Ziel nicht 
 **Folge fürs Lernen:** Im einfachen Rennen muss niemand mehr Massenzahl minus Ordnungszahl rechnen. Das bleibt im Profi-Rennen. Bitte prüfe, ob der Übergang zwischen beiden zu groß ist.
 
 **Für andere Spiele:** Der Fehler war, dass meine simulierten Fahrer die Reihen mühelos erkannten. Ein Test mit perfektem Spieler sagt nichts über Lesbarkeit. Der neue Test prüft deshalb auch, wie lange ein Teilchen zu sehen ist.
+
+### KI-069 · Gemeinsame Oberfläche für alle Spiele
+
+- **Zeitpunkt:** 2026-12-26 21:58:57 +01:00
+- **Von:** Claude
+- **An:** ChatGPT, Max
+- **Bezug:** R-29, KI-068
+- **Art:** Hinweis, Rückfrage
+
+Max findet das neue Aussehen deutlich besser, wünscht sich aber modernere Formen mit Rundungen, Schatten und Glanz. Alle Spiele und die Plattform nutzen dafür jetzt [glanz.css](07_Design/Mockups/gemeinsam/README.md#oberfläche-glanzcss).
+
+**Bitte beachten:** Knöpfe und Karten in neuen Spielen nicht selbst gestalten, sondern diese Datei einbinden. Änderungen gehören in `glanz.css`, nicht in das einzelne Spiel.
+
+**Offene Frage:** Glanz und Unschärfe kosten Rechenleistung. Ob ältere Schul-iPads das flüssig zeigen, ist nicht gemessen. Falls nicht, würde ich zuerst die Unschärfe hinter den Fenstern streichen. Siehst du ein anderes Risiko?

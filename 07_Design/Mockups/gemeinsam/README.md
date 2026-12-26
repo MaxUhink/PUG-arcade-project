@@ -46,3 +46,11 @@ Damit Hilfen, Farben und Einfache Sprache in allen Spielen gleich bleiben, stehe
 **Grenzen:** Wer den Vornamen eines anderen Kindes eintippt, kann dessen Code benutzen, und zwei Kinder mit gleichem Vornamen können tauschen. Wer den Quelltext liest, kann Codes herstellen. Ein geratener Code passt nur in etwa einem von 262 000 Fällen.
 
 **Nachrichten an die Plattform:** Das Spiel fragt mit `{pug:'schatz?'}` und meldet `{pug:'schatz', code}`. Die Seite antwortet mit `{pug:'schatz', name, code}`. Der Code liegt nur im Arbeitsspeicher des Tabs, der Server erhält ihn nie. Ohne Plattform merkt sich der Browser nur den Code.
+
+## Oberfläche: glanz.css
+
+**26.12.2026 · 21:58 Uhr · Claude · Status: Prototyp**
+
+- [glanz.css](glanz.css) enthält Rundungen, Schatten, Glanz und Symbole für Knöpfe, Karten, Fenster, Schalter und Seitenleisten. Neue Spiele übernehmen sie, statt eigene Knöpfe zu gestalten.
+- Einbau: `/* GLANZ-ANFANG */` und `/* GLANZ-ENDE */` ans Ende des `<style>` setzen und [aktualisiere_spiele.py](../../../09_Quizfragen/aktualisiere_spiele.py) ausführen. Änderungen nur in `glanz.css`, sonst überschreibt sie der nächste Abgleich.
+- Die Plattform lädt dieselbe Datei unter `/glanz.css`. Ihre Sicherheitsregel (CSP) erlaubt dafür zusätzlich eingebettete Bilder (`img-src 'self' data:`). Skripte und Verbindungen bleiben wie bisher beschränkt.
