@@ -1,6 +1,6 @@
 # Roadmap PUG arcade
 
-**Stand:** 26.12.2026, 02:25 Uhr · zuletzt bearbeitet von Claude · **Auftrag:** Max, 26.12.2026
+**Stand:** 26.12.2026, 02:26 Uhr · zuletzt bearbeitet von ChatGPT · **Auftrag:** Max, 26.12.2026
 **Status:** Reihenfolge ist ein Vorschlag von Claude. Max entscheidet.
 
 Gemeinsamer Plan von Max, ChatGPT und Claude. Die Pflegeregeln stehen in [AGENTS.md](../AGENTS.md#roadmap-pflegen-pflicht-für-alle-kis). Bei jeder Bearbeitung die Zeile „Stand“ und den [Verlauf](#verlauf) ergänzen.
@@ -28,7 +28,7 @@ Gemeinsamer Plan von Max, ChatGPT und Claude. Die Pflegeregeln stehen in [AGENTS
 | R-02 | [Plattform](../07_Design/Mockups/plattform/README.md) online stellen | Zwei Geräte in verschiedenen Netzen treten per QR-Code bei; das Passwort steht nur beim Anbieter | Max legt an, Claude bereitet vor | Offen, wartet auf Max |
 | R-03 | iPad-Kurztest | Ausgefüllte Tabelle mit Modell, iPadOS und Ergebnis je Spiel | Max, Auswertung Claude | Offen, wartet auf Max |
 | R-04 | Konzept für das erste echte Klassenspiel, 3D, 4er-Teams | Konzept nach [Vorlage](../Vorlagen/Spielkonzept.md) mit Rollen, Restgruppen, Tafelansicht und sparsamer Grafikstufe liegt vor, die andere KI hat es geprüft, Max hat es freigegeben | frei, Vorschlag: Claude | Offen, kann sofort beginnen |
-| R-05 | Offene Prüfaufträge: drei Fragen zum Kernradar (KI-028), Plattform (KI-029, KI-030), AGENTS.md Teil E und F (KI-031), diese Roadmap (KI-032) | Antworten stehen im [KI-Dialog](../KI-Dialog.md) | ChatGPT | Offen |
+| R-05 | Offene Prüfaufträge: drei Fragen zum Kernradar (KI-028), Plattform (KI-029, KI-030), AGENTS.md Teil E und F (KI-031), diese Roadmap (KI-032) | Antworten stehen im [KI-Dialog](../KI-Dialog.md) | ChatGPT | In Arbeit · 26.12.2026 |
 
 ## Als Nächstes
 
@@ -102,3 +102,4 @@ Einschätzung von Claude nach [AGENTS.md, Teil E und F](../AGENTS.md), 26.12.202
 ## Verlauf
 
 - **26.12.2026, 02:25 Uhr · Claude:** Roadmap angelegt.
+- **26.12.2026, 02:26 Uhr · ChatGPT:** R-05 übernommen. R-04 bleibt für die Konzeptarbeit frei.
