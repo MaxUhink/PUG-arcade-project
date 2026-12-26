@@ -18,7 +18,7 @@
 <div><div id="klasse"></div><div id="einstellungen"></div><h2 id="zahl"></h2><ul class="leute" id="leute"></ul><div class="row" id="knoepfe"></div></div></div></section>
 <p class="fehler" id="fehler" role="status"></p>
 </main>
-<script src="/effekte.js"></script><script src="/drei.js"></script><script src="/station-3d.js"></script><script src="/station.js"></script>
+<script src="/effekte.js"></script><script src="/raumbereinigung.js"></script><script src="/drei.js"></script><script src="/station-3d.js"></script><script src="/station.js"></script>
 <script>
 'use strict';
 const $=i=>document.getElementById(i);
@@ -26,13 +26,13 @@ const el=(tag,text,cls)=>{const e=document.createElement(tag);if(text!=null)e.te
 // Tafelansicht: dieselbe Übersicht ohne Bedienknöpfe, nur zum Ansehen
 const TAFEL=location.pathname==='/tafel',SCHLUESSEL=TAFEL?'pug-tafel':'pug-leitung';
 const merk={lies:()=>{try{return sessionStorage.getItem(SCHLUESSEL)}catch{return null}},setz:v=>{try{v?sessionStorage.setItem(SCHLUESSEL,v):sessionStorage.removeItem(SCHLUESSEL)}catch{}}};
-let ws,katalog=[],texte=[],raum=null,station=null,wartet=null;
+let ws,katalog=[],texte=[],raum=null,station=null,wartet=null,demoFrame=null,demoLeiste=null;
 if(TAFEL){document.body.classList.add('tafel');document.title='PUG arcade · Tafel';document.querySelector('#anmeldung h1').textContent='PUG arcade · Tafel';$('form').hidden=true;$('tform').hidden=false}
 const zeig=id=>{for(const s of ['anmeldung','uebersicht','lobby'])$(s).hidden=s!==id;$('geraete').hidden=id==='anmeldung';if(id==='anmeldung')hinweis();$('logo').className=id==='lobby'?'klein':'';$('logo').src=id==='lobby'?'/kreis.svg':'/logo.svg'};
 const sende=d=>ws?.readyState===1&&ws.send(JSON.stringify(d));
 function verbinde(){ws=new WebSocket((location.protocol==='https:'?'wss://':'ws://')+location.host+'/ws');
- ws.onopen=()=>{$('fehler').textContent='';if(wartet){sende(wartet);wartet=null}else if(merk.lies())sende({t:'weiter',token:merk.lies()});else if(TAFEL&&location.hash.length>1){sende({t:'tafel',code:location.hash.slice(1)});history.replaceState(null,'','/tafel')}};
- ws.onclose=()=>{$('fehler').textContent='Verbindung unterbrochen. Neuer Versuch …';setTimeout(verbinde,1500)};
+ ws.onopen=()=>{if(wartet||merk.lies())$('fehler').textContent='';if(wartet){sende(wartet);wartet=null}else if(merk.lies())sende({t:'weiter',token:merk.lies()});else if(TAFEL&&location.hash.length>1){sende({t:'tafel',code:location.hash.slice(1)});history.replaceState(null,'','/tafel')}};
+ ws.onclose=e=>{if(e.code===4000){if(raum||merk.lies())raumWeg()}else if(raum||wartet||merk.lies())$('fehler').textContent='Verbindung unterbrochen. Neuer Versuch …';setTimeout(verbinde,1500)};
  ws.onmessage=e=>{const m=JSON.parse(e.data);
   if(m.t==='angemeldet'){katalog=m.katalog;texte=m.texte;merk.setz(m.token);pin=m.pin;$('pw').value=$('pin').value='';raumwahl(false);$('fehler').textContent=''}
   if(m.t==='offen')raumwahl(true);
@@ -40,10 +40,20 @@ function verbinde(){ws=new WebSocket((location.protocol==='https:'?'wss://':'ws:
   if(m.t==='raum'){raum=m;male()}
   if(m.t==='tafel'){station=m.stand;if(raum?.laeuft)male()}
   if(m.t==='effekt')effekt(m);
-  if(m.t==='abgemeldet'){merk.setz(null);raum=null;zeig('anmeldung')}
+  if(m.t==='abgemeldet')raumWeg()
   if(m.t==='fehler')$('fehler').textContent=m.text}}
 const anmelden=d=>{$('fehler').textContent='';ws.readyState===1?sende(d):wartet=d},zugang=()=>({t:'anmelden',nachname:$('nn').value,passwort:$('pw').value});
 let pin='';
+function demoWeg(){if(demoFrame){demoFrame.onload=null;demoFrame.remove()}demoLeiste?.remove();demoFrame=demoLeiste=null}
+function raumWeg(){
+ merk.setz(null);raum=station=wartet=null;pin='';katalog=[];texte=[];
+ demoWeg();stationLeeren();effekteLoeschen();alteSpielwerteLoeschen();
+ for(const id of ['nn','pw','pin','tc'])$(id).value='';
+ raumwahl(false);hinweis();
+ for(const id of ['hallo','kacheln','titel','adresse','klasse','einstellungen','zahl','leute','knoepfe'])$(id).replaceChildren();
+ $('qr').removeAttribute('src');$('kopieren').textContent='Link kopieren';
+ history.replaceState(null,'',TAFEL?'/tafel':'/lehrkraft');zeig('anmeldung');$('fehler').textContent='Der Raum ist beendet.';
+}
 const raumwahl=an=>{$('raumwahl').hidden=$('neu').hidden=!an;$('los').textContent=an?'In meinen Raum':'Anmelden';$('pin').required=an;if(an)$('pin').focus()};
 $('nn').oninput=()=>raumwahl(false);
 $('form').onsubmit=e=>{e.preventDefault();anmelden($('raumwahl').hidden?zugang():{...zugang(),pin:$('pin').value})};
@@ -97,9 +107,9 @@ function uebersicht(s){const k=$('klasse');k.replaceChildren();if(!raum.laeuft||
  if(raum.form==='einzeln'){k.append(el('h2','Stand'));const u=el('ul',null,'leute');u.append(...l.map(p=>el('li',`${p.name}: ${p.steine} von 8`)));k.append(u)}
  if(raum.fragen)k.append(el('p',`Fragen: ${raum.richtig} von ${raum.fragen} richtig`,'gross'))}
 // Demo: das Spiel mit den gewählten Einstellungen auf diesem Gerät, ohne die Klasse zu starten
-function demo(s){const m=s.modi.find(x=>x[0]===raum.modus);try{raum.leicht?localStorage.setItem('pug-arcade.leicht','1'):localStorage.removeItem('pug-arcade.leicht')}catch{}
- const leiste=el('div',null,'leiste'),f=el('iframe',null,'unterleiste');f.title='Demo';f.src=`/spiele/${s.datei}.html`;f.onload=()=>{if(m?.[2])f.contentWindow[m[2]](m[3]??false)};
- leiste.append(el('span',`Demo: ${s.name} · ${m?.[1]||'Freie Wahl'}`),knopf('Demo beenden',()=>{leiste.remove();f.remove()}));document.body.append(leiste,f)}
+function demo(s){const m=s.modi.find(x=>x[0]===raum.modus);demoWeg();
+ const leiste=demoLeiste=el('div',null,'leiste'),f=demoFrame=el('iframe',null,'unterleiste');f.title='Demo';f.src=`/spiele/${s.datei}.html`+(raum.leicht?'?leicht=1':'');f.onload=()=>{if(m?.[2])f.contentWindow[m[2]](m[3]??false)};
+ leiste.append(el('span',`Demo: ${s.name} · ${m?.[1]||'Freie Wahl'}`),knopf('Demo beenden',demoWeg));document.body.append(leiste,f)}
 $('zurueck').onclick=()=>{sende({t:'zurueck'});waehle(null)};
 $('kopieren').onclick=()=>navigator.clipboard?.writeText($('adresse').textContent).then(()=>$('kopieren').textContent='Kopiert ✓');
 function male(){const s=katalog.find(x=>x.id===raum.spiel);
@@ -124,3 +134,4 @@ function male(){const s=katalog.find(x=>x.id===raum.spiel);
  if(s.extern&&raum.laeuft){const a=el('a','Rennleitung öffnen');a.href=s.leitung;a.target='_blank';a.rel='noopener';k.append(a)}}
 verbinde();
 </script></body></html>
+
