@@ -253,7 +253,7 @@ function frage(q,kopf,knopf,fertig){const a=mix(q[2].map((x,i)=>[x,i===q[3]]));
 // Voll-Logo auf Start- und Abschlussseiten (Überschrift mit class="voll"), sonst der Farbkreis
 function kopfLogo(){const g=!!$('dc').querySelector('.voll'),l=$('logo');l.src=g?LOGO:'data:image/svg+xml;base64,'+KREIS;l.className=g?'':'klein';l.alt=g?'Peter-Ustinov-Gesamtschule Monheim am Rhein':''}
 // Läuft das Spiel in der Plattform, meldet es Fortschritt und Antworten und lässt sich anhalten. Allein geöffnet passiert nichts.
-function melde(d){if(parent!==window)parent.postMessage(d,location.origin)}
+function melde(d){if(parent!==window)try{parent.postMessage(d,location.origin)}catch{}}
 addEventListener('message',e=>{if(e.source!==parent||parent===window||e.data?.pug!=='halt')return;typeof halten==='function'?halten():$('pause')?.click()});
 // Fortschritt mit acht PUG-Steinen, neue Steine springen auf
 let steinStand=0;
