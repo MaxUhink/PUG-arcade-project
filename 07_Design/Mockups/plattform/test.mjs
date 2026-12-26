@@ -17,8 +17,8 @@ try {
   await lk.fill('#nn', 'Beispiel'); await lk.fill('#pw', 'falsch'); await lk.click('#form button');
   await lk.getByText('stimmt nicht').waitFor();
   await lk.fill('#pw', PW); await lk.click('#form button'); await lk.locator('.kacheln button').first().waitFor(); await shot(lk, '1-uebersicht');
-  assert.equal(await lk.locator('.kacheln button').count(), 7);
-  await lk.getByRole('button', { name: /^Schalendreher/ }).click(); await lk.locator('#qr').waitFor();
+  assert.equal(await lk.locator('.kacheln button').count(), 8);
+  await lk.getByRole('button', { name: /^Schalendreher(?! ·)/ }).click(); await lk.locator('#qr').waitFor();
   const link = await lk.textContent('#adresse'), code = link.split('=')[1];
   assert.equal((await lk.request.get(`${URL_}/qr.svg?r=${code}`)).status(), 200);
   const s1 = await seite(390, 800), s2 = await seite(1024, 768);
@@ -59,7 +59,7 @@ try {
   await lk.getByRole('button', { name: 'Zurück zur Lobby' }).click(); await s1.locator('#warten').waitFor(); assert.equal(await s1.locator('iframe').count(), 0);
   // Alle weiteren Modi laden ohne Fehler
   for (const [spiel, modus, probe] of [['Atomwerft', 'Frachtflug', 'Fülle die letzte Lücke'], ['Atomwerft', 'Dock 18', null], ['Atomwerft', 'Funkschatten', 'derselben Frequenz'], ['Schalendreher', 'Reise von H bis Ar', null], ['Kernradar', 'Direkt starten', 'Level 1 von 5'], ['Elementrennen', null, null], ['Periodensystem', null, null]]) {
-    await lk.click('#zurueck'); await lk.getByRole('button', { name: new RegExp('^' + spiel) }).click();
+    await lk.click('#zurueck'); await lk.getByRole('button', { name: new RegExp('^' + spiel + '(?! ·)') }).click();
     if (modus) await lk.getByRole('button', { name: modus, exact: true }).click();
     await lk.getByRole('button', { name: 'Spiel starten' }).click(); await s1.locator('iframe').waitFor();
     await s1.waitForTimeout(400);
