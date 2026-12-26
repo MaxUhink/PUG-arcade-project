@@ -145,3 +145,15 @@ Plane bei jeder neuen oder überarbeiteten Lernspielidee und jedem Spielkonzept 
     - **Magnetic button** und **maus-/hover-basierter Velocity tilt** sind für den iPad-Einsatz **vernachlässigbar** und sollen **nicht** für Touch-Oberflächen erzwungen werden. Falls sie überhaupt optional als Desktop-Bonus ergänzt werden, ausschließlich gekapselt unter `@media (hover: hover) and (pointer: fine)` ohne Mehraufwand oder Nebenwirkungen auf Touchgeräten.
 
     *Pflicht-Kurzbericht bei UI-Änderungen:* Nenne am Ende jeder UI-Umsetzung in 1–3 knappen Stichpunkten, (a) wie `PUG_Logo.svg`/`PUG_Farbkreis.svg`, Farbsystem und „Einfache Sprache“ integriert sind und (b) welche Touch-Micro-Interactions eingesetzt und wie `prefers-reduced-motion` berücksichtigt wurde.
+
+---
+
+## Teil E: Einsatz im Klassenraum
+
+Vorgabe Max, 26.12.2026. Gilt für alle bisherigen und künftigen Lernspiele. Lässt sich ein Punkt bei einem Spiel nicht sinnvoll umsetzen, wird das im Spielkonzept benannt und begründet.
+
+1. **Warteraum.** Zu jedem Spiel können die Lernenden in der Lobby ein Übungs- oder Kennenlernspiel beginnen.
+2. **Demo für die Lehrkraft.** Die Lehrkraft kann jedes Spiel mit den gewählten Einstellungen selbst testen, ohne die Klasse zu starten.
+3. **Gesamtübersicht.** Während des Spiels sieht die Lehrkraft auf ihrem iPad möglichst immer eine Gesamtübersicht. Dieselbe Übersicht ist für alle auf der digitalen Tafel sichtbar.
+4. **Effekte.** Die Lehrkraft kann Effekte für alle auslösen. Sie werden je Spiel passend gestaltet, soweit möglich.
+5. **Spielformen.** Ideal sind kooperative und kompetitive Lernspiele, an denen möglichst die ganze Klasse teilnimmt. Einzelspiele gehören ebenfalls dazu.

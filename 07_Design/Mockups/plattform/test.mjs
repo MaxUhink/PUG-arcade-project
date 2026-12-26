@@ -27,11 +27,35 @@ try {
   assert.match(await s2.textContent('#ich'), /Mia 2/);
   await lk.getByRole('button', { name: 'Fünf Aufträge' }).click(); await lk.getByRole('button', { name: /Einfacher Sprache/ }).click();
   await lk.getByText('Einfacher Sprache starten: an').waitFor(); await shot(lk, '2-lobby'); await shot(s1, '3-warten');
+  // Warteraum: ausprobieren, ohne dass etwas zählt
+  await s1.getByRole('button', { name: 'Schon mal ausprobieren' }).click(); await s1.frameLocator('iframe').locator('#order').getByText('Reise').waitFor(); await shot(s1, '6-probe');
+  await s1.getByRole('button', { name: 'Zum Warteraum' }).click(); assert.equal(await s1.locator('iframe').count(), 0);
+  // Demo der Lehrkraft mit gewähltem Modus
+  await lk.getByRole('button', { name: 'Demo auf diesem Gerät' }).click(); await lk.frameLocator('iframe').locator('#order').getByText('Auftrag 1 von 5').waitFor();
+  await lk.getByRole('button', { name: 'Demo beenden' }).click(); await lk.getByText('2 dabei').waitFor();
+  const tafel = await lk.context().newPage(); await tafel.goto(URL_ + '/lehrkraft?tafel');
+  await tafel.fill('#nn', 'Beispiel'); await tafel.fill('#pw', PW); await tafel.click('#form button'); await tafel.getByText('2 dabei').waitFor();
   await lk.getByRole('button', { name: 'Spiel starten' }).click();
   for (const p of [s1, s2]) { await p.waitForFunction(() => document.querySelector('iframe')?.contentWindow?.eval !== undefined);
     const f = p.frameLocator('iframe'); await f.locator('#order').getByText('Auftrag 1 von 5').waitFor(); await f.locator('body.leicht').waitFor(); }
   await shot(s1, '4-spiel');
+  // Fortschritt und Antworten aus dem Spiel erscheinen auf iPad und Tafel
+  const spiel1 = await (await s1.locator('iframe').elementHandle()).contentFrame();
+  await spiel1.evaluate(() => steine(3, 'Test'));
+  for (const p of [lk, tafel]) await p.getByText('3 von 16 PUG-Steinen').waitFor();
+  await spiel1.evaluate(() => { frage(POOL[0], 'Test', () => 'Weiter', () => {}); const q = POOL[0]; [...document.querySelectorAll('.ans button')].find(x => x.textContent.slice(3) === q[2][q[3]]).click(); });
+  for (const p of [lk, tafel]) await p.getByText('Fragen: 1 von 1 richtig').waitFor();
+  assert.equal(await tafel.locator('button:visible').count(), 0);
+  await shot(lk, '7-ipad'); await shot(tafel, '8-tafel');
+  await spiel1.evaluate(() => { document.querySelector('#dlg').hidden = true; mode = 'run'; });
+  await lk.getByRole('button', { name: 'Alle zur Tafel' }).click();
+  for (const p of [s1, s2]) await p.getByText('Schau nach vorne').waitFor();
+  assert.equal(await spiel1.evaluate(() => mode), 'pause'); await shot(s1, '9-halt');
+  await lk.getByRole('button', { name: 'Weiterspielen lassen' }).click(); await s1.locator('.decke').waitFor({ state: 'detached' });
+  await lk.getByRole('button', { name: 'Konfetti' }).click(); await s1.getByText('Stark gemacht!').waitFor();
+  await lk.getByRole('button', { name: 'Nutzt die Hilfe!' }).click(); await s2.getByText('Nutzt die Hilfe!').waitFor();
   await s2.reload(); await s2.fill('#name', 'Mia'); await s2.click('#form .big'); await s2.locator('iframe').waitFor(); await lk.getByText('2 dabei').waitFor();
+  await tafel.close();
   await lk.getByRole('button', { name: 'Zurück zur Lobby' }).click(); await s1.locator('#warten').waitFor(); assert.equal(await s1.locator('iframe').count(), 0);
   // Alle weiteren Modi laden ohne Fehler
   for (const [spiel, modus, probe] of [['Atomwerft', 'Frachtflug', 'Fülle die letzte Lücke'], ['Atomwerft', 'Dock 18', null], ['Atomwerft', 'Funkschatten', 'derselben Frequenz'], ['Schalendreher', 'Reise von H bis Ar', null], ['Kernradar', 'Direkt starten', 'Level 1 von 5'], ['Elementrennen', null, null], ['Periodensystem', null, null]]) {

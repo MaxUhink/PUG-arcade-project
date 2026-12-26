@@ -1,23 +1,37 @@
 # Plattform mit Lehrkraft-Anmeldung und Lobby
 
-**26.12.2026 · 01:37 Uhr (Europe/Berlin) · Claude im Auftrag von Max · Status Entwurf, Version 0.1 · noch nicht online**
+**26.12.2026 · 01:37 Uhr (Europe/Berlin) · Claude im Auftrag von Max · Status Entwurf · noch nicht online**
 
 ## Was Max möchte
 Lehrkraft meldet sich mit Nachname und gemeinsamem Passwort an, wählt ein Spiel, zeigt auf der digitalen Tafel QR-Code und Link. Die Klasse tritt in einer Lobby mit Namen bei. Vor dem Start gibt es Modi und Einstellungen, je nach Spiel Farbe oder Skin. Ustinov-Rennen 3D kommt als fertiges Spiel ohne Lerninhalte dazu.
 
 ## Stand
+**Version 0.2, 26.12.2026 · 02:06 Uhr.** Maßstab ist [AGENTS.md, Teil E](../../../AGENTS.md).
 
-| Wunsch | Version 0.1 |
+| Anforderung | Stand |
 |---|---|
-| Anmeldung mit Nachname und Passwort | ja, Passwort nur als Umgebungsvariable |
-| Spielübersicht | fünf Lernspiele und Verweis auf das Rennen |
-| QR-Code, Link, Lobby | ja, je Lehrkraft ein eigener Raum |
-| Modi und Einstellungen | Modi bei Atomwerft, Schalendreher, Kernradar; Einfache Sprache als Voreinstellung |
-| Farbe, Skin | Farbe nur in der Lobby; in den Lernspielen noch ohne Wirkung |
-| Fortschritt oder Rangliste an der Tafel | fehlt |
-| Ustinov-Rennen | leitet auf [PUG-race](https://github.com/MaxUhink/PUG-race) weiter, mit eigener Lobby, Anmeldung und eigenem QR-Code |
+| Anmeldung, Spielübersicht, QR-Code, Link, Lobby | ja |
+| Modi und Einstellungen | Modi bei Atomwerft, Schalendreher, Kernradar; Einfache Sprache |
+| Warteraum | „Schon mal ausprobieren“ startet das gewählte Spiel zum Kennenlernen; zählt nicht |
+| Demo für die Lehrkraft | auf dem eigenen Gerät mit Modus und Einfacher Sprache |
+| Übersicht | iPad und „Tafelansicht“ (gleiche Anmeldung); Fortschritt in PUG-Steinen und richtige Quizantworten |
+| Spielformen | Klassenziel, Farbteams (Durchschnitt) oder Einzelstand |
+| Effekte | Alle zur Tafel (Spiel pausiert), Konfetti, vier feste Kurznachrichten |
+| Skins und Farbe im Spiel | fehlt; Farbe bestimmt nur das Team |
+| Periodensystem | meldet keinen Fortschritt |
+| Ustinov-Rennen | eigene Lobby, Anmeldung und Effekte in [PUG-race](https://github.com/MaxUhink/PUG-race); die Plattform leitet nur weiter |
 
-"Hosten" heißt hier: Die Lehrkraft startet, jedes Gerät spielt das Spiel für sich. Die Lernspiele haben noch keinen gemeinsamen Spielstand.
+**Grenze:** Klassenziel und Farbteams fassen Einzelspiele zusammen. Die Geräte teilen noch keinen Spielzustand.
+
+## Vorschläge für echtes Zusammenspiel je Spiel
+Nicht gebaut.
+
+| Spiel | Idee | Effekt nur für dieses Spiel |
+|---|---|---|
+| Schalendreher | Die Klasse füllt gemeinsam das Periodensystem an der Tafel, jede Person baut ein anderes Element | Zeitlupe für alle |
+| Kernradar | Alle schießen auf denselben Kern und teilen ihre Bahnen an der Tafel | ein Zusatzschuss für alle |
+| Atomwerft | Frachtflotte: Jedes Team liefert die Teilchen für ein gemeinsames Atom | Schutzschild |
+| Elementrennen | Teamrennen nach dem Vorbild von PUG-race | Turbo |
 
 ## Starten
 ```
@@ -27,7 +41,7 @@ LEHRKRAFT_PASSWORT=... npm start     # http://localhost:8090/lehrkraft
 Für einen Dienst bei Render aus diesem (privaten) Repository, ohne Root Directory: Build `npm install --prefix 07_Design/Mockups/plattform`, Start `node 07_Design/Mockups/plattform/server.mjs`, Region Frankfurt, Variable `LEHRKRAFT_PASSWORT`.
 
 ## Test
-`node test.mjs` (Playwright mit Chromium): falsches Passwort, Beitritt von zwei Personen mit gleichem Namen, Start mit Modus und Einfacher Sprache, Wiedereintritt, alle Spielkacheln außer dem Rennen, zwei getrennte Räume, Entfernen, Schließen. Bestanden am 26.12.2026. Nicht getestet: iPads, Safari, Schulnetz, 30 gleichzeitige Geräte, Verweis auf das Rennen.
+`node test.mjs` (Playwright mit Chromium): falsches Passwort, Warteraum, Demo, Übersicht auf zwei Lehrkraftgeräten, Effekte, Beitritt von zwei Personen mit gleichem Namen, Start mit Modus und Einfacher Sprache, Wiedereintritt, alle Spielkacheln außer dem Rennen, zwei getrennte Räume, Entfernen, Schließen. Bestanden am 26.12.2026. Nicht getestet: iPads, Safari, Schulnetz, 30 gleichzeitige Geräte, Verweis auf das Rennen.
 
 ## Offene Punkte vor dem Unterricht
 1. **Namen** sind personenbezogene Daten. Das widerspricht AGENTS.md Nr. 7 ("keine Erhebung personenbezogener Schülerdaten"). Entscheidung von Max und Klärung mit der Schule nötig. Die Namen liegen nur im Arbeitsspeicher, der Raum wird beim Schließen oder nach zwei Stunden ohne Lehrkraft gelöscht.

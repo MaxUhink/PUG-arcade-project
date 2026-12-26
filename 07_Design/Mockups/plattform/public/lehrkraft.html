@@ -12,42 +12,68 @@
 <section id="uebersicht" hidden><h1 id="hallo"></h1><div class="kacheln" id="kacheln"></div></section>
 <section id="lobby" hidden><button id="zurueck">‹ Spielübersicht</button><h1 id="titel"></h1>
 <div class="zwei"><div><div class="qr"><img id="qr" alt="QR-Code zum Beitreten"></div><p class="adresse" id="adresse"></p><button id="kopieren">Link kopieren</button></div>
-<div><div id="einstellungen"></div><h2 id="zahl"></h2><ul class="leute" id="leute"></ul><div class="row" id="knoepfe"></div></div></div></section>
+<div><div id="klasse"></div><div id="einstellungen"></div><h2 id="zahl"></h2><ul class="leute" id="leute"></ul><div class="row" id="knoepfe"></div></div></div></section>
 <p class="fehler" id="fehler" role="status"></p>
 </main>
+<script src="/effekte.js"></script>
 <script>
 'use strict';
 const $=i=>document.getElementById(i);
 const el=(tag,text,cls)=>{const e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e};
 const merk={lies:()=>{try{return sessionStorage.getItem('pug-leitung')}catch{return null}},setz:v=>{try{v?sessionStorage.setItem('pug-leitung',v):sessionStorage.removeItem('pug-leitung')}catch{}}};
-let ws,katalog=[],raum=null,wartet=null;
+let ws,katalog=[],texte=[],raum=null,wartet=null;
+// Tafelansicht: dieselbe Übersicht ohne Bedienknöpfe
+if(new URLSearchParams(location.search).has('tafel'))document.body.classList.add('tafel');
 const zeig=id=>{for(const s of ['anmeldung','uebersicht','lobby'])$(s).hidden=s!==id;$('aus').hidden=id==='anmeldung';$('logo').className=id==='lobby'?'klein':'';$('logo').src=id==='lobby'?'/kreis.svg':'/logo.svg'};
 const sende=d=>ws?.readyState===1&&ws.send(JSON.stringify(d));
 function verbinde(){ws=new WebSocket((location.protocol==='https:'?'wss://':'ws://')+location.host+'/ws');
  ws.onopen=()=>{$('fehler').textContent='';if(wartet){sende(wartet);wartet=null}else if(merk.lies())sende({t:'weiter',token:merk.lies()})};
  ws.onclose=()=>{$('fehler').textContent='Verbindung unterbrochen. Neuer Versuch …';setTimeout(verbinde,1500)};
  ws.onmessage=e=>{const m=JSON.parse(e.data);
-  if(m.t==='angemeldet'){katalog=m.katalog;merk.setz(m.token);$('pw').value='';$('fehler').textContent=''}
+  if(m.t==='angemeldet'){katalog=m.katalog;texte=m.texte;merk.setz(m.token);$('pw').value='';$('fehler').textContent=''}
   if(m.t==='raum'){raum=m;male()}
+  if(m.t==='effekt')effekt(m);
   if(m.t==='abgemeldet'){merk.setz(null);raum=null;zeig('anmeldung')}
   if(m.t==='fehler')$('fehler').textContent=m.text}}
 $('form').onsubmit=e=>{e.preventDefault();const d={t:'anmelden',nachname:$('nn').value,passwort:$('pw').value};ws.readyState===1?sende(d):wartet=d};
 $('aus').onclick=()=>{if(confirm('Raum schließen? Alle Namen werden gelöscht.'))sende({t:'schliessen'})};
-const waehle=(spiel,modus,leicht)=>sende({t:'wahl',spiel,modus,leicht});
+const waehle=(spiel,modus,leicht,form=raum.form)=>sende({t:'wahl',spiel,modus,leicht,form});
+const knopf=(text,tu,cls)=>{const b=el('button',text,cls);b.onclick=tu;return b};
+const reihe=(titel,liste)=>{const d=el('div');d.append(el('h2',titel));const r=el('div',null,'row');r.append(...liste);d.append(r);return d};
+const wahlKnopf=(text,an,tu)=>{const b=knopf(text,tu,an?'aktiv':'');b.setAttribute('aria-pressed',an);return b};
+const FORM=[['klasse','Gemeinsam als Klasse'],['teams','Farbteams gegeneinander'],['einzeln','Jede Person für sich']],TEAM={'#D64317':'Rot','#84A717':'Grün','#4F90B0':'Blau','#00809A':'Petrol','#EA9300':'Orange','#AA2A8A':'Beere'};
+const balken=(anteil,farbe)=>{const b=el('div',null,'balken'),f=el('div');f.style.width=Math.round(anteil*100)+'%';if(farbe)f.style.background=farbe;b.append(f);b.setAttribute('role','progressbar');b.setAttribute('aria-valuenow',Math.round(anteil*100));return b};
+function uebersicht(s){const k=$('klasse');k.replaceChildren();if(!raum.laeuft||s.extern)return;
+ if(s.id==='pse')return k.append(el('p','Dieses Spiel meldet noch keinen Fortschritt.'));
+ const l=raum.leute,summe=(a,x)=>a.reduce((n,p)=>n+p[x],0),anteil=a=>a.length?summe(a,'steine')/(a.length*8):0;
+ if(raum.form==='klasse'){k.append(el('h2','Unser Klassenziel'),el('p',`${summe(l,'steine')} von ${l.length*8} PUG-Steinen`,'gross'),balken(anteil(l)))}
+ if(raum.form==='teams'){k.append(el('h2','Farbteams: Steine im Durchschnitt'));for(const [f,n] of Object.entries(TEAM)){const t=l.filter(p=>p.farbe===f);if(!t.length)continue;const d=el('div',null,'team'),b=el('b');b.append(el('span',`${n} (${t.length})`),el('span',(summe(t,'steine')/t.length).toFixed(1).replace('.',',')+' von 8'));d.append(b,balken(anteil(t),f));k.append(d)}}
+ if(raum.form==='einzeln'){k.append(el('h2','Stand'));const u=el('ul',null,'leute');u.append(...l.map(p=>el('li',`${p.name}: ${p.steine} von 8`)));k.append(u)}
+ if(summe(l,'fragen'))k.append(el('p',`Fragen: ${summe(l,'richtig')} von ${summe(l,'fragen')} richtig`,'gross'))}
+// Demo: das Spiel mit den gewählten Einstellungen auf diesem Gerät, ohne die Klasse zu starten
+function demo(s){const m=s.modi.find(x=>x[0]===raum.modus);try{raum.leicht?localStorage.setItem('pug-arcade.leicht','1'):localStorage.removeItem('pug-arcade.leicht')}catch{}
+ const leiste=el('div',null,'leiste'),f=el('iframe',null,'unterleiste');f.title='Demo';f.src=`/spiele/${s.datei}.html`;f.onload=()=>{if(m?.[2])f.contentWindow[m[2]](m[3]??false)};
+ leiste.append(el('span',`Demo: ${s.name} · ${m?.[1]||'Freie Wahl'}`),knopf('Demo beenden',()=>{leiste.remove();f.remove()}));document.body.append(leiste,f)}
 $('zurueck').onclick=()=>{sende({t:'zurueck'});waehle(null)};
 $('kopieren').onclick=()=>navigator.clipboard?.writeText($('adresse').textContent).then(()=>$('kopieren').textContent='Kopiert ✓');
 function male(){const s=katalog.find(x=>x.id===raum.spiel);
  if(!s){zeig('uebersicht');$('hallo').textContent=`Hallo ${raum.nachname}! Was wird gespielt?`;
+  if(document.body.classList.contains('tafel'))$('hallo').textContent='Gleich geht es los.';
   $('kacheln').replaceChildren(...katalog.map(x=>{const b=el('button');b.append(el('b',x.name),el('span',x.text));b.onclick=()=>waehle(x.id,'frei',raum.leicht);return b}));return}
  zeig('lobby');$('titel').textContent=s.name+(raum.laeuft?' läuft':'');
  const adresse=`${location.origin}/?r=${raum.code}`;if($('adresse').textContent!==adresse){$('adresse').textContent=adresse;$('qr').src='/qr.svg?r='+raum.code}
+ uebersicht(s);
  const e=$('einstellungen');e.replaceChildren();
- if(s.extern){e.append(el('p','Das Rennen hat eine eigene Lobby und Anmeldung. Öffne nach dem Start die Rennleitung.'))}
- else if(!raum.laeuft){if(s.modi.length>1){e.append(el('h2','Modus'));const r=el('div',null,'row');r.append(...s.modi.map(m=>{const b=el('button',m[1],m[0]===raum.modus?'aktiv':'');b.setAttribute('aria-pressed',m[0]===raum.modus);b.onclick=()=>waehle(s.id,m[0],raum.leicht);return b}));e.append(r)}
-  if(s.id!=='pse'){const b=el('button','Mit Einfacher Sprache starten: '+(raum.leicht?'an':'aus'),raum.leicht?'aktiv':'');b.setAttribute('aria-pressed',raum.leicht);b.onclick=()=>waehle(s.id,raum.modus,!raum.leicht);e.append(b)}}
+ if(s.extern)e.append(el('p','Das Rennen hat eine eigene Lobby und eigene Effekte. Öffne nach dem Start die Rennleitung.'));
+ else if(!raum.laeuft){if(s.modi.length>1)e.append(reihe('Modus',s.modi.map(m=>wahlKnopf(m[1],m[0]===raum.modus,()=>waehle(s.id,m[0],raum.leicht)))));
+  if(s.id!=='pse'){e.append(reihe('Spielform',FORM.map(f=>wahlKnopf(f[1],f[0]===raum.form,()=>waehle(s.id,raum.modus,raum.leicht,f[0])))));
+   e.append(wahlKnopf('Mit Einfacher Sprache starten: '+(raum.leicht?'an':'aus'),raum.leicht,()=>waehle(s.id,raum.modus,!raum.leicht)))}
+  const r=el('div',null,'row');r.append(knopf('Demo auf diesem Gerät',()=>demo(s)));e.append(r)}
+ else if(!s.extern)e.append(reihe('Effekte für alle',[knopf(raum.halt?'Weiterspielen lassen':'Alle zur Tafel',()=>sende({t:'effekt',art:raum.halt?'weiter':'halt'}),raum.halt?'aktiv':''),knopf('Konfetti',()=>sende({t:'effekt',art:'jubel'})),...texte.map((t,nr)=>knopf(t,()=>sende({t:'effekt',art:'text',nr})))]));
  $('zahl').textContent=`${raum.leute.length} dabei`;
  $('leute').replaceChildren(...raum.leute.map(p=>{const li=el('li',null,p.da?'':'weg'),f=el('span',null,'punkt'),x=el('button','✕');f.style.background=p.farbe;x.setAttribute('aria-label',p.name+' entfernen');x.onclick=()=>sende({t:'entfernen',id:p.id});li.append(f,el('span',p.name),x);return li}));
  const k=$('knoepfe');k.replaceChildren();const b=el('button',raum.laeuft?'Zurück zur Lobby':'Spiel starten','big');b.onclick=()=>sende({t:raum.laeuft?'zurueck':'start'});k.append(b);
+ const t=el('a','Tafelansicht öffnen');t.href='/lehrkraft?tafel';t.target='_blank';if(!document.body.classList.contains('tafel'))k.append(t);
  if(s.extern&&raum.laeuft){const a=el('a','Rennleitung öffnen');a.href=s.leitung;a.target='_blank';a.rel='noopener';k.append(a)}}
 verbinde();
 </script></body></html>

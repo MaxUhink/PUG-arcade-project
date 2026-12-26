@@ -18,21 +18,24 @@ const PORT = process.env.PORT || 8090;
 // Nur diese Dateien werden ausgeliefert
 const DATEIEN = new Map([
   ['/', path.join(HIER, 'public/index.html')], ['/lehrkraft', path.join(HIER, 'public/lehrkraft.html')],
-  ['/plattform.css', path.join(HIER, 'public/plattform.css')], ['/stil.css', path.join(SPIELE, 'gemeinsam/stil.css')],
+  ['/plattform.css', path.join(HIER, 'public/plattform.css')], ['/effekte.js', path.join(HIER, 'public/effekte.js')], ['/stil.css', path.join(SPIELE, 'gemeinsam/stil.css')],
   ['/logo.svg', path.join(HIER, '../../../assets/branding/PUG_Logo.svg')], ['/kreis.svg', path.join(HIER, '../../../assets/branding/PUG_Farbkreis.svg')],
   ...['Atomwerft', 'Elementrennen', 'Kernradar', 'Schalendreher', 'Periodensystem'].map(n => [`/spiele/${n}.html`, path.join(SPIELE, n + '.html')])
 ]);
-const TYP = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.svg': 'image/svg+xml' };
+const TYP = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.svg': 'image/svg+xml' };
 
-// Spiele und ihre Modi. start = Funktion im Spiel, die nach dem Laden aufgerufen wird.
+// Spiele und ihre Modi. Dritter und vierter Wert: Funktion im Spiel, die nach dem Laden aufgerufen wird.
+// ueben = Modus für den Warteraum (Kennenlernen, zählt nicht für die Übersicht).
 export const KATALOG = [
-  { id: 'atomwerft', name: 'Atomwerft', datei: 'Atomwerft', text: 'Teilchen, Schalen und Elementfamilien', modi: [['frei', 'Freie Wahl'], ['flug', 'Frachtflug', 'chooseFlight'], ['dock', 'Dock 18', 'dockStart'], ['paare', 'Funkschatten', 'pairMenu']] },
-  { id: 'elementrennen', name: 'Elementrennen', datei: 'Elementrennen', text: 'Protonen, Neutronen, Elektronen im Rennen', modi: [['frei', 'Freie Wahl']] },
-  { id: 'schalendreher', name: 'Schalendreher', datei: 'Schalendreher', text: 'Elektronen auf Schalen und Periodensystem', modi: [['frei', 'Freie Wahl'], ['reise', 'Reise von H bis Ar', 'start', 'reise'], ['auftrag', 'Fünf Aufträge', 'start', 'auftrag']] },
-  { id: 'kernradar', name: 'Kernradar', datei: 'Kernradar', text: 'Den unsichtbaren Atomkern finden', modi: [['frei', 'Freie Wahl'], ['sofort', 'Direkt starten', 'start']] },
-  { id: 'pse', name: 'Periodensystem', datei: 'Periodensystem', text: 'Nachschlagen und Elemente finden', modi: [['frei', 'Freie Wahl']] },
-  { id: 'rennen', name: 'Ustinov-Rennen 3D', extern: 'https://pug-race.onrender.com/', leitung: 'https://pug-race.onrender.com/host.html', text: 'Fertiges Spiel ohne Lerninhalte', modi: [] }
+  { id: 'atomwerft', name: 'Atomwerft', datei: 'Atomwerft', ueben: ['pairMenu'], text: 'Teilchen, Schalen und Elementfamilien', modi: [['frei', 'Freie Wahl'], ['flug', 'Frachtflug', 'chooseFlight'], ['dock', 'Dock 18', 'dockStart'], ['paare', 'Funkschatten', 'pairMenu']] },
+  { id: 'elementrennen', name: 'Elementrennen', datei: 'Elementrennen', ueben: [], text: 'Protonen, Neutronen, Elektronen im Rennen', modi: [['frei', 'Freie Wahl']] },
+  { id: 'schalendreher', name: 'Schalendreher', datei: 'Schalendreher', ueben: ['start', 'reise'], text: 'Elektronen auf Schalen und Periodensystem', modi: [['frei', 'Freie Wahl'], ['reise', 'Reise von H bis Ar', 'start', 'reise'], ['auftrag', 'Fünf Aufträge', 'start', 'auftrag']] },
+  { id: 'kernradar', name: 'Kernradar', datei: 'Kernradar', ueben: [], text: 'Den unsichtbaren Atomkern finden', modi: [['frei', 'Freie Wahl'], ['sofort', 'Direkt starten', 'start']] },
+  { id: 'pse', name: 'Periodensystem', datei: 'Periodensystem', ueben: [], text: 'Nachschlagen und Elemente finden', modi: [['frei', 'Freie Wahl']] },
+  { id: 'rennen', name: 'Ustinov-Rennen 3D', extern: 'https://pug-race.onrender.com/', leitung: 'https://pug-race.onrender.com/host.html', ueben: 'https://pug-race.onrender.com/?solo', text: 'Fertiges Spiel ohne Lerninhalte', modi: [] }
 ];
+export const FORMEN = ['klasse', 'teams', 'einzeln'];
+const TEXTE = ['Nutzt die Hilfe!', 'Noch zwei Minuten.', 'Helft euch gegenseitig.', 'Lest die Erklärung in Ruhe.'];
 export const FARBEN = ['#D64317', '#84A717', '#4F90B0', '#00809A', '#EA9300', '#AA2A8A'];
 
 const raeume = new Map();   // Code → Raum
@@ -44,17 +47,21 @@ let fehlversuche = 0, gesperrtBis = 0;
 
 const sende = (ws, d) => ws?.readyState === 1 && ws.send(JSON.stringify(d));
 const spiel = id => KATALOG.find(s => s.id === id);
+const anLeitung = (r, d) => { for (const ws of r.lehrkraefte) sende(ws, d); };
 function stand(r) {
-  const leute = [...r.leute.values()].map(p => ({ id: p.id, name: p.name, farbe: p.farbe, da: !!p.ws }));
-  sende(r.lehrkraft, { t: 'raum', code: r.code, nachname: r.nachname, leute, spiel: r.spiel, modus: r.modus, leicht: r.leicht, laeuft: r.laeuft });
-  for (const p of r.leute.values()) sende(p.ws, { t: 'lobby', ich: { name: p.name, farbe: p.farbe }, anzahl: leute.length, spiel: r.spiel && spiel(r.spiel).name });
+  const leute = [...r.leute.values()].map(p => ({ id: p.id, name: p.name, farbe: p.farbe, da: !!p.ws, steine: p.steine, richtig: p.richtig, fragen: p.fragen }));
+  anLeitung(r, { t: 'raum', code: r.code, nachname: r.nachname, leute, spiel: r.spiel, modus: r.modus, form: r.form, leicht: r.leicht, laeuft: r.laeuft, halt: r.halt });
+  const s = r.spiel && spiel(r.spiel);
+  const ueben = s?.ueben && (s.extern ? { extern: s.ueben } : { url: `/spiele/${s.datei}.html`, funktion: s.ueben[0], wert: s.ueben[1], leicht: r.leicht });
+  for (const p of r.leute.values()) sende(p.ws, { t: 'lobby', ich: { name: p.name, farbe: p.farbe }, anzahl: leute.length, spiel: s?.name, ueben });
 }
 function startNachricht(r) {
   const s = spiel(r.spiel), m = s.modi.find(x => x[0] === r.modus);
-  return { t: 'start', extern: s.extern, url: s.datei && `/spiele/${s.datei}.html`, funktion: m?.[2], wert: m?.[3], leicht: r.leicht };
+  return { t: 'start', halt: r.halt, extern: s.extern, url: s.datei && `/spiele/${s.datei}.html`, funktion: m?.[2], wert: m?.[3], leicht: r.leicht };
 }
 function schliesse(r) {
   for (const p of r.leute.values()) sende(p.ws, { t: 'ende' });
+  anLeitung(r, { t: 'abgemeldet' });
   raeume.delete(r.code);
   for (const [k, c] of sitzungen) if (c === r.code) sitzungen.delete(k);
 }
@@ -106,16 +113,16 @@ wss.on('connection', ws => {
         if (!r) {
           if (raeume.size >= 20) return sende(ws, { t: 'fehler', text: 'Zu viele offene Räume.' });
           let code; do code = zufall(5); while (raeume.has(code));
-          r = { code, nachname, leute: new Map(), spiel: null, modus: 'frei', leicht: false, laeuft: false, seit: Date.now() };
+          r = { code, nachname, leute: new Map(), lehrkraefte: new Set(), spiel: null, modus: 'frei', form: 'klasse', halt: false, leicht: false, laeuft: false, seit: Date.now() };
           raeume.set(code, r);
         }
         token = crypto.randomBytes(24).toString('hex');
         sitzungen.set(token, r.code);
       }
       if (!r) return sende(ws, { t: 'abgemeldet' });
-      if (r.lehrkraft && r.lehrkraft !== ws) sende(r.lehrkraft, { t: 'abgemeldet' });
-      raum = r; leitung = true; r.lehrkraft = ws; r.seit = Date.now();
-      sende(ws, { t: 'angemeldet', token, katalog: KATALOG });
+      // Mehrere Geräte derselben Lehrkraft, zum Beispiel iPad und Tafelrechner
+      raum = r; leitung = true; r.lehrkraefte.add(ws); r.seit = Date.now();
+      sende(ws, { t: 'angemeldet', token, katalog: KATALOG, texte: TEXTE });
       return stand(r);
     }
 
@@ -126,7 +133,7 @@ wss.on('connection', ws => {
       let p = [...r.leute.values()].find(x => x.kennung === m.kennung);
       if (!p) {
         if (r.leute.size >= 40) return sende(ws, { t: 'fehler', text: 'Der Raum ist voll.' });
-        p = { id: zufall(6), kennung: String(m.kennung).slice(0, 40) };
+        p = { id: zufall(6), kennung: String(m.kennung).slice(0, 40), steine: 0, richtig: 0, fragen: 0 };
         r.leute.set(p.id, p);
       }
       const doppelt = n => [...r.leute.values()].some(x => x !== p && x.name?.toLowerCase() === n.toLowerCase());
@@ -139,31 +146,44 @@ wss.on('connection', ws => {
       return;
     }
 
-    if (!leitung || raum?.lehrkraft !== ws || !raeume.has(raum.code)) return;
+    if (ich && raum?.laeuft && ich.ws === ws) {
+      // Meldungen aus dem laufenden Spiel; der Höchststand bleibt, auch wenn jemand neu beginnt
+      if (m.t === 'stand') { const n = Math.min(8, Math.max(0, Math.floor(+m.steine) || 0)); if (n > ich.steine) { ich.steine = n; stand(raum); } return; }
+      if (m.t === 'antwort') { ich.fragen++; if (m.ok === true) ich.richtig++; return stand(raum); }
+    }
+    if (!leitung || !raum?.lehrkraefte.has(ws) || !raeume.has(raum.code)) return;
     const r = raum;
     if (m.t === 'wahl' && !r.laeuft) {
       const s = spiel(m.spiel);
       r.spiel = s ? s.id : null;
       r.modus = s?.modi.some(x => x[0] === m.modus) ? m.modus : 'frei';
       r.leicht = !!m.leicht;
+      r.form = FORMEN.includes(m.form) ? m.form : 'klasse';
     } else if (m.t === 'start' && r.spiel) {
-      r.laeuft = true;
+      r.laeuft = true; r.halt = false;
+      for (const p of r.leute.values()) p.steine = p.richtig = p.fragen = 0;
       for (const p of r.leute.values()) sende(p.ws, startNachricht(r));
     } else if (m.t === 'zurueck') {
-      r.laeuft = false;
+      r.laeuft = false; r.halt = false;
       for (const p of r.leute.values()) sende(p.ws, { t: 'zurueck' });
+    } else if (m.t === 'effekt' && ['halt', 'weiter', 'jubel', 'text'].includes(m.art)) {
+      if (m.art === 'halt') r.halt = true;
+      if (m.art === 'weiter') r.halt = false;
+      const d = { t: 'effekt', art: m.art, text: m.art === 'text' ? TEXTE[m.nr] : undefined };
+      for (const p of r.leute.values()) sende(p.ws, d);
+      anLeitung(r, d);
     } else if (m.t === 'entfernen') {
       const p = r.leute.get(m.id);
       if (p) { sende(p.ws, { t: 'entfernt' }); r.leute.delete(p.id); }
     } else if (m.t === 'schliessen') {
       schliesse(r);
-      return sende(ws, { t: 'abgemeldet' });
+      return;
     }
     stand(r);
   });
   ws.on('close', () => {
     if (!raum || !raeume.has(raum.code)) return;
-    if (leitung && raum.lehrkraft === ws) { raum.lehrkraft = null; raum.seit = Date.now(); }
+    if (leitung) { raum.lehrkraefte.delete(ws); raum.seit = Date.now(); }
     else if (ich && ich.ws === ws) { ich.ws = null; stand(raum); }
   });
 });
@@ -171,7 +191,7 @@ wss.on('connection', ws => {
 setInterval(() => {
   for (const ws of wss.clients) { if (!ws.lebt) ws.terminate(); else { ws.lebt = false; ws.ping(); } }
   // Verlassene Räume samt Namen nach zwei Stunden ohne Lehrkraft löschen
-  for (const r of raeume.values()) if (!r.lehrkraft && Date.now() - r.seit > 2 * 3600e3) schliesse(r);
+  for (const r of raeume.values()) if (!r.lehrkraefte.size && Date.now() - r.seit > 2 * 3600e3) schliesse(r);
 }, 15000).unref();
 
 server.listen(PORT, () => console.log(`PUG arcade: http://localhost:${PORT}/lehrkraft`));
