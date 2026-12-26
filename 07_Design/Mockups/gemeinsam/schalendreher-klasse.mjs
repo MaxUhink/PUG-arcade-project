@@ -1,6 +1,7 @@
 // R-07 · ChatGPT · 26.12.2026 · isolierter Serverprototyp
 // Der Aufrufer ordnet jede Verbindung einer stabilen, raumlokalen ID zu.
 // Pro Raum eine Instanz. Keine Namen, keine Persistenz, keine Client-Punktwerte.
+const DAUER = 15 * 60 * 1000;
 const symbole = 'H He Li Be B C N O F Ne Na Mg Al Si P S Cl Ar'.split(' ');
 const schalen = z => [Math.min(z,2), Math.min(z-2,8), z-10].filter(n=>n>0);
 const reihenfolge = [3,11,2,10,18,1,4,12,5,13,6,14,7,15,8,16,9,17];
@@ -12,7 +13,7 @@ export function neu(ids,{modus,ohneZeit}={}) {
   if(!Array.isArray(ids)||ids.length>40||new Set(ids).size!==ids.length||
       ids.some(id=>typeof id!=='string'||!id)) throw new Error('Ungültige Sitzungen');
   const g={phase:'sammeln',personen:new Map(),offen:[],felder:symbole.map(()=>0),
-    fertig:0,anzahl:0};
+    fertig:0,anzahl:0,restMs:DAUER};
   for(const id of ids) dazu(g,id);
   return g;
 }
@@ -67,6 +68,12 @@ export function da(g,id,ja) {
 }
 export function takt(g,ms) {
   if(g.phase!=='spiel'||!Number.isFinite(ms)||ms<=0) return false;
+  // Die Lehrkraft pausiert den Takt für den gesamten Raum.
+  g.restMs=Math.max(0,g.restMs-ms);
+  if(!g.restMs) {
+    g.phase='ende';
+    return true;
+  }
   let wechsel=false;
   for(const p of g.personen.values()) if(!p.da && p.ms<10000) {
     p.ms+=ms;
@@ -101,7 +108,7 @@ export function dazu(g,id) {
 }
 
 export function tafel(g,namen) {
-  return {phase:g.phase,fertig:g.fertig,anzahl:g.anzahl,
+  return {phase:g.phase,zeitende:g.restMs===0,minuten:Math.ceil(g.restMs/60000),fertig:g.fertig,anzahl:g.anzahl,
     felder:g.felder.map((n,i)=>g.phase!=='sammeln'&&!n?symbole[i]:null)};
 }
 function karte(a) {
@@ -114,7 +121,7 @@ function karte(a) {
 export function sicht(g,id,namen) {
   const p=g.personen.get(id);
   if(!p) return null;
-  return {...tafel(g),auftrag:karte(p.aktuell),meldung:p.meldung && {...p.meldung}};
+  return {...tafel(g),auftrag:g.phase==='spiel'?karte(p.aktuell):null,meldung:p.meldung && {...p.meldung}};
 }
 function pruefe(a,m) {
   const s=schalen(a.z);

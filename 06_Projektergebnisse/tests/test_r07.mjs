@@ -118,3 +118,26 @@ for(const rueckkehr of ['vorher','nachher','entfernt']) {
   assert.equal(K.tafel(g).phase,'ende');
 }
 console.log('KI-039: Übergabe bei 10 s, Rückkehr, Entfernung, später Beitritt und Komplettausfall OK.');
+
+for(const n of [1,18,30,40]) {
+  const g=K.neu(Array.from({length:n},(_,i)=>String(i)));
+  assert(!K.takt(g,900000));
+  K.start(g);
+  assert.equal(K.tafel(g).minuten,15);
+  loese(g,'0');
+  const id=String(n-1), a=K.sicht(g,id).auftrag;
+  const vorher=K.tafel(g);
+  for(const ms of [NaN,-1,Infinity,0,899999]) K.takt(g,ms);
+  assert.equal(K.tafel(g).phase,'spiel');
+  assert.equal(K.tafel(g).minuten,1);
+  assert(K.takt(g,n===30?150:1));
+  assert.equal(K.tafel(g).phase,'ende');
+  assert(K.tafel(g).zeitende);
+  assert(!K.zug(g,id,antwort(a)));
+  K.da(g,id,false); K.da(g,id,true);
+  assert.equal(K.sicht(g,id).auftrag,null);
+  assert.deepEqual(K.tafel(g).felder,vorher.felder);
+  assert.equal(K.tafel(g).fertig,1);
+  assert(!K.takt(g,1000));
+}
+console.log('R-23: Grenze, Überschreitung, Teilstand und Rückkehr OK.');

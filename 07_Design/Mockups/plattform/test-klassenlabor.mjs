@@ -84,6 +84,9 @@ try {
  await frame.evaluate(()=>{klNummer=1;klZeige({phase:'spiel',auftrag:{art:'ableiten',nr:51,periode:1,hauptgruppe:8},felder:[],fertig:0,anzahl:40});window.melde=d=>{if(d.pug==='zug')window.probe=d.zug}});
  await frame.evaluate(bauen);
  assert.equal(await frame.evaluate(()=>window.probe.ordnungszahl),2);
+ const stand={phase:'ende',zeitende:true,felder:['H',...Array(17).fill(null)],fertig:1,anzahl:18,auftrag:null};
+ assert.match(await lk.evaluate(g=>klTafel(g).textContent,stand),/Zeit um · Zwischenstand.*1 von 18 Feldern/);
+ assert.match(await frame.evaluate(g=>{klZeige(g);return document.body.innerText},stand),/1 von 18 Feldern gefüllt/);
  assert.deepEqual(fehler,[]);
  console.log('Klassenlabor OK: Probe, Pause, zwei Fehlversuche, 18 Elemente, Tafel, Neustart.');
 } finally {await b.close();server.kill()}

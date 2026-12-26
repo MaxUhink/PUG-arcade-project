@@ -431,7 +431,7 @@ function klAnzeige(){
  if(!a)return;
  const t=a.art==='bauen'?T('Baue ein neutrales Atom mit Ordnungszahl '+a.ordnungszahl,'Baue ein Atom. Der Kern hat '+a.ordnungszahl+' Protonen.'):
  a.art==='orten'?'Schalen: '+a.schalen.join(' · '):T('Baue ein Atom der Periode '+a.periode+', Hauptgruppe '+ROM[a.hauptgruppe],'Baue das Atom. Zeile '+a.periode+', Spalte '+ROM[a.hauptgruppe]);
- $('order').innerHTML=t+'<small>'+(klDemo?'Proberunde':'Klasse · '+klStand.fertig+' von '+klStand.anzahl+' Beiträgen')+'</small>';
+ $('order').innerHTML=t+'<small>'+(klDemo?'Proberunde':'Klasse · '+klStand.fertig+' von '+klStand.anzahl+' Beiträgen'+(klStand.minuten?' · Noch bis zu '+klStand.minuten+' min':''))+'</small>';
  $('pt').textContent='Elektronen: '+nE()+' · '+S.ringe.map(r=>r.length).join(' / ');
  $('se').textContent='';
  document.querySelectorAll('#pse [data-z]').forEach(c=>{
@@ -495,9 +495,10 @@ function klZeige(g){
  if(a){klAuftrag(a);return}
  mode='klasse';
  const ende=g.phase==='ende',warten=g.phase==='sammeln';
- auf('<h1 class="voll">'+(ende?'Alle 18 Felder gefüllt!':warten?'Klassenlabor':'Dein Beitrag zählt!')+'</h1>'+
- (warten?'<p>'+T('Baut gemeinsam das Periodensystem. Die Lehrkraft startet die Runde.','Ihr füllt die Tabelle zusammen. Warte auf den Start.')+'</p>':
+ auf('<h1 class="voll">'+(g.zeitende?'Zeit um · Zwischenstand':ende?'Alle 18 Felder gefüllt!':warten?'Klassenlabor':'Dein Beitrag zählt!')+'</h1>'+
+ (warten?'<p>'+T('Ihr habt bis zu 15 Minuten. Baut gemeinsam das Periodensystem. Die Lehrkraft startet die Runde.','Ihr habt 15 Minuten. Ihr füllt die Tabelle zusammen. Warte auf den Start.')+'</p>':
  '<p id="klZahl">'+g.fertig+' von '+g.anzahl+' Beiträgen</p>'+
+ (g.zeitende?'<p>'+g.felder.filter(Boolean).length+' von 18 Feldern gefüllt.</p>':'')+
  (!ende?'<p>'+T('Du kannst sofort üben. Ein Ersatzauftrag erscheint automatisch.','Übe weiter. Vielleicht bekommst du noch eine Aufgabe.')+'</p>':'')+
  '<button class="big" id="klQuiz">22 Fragen üben</button>')+
  '<p>'+T('Die Ringe sind ein Modell. Elektronen fliegen nicht auf festen Kreisbahnen.','Die Ringe sind nur ein Bild für die Schalen.')+'</p>'+PROFI1());

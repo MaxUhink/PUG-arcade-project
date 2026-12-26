@@ -63,11 +63,11 @@ const FORM=[['klasse','Gemeinsam als Klasse'],['teams','Farbteams gegeneinander'
 const balken=(anteil,farbe)=>{const b=el('div',null,'balken'),f=el('div');f.style.width=Math.round(anteil*100)+'%';if(farbe)f.style.background=farbe;b.append(f);b.setAttribute('role','progressbar');b.setAttribute('aria-valuenow',Math.round(anteil*100));return b};
 function klTafel(g){
  const x=el('section'), fertig=g.phase==='ende';
- x.append(el('h2',fertig?'Geschafft! Alle 18 Elemente': 'Unser Periodensystem'));
+ x.append(el('h2',g.zeitende?'Zeit um · Zwischenstand':fertig?'Geschafft! Alle 18 Elemente': 'Unser Periodensystem'));
  if(g.phase==='sammeln'){
-  x.append(el('p','Alle erhalten einen eigenen Auftrag. Ein Feld erscheint, wenn alle Beiträge dafür stimmen.'));
+  x.append(el('p','Ihr habt bis zu 15 Minuten. Alle erhalten einen eigenen Auftrag. Ein Feld erscheint, wenn alle Beiträge dafür stimmen.'));
  } else {
-  x.append(el('p',g.fertig+' von '+g.anzahl+' Beiträgen · '+g.felder.filter(Boolean).length+' von 18 Feldern'));
+  x.append(el('p',g.fertig+' von '+g.anzahl+' Beiträgen · '+g.felder.filter(Boolean).length+' von 18 Feldern'+(g.phase==='spiel'&&g.minuten?' · Noch bis zu '+g.minuten+' min':'')));
   const raster=el('div');
   raster.style.cssText='display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px;text-align:center';
   for(let i=1;i<=8;i++) raster.append(el('b',String(i)));
