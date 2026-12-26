@@ -53,7 +53,7 @@ Nicht gebaut.
 npm install
 LEHRKRAFT_PASSWORT=... npm start     # http://localhost:8090/lehrkraft
 ```
-Für einen Dienst bei Render aus diesem (privaten) Repository, ohne Root Directory: Build `npm install --prefix 07_Design/Mockups/plattform`, Start `node 07_Design/Mockups/plattform/server.mjs`, Region Frankfurt, Variable `LEHRKRAFT_PASSWORT`.
+Für einen Dienst bei Render aus diesem Repository, ohne Root Directory: Build `npm install --prefix 07_Design/Mockups/plattform`, Start `node 07_Design/Mockups/plattform/server.mjs`, Region Frankfurt, Variable `LEHRKRAFT_PASSWORT`.
 
 **Nachtrag 26.12.2026, Claude:** Der erste Versuch bei Render scheiterte. Seitdem liegt eine [package.json](../../../package.json) im Hauptordner. Damit funktionieren auch die Standardbefehle von Render (Build `yarn`, Start `yarn start`), die Befehle oben ebenfalls.
 

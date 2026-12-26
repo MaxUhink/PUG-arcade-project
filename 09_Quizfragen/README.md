@@ -14,7 +14,7 @@ Pro Unterrichtsthema gibt es hier **eine Datei** mit dem Fragenpool für die Spi
 |---|---|---|---|---|
 | Atombau und Periodensystem, Klasse 8 | [chemie-8_atombau-periodensystem.md](chemie-8_atombau-periodensystem.md) | 136, dazu 10 Zusatzfragen | 22 | Entwurf v4 |
 
-**Vertraulich:** Die Dateien enthalten Kontrollfragen mit Lösungen. Sie bleiben nur hier, solange das Repository privat ist ([E-002](../08_Entscheidungen/E-002-lernzielkontrolle.md)).
+**Öffentlich lesbar:** Die Dateien enthalten die ersten 22 Kontrollfragen mit Lösungen. Max lässt das Repository öffentlich (26.12.2026). Für die benotete Kontrolle braucht es neue Fragen außerhalb des Repositorys ([E-002](../08_Entscheidungen/E-002-lernzielkontrolle.md)).
 
 ## Kontrolle in Quiz Academy anlegen
 

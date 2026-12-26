@@ -96,3 +96,11 @@ Entscheidung: Max · Dokumentation: Claude · Status: beschlossen, Notenschlüss
 
 - Übungsfragen sind gleichwertig, nie identisch mit der Kontrollfrage ([AGENTS.md, Nr. 9](../AGENTS.md)).
 - Plattform, Hilfsmittel und Notenschlüssel sind entschieden, der Notenschlüssel vorbehaltlich der Fachkonferenz.
+
+## Ergänzung: Repository bleibt öffentlich
+
+**Entschieden von Max am 26.12.2026, 16:29 Uhr, eingetragen von Claude.** Das Repository war wieder öffentlich. Max lässt es so. Damit gilt statt der Ergänzung vom 25.12.2026, 17:16 Uhr:
+
+- Die 22 vorhandenen Kontrollfragen und ihre Lösungen sind für alle lesbar, auch im Verlauf. Für eine benotete Kontrolle eignen sie sich nicht mehr.
+- Neue Kontrollfragen entstehen außerhalb des Repositorys. Hier stehen nur Lernziele und Übungsfragen.
+- Ob die 22 alten Fragen als Probekontrolle zum Üben dienen, ist offen (Vorschlag von Claude).

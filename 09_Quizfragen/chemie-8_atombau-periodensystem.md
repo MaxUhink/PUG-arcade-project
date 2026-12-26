@@ -6,7 +6,7 @@
 - Status: Entwurf. Fachlich von Max noch nicht geprüft, nicht mit Lernenden erprobt.
 - Umfang: **22 Lernziele**, **136 Poolfragen** zum Üben, **22 Kontrollfragen**, dazu 10 Zusatzfragen
 
-> **Achtung, enthält die Lernzielkontrolle mit Lösungen.** Diese Datei nicht an Lernende weitergeben. Bevor das Repository wieder öffentlich wird, muss Teil 2 auch aus dem Verlauf entfernt oder ersetzt werden.
+> **Öffentlich lesbar.** Teil 2 enthält 22 Kontrollfragen mit Lösungen. Sie eignen sich deshalb nicht mehr für eine benotete Kontrolle. Neue Fragen entstehen außerhalb des Repositorys ([E-002](../08_Entscheidungen/E-002-lernzielkontrolle.md), Max, 26.12.2026).
 
 **Inhalt:** [So ist die Datei aufgebaut](#so-ist-die-datei-aufgebaut) · [Übersicht](#übersicht-der-lernziele) · [Teil 1: Fragenpool](#teil-1-fragenpool) · [Teil 2: Lernzielkontrolle](#teil-2-lernzielkontrolle) · [Offen](#offen-und-bewusst-weggelassen) · [Änderungen](#änderungen)
 

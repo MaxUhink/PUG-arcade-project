@@ -7,7 +7,7 @@ const { chromium } = createRequire(import.meta.url)('playwright');
 const PW = 'test-' + Math.random().toString(36).slice(2), PORT = 8766, URL_ = `http://localhost:${PORT}`;
 const server = spawn('node', ['server.mjs'], { env: { ...process.env, PORT, LEHRKRAFT_PASSWORT: PW }, stdio: 'inherit' });
 const b = await chromium.launch(), fehler = [], bild = process.env.PUG_BILDER;
-const seite = async (w, h, reducedMotion) => { const c = await b.newContext({ viewport: { width: w, height: h }, hasTouch: true, reducedMotion }), p = await c.newPage(); p.setDefaultTimeout(8000); p.on('pageerror', e => fehler.push(e.message)); return p; };
+const seite = async (w, h, reducedMotion) => { const c = await b.newContext({ viewport: { width: w, height: h }, hasTouch: true, reducedMotion }), p = await c.newPage(); p.setDefaultTimeout(20000); p.on('pageerror', e => fehler.push(e.message)); return p; };
 const shot = (p, n) => bild && p.screenshot({ path: `${bild}/${n}.png` });
 const MASSEN = [0, 1, 4, 7, 9, 11, 12, 14, 16, 19, 20, 23, 24, 27, 28, 31, 32, 35, 40], ROM = ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII'];
 const schalen = z => [Math.min(z, 2), Math.min(8, z - 2), z - 10].filter(x => x > 0), ort = z => { const s = schalen(z); return [s.length, z === 2 ? 8 : s.at(-1)]; };

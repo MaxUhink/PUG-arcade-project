@@ -73,3 +73,5 @@ Keine Namen, identifizierenden Bilder oder personenbezogenen Leistungsdaten von 
 [Technische Gegenprüfung](2026-12-26_datenschutz-pruefung.md) · R-14 · ChatGPT · 26.12.2026 · offene Tests
 
 [Raumschluss – lokale Tests](2026-12-26_raumschluss-test.md) · R-14 · ChatGPT · 26.12.2026 · Server- und Browsertests bestanden.
+
+[Prüfung: Raumschluss, Lernpass und sieben Spielideen](2026-12-26_pruefung-lernpass-spielideen.md) · R-14, R-25, R-26 · Claude · 26.12.2026 · Einschätzung

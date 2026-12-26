@@ -16,5 +16,6 @@ Dokumente werden hier gepflegt; technische Umsetzung und Deployments gehören in
 Sichtbarkeit des Dokumentationsrepositorys (privat empfohlen), endgültige Arbeitsweise mit GitHub Projects sowie Freigabe weiterer Projektanforderungen.
 
 ## Nachtrag vom 26.12.2026 (Claude)
-- Das Repository ist seit dem 25.12.2026 privat (Max).
+- Das Repository war ab dem 25.12.2026 privat (Max).
+- Seit dem 26.12.2026 ist es wieder öffentlich und bleibt es (Max).
 - Aufgaben und Reihenfolge stehen in der [Roadmap](../05_Projektplanung/ROADMAP.md) (Auftrag von Max, 26.12.2026).

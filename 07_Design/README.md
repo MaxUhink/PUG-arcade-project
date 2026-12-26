@@ -32,5 +32,5 @@ Bilder in Unterordnern über relative Pfade verlinken; keine temporären Chat- o
 - PNG/WebP bevorzugen für UI-Screenshots und Mockups; JPEG für Fotos. Richtwert: möglichst unter 2 MB pro Bild, ausreichend lesbar.
 - Große Videos oder umfangreiche Quelldateien außerhalb des Git-Verlaufs verwalten und verlinken. Git LFS ist für wenige Referenzbilder nicht nötig.
 - Git hält ältere Dateiversionen fest. Vertrauliches Material niemals versehentlich hochladen.
-- Dieses Repository ist seit dem 25.12.2026 privat, kann aber wieder öffentlich werden. Fremde Screenshots und Bilder ohne geeignete Veröffentlichungsrechte nicht hochladen; stattdessen Quellenlink und Beschreibung speichern.
+- Dieses Repository ist öffentlich. Fremde Screenshots und Bilder ohne geeignete Veröffentlichungsrechte nicht hochladen; stattdessen Quellenlink und Beschreibung speichern.
 - Referenzen sind Inspiration: keine geschützte bestehende Oberfläche oder Spielgrafik identisch nachbauen.
