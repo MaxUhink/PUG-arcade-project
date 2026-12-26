@@ -30,6 +30,7 @@ const TYP = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=ut
 // ueben = Modus für den Warteraum (Kennenlernen, zählt nicht für die Übersicht).
 // crew = echtes Gruppenspiel: der Server führt den gemeinsamen Spielstand
 export const KATALOG = [
+  { id: 'klassenlabor', name: 'Schalendreher · Klassenlabor', datei: 'Schalendreher', crew: true, ueben: ['klDemoStart'], text: 'Gemeinsam das Periodensystem füllen', modi: [['klasse','Klassentafel','klDemoStart']] },
   { id: 'sternenschmiede', name: 'Sternenschmiede', datei: 'Sternenschmiede', crew: true, ueben: ['uebung'], text: 'Klassenspiel in 4er-Crews: gemeinsam Atome bauen', modi: [['steigend', 'Wird schwerer', 'uebung', 'steigend'], ['zahlen', 'Zahlen', 'uebung', 'zahlen'], ['platz', 'Periode und Hauptgruppe', 'uebung', 'platz'], ['familie', 'Elementfamilien', 'uebung', 'familie'], ['rueck', 'Rückwärts rechnen', 'uebung', 'rueck']] },
   { id: 'atomwerft', name: 'Atomwerft', datei: 'Atomwerft', ueben: ['pairMenu'], text: 'Teilchen, Schalen und Elementfamilien', modi: [['frei', 'Freie Wahl'], ['flug', 'Frachtflug', 'chooseFlight'], ['dock', 'Dock 18', 'dockStart'], ['paare', 'Funkschatten', 'pairMenu']] },
   { id: 'elementrennen', name: 'Elementrennen', datei: 'Elementrennen', ueben: [], text: 'Protonen, Neutronen, Elektronen im Rennen', modi: [['frei', 'Freie Wahl']] },
@@ -60,7 +61,8 @@ function stand(r) {
   for (const p of r.leute.values()) sende(p.ws, { t: 'lobby', ich: { name: p.name, farbe: p.farbe }, anzahl: leute.length, spiel: s?.name, ueben });
 }
 // Klassenspiele: Der Server führt die Partie. Jedes Regelmodul liefert neu, start, zug, takt, sicht, tafel, dazu, da und weg (KI-039).
-const KLASSENSPIELE = { sternenschmiede: Sternenschmiede };
+import * as Klassenlabor from '../gemeinsam/schalendreher-klasse.mjs';
+const KLASSENSPIELE = { klassenlabor: Klassenlabor, sternenschmiede: Sternenschmiede };
 const R = r => KLASSENSPIELE[r.spiel];
 const neuePartie = r => R(r).neu([...r.leute.values()].filter(p => p.ws).map(p => p.id), { modus: r.modus, ohneZeit: r.ohneZeit });
 const namen = r => Object.fromEntries([...r.leute.values()].map(p => [p.id, p.name]));
