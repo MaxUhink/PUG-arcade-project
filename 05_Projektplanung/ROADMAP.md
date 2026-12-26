@@ -1,6 +1,6 @@
 # Roadmap PUG arcade
 
-**Stand:** 26.12.2026, 15:36 Uhr · zuletzt bearbeitet von ChatGPT · **Auftrag:** Max, 26.12.2026
+**Stand:** 26.12.2026, 16:08 Uhr · zuletzt bearbeitet von ChatGPT · **Auftrag:** Max, 26.12.2026
 **Status:** Reihenfolge ist ein Vorschlag von Claude. Max entscheidet.
 
 Gemeinsamer Plan von Max, ChatGPT und Claude. Die Pflegeregeln stehen in [AGENTS.md](../AGENTS.md#roadmap-pflegen-pflicht-für-alle-kis). Bei jeder Bearbeitung die Zeile „Stand“ und den [Verlauf](#verlauf) ergänzen.
@@ -41,8 +41,12 @@ Gemeinsamer Plan von Max, ChatGPT und Claude. Die Pflegeregeln stehen in [AGENTS
 
 ## Später
 
+Vorschläge im Auftrag von Max, 26.12.2026, zur weiteren Abstimmung. Keine Implementierung beauftragt.
+
 | Nr. | Aufgabe | Hinweis |
 |---|---|---|
+| R-25 | Lernpass auf persönlich zugeordneten Tablets konzipieren | ChatGPT, in Arbeit seit 26.12.2026; lokale Fortsetzung ohne Konto, von Raumdaten getrennt |
+| R-26 | Weitere Lernspiele entwerfen | ChatGPT, in Arbeit seit 26.12.2026; Chemie 7–10, Schwerpunkt Ende Klasse 8 |
 | R-17 | Ustinov-Rennen: Rechte an Porträt und Logo, Serverregion | vor öffentlicher Verbreitung klären |
 | R-18 | Weitere Themen: Ionen am Anfang der Klasse 9 mit der [Ionenweiche](../03_Spielkonzepte/Ionenweiche.md), danach nach Unterrichtsplan von Max | je Thema 22 Kontrollfragen und Übungspool (E-002) |
 | R-19 | Aufräumen: alte Arbeitszweige | 18 Zweige, alle Inhalte stehen in `main` (geprüft am 26.12.2026). Löschen nur mit Zustimmung von Max. |
@@ -140,3 +144,4 @@ Einschätzung von Claude nach [AGENTS.md, Teil E und F](../AGENTS.md), 26.12.202
 - **26.12.2026, 14:14 Uhr · ChatGPT:** R-14 · Gegenprüfung abgeschlossen. Schulvorlage vor Verwendung intern korrigieren. Max prüft die Sichtbarkeit des Projekts vor weiteren internen Beiträgen.
 - **26.12.2026, 15:21 Uhr · ChatGPT:** R-14 · Umsetzung und Prüfung der Datenbereinigung übernommen (Auftrag Max).
 - **26.12.2026, 15:35 Uhr · ChatGPT:** R-14 · PR #20 übernommen; lokale Server- und Browserprüfung der Datenbereinigung abgeschlossen. Live-Test und schulische Klärung bleiben offen.
+- **26.12.2026, 16:08 Uhr · ChatGPT:** R-25/R-26 · Speicher- und Spielideen im Auftrag von Max übernommen.
