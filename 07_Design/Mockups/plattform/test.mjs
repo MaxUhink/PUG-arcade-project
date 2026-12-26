@@ -17,7 +17,7 @@ try {
   await lk.fill('#nn', 'Beispiel'); await lk.fill('#pw', 'falsch'); await lk.click('#form button');
   await lk.getByText('stimmt nicht').waitFor();
   await lk.fill('#pw', PW); await lk.click('#form button'); await lk.locator('.kacheln button').first().waitFor(); await shot(lk, '1-uebersicht');
-  assert.equal(await lk.locator('.kacheln button').count(), 9);
+  assert.equal(await lk.locator('.kacheln button').count(), 10);
   await lk.getByRole('button', { name: /^Schalendreher(?! ·)/ }).click(); await lk.locator('#qr').waitFor();
   const link = await lk.textContent('#adresse'), code = link.split('=')[1];
   assert.equal((await lk.request.get(`${URL_}/qr.svg?r=${code}`)).status(), 200);
@@ -44,7 +44,7 @@ try {
   const spiel1 = await (await s1.locator('iframe').elementHandle()).contentFrame();
   await spiel1.evaluate(() => steine(3, 'Test'));
   for (const p of [lk, tafel]) await p.getByText('3 von 16 PUG-Steinen').waitFor();
-  await spiel1.evaluate(() => { frage(POOL[0], 'Test', () => 'Weiter', () => {}); const q = POOL[0]; [...document.querySelectorAll('.ans button')].find(x => x.textContent.slice(3) === q[2][q[3]]).click(); });
+  await spiel1.evaluate(() => { frage(POOL[0], 'Test', () => 'Weiter', () => {}); const q = POOL[0]; [...document.querySelectorAll('.ans button')].find(x => x.querySelector('span').textContent === q[2][q[3]]).click(); });
   for (const p of [lk, tafel]) await p.getByText('Fragen: 1 von 1 richtig').waitFor();
   assert.equal(await tafel.locator('button:visible').count(), 0);
   await shot(lk, '7-ipad'); await shot(tafel, '8-tafel');
@@ -58,8 +58,21 @@ try {
   await s2.reload(); await s2.fill('#name', 'Mia'); await s2.click('#form .big'); await s2.locator('iframe').waitFor(); await lk.getByText('2 dabei').waitFor();
   await tafel.close();
   await lk.getByRole('button', { name: 'Zurück zur Lobby' }).click(); await s1.locator('#warten').waitFor(); assert.equal(await s1.locator('iframe').count(), 0);
+  // Schatzsystem: Truhe im Warteraum-Spiel öffnen, Code bleibt nur im Tab und wandert in die Schatzkammer
+  await s2.getByRole('button', { name: 'Schon mal ausprobieren' }).click(); await s2.locator('iframe').waitFor(); let sf = s2.frames().at(-1); await sf.waitForFunction(() => typeof schatzKiste === 'function' && schatz.name);
+  const codes = await sf.evaluate(() => { const alle = [0, 1, 5, 2 ** 22 - 1], namen = ['Mia', 'Jörg', 'Zoë', 'Anna-Lena', 'Ali'];
+    for (const n of namen) for (const x of alle) { if (schatzLesen(n, schatzCode(n, x)) !== x) return 'Rückweg ' + n; if (schatzLesen(n + 'x', schatzCode(n, x)) !== null) return 'fremder Name ' + n; }
+    if (schatzLesen(' MIA 2', schatzCode('Mia', 5)) !== 5) return 'Schreibweise'; return new Set(namen.map(n => schatzCode(n, 5))).size; });
+  assert.equal(codes, 5);
+  await sf.evaluate(() => { zeigeDialog(schatzKiste()); }); await s2.frameLocator('iframe').locator('.truhe').click(); await s2.frameLocator('iframe').locator('#sgo').click();
+  await s2.frameLocator('iframe').getByText('3 neue Edelsteine!').waitFor(); await shot(s2, '12-truhe'); const sc = await sf.evaluate(() => schatz.code); assert.equal(sc.length, 8);
+  await s2.getByRole('button', { name: 'Zum Warteraum' }).click(); await s2.getByRole('button', { name: 'Schatzkammer' }).click(); await s2.frameLocator('iframe').locator('#b0').click();
+  assert.equal(await s2.frameLocator('iframe').locator('#scode').inputValue(), sc.slice(0, 4) + '-' + sc.slice(4));
+  await s2.frameLocator('iframe').locator('#sgo').click(); await s2.frameLocator('iframe').locator('[data-stein]:not(.zu)').first().waitFor(); assert.equal(await s2.frameLocator('iframe').locator('[data-stein]:not(.zu)').count(), 3); await shot(s2, '13-kammer');
+  assert.equal(await s2.evaluate(() => JSON.stringify({ ...localStorage, ...sessionStorage })).then(x => x.includes(sc)), false);
+  await s2.getByRole('button', { name: 'Zum Warteraum' }).click();
   // Alle weiteren Modi laden ohne Fehler
-  for (const [spiel, modus, probe] of [['Atomwerft', 'Frachtflug', 'Fülle die letzte Lücke'], ['Atomwerft', 'Dock 18', null], ['Atomwerft', 'Funkschatten', 'derselben Frequenz'], ['Schalendreher', 'Reise von H bis Ar', null], ['Kernradar', 'Direkt starten', 'Level 1 von 5'], ['Elementrennen', null, null], ['Periodensystem', null, null]]) {
+  for (const [spiel, modus, probe] of [['Atomwerft', 'Frachtflug', 'Fülle die letzte Lücke'], ['Atomwerft', 'Dock 18', null], ['Atomwerft', 'Funkschatten', 'derselben Frequenz'], ['Schalendreher', 'Reise von H bis Ar', null], ['Kernradar', 'Direkt starten', 'Level 1 von 5'], ['Elementrennen', null, null], ['Periodensystem', 'Element-Detektiv', 'Das verschwundene Kästchen'], ['Schatzkammer', null, 'Schatz']]) {
     await lk.click('#zurueck'); await lk.getByRole('button', { name: new RegExp('^' + spiel + '(?! ·)') }).click();
     if (modus) await lk.getByRole('button', { name: modus, exact: true }).click();
     await lk.getByRole('button', { name: 'Spiel starten' }).click(); await s1.locator('iframe').waitFor();

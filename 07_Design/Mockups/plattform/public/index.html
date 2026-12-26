@@ -5,7 +5,7 @@
 <link rel="stylesheet" href="/stil.css"><link rel="stylesheet" href="/plattform.css"></head><body>
 <header><img src="/logo.svg" alt="Peter-Ustinov-Gesamtschule Monheim am Rhein"></header>
 <main>
-<section id="eintritt"><h1>Mitspielen</h1>
+<section id="eintritt"><h1><img src="/bilder/atomi-froh.webp" alt=""> Mitspielen</h1>
 <form id="form"><div id="codefeld"><label for="code">Raumcode</label><input id="code" type="text" maxlength="5" autocapitalize="characters" autocomplete="off"></div>
 <label for="name">Dein Vorname (ohne Nachnamen)</label><input id="name" type="text" maxlength="20" autocomplete="off" required>
 <label>Deine Farbe · <span id="farbname" aria-live="polite"></span></label><div class="farben" id="farben" role="group" aria-label="Farbe wählen"></div>
@@ -17,7 +17,7 @@
 <li>Eine Kennung im Tab hilft dir beim Wiedereinstieg. Am Ende werden die Raumansicht und die Spielwerte dieses Geräts zurückgesetzt. Bei fehlender Verbindung geschieht das nach dem nächsten Kontakt mit dem Server.</li>
 <li>Die Seite läuft bei Render, einer Firma aus den USA. Render erhält technische Daten wie deine IP-Adresse. Das Ustinov-Rennen läuft auf einer eigenen Seite.</li>
 </ul></details></section>
-<section id="warten" hidden><h1 id="ich"></h1><p id="info"></p><p>Warte, bis deine Lehrkraft das Spiel startet.</p><div class="row"><button class="big" id="ueben" hidden>Schon mal ausprobieren</button></div><button id="aendern">Name oder Farbe ändern</button></section>
+<section id="warten" hidden><h1 id="ich"></h1><p id="info"></p><img class="atomi" src="/bilder/atomi-jubel.webp" alt=""><p>Gleich geht es los! Deine Lehrkraft startet das Spiel.</p><div class="row"><button class="big" id="ueben" hidden>Schon mal ausprobieren</button><button id="schatz">Schatzkammer</button></div><button id="aendern">Name oder Farbe ändern</button></section>
 <p class="fehler" id="fehler" role="status"></p>
 </main>
 <script src="/effekte.js"></script><script src="/raumbereinigung.js"></script>
@@ -75,7 +75,7 @@ function raumWeg(text){
  farbe=bestaetigt=FARBEN[Math.floor(Math.random()*FARBEN.length)];
  $('farbname').textContent=NAMEN[FARBEN.indexOf(farbe)];
  [...$('farben').children].forEach((x,i)=>x.setAttribute('aria-pressed',FARBEN[i]===farbe));
- history.replaceState(null,'','/');zeig('eintritt');$('fehler').textContent=text;
+ history.replaceState(null,'','/');zeig('eintritt');$('fehler').textContent=text+(schatzCode?` Dein Schatzcode: ${schatzCode.slice(0,4)}-${schatzCode.slice(4)}. Schreib ihn auf!`:'');schatzCode='';
 }
 const endText=t=>t==='entfernt'?'Du wurdest aus dem Raum entfernt.':t==='ersetzt'?'Du spielst auf einem anderen Tab weiter.':'Die Runde ist beendet.';
 const sende=d=>ws?.readyState===1&&ws.send(JSON.stringify(d));
@@ -88,9 +88,13 @@ function halt(an){decke?.remove();decke=null;if(!an)return;decke=document.create
 // Gruppenspiel: eigene Ansicht vom Server ins Spiel geben
 const crewWeiter=()=>{if(imSpiel&&crew)rahmen?.contentWindow.postMessage({pug:'crew',sicht:crew},location.origin)};
 // Fortschritt nur aus dem echten Spiel weitergeben, nicht aus dem Warteraum
+// Schatzcode (R-30): bleibt nur im Arbeitsspeicher dieses Tabs und geht nie zum Server
+let schatzCode='';
+addEventListener('message',e=>{if(e.origin!==location.origin||e.source!==rahmen?.contentWindow)return;if(e.data?.pug==='schatz')schatzCode=String(e.data.code||'').replace(/[^A-Z0-9]/g,'').slice(0,8);if(e.data?.pug==='schatz?')rahmen.contentWindow.postMessage({pug:'schatz',name:drin?.name||'',code:schatzCode},location.origin)});
 addEventListener('message',e=>{if(!imSpiel||e.origin!==location.origin||e.source!==rahmen?.contentWindow)return;if(e.data?.pug==='stand')sende({t:'stand',steine:e.data.steine});if(e.data?.pug==='bereit')crewWeiter();if(e.data?.pug==='zug'&&e.data.zug&&typeof e.data.zug==='object')sende({...e.data.zug,t:'zug'});if(e.data?.pug==='antwort')sende({t:'antwort',ok:e.data.ok})});
-$('ueben').onclick=()=>{if(!probe)return;if(probe.extern){open(probe.extern,'_blank','noopener');return}
- lade(probe);rahmen.classList.add('unterleiste');leiste=document.createElement('div');leiste.className='leiste';const t=document.createElement('span'),b=document.createElement('button');t.textContent='Ausprobieren. Das zählt noch nicht.';b.textContent='Zum Warteraum';b.onclick=()=>{spielWeg();zeig('warten')};leiste.append(t,b);document.body.append(leiste)};
+const ansehen=(was,text='Ausprobieren. Das zählt noch nicht.')=>{lade(was);rahmen.classList.add('unterleiste');leiste=document.createElement('div');leiste.className='leiste';const t=document.createElement('span'),b=document.createElement('button');t.textContent=text;b.textContent='Zum Warteraum';b.onclick=()=>{spielWeg();zeig('warten')};leiste.append(t,b);document.body.append(leiste)};
+$('ueben').onclick=()=>{if(!probe)return;if(probe.extern){open(probe.extern,'_blank','noopener');return}ansehen(probe)};
+$('schatz').onclick=()=>ansehen({url:'/spiele/Schatzkammer.html'},'Deine Edelsteine zum Üben');
 function verbinde(){ws=new WebSocket((location.protocol==='https:'?'wss://':'ws://')+location.host+'/ws');
  ws.onopen=()=>{if(drin){$('fehler').textContent='';ws.send(JSON.stringify(drin))}};
  ws.onclose=e=>{if(e.code===4000){if(drin)raumWeg(endText(e.reason))}else if(drin)$('fehler').textContent='Verbindung unterbrochen. Neuer Versuch …';setTimeout(verbinde,1500)};

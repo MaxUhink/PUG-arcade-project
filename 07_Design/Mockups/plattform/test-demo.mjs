@@ -8,13 +8,13 @@ const b = await chromium.launch(), fehler = [];
 async function spiele(modus, breite, hoehe, nebel) {
   const p = await b.newPage({ viewport: { width: breite, height: hoehe }, hasTouch: true, reducedMotion: 'reduce' }); p.setDefaultTimeout(15000); p.on('pageerror', e => fehler.push(e.message));
   await p.goto('file://' + fileURLToPath(new URL('../Sternenschmiede.html', import.meta.url)));
-  await p.evaluate(() => { grafik = '2d'; }); await p.locator('[data-f="2"]').tap();
+  await p.evaluate(() => { grafik = '2d'; }); await p.locator('details.mehr summary').first().tap(); await p.locator('[data-f="2"]').tap();
   modus ? await p.evaluate(m => demo(m), modus) : await p.locator('#b0').tap();
   assert.equal(await p.evaluate(() => s.leute.length), 4); assert.equal(await p.evaluate(() => s.leute.find(l => l.du).figur), 2); assert.equal(await p.evaluate(() => new Set(s.leute.map(l => l.figur)).size), 4);
   const rollen = new Set(); let fragen = 0, vorgelesen = 0, neblig = 0;
   for (let i = 0; i < 900 && !(await p.evaluate(() => s.phase === 'ende')); i++) {
     // Nur Bedienung über sichtbare Knöpfe. Das gesuchte Element kommt aus dem Spielstand, weil hier der Ablauf geprüft wird, nicht das Rätsel.
-    const t = await p.evaluate(nebel => { const a = lokal.crews[0].auftrag; if (s.quiz?.offen) { const q = POOL.find(q => q[1] === document.querySelector('#dc h2')?.textContent), nx = document.querySelector('#nx'); return nx ? '#nx' : q ? `.ans button:nth-child(${[...document.querySelectorAll('.ans button')].findIndex(x => x.textContent.slice(3) === q[2][q[3]]) + 1})` : null; }
+    const t = await p.evaluate(nebel => { const a = lokal.crews[0].auftrag; if (s.quiz?.offen) { const q = POOL.find(q => q[1] === document.querySelector('#dc h2')?.textContent), nx = document.querySelector('#nx'); return nx ? '#nx' : q ? `.ans button:nth-child(${[...document.querySelectorAll('.ans button')].findIndex(x => x.querySelector('span').textContent === q[2][q[3]]) + 1})` : null; }
       if (s.gesperrt || !$('dlg').hidden) return null;
       if (nebel && lokal.crews[0].nummer && !a.nebel) { a.nebel = 'ich'; zeigLokal(); }
       if ($('zettel').querySelector('[data-lies]')) return '[data-lies]';

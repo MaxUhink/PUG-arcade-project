@@ -24,9 +24,10 @@ const DATEIEN = new Map([
   ['/plattform.css', path.join(HIER, 'public/plattform.css')], ['/effekte.js', path.join(HIER, 'public/effekte.js')], ['/station.js', path.join(HIER, 'public/station.js')], ['/studio.js', path.join(HIER, 'public/studio.js')], ['/station-3d.js', path.join(SPIELE, 'gemeinsam/station-3d.js')], ['/drei.js', path.join(SPIELE, 'gemeinsam/drei/drei.min.js')], ['/stil.css', path.join(SPIELE, 'gemeinsam/stil.css')],
   ['/schriften/bitter-700.woff2', path.join(SPIELE, 'gemeinsam/schriften/bitter-700.woff2')], ['/schriften/atkinson-400.woff2', path.join(SPIELE, 'gemeinsam/schriften/atkinson-400.woff2')], ['/schriften/atkinson-700.woff2', path.join(SPIELE, 'gemeinsam/schriften/atkinson-700.woff2')],
   ['/logo.svg', path.join(HIER, '../../../assets/branding/PUG_Logo.svg')], ['/kreis.svg', path.join(HIER, '../../../assets/branding/PUG_Farbkreis.svg')],
-  ...['Atomwerft', 'Elementrennen', 'Kernradar', 'Modellstudio', 'Schalendreher', 'Sternenschmiede', 'Periodensystem'].map(n => [`/spiele/${n}.html`, path.join(SPIELE, n + '.html')])
+  ...['Atomwerft', 'Elementrennen', 'Kernradar', 'Modellstudio', 'Schalendreher', 'Sternenschmiede', 'Periodensystem', 'Schatzkammer'].map(n => [`/spiele/${n}.html`, path.join(SPIELE, n + '.html')]),
+  ...fs.readdirSync(path.join(SPIELE, 'gemeinsam/bilder')).filter(n => /^[a-z-]+\.webp$/.test(n)).map(n => [`/bilder/${n}`, path.join(SPIELE, 'gemeinsam/bilder', n)])
 ]);
-const TYP = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.svg': 'image/svg+xml', '.woff2': 'font/woff2' };
+const TYP = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.webp': 'image/webp' };
 
 // Spiele und ihre Modi. Dritter und vierter Wert: Funktion im Spiel, die nach dem Laden aufgerufen wird.
 // ueben = Modus für den Warteraum (Kennenlernen, zählt nicht für die Übersicht).
@@ -39,7 +40,8 @@ export const KATALOG = [
   { id: 'elementrennen', name: 'Elementrennen', datei: 'Elementrennen', ueben: [], text: 'Protonen, Neutronen, Elektronen im Rennen', modi: [['frei', 'Freie Wahl']] },
   { id: 'schalendreher', name: 'Schalendreher', datei: 'Schalendreher', ueben: ['start', 'reise'], text: 'Elektronen auf Schalen und Periodensystem', modi: [['frei', 'Freie Wahl'], ['reise', 'Reise von H bis Ar', 'start', 'reise'], ['auftrag', 'Fünf Aufträge', 'start', 'auftrag']] },
   { id: 'kernradar', name: 'Kernradar', datei: 'Kernradar', ueben: [], text: 'Den unsichtbaren Atomkern finden', modi: [['frei', 'Freie Wahl'], ['sofort', 'Direkt starten', 'start']] },
-  { id: 'pse', name: 'Periodensystem', datei: 'Periodensystem', ueben: [], text: 'Nachschlagen und Elemente finden', modi: [['frei', 'Freie Wahl']] },
+  { id: 'pse', name: 'Periodensystem', datei: 'Periodensystem', ueben: [], text: 'Als Element-Detektiv die Karte aufdecken', modi: [['frei', 'Freie Wahl'], ['detektiv', 'Element-Detektiv', 'detektiv']] },
+  { id: 'schatz', name: 'Schatzkammer', datei: 'Schatzkammer', ueben: [], text: 'Mit gesammelten Edelsteinen üben', modi: [['frei', 'Freie Wahl']] },
   { id: 'rennen', name: 'Ustinov-Rennen 3D', extern: 'https://pug-race.onrender.com/', leitung: 'https://pug-race.onrender.com/host.html', ueben: 'https://pug-race.onrender.com/?solo', text: 'Fertiges Spiel ohne Lerninhalte', modi: [] }
 ];
 export const FORMEN = ['klasse', 'teams', 'einzeln'];

@@ -20,7 +20,7 @@ for(const spiel of ['Atomwerft','Elementrennen','Schalendreher','Kernradar','Ste
   const text=await e(()=>document.body.innerText);
   const id=await e(()=>POOL.find(q=>q[1]===document.querySelector('.ans').previousElementSibling.textContent)?.[0]??POOL.find(q=>[...document.querySelectorAll('h2')].some(h=>h.textContent===q[1]))[0]);gesehen.push(id);
   assert.match(text,new RegExp(atom?`Frage ${i+1} / 11`:`(Übung|Frage) ${i+1} von 11`,'i'));
-  await p.evaluate(id=>{const q=POOL.find(q=>q[0]===id);[...document.querySelectorAll('.ans button')].find(b=>b.textContent.slice(3)===q[2][q[3]]).click()},id);
+  await p.evaluate(id=>{const q=POOL.find(q=>q[0]===id);[...document.querySelectorAll('.ans button')].find(b=>b.querySelector('span').textContent===q[2][q[3]]).click()},id);
   await e(()=>$('nx').click());
  }};
  if(atom)await e(()=>quizMenu());
