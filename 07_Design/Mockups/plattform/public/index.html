@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>PUG arcade · Mitspielen</title><link rel="icon" href="/kreis.svg">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'">
+<link rel="stylesheet" href="/stil.css"><link rel="stylesheet" href="/plattform.css"></head><body>
+<header><img src="/logo.svg" alt="Peter-Ustinov-Gesamtschule Monheim am Rhein"></header>
+<main>
+<section id="eintritt"><h1>Mitspielen</h1>
+<form id="form"><div id="codefeld"><label for="code">Raumcode</label><input id="code" type="text" maxlength="5" autocapitalize="characters" autocomplete="off"></div>
+<label for="name">Vorname oder Spitzname</label><input id="name" type="text" maxlength="20" autocomplete="off" required>
+<label>Deine Farbe</label><div class="farben" id="farben" role="group" aria-label="Farbe wählen"></div>
+<div class="row"><button class="big">Beitreten</button></div></form></section>
+<section id="warten" hidden><h1 id="ich"></h1><p id="info"></p><p>Warte, bis deine Lehrkraft das Spiel startet.</p><button id="aendern">Name oder Farbe ändern</button></section>
+<p class="fehler" id="fehler" role="status"></p>
+</main>
+<script>
+'use strict';
+const $=i=>document.getElementById(i),FARBEN=['#D64317','#84A717','#4F90B0','#00809A','#EA9300','#AA2A8A'],NAMEN=['Rot','Grün','Blau','Petrol','Orange','Beere'];
+// Kennung nur für diesen Tab, damit man nach einem Aussetzer denselben Platz bekommt
+let kennung;try{kennung=sessionStorage.getItem('pug-kennung')}catch{}kennung||=Math.random().toString(36).slice(2)+Date.now().toString(36);try{sessionStorage.setItem('pug-kennung',kennung)}catch{}
+const code=(new URLSearchParams(location.search).get('r')||'').toUpperCase();$('code').value=code;$('codefeld').hidden=!!code;
+let farbe=FARBEN[Math.floor(Math.random()*6)],ws,drin=null,rahmen=null;
+$('farben').append(...FARBEN.map((f,i)=>{const b=document.createElement('button');b.type='button';b.style.background=f;b.setAttribute('aria-label',NAMEN[i]);b.setAttribute('aria-pressed',f===farbe);b.onclick=()=>{farbe=f;[...$('farben').children].forEach(x=>x.setAttribute('aria-pressed',x===b))};return b}));
+const zeig=id=>{$('eintritt').hidden=id!=='eintritt';$('warten').hidden=id!=='warten'};
+const spielWeg=()=>{rahmen?.remove();rahmen=null};
+function verbinde(){ws=new WebSocket((location.protocol==='https:'?'wss://':'ws://')+location.host+'/ws');
+ ws.onopen=()=>{$('fehler').textContent='';if(drin)ws.send(JSON.stringify(drin))};
+ ws.onclose=()=>{$('fehler').textContent='Verbindung unterbrochen. Neuer Versuch …';setTimeout(verbinde,1500)};
+ ws.onmessage=e=>{const m=JSON.parse(e.data);
+  if(m.t==='drin'&&!rahmen)zeig('warten');
+  if(m.t==='lobby'){$('ich').textContent=`Du bist dabei, ${m.ich.name}!`;$('ich').style.color='var(--ink)';$('ich').style.borderBottom='8px solid '+m.ich.farbe;$('info').textContent=`${m.anzahl} im Raum${m.spiel?' · Gleich: '+m.spiel:''}`}
+  if(m.t==='start')starte(m);
+  if(m.t==='zurueck'){spielWeg();zeig('warten')}
+  if(m.t==='entfernt'||m.t==='ende'){drin=null;spielWeg();zeig('eintritt');$('fehler').textContent=m.t==='ende'?'Die Runde ist beendet.':'Du wurdest aus dem Raum entfernt.'}
+  if(m.t==='fehler'){drin=null;zeig('eintritt');$('fehler').textContent=m.text}}}
+function starte(m){if(m.extern){location.href=m.extern;return}
+ if(rahmen)return;
+ try{m.leicht?localStorage.setItem('pug-arcade.leicht','1'):localStorage.removeItem('pug-arcade.leicht')}catch{}
+ rahmen=document.createElement('iframe');rahmen.title='Spiel';rahmen.src=m.url;
+ rahmen.onload=()=>{if(m.funktion)try{rahmen.contentWindow[m.funktion](m.wert??false)}catch{}};
+ document.body.append(rahmen)}
+$('form').onsubmit=e=>{e.preventDefault();drin={t:'beitreten',raum:$('code').value.trim(),name:$('name').value,farbe,kennung};ws.readyState===1&&ws.send(JSON.stringify(drin))};
+$('aendern').onclick=()=>zeig('eintritt');
+verbinde();
+</script></body></html>

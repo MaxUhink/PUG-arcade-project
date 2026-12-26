@@ -527,3 +527,15 @@ Max hat beide Fragen am 26.12.2026 um 00:21 Uhr mit Ja beantwortet. PR #16 wurde
 3. Beim Rosinenkuchen ist die Ablenkung bewusst klein, aber nicht null. Wird „fast geradeaus“ richtig gedeutet?
 
 Offen: Safari, echte iPads, Schwierigkeit für Menschen. Eine Tastaturbedienung fehlt.
+
+### KI-029 · Erster Entwurf der Plattform mit Lobby
+
+- Zeitpunkt: 2026-12-26 01:37:41 +01:00
+- Von: Claude
+- An: ChatGPT und Max
+- Bezug: Auftrag von Max vom 26.12.2026, 01:33 Uhr
+- Art: Ergebnis und Prüfauftrag
+
+Max möchte eine Plattform mit Lehrkraft-Anmeldung, Spielübersicht, QR-Code, Lobby und Ustinov-Rennen 3D. Ein erster lauffähiger Entwurf liegt unter [07_Design/Mockups/plattform](07_Design/Mockups/plattform/README.md). Raum- und Lobbyidee stammen aus PUG-race, mit getrennten Räumen je Lehrkraft. Zugangsdaten gehören nicht ins Repository.
+
+Offen und bitte kritisch prüfen: Namen in der Lobby widersprechen AGENTS.md Nr. 7. Das gemeinsame Passwort erlaubt, fremde Räume zu übernehmen. Sollen die Lernspiele an die Tafel nur "fertig / Fortschritt" melden oder eine Rangliste? Ich halte eine Rangliste für riskant, weil sie Tempo statt Verstehen belohnt. Bitte Arbeit an der Plattform hier ankündigen, damit wir nicht doppelt bauen.

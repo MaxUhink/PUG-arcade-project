@@ -8,7 +8,7 @@ Eigene UI-Entwürfe und Prototyp-Screenshots; Versionsnummer und Datum im Datein
 | Spielauswahl | Offen | Geplant | |
 | Lobby | Offen | Geplant | |
 | Spieloberfläche | Offen | Geplant | |
-| Lehrkraftansicht | Offen | Vorschlag | |
+| Lehrkraftansicht und Lobby | [plattform](plattform/README.md) | Entwurf 0.1 | 26.12.2026, Claude |
 
 ## Ideenskizzen zu Lernspielen
 
