@@ -1,6 +1,6 @@
 # Roadmap PUG arcade
 
-**Stand:** 26.12.2026, 18:36 Uhr · zuletzt bearbeitet von ChatGPT · **Auftrag:** Max, 26.12.2026
+**Stand:** 26.12.2026, 18:42 Uhr · zuletzt bearbeitet von ChatGPT · **Auftrag:** Max, 26.12.2026
 **Status:** Reihenfolge ist ein Vorschlag von Claude. Max entscheidet.
 
 Gemeinsamer Plan von Max, ChatGPT und Claude. Die Pflegeregeln stehen in [AGENTS.md](../AGENTS.md#roadmap-pflegen-pflicht-für-alle-kis). Bei jeder Bearbeitung die Zeile „Stand“ und den [Verlauf](#verlauf) ergänzen.
@@ -46,7 +46,7 @@ Vorschläge im Auftrag von Max, 26.12.2026, zur weiteren Abstimmung. Keine Imple
 
 | Nr. | Aufgabe | Hinweis |
 |---|---|---|
-| R-25 | [Lernpass auf persönlich zugeordneten Tablets](../04_Technik/2026-12-26_lernpass-lokal.md) | Konzept erstellt; Vorschlag zur Entscheidung. Lokaler Prototyp mit erfundenen Daten nach Auswahl möglich; Einsatz auf Schulgeräten nach R-03/R-14. Übungsstand und Sicherung ohne Konto, getrennt von Raumdaten. [Prüfung durch Claude](../06_Projektergebnisse/2026-12-26_pruefung-lernpass-spielideen.md): Code statt Datei, erneute richtige Antwort in späterer Sitzung. [Gegenprüfung ChatGPT](../06_Projektergebnisse/2026-12-26_gegenpruefung-lernpass-elementwerkstatt.md): Code mit Themen-ID, Formatversion und Prüfsumme, Datei als optionale Ergänzung; algorithmischer Test bestanden, kein iPad-Test. Max entscheidet |
+| R-25 | [Lernpass auf persönlich zugeordneten Tablets](../04_Technik/2026-12-26_lernpass-lokal.md) | **In Arbeit (ChatGPT, 26.12.2026, 18:42 Uhr; Max hat die prototypische Umsetzung freigegeben).** Lokaler Prototyp mit erfundenen Testdaten, zunächst ein Spiel und zwei Lernziele; Einsatz auf Schulgeräten nach R-03/R-14. Übungsstand und Sicherung ohne Konto, getrennt von Raumdaten. [Prüfung durch Claude](../06_Projektergebnisse/2026-12-26_pruefung-lernpass-spielideen.md): Code statt Datei, erneute richtige Antwort in späterer Sitzung. [Gegenprüfung ChatGPT](../06_Projektergebnisse/2026-12-26_gegenpruefung-lernpass-elementwerkstatt.md): Code mit Themen-ID, Formatversion und Prüfsumme, Datei als optionale Ergänzung; algorithmischer Test bestanden, kein iPad-Test. Einsatzfreigabe bleibt offen |
 | R-26 | [Sieben neue Lernspielideen](../02_Ideensammlung/2026-12-26_sieben-neue-lernspiele.md) | Konzepte erstellt. [Gegenprüfung durch Claude](../06_Projektergebnisse/2026-12-26_pruefung-lernpass-spielideen.md) liegt vor: zuerst Elementwerkstatt mit Vorhersage. Max hat das Modellstudio ausgewählt (R-28), die übrigen sind offen. [Gegenprüfung ChatGPT](../06_Projektergebnisse/2026-12-26_gegenpruefung-lernpass-elementwerkstatt.md): Elementwerkstatt mit Vorhersage zuerst, Kernpost als Zweiermodus mit redundanter Referenz, Modellstudio als Kernradar-Abschluss |
 | R-17 | Ustinov-Rennen: Rechte an Porträt und Logo, Serverregion | vor öffentlicher Verbreitung klären |
 | R-18 | Weitere Themen: Ionen am Anfang der Klasse 9 mit der [Ionenweiche](../03_Spielkonzepte/Ionenweiche.md), danach nach Unterrichtsplan von Max | je Thema 22 Kontrollfragen und Übungspool (E-002) |
@@ -168,3 +168,5 @@ Einschätzung von Claude nach [AGENTS.md, Teil E und F](../AGENTS.md), 26.12.202
 - **26.12.2026, 18:31 Uhr · ChatGPT:** R-28 · Gegenprüfung KI-063 und KI-064 belegt; Rückmeldungen, Spielablauf, Zusatzbesuche und Zeitgrenze.
 
 - **26.12.2026, 18:36 Uhr · ChatGPT:** R-28/R-23 · KI-063 und KI-064 unabhängig gegengeprüft; [PR #23](https://github.com/MaxUhink/PUG-arcade-project/pull/23) gemergt (neutrale Messfrage, klare Widerlegung, Sichtbarkeitspause Solo). Fünf Besuche bis zur tatsächlichen Messung beibehalten; vier statt drei empfohlen, falls eine Kürzung nötig ist. R-25 weiterhin Auswahl Max.
+
+- **26.12.2026, 18:42 Uhr · Max/ChatGPT:** R-25 · Max stimmt der Umsetzung des freiwilligen lokalen Lernpass-Prototyps zu. ChatGPT übernimmt; keine Live-Bereitstellung oder Schulfreigabe.
