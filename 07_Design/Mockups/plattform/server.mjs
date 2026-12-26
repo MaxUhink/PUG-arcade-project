@@ -20,6 +20,7 @@ const PORT = process.env.PORT || 8090;
 // Nur diese Dateien werden ausgeliefert
 const DATEIEN = new Map([
   ['/', path.join(HIER, 'public/index.html')], ['/lehrkraft', path.join(HIER, 'public/lehrkraft.html')], ['/tafel', path.join(HIER, 'public/lehrkraft.html')],
+  ['/raumbereinigung.js', path.join(HIER, 'public/raumbereinigung.js')],
   ['/plattform.css', path.join(HIER, 'public/plattform.css')], ['/effekte.js', path.join(HIER, 'public/effekte.js')], ['/station.js', path.join(HIER, 'public/station.js')], ['/station-3d.js', path.join(SPIELE, 'gemeinsam/station-3d.js')], ['/drei.js', path.join(SPIELE, 'gemeinsam/drei/drei.min.js')], ['/stil.css', path.join(SPIELE, 'gemeinsam/stil.css')],
   ['/schriften/bitter-700.woff2', path.join(SPIELE, 'gemeinsam/schriften/bitter-700.woff2')], ['/schriften/atkinson-400.woff2', path.join(SPIELE, 'gemeinsam/schriften/atkinson-400.woff2')], ['/schriften/atkinson-700.woff2', path.join(SPIELE, 'gemeinsam/schriften/atkinson-700.woff2')],
   ['/logo.svg', path.join(HIER, '../../../assets/branding/PUG_Logo.svg')], ['/kreis.svg', path.join(HIER, '../../../assets/branding/PUG_Farbkreis.svg')],
@@ -87,14 +88,29 @@ function startNachricht(r) {
   if (s.crew) return { t: 'start', halt: r.halt, crew: true, url: `/spiele/${s.datei}.html`, leicht: r.leicht };
   return { t: 'start', halt: r.halt, extern: s.extern, url: s.datei && `/spiele/${s.datei}.html`, funktion: m?.[2], wert: m?.[3], leicht: r.leicht };
 }
+// Sitzung vollständig beenden. Verbindungsreferenzen lösen, bevor der Raum verworfen wird.
+function trenne(ws, nachricht) {
+  if (!ws) return;
+  ws.loese();
+  sende(ws, { t: nachricht });
+  if (ws.readyState === 1) ws.close(4000, nachricht);
+}
+function leerePerson(p) {
+  for (const k of Object.keys(p)) delete p[k];
+}
 function schliesse(r) {
-  for (const p of r.leute.values()) sende(p.ws, { t: 'ende' });
-  anLeitung(r, { t: 'abgemeldet' });
+  if (raeume.get(r.code) !== r) return;
   raeume.delete(r.code);
   for (const [k, x] of sitzungen) if (x.code === r.code) sitzungen.delete(k);
+  for (const ws of [...r.bindungen]) trenne(ws, r.lehrkraefte.has(ws) || r.tafeln.has(ws) ? 'abgemeldet' : 'ende');
+  for (const p of r.leute.values()) leerePerson(p);
+  r.leute.clear(); r.lehrkraefte.clear(); r.tafeln.clear(); r.bindungen.clear();
+  // Auch Partie, Tafelstand, Namen und Zugangswerte verwerfen.
+  for (const k of Object.keys(r)) delete r[k];
 }
 
 const gepackt = new Map();
+const SPIELSPEICHER = fs.readFileSync(path.join(HIER, 'public/spiel-speicher.js'), 'utf8');
 const server = http.createServer(async (req, res) => {
   const kopf = { 'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'no-referrer', 'Cache-Control': 'no-cache' };
   let url;
@@ -104,13 +120,20 @@ const server = http.createServer(async (req, res) => {
     const code = url.searchParams.get('r');
     if (!raeume.has(code)) { res.writeHead(404, kopf); return res.end(); }
     const proto = req.headers['x-forwarded-proto'] || 'http';
-    res.writeHead(200, { ...kopf, 'Content-Type': TYP['.svg'] });
+    res.writeHead(200, { ...kopf, 'Content-Type': TYP['.svg'], 'Cache-Control': 'no-store' });
     return res.end(await QRCode.toString(`${proto}://${req.headers.host}/?r=${code}`, { type: 'svg', margin: 1 }));
   }
   const datei = DATEIEN.get(url.pathname);
   if (!datei) { res.writeHead(404, kopf); return res.end('Nicht gefunden'); }
   fs.readFile(datei, (e, d) => {
     if (e) { res.writeHead(500, kopf); return res.end(); }
+    // Die gehosteten Spiele verwenden nur den flüchtigen Speicher ihres Frames.
+    // Die unveränderten HTML-Dateien bleiben auch eigenständig spielbar.
+    if (url.pathname.startsWith('/spiele/')) {
+      const html = d.toString('utf8').replace(/\blocalStorage(?=\.)/g, 'pugSpielspeicher')
+        .replace('</head>', () => '<script>' + SPIELSPEICHER + '</script></head>');
+      d = Buffer.from(html);
+    }
     const art = { ...kopf, 'Content-Type': TYP[path.extname(datei)] };
     // Die 3D-Bibliothek macht Spiele groß. Gepackt bleibt rund ein Viertel, das zählt bei 30 iPads in einem WLAN.
     if (!/\bgzip\b/.test(req.headers['accept-encoding'] || '') || d.length < 2000) { res.writeHead(200, art); return res.end(d); }
@@ -127,6 +150,11 @@ wss.on('connection', ws => {
   let raum = null, ich = null, leitung = false, zaehler = 0, sekunde = 0;
   let tafel = false, wartet = false, fehler = 0;
   ws.lebt = true;
+  ws.loese = () => {
+    if (raum) { raum.bindungen.delete(ws); raum.lehrkraefte.delete(ws); raum.tafeln.delete(ws); }
+    if (ich?.ws === ws) ich.ws = null;
+    raum = ich = null; leitung = tafel = false;
+  };
   // Wer sich nach zehn Minuten nirgends angemeldet hat, hält keine Verbindung offen
   setTimeout(() => { if (!raum) ws.close(); }, FRIST).unref();
   // Falsche Angaben kosten Zeit, sperren aber nur diese eine Verbindung und nie andere Lehrkräfte
@@ -136,7 +164,7 @@ wss.on('connection', ws => {
   }
   function einlassen(r, art, token) {
     if (!token) sitzungen.set(token = crypto.randomBytes(24).toString('hex'), { code: r.code, art });
-    raum = r; leitung = art === 'leitung'; tafel = !leitung;
+    raum = r; leitung = art === 'leitung'; tafel = !leitung; r.bindungen.add(ws);
     (leitung ? r.lehrkraefte : r.tafeln).add(ws); if (leitung) r.seit = Date.now();
     sende(ws, { t: 'angemeldet', token, katalog: KATALOG, texte: leitung ? TEXTE : [], pin: leitung ? r.pin : undefined });
     stand(r); crewStand(r, true);
@@ -153,7 +181,7 @@ wss.on('connection', ws => {
     if (!m || typeof m !== 'object' || Object.values(m).some(x => x && typeof x === 'object')) return;
 
     if (m.t === 'anmelden') {
-      if (wartet || leitung) return;
+      if (wartet || raum) return;
       const nachname = sauber(m.nachname);
       if (!nachname || !gleich(m.passwort, PASSWORT)) return falsch('Nachname oder Passwort stimmt nicht.');
       const offene = [...raeume.values()].filter(x => x.nachname.toLowerCase() === nachname.toLowerCase());
@@ -167,20 +195,21 @@ wss.on('connection', ws => {
       if (!r) {
         if (raeume.size >= 30) return sende(ws, { t: 'fehler', text: 'Zu viele offene Räume.' });
         let code; do code = zufall(5); while (raeume.has(code));
-        r = { code, nachname, pin: zufall(6, '0123456789'), pinFehler: 0, pinZu: 0, tafelCode: null, leute: new Map(), lehrkraefte: new Set(), tafeln: new Set(), spiel: null, modus: 'frei', form: 'klasse', halt: false, leicht: false, laeuft: false, seit: Date.now() };
+        r = { code, nachname, pin: zufall(6, '0123456789'), pinFehler: 0, pinZu: 0, tafelCode: null, leute: new Map(), lehrkraefte: new Set(), tafeln: new Set(), bindungen: new Set(), spiel: null, modus: 'frei', form: 'klasse', halt: false, leicht: false, laeuft: false, seit: Date.now() };
         raeume.set(code, r);
       }
       return einlassen(r, 'leitung');
     }
     // Tafel: Code vom Gerät der Lehrkraft, einmal gültig, 15 Minuten lang. Danach nur ansehen.
     if (m.t === 'tafel') {
-      if (wartet || leitung || tafel) return;
+      if (wartet || raum) return;
       const code = String(m.code ?? '').toUpperCase().replace(/[^A-Z0-9]/g, ''), r = code && [...raeume.values()].find(x => x.tafelCode && x.tafelBis > Date.now() && gleich(code, x.tafelCode));
       if (!r) return falsch('Dieser Tafel-Code gilt nicht (mehr). Hole auf dem iPad einen neuen.');
       r.tafelCode = null;
       return einlassen(r, 'tafel');
     }
     if (m.t === 'weiter') {
+      if (raum || wartet) return;
       const x = sitzungen.get(m.token), r = raeume.get(x?.code);
       return r ? einlassen(r, x.art, m.token) : sende(ws, { t: 'abgemeldet' });
     }
@@ -188,9 +217,13 @@ wss.on('connection', ws => {
     if (m.t === 'beitreten') {
       const r = raeume.get(String(m.raum).toUpperCase()), name = sauber(m.name);
       if (leitung || tafel || wartet) return;
-      if (!r) return falsch('Diesen Raum gibt es nicht. Scanne den QR-Code noch einmal.');
+      if (raum && raum !== r) return;
+      if (!r) return m.wieder === true ? trenne(ws, 'ende') : falsch('Diesen Raum gibt es nicht. Scanne den QR-Code noch einmal.');
       if (!name) return sende(ws, { t: 'fehler', text: 'Bitte gib einen Namen ein.' });
       let p = [...r.leute.values()].find(x => x.kennung === m.kennung);
+      if (raum && ich !== p) return;
+      // Eine automatische Wiederverbindung darf keinen gelöschten Platz neu anlegen.
+      if (!p && m.wieder === true) return trenne(ws, 'entfernt');
       if (!p) {
         if (r.leute.size >= 40) return sende(ws, { t: 'fehler', text: 'Der Raum ist voll.' });
         p = { id: zufall(6), kennung: String(m.kennung).slice(0, 40), steine: 0, richtig: 0, fragen: 0 };
@@ -198,8 +231,9 @@ wss.on('connection', ws => {
       }
       const doppelt = n => [...r.leute.values()].some(x => x !== p && x.name?.toLowerCase() === n.toLowerCase());
       let frei = name; for (let i = 2; doppelt(frei); i++) frei = `${name} ${i}`;
+      if (p.ws && p.ws !== ws) trenne(p.ws, 'ersetzt');
       Object.assign(p, { name: frei, farbe: FARBEN.includes(m.farbe) ? m.farbe : FARBEN[0], ws });
-      raum = r; ich = p;
+      raum = r; ich = p; r.bindungen.add(ws);
       sende(ws, { t: 'drin' });
       stand(r);
       if (r.partie) R(r).dazu(r.partie, p.id);
@@ -251,7 +285,13 @@ wss.on('connection', ws => {
       anLeitung(r, d);
     } else if (m.t === 'entfernen') {
       const p = r.leute.get(m.id);
-      if (p) { sende(p.ws, { t: 'entfernt' }); r.leute.delete(p.id); if (r.partie) { R(r).weg(r.partie, p.id); crewStand(r); } }
+      if (p) {
+        const id = p.id;
+        trenne(p.ws, 'entfernt');
+        r.leute.delete(id);
+        if (r.partie) { R(r).weg(r.partie, id); r.tafelStand = null; crewStand(r); }
+        leerePerson(p);
+      }
     } else if (m.t === 'schliessen') {
       schliesse(r);
       return;
@@ -259,10 +299,11 @@ wss.on('connection', ws => {
     stand(r);
   });
   ws.on('close', () => {
-    if (!raum || !raeume.has(raum.code)) return;
-    if (leitung) { raum.lehrkraefte.delete(ws); raum.seit = Date.now(); }
-    else if (tafel) raum.tafeln.delete(ws);
-    else if (ich && ich.ws === ws) { ich.ws = null; if (raum.partie) { R(raum).da(raum.partie, ich.id, false); crewStand(raum); } stand(raum); }
+    const r = raum, person = ich, warLeitung = leitung, warPerson = person?.ws === ws;
+    ws.loese();
+    if (!r || raeume.get(r.code) !== r) return;
+    if (warLeitung) r.seit = Date.now();
+    else if (warPerson) { if (r.partie) { R(r).da(r.partie, person.id, false); crewStand(r); } stand(r); }
   });
 });
 
@@ -273,10 +314,16 @@ setInterval(() => {
   for (const r of raeume.values()) if (r.partie && !r.halt && (R(r).takt(r.partie, ms) || schlag % 40 === 0)) crewStand(r);
 }, 250).unref();
 
+function verlasseneRaeumeLoeschen(jetzt = Date.now()) {
+  for (const r of raeume.values()) if (!r.lehrkraefte.size && jetzt - r.seit > 2 * 3600e3) schliesse(r);
+}
 setInterval(() => {
   for (const ws of wss.clients) { if (!ws.lebt) ws.terminate(); else { ws.lebt = false; ws.ping(); } }
-  // Verlassene Räume samt Namen nach zwei Stunden ohne Lehrkraft löschen
-  for (const r of raeume.values()) if (!r.lehrkraefte.size && Date.now() - r.seit > 2 * 3600e3) schliesse(r);
+  verlasseneRaeumeLoeschen();
 }, 15000).unref();
 
+// Nur Modulzugriff für lokale Tests, keine zusätzliche HTTP-Schnittstelle.
+export { server, wss, raeume, sitzungen, verlasseneRaeumeLoeschen };
+
 server.listen(PORT, () => console.log(`PUG arcade: http://localhost:${PORT}/lehrkraft`));
+
