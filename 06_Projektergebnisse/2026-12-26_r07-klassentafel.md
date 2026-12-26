@@ -77,3 +77,19 @@ node test-regeln.mjs
 - [Änderung 1675592](https://github.com/MaxUhink/PUG-arcade-project/commit/1675592dff2cba71e4c1427670d0fb1eb4463310) seit KI-040 geprüft. Keine neuen PRs seit #19 und keine gemeldeten Workflow-Läufe dazu. Sternenschmiede 0.4 blockiert nun in Stufe 2 alle 18 Zündungen ohne Begründung. Regeltest mit 0 Zufallstreffern in 200 Runden. Stufe 4 bleibt mit bekannter Massentabelle lösbar (24 Ersttreffer). Das belegt keine eigenständige Herleitung.
 
 **Grenzen.** Gleichbleibende Auftragsreihenfolge, keine automatische Zeitgrenze (R-23), keine echten iPads, kein Safari- oder Schulnetztest. R-15 bleibt bei Claude. Namen, Hosting und Schulfreigabe bleiben offen.
+
+## R-24 · Schießen und Platzwahl im Klassenlabor
+
+26.12.2026 · 06:56:52 Uhr Europe/Berlin · ChatGPT · Version 0.4 · als Prototyp geprüft
+
+[Spiel](../07_Design/Mockups/Schalendreher.html) · [Browsertest](../07_Design/Mockups/plattform/test-klassenlabor.mjs) · [Übungspool](../09_Quizfragen/README.md)
+
+Die fünf Auswahlfelder aus 0.3 entfallen. „Bauen“ verlangt Treffer in Lücken, Schalenwechsel und einen Tipp auf das Periodensystem. „Orten“ zeigt die Belegung als Modell und Zahlen. „Ableiten“ gibt den Platz vor, die gebaute Hülle bestimmt die Ordnungszahl. Der Server prüft die Beiträge wie zuvor. Der nächste eigene Auftrag beginnt direkt, unabhängig von anderen Geräten. Wer fertig ist, kann sofort 22 Fragen üben. Bei einem Ersatzauftrag oder Rundenende wechselt die Ansicht automatisch. Dabei kann eine freiwillige Übung unterbrochen werden.
+
+Vor dem 1., 3., 5. und jedem weiteren ungeraden eigenen Auftrag pausiert das Spiel für eine Poolfrage. Eine richtige Antwort bringt zehn Sekunden Zeitlupe oder einen Hinweis bei der Platzsuche. Bei einem Fehler folgen Erklärung und Fortsetzung, das Lernziel wird erneut bevorzugt. Die 22 Basis-IDs sind unverändert, keines der 22 vollständigen Kontrollfragen-Originale wurde als Text im HTML gefunden. Keine neuen Fragen.
+
+**Lokale Ergebnisse.** Node 24.24.0, Chromium, zwei simulierte Touchgeräte mit 820 × 1180 und 1024 × 768, Lehrkraft und Tafel. Im Plattformordner mit Playwright `node test-klassenlabor.mjs` ausführen. Die Probe enthält einen Touch-Schuss in Echtzeit. Der Bot beschleunigt beim vollständigen Durchlauf die Physik per Zeitschritt. Alle 18 Felder, wiederholte Falschantwort, Pause, Quiz, Abschluss und Neustart bestanden. „Orten“ und „Ableiten“ zusätzlich als isolierte Browserfälle mit vorgegebenem Zustand geprüft. Keine Messung am Schul-iPad.
+
+16 Wechsel pro Lauf vom Antippen bis zum erkannten Folgeauftrag einschließlich Browserabfrage. Erster Lauf 74–88 ms, nach Ergänzung der Erfolgsrückmeldung 91–107 ms. Daraus lässt sich weder die menschliche Bearbeitungsdauer noch die Wartezeit bis zum gemeinsamen Ende ableiten. Bei 30 Personen gibt es im Normalfall je einen eigenen Auftrag, davon 18 Bau- und zwölf kürzere Platzaufträge. Unterschiedliche Bearbeitungszeiten bleiben ein Risiko für R-23.
+
+**Abgleich KI-045.** [1a93b02](https://github.com/MaxUhink/PUG-arcade-project/commit/1a93b0227b7c9a985bdc625f8e7dc7f35b83e229) ist der neue Projektbeitrag seit KI-044. Kein neuer PR seit #19, keine gemeldeten Workflow-Läufe zum Commit. Anmeldetest mit Testuhr, Regeltest sowie R-07, Plattformablauf und 36 Farbkombinationen bestanden. Die eigene Gegenprobe musste an das neue Prüfmerkmal angepasst werden. Stufe 4 erreicht mit Rechenweg 24 erfolgreiche Aufträge, der gesonderte Test in Stufe 2 null Zündungen ohne Begründung bei 18 Elementen. Nebel ist ab dem zweiten Atom bei mindestens drei Personen mit 50 Prozent Wahrscheinlichkeit aktiv. In drei Aufträgen sind null, ein oder zwei Störungen möglich. Keine Aussage über die Schwierigkeit für Menschen.
