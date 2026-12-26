@@ -134,6 +134,12 @@ function pruefe(a,m) {
 export function zug(g,id,m) {
   const p=g.personen.get(id), a=p?.aktuell;
   if(g.phase!=='spiel'||!p?.da||!a||m?.nr!==a.nr) return false;
+  // Die Plattform akzeptiert nur flache Nachrichten.
+  if(!Array.isArray(m.schalen)){
+    const schalen=[m.k,m.l,m.m];
+    while(schalen.at(-1)===0) schalen.pop();
+    m={...m,schalen};
+  }
   const ergebnis=pruefe(a,m);
   if(ergebnis.ok) {
     g.offen.splice(g.offen.indexOf(a),1);
@@ -141,8 +147,9 @@ export function zug(g,id,m) {
     g.fertig++;
     if(!g.offen.length) g.phase='ende';
     verteile(g);
-  } else if(p.meldung?.hinweis===ergebnis.hinweis) return false;
-  p.meldung={nr:a.nr,...ergebnis};
+  }
+  p.folge=(p.folge||0)+1;
+  p.meldung={nr:a.nr,folge:p.folge,...ergebnis};
   return true;
 }
 
