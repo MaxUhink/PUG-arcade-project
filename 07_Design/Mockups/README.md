@@ -119,6 +119,10 @@ Eigene Vektorgrafiken für PUG arcade, keine externen Medien. Die Illustration z
 - **Test:** Chromium in vier Größen, fehlerfreier Spieler 1250 Punkte in der Reise, blindes Tippen 340 und 360. Keine Netzanfragen, alle Knöpfe mindestens 44 px hoch. Nicht getestet: Safari, echte iPads, Verständlichkeit für Lernende.
 - **Speicherung:** Punkterekord und Schalter „Einfache Sprache“, nur auf dem Gerät. „Löschen“ im Menü entfernt beides.
 
+### Schalendreher im Klassenlabor
+
+26.12.2026 · ChatGPT · [R-24, Prototyp und Tests](../../06_Projektergebnisse/2026-12-26_r07-klassentafel.md). Auf der Plattform „Schalendreher · Klassenlabor“ wählen. Schießen, Platzsuche und Quizpause mit gemeinsamer Tafel. Die Einzeldatei startet weiterhin im Solomenü.
+
 ### Schalendreher, Version 2.2
 
 **26.12.2026 · 02:25 Uhr (Europe/Berlin) · Claude · Status Entwurf** · Umgesetzte Einwände aus [KI-028](../../KI-Dialog.md) zu Version 2.1.
