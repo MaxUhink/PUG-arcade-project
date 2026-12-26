@@ -99,7 +99,15 @@ button{border-radius:16px;box-shadow:0 4px 0 #C5D3DE;transition:transform .08s,b
 #road{position:relative;overflow:hidden;background:#8fd0e8}#cv{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
 .st{position:absolute;bottom:max(14px,env(safe-area-inset-bottom));width:76px;height:64px;font-size:28px;background:#ffffffe6}#L{left:14px}#R{right:14px}
 #top{position:absolute;top:10px;right:10px;display:flex;gap:8px}
-#msg{position:absolute;left:50%;top:78px;translate:-50% 0;width:min(88%,460px);pointer-events:none}
+/* Zielanzeige auf der Straße: Was fehlt noch? */
+#ziel{position:absolute;left:50%;top:66px;translate:-50% 0;display:flex;gap:8px;pointer-events:none;width:max-content;max-width:96%}
+#ziel>*{display:flex;align-items:center;gap:8px;height:66px;padding:0 16px 0 10px;border-radius:20px;background:#fff;box-shadow:0 5px 0 #17394F55;white-space:nowrap}
+#ziel .wer{background:#17394F;color:#fff;padding:0 18px;font:700 24px/1.1 var(--titel)}#ziel small{display:block;font:700 14px/1.2 "Atkinson Hyperlegible",system-ui,sans-serif}
+#ziel img{width:42px}#ziel b{font:700 30px/1 var(--titel)}#ziel .da{background:#DDF3AE;color:#33470A}#ziel .neu{animation:hops .4s}
+@media(max-width:600px){#ziel{gap:5px;top:60px}#ziel>*{height:52px;padding:0 9px 0 6px;gap:4px;border-radius:15px}#ziel img{width:28px}#ziel b{font-size:21px}#ziel .wer{font-size:17px;padding:0 10px}#ziel .wer small{display:none}#ziel .teil small{font-size:12px}}
+.brauch{display:flex;justify-content:center;gap:10px;margin:10px 0 14px}.brauch div{flex:1;max-width:132px;border-radius:18px;background:#EAF6FA;padding:10px 4px;font-weight:700;font-size:16px;line-height:1.2}.brauch img{display:block;height:58px;margin:0 auto 4px}.brauch b{display:block;font:700 32px/1 var(--titel)}
+@media(max-width:600px){.cnt b{font-size:17px!important}}
+#msg{position:absolute;left:50%;top:146px;translate:-50% 0;width:min(88%,460px);pointer-events:none}
 @media(max-width:600px){#kopf .schalter{white-space:normal;width:122px;font-size:14px;line-height:1.1;padding:4px 8px;text-align:left}}
 @media(min-width:900px) and (orientation:landscape){#app{grid-template-rows:none;grid-template-columns:340px minmax(0,1fr)}#panel{grid-template-columns:minmax(0,1fr);align-content:start;overflow:auto;padding:16px;gap:14px}#kopf{grid-template-columns:72px minmax(0,1fr)}#kopf .schalter{grid-column:1/-1;justify-self:start}#steine svg{width:72px;height:72px}#order{min-height:74px;font-size:20px}#atom{width:190px;height:190px;justify-self:center}.pse span{height:30px;line-height:30px;font-size:15px}.st{width:110px;height:84px}}
 </style></head><body>
@@ -114,6 +122,7 @@ button{border-radius:16px;box-shadow:0 4px 0 #C5D3DE;transition:transform .08s,b
  <main id="road">
   <canvas id="cv" aria-label="Rennstrecke"></canvas>
   <div id="top"><button id="tip">Hilfe</button><button id="pause">Pause</button></div>
+  <div id="ziel"></div>
   <div id="msg" role="status"></div>
   <button class="st" id="L" aria-label="nach links">◀</button><button class="st" id="R" aria-label="nach rechts">▶</button>
  </main>
@@ -403,17 +412,19 @@ function steinFrage(z,liste=mix(POOL.filter(q=>nr(q)===z)),i=0,gut=0){const q=li
  d.firstChild.style.width='min(100%,720px)';
  bs.forEach((b,j)=>b.onclick=()=>{const ok=j===c;bs.forEach(x=>x.disabled=true);bs[c].classList.add('ok');if(!ok)b.classList.add('no');else konfetti(20);const f=d.querySelector('.fb');f.innerHTML=`<div class="rueck mit ${ok?'gut':'noch'}"><img src="${BILD[ok?'atomi-jubel':'atomi-denk']}" alt=""><p><b>${ok?'✓ Richtig.':'↻ Noch nicht ganz. Richtig ist '+'ABCD'[c]+'.'}</b> ${q[4]}</p></div><button class="big" data-zu>Weiter</button>`;const w=f.querySelector('button');w.addEventListener('click',()=>steinFrage(z,liste,i+1,gut+ok));w.scrollIntoView({block:'nearest'})})}
 // GEMEINSAM-ENDE
-// Aufträge: [Protonen, Neutronen, Darstellung, Meldung]
+// Etappen: [Protonen, Neutronen, Darstellung im Profi-Rennen, Meldung im Ziel, Entdeckung auf der Etappenkarte]
 const ORD=[
- [2,2,'zahl',T('Helium fertig. Die erste Schale ist voll.','Helium ist fertig. Schale 1 ist voll.')],
- [3,4,'zahl',T('Lithium fertig. Neue Schale, neue Periode!','Lithium ist fertig. Schale 2 beginnt. Das ist eine neue Zeile.')],
- [6,6,'zahl',T('Kohlenstoff fertig. 4 Außenelektronen, Hauptgruppe IV.','Kohlenstoff ist fertig. Außen sind 4 Elektronen. Das ist Spalte IV.')],
- [8,8,'symbol',T('Sauerstoff fertig. 6 Außenelektronen, Hauptgruppe VI.','Sauerstoff ist fertig. Außen sind 6 Elektronen. Das ist Spalte VI.')],
- [10,10,'symbol',T('Neon fertig. Die zweite Schale ist voll: ein Edelgas.','Neon ist fertig. Schale 2 ist voll. Neon ist ein Edelgas.')],
- [11,12,'symbol',T('Natrium fertig. Neue Schale. 1 Außenelektron, wie Lithium.','Natrium ist fertig. Schale 3 beginnt. Außen ist 1 Elektron, wie bei Lithium.')],
- [13,14,'platz',T('Aluminium fertig. 3 Außenelektronen, 3 Schalen.','Aluminium ist fertig. Es hat 3 Schalen. Außen sind 3 Elektronen.')],
- [16,16,'platz',T('Schwefel fertig. 6 Außenelektronen, wie Sauerstoff.','Schwefel ist fertig. Außen sind 6 Elektronen, wie bei Sauerstoff.')],
- [18,22,'platz',T('Argon fertig. 8 Außenelektronen: ein Edelgas.','Argon ist fertig. Außen sind 8 Elektronen. Argon ist ein Edelgas.')]];
+ [2,2,'zahl',T('Helium! Die erste Schale ist voll.','Helium! Schale 1 ist voll.'),T('Protonen sind plus, Elektronen minus. Gleich viele von beiden? Dann ist dein Atom <b>neutral</b>.','Protonen: plus. Elektronen: minus. Gleich viele? Dann ist das Atom <b>neutral</b>.')],
+ [3,4,'zahl',T('Lithium! Neue Schale, neue Periode.','Lithium! Schale 2 beginnt. Das ist eine neue Zeile.'),T('Proton und Neutron sitzen im Kern und wiegen fast gleich viel. Ein Elektron ist winzig: Erst rund 1836 davon wiegen so viel wie ein Proton!','Proton und Neutron sind im Kern. Sie sind fast gleich schwer. Ein Elektron ist viel leichter.')],
+ [6,6,'symbol',T('Kohlenstoff! 4 Außenelektronen, Hauptgruppe IV.','Kohlenstoff! Außen sind 4 Elektronen. Das ist Spalte IV.'),T('Jedes neue Proton macht dich zu einem anderen Element. Bei 6 Protonen bist du immer Kohlenstoff.','1 Proton mehr: Du bist ein neues Element. 6 Protonen: immer Kohlenstoff.')],
+ [7,7,'symbol',T('Stickstoff! 5 Außenelektronen, Hauptgruppe V.','Stickstoff! Außen sind 5 Elektronen. Das ist Spalte V.'),T('Knack den Code am Element! Oben die <b>Massenzahl</b>: alle Teilchen im Kern. Unten die <b>Ordnungszahl</b>: nur die Protonen.','Oben: alle Teilchen im Kern (<b>Massenzahl</b>). Unten: Protonen (<b>Ordnungszahl</b>).')],
+ [8,8,'symbol',T('Sauerstoff! 6 Außenelektronen, Hauptgruppe VI.','Sauerstoff! Außen sind 6 Elektronen. Das ist Spalte VI.'),T('Neutronen findest du mit dem Code: oben minus unten.','Neutronen: Rechne oben minus unten.')],
+ [10,10,'platz',T('Neon! Die zweite Schale ist voll: ein Edelgas.','Neon! Schale 2 ist voll. Neon ist ein Edelgas.'),T('Gleich ist die zweite Schale voll. Wie viele Elektronen sitzen dann außen? Schau auf dein Atom!','Gleich ist Schale 2 voll. Zähle die Elektronen außen!')],
+ [11,12,'platz',T('Natrium! 1 Außenelektron, wie Lithium.','Natrium! Außen ist 1 Elektron, wie bei Lithium.'),T('Drei Schalen: <b>Periode</b> 3. Ein Elektron außen: <b>Hauptgruppe</b> I. So findest du die Adresse im Periodensystem.','3 Schalen: Zeile 3 (<b>Periode</b>). 1 Elektron außen: Spalte I (<b>Hauptgruppe</b>).')],
+ [16,16,'platz',T('Schwefel! 6 Außenelektronen, wie Sauerstoff.','Schwefel! Außen sind 6 Elektronen, wie bei Sauerstoff.'),T('Eine lange Etappe! Schau auf dein Atom: Welchem Element wird es außen ähnlich?','Eine lange Etappe! Wem ist das Atom außen ähnlich?')],
+ [18,22,'platz',T('Argon! 8 Außenelektronen: ein Edelgas.','Argon! Außen sind 8 Elektronen. Argon ist ein Edelgas.'),T('Letzte Etappe! Argon hat mehr Neutronen als Protonen. Neutronen helfen, den Kern zusammenzuhalten.','Letzte Etappe! Argon hat mehr Neutronen als Protonen.')]];
+// Im Rennen stehen alle Zahlen da. Im Profi-Rennen muss man sie aus Symbol oder Platz herausfinden.
+const art=o=>S.profi?o[2]:'zahl';
 const zeigeDialog=h=>dlg(h),nachAntwort=(z,ok)=>merke(z,ok);
 const ZIELE={"1": "Ordnungsprinzip des Periodensystems nennen", "2": "Perioden und Hauptgruppen unterscheiden", "3": "Metalle, Halbmetalle und Nichtmetalle im Periodensystem finden", "4": "Elementfamilien benennen und der Hauptgruppe zuordnen", "5": "Eigenschaften der Alkalimetalle beschreiben", "6": "Eigenschaften der Halogene beschreiben", "7": "Reaktionsträgheit der Edelgase kennen und nutzen", "8": "Die Leistung von Mendelejew und Meyer beschreiben", "9": "Atommodelle und ihre Forscher zuordnen", "10": "Den Streuversuch beschreiben und deuten", "11": "Kern und Hülle vergleichen", "12": "Ladung der drei Elementarteilchen nennen", "13": "Ort und Masse der Elementarteilchen nennen", "14": "Element an der Protonenzahl erkennen", "15": "Elektronenzahl im neutralen Atom bestimmen", "16": "Massenzahl berechnen", "17": "Neutronenzahl aus Massenzahl und Ordnungszahl berechnen", "19": "Schalenbesetzung und Beginn einer neuen Periode erkennen", "20": "Außenelektronen bestimmen", "21": "Platz im Periodensystem aus dem Atombau ableiten", "22": "Ähnlichkeit in einer Elementfamilie mit Außenelektronen erklären", "23": "Wichtige Elemente und ihre Symbole kennen"};
 const PIT=[[12,14,15,19],[13,16,17,23],[1,2,19,21],[4,20,21,22]];
@@ -422,62 +433,70 @@ const place=z=>{const s=shells(z);return[s.length,z===2?8:s[s.length-1]]};
 // ---------- Spielzustand ----------
 const TEMPO={ruhig:.7,normal:1,schnell:1.35};let tempo='normal';
 let S,mode='menu',msgT=0;
-const fresh=()=>({p:1,n:0,e:1,i:0,lane:1,x:1,t:0,d:0,v:0,boost:0,items:[],next:30,row:0,qOk:0,qN:0,offen:[],zuletzt:[],tipOn:false,shake:0,pops:[]});
+const fresh=()=>({p:1,n:0,e:1,i:0,lane:1,x:1,t:0,d:0,v:0,boost:0,items:[],next:30,row:0,qOk:0,qN:0,offen:[],zuletzt:[],tipOn:false,pops:[],tor:0,fehl:0,falsch:0,profi:false});
 S=fresh();
-const load=k=>{try{return+localStorage.getItem('elementrennen.best.'+k)||0}catch{return 0}};
-const save=(k,v)=>{try{localStorage.setItem('elementrennen.best.'+k,v)}catch{}};
+const load=k=>{try{return+localStorage.getItem('elementrennen.zeit.'+k)||0}catch{return 0}};
+const save=(k,v)=>{try{localStorage.setItem('elementrennen.zeit.'+k,v)}catch{}};
 const ziele=()=>{try{return new Set((localStorage.getItem('elementrennen.ziele')||'').split(',').filter(k=>ZIELE[k]).map(Number))}catch{return new Set(MEM)}};
 const MEM=new Set();
 const merke=(z,ok)=>{const s=ziele();for(const m of MEM)s.add(m);ok?(s.add(z),MEM.add(z)):(s.delete(z),MEM.delete(z));try{localStorage.setItem('elementrennen.ziele',[...s].join())}catch{}};
-const vergiss=()=>{MEM.clear();try{for(const k of Object.keys(TEMPO))localStorage.removeItem('elementrennen.best.'+k);localStorage.removeItem('elementrennen.ziele')}catch{}};
+const vergiss=()=>{MEM.clear();try{for(const k of Object.keys(TEMPO))for(const x of['best.','zeit.','zeit.profi-'])localStorage.removeItem('elementrennen.'+x+k);localStorage.removeItem('elementrennen.ziele')}catch{}};
 const fmt=t=>`${Math.floor(t/60)}:${String(Math.floor(t%60)).padStart(2,'0')}`;
 const charge=()=>S.p-S.e;
 // Lücken: S-35, Cl-36, Ar-37 und Ar-39 liegen zwischen stabilen Kernen, sind es selbst aber nicht
 const LUECKE={16:[19],17:[19],18:[19,21]};
 const nucleus=()=>S.n<EL[S.p][2]?-1:S.n>EL[S.p][3]?1:(LUECKE[S.p]||[]).includes(S.n)?2:0;
-function speed(){const q=Math.abs(charge());let f=[1,.78,.6,.45][Math.min(q,3)];if(nucleus())f*=.88;if(S.boost>0)f=1.6;return 27*f*TEMPO[tempo]}
-function spawn(){
+function speed(){const q=Math.abs(charge());let f=(S.profi?[1,.8,.66,.55]:[1,.93,.87,.82])[Math.min(q,3)];if(S.boost>0)f=1.6;return 21*f*TEMPO[tempo]}
+// Abstand der Reihen: rund 2,5 Sekunden im Tempo „normal“ (Rückmeldung Max, 26.12.2026: vorher zu dicht und zu spät zu erkennen)
+const REIHE=52,WEIT=110;
+function spawn(weit=WEIT){
  const[p,n]=ORD[S.i],need={p:p-S.p,n:n-S.n,e:p-S.e},lack=[],over=[];
  for(const k in need){for(let j=0;j<need[k];j++)lack.push(k);if(need[k]<0)over.push(k)}
  const pick=a=>a[Math.floor(Math.random()*a.length)],lanes=[0,1,2].sort(()=>Math.random()-.5),row=[];
  S.row++;
  if(over.length)row.push('-'+pick(over));
  if(lack.length)row.push(pick(lack));
- while(row.length<2)row.push(pick(['p','n','e']));
- if(row.length<3&&Math.random()<.3)row.push(pick(['p','n','e']));
- row.forEach((k,j)=>S.items.push({k,l:lanes[j],z:84}));
+ // Dazu genau eine andere Sorte, damit man nie zweimal dasselbe vergleicht
+ if(row.length<2){const andere=['p','n','e'].filter(k=>k!==row[0]);row.push(pick(andere))}
+ // Im einfachen Rennen liegen die beiden Teilchen ganz außen, weit auseinander. Die Mitte ist frei.
+ if(!S.profi)lanes.splice(0,3,...(Math.random()<.5?[0,2]:[2,0]));
+ row.forEach((k,j)=>S.items.push({k,l:lanes[j],z:weit}));
 }
 function take(k){
- const minus=k[0]==='-',a=minus?k[1]:k,min={p:1,n:0,e:0}[a],max={p:18,n:24,e:18}[a];
- S[a]=Math.max(min,Math.min(max,S[a]+(minus?-1:1)));S.tipOn=false;
- S.pops.push({k,t:.6});
- const o=ORD[S.i];
- if(S.p===o[0]&&S.n===o[1]&&S.e===o[0]){S.boost=2.4;say(o[3]);S.i++;if(S.i>=ORD.length)return finish();if(S.i%2===0){ui();return boxenstopp()}fund()}
+ const minus=k[0]==='-',a=minus?k[1]:k,min={p:1,n:0,e:0}[a],max={p:18,n:24,e:18}[a],o=ORD[S.i],soll={p:o[0],n:o[1],e:o[0]};
+ // Im einfachen Rennen prallt ab, was man nicht mehr braucht. Nach zwei Fehlgriffen leuchten die passenden Teilchen.
+ if(!S.profi&&S[a]>=soll[a]){S.fehl++;S.falsch++;S.v*=.4;S.pops.push({k,t:1,x:1});return}
+ S[a]=Math.max(min,Math.min(max,S[a]+(minus?-1:1)));S.tipOn=false;S.neu=a;
+ S.pops.push({k,t:.8});
+ if(S.p===o[0]&&S.n===o[1]&&S.e===o[0]){S.items=[];S.tor=60;S.boost=9;say(o[3]);ui();return}
  // Abzieh-Teilchen verschwinden, sobald sie niemand mehr braucht
- const w=ORD[S.i],zuviel={p:S.p>w[0],n:S.n>w[1],e:S.e>w[0]};S.items=S.items.filter(x=>x.k[0]!=='-'||zuviel[x.k[1]]);
+ const zuviel={p:S.p>o[0],n:S.n>o[1],e:S.e>o[0]};S.items=S.items.filter(x=>x.k[0]!=='-'||zuviel[x.k[1]]);
  ui();
 }
-// Entdeckungen: Was gleich gebraucht wird, erscheint einmal je Sitzung als Fenster (R-31). Die Uhr steht so lange.
-const fundBild=k=>`<span style="display:flex;justify-content:center;gap:6px;margin:4px 0 10px">${k.map(x=>x.length>2?`<img src="${BILD[x]}" alt="" style="height:58px">`:`<b style="font:700 40px/58px var(--titel)">${x}</b>`).join('')}</span>`;
-const FUND={1:[()=>fundBild(['proton','=','neutron']),T('Gleich schwer!','Gleich schwer!'),T('Proton und Neutron sitzen im Kern und wiegen fast gleich viel. Ein Elektron ist winzig dagegen: Erst rund 1836 Elektronen wiegen so viel wie ein Proton!','Proton und Neutron sind im Kern. Beide sind fast gleich schwer. Ein Elektron ist viel leichter.')],
- 3:[()=>'<span class="tile" style="zoom:2;width:fit-content;margin:4px auto 10px"><i>16</i><i>8</i><b>O</b></span>',T('Ein Geheimcode!','Ein Geheimcode!'),T('Oben die <b>Massenzahl</b>: alle Teilchen im Kern. Unten die <b>Ordnungszahl</b>: nur die Protonen. Der Rest sind Neutronen: 16 − 8 = 8.','Oben: alle Teilchen im Kern (Massenzahl). Unten: Protonen (Ordnungszahl). Neutronen: 16 − 8 = 8.')],
- 6:[()=>`<img src="${BILD['atomi-oh']}" alt="">`,T('Jetzt nur noch die Adresse!','Jetzt kommt die Adresse!'),T('<b>Periode</b> = Zahl der Schalen. <b>Hauptgruppe</b> = Elektronen ganz außen. Beispiel: Periode 2, Gruppe III heißt 2 innen, 3 außen. Das sind 5 Elektronen, also auch 5 Protonen.','<b>Periode</b> = Zahl der Schalen. <b>Hauptgruppe</b> = Elektronen außen. Beispiel: Periode 2, Gruppe III. Das sind 2 und 3, also 5 Elektronen.')]},gesehen=new Set;
-function fund(){const f=FUND[S.i];if(!f||gesehen.has(S.i))return;gesehen.add(S.i);mode='pause';const d=popup(`${f[0]()}<h2>${f[1]}</h2><p style="font-size:20px">${f[2]}</p><button class="big" data-zu>Weiter geht’s!</button>`),weg=d.remove.bind(d);d.remove=()=>{weg();if(mode==='pause')mode='run'}}
-function say(t){$('msg').innerHTML=t;$('msg').classList.add('on');msgT=3.2}
+// Hinter dem Zielbogen: nächste Etappe, nach jeder zweiten ein Boxenstopp
+function imZiel(){konfetti(40);S.tor=0;S.boost=0;S.fehl=0;S.i++;if(S.i>=ORD.length)return finish();ui();S.i%2===0?boxenstopp():karte()}
+// Etappenkarte: ein klares Ziel, die fehlenden Teilchen und eine Entdeckung (R-31). Die Uhr steht so lange.
+const kachel=(o,gross)=>`<span class="tile"${gross?' style="zoom:2;width:fit-content;margin:2px auto 8px"':''}><i>${o[0]+o[1]}</i><i>${o[0]}</i><b>${EL[o[0]][0]}</b></span>`;
+const adresse=o=>{const[per,gr]=place(o[0]);return T(`Periode ${per}, Hauptgruppe ${ROM[gr]}`,`Zeile ${per}, Spalte ${ROM[gr]}`)};
+const TEIL=[['p','proton','Protonen','Proton'],['n','neutron','Neutronen','Neutron'],['e','elektron','Elektronen','Elektron']];
+function karte(){const o=ORD[S.i],w=art(o),soll={p:o[0],n:o[1],e:o[0]};mode='pause';
+ const d=popup(`<p class="cap" style="margin:0"><b>Etappe ${S.i+1} von 9</b></p>${w==='zahl'&&S.i<3?'':w==='platz'?`<h2>${adresse(o)}</h2><p style="margin:0">Massenzahl ${o[0]+o[1]}</p>`:kachel(o,true)}
+ <h2>${w==='platz'?'Wer wohnt hier?':w==='symbol'?'Welche Teilchen fehlen?':`Baue ${EL[o[0]][1]}!`}</h2>
+ ${w==='zahl'?`<div class="brauch">${TEIL.map(([k,b,m,e])=>{const x=soll[k]-S[k];return`<div><img src="${BILD[b]}" alt=""><b>${x?'+'+x:'✓'}</b>${x===1?e:m}</div>`}).join('')}</div>`:''}
+ <p style="font-size:19px">${w==='platz'?T('<b>Periode</b> = Zahl der Schalen. <b>Hauptgruppe</b> = Elektronen ganz außen. Massenzahl minus Protonen = Neutronen.','<b>Zeile</b> = Zahl der Schalen. <b>Spalte</b> = Elektronen außen. Massenzahl minus Protonen = Neutronen.'):w==='symbol'?ORD[3][4]:o[4]}</p><button class="big" data-zu>Los!</button>`),weg=d.remove.bind(d);
+ d.remove=()=>{weg();if(mode!=='pause')return;S.items=[];spawn(78);S.next=20;mode='run'}}
+function say(t){$('msg').innerHTML=t;$('msg').classList.add('on');msgT=3.6}
 // ---------- Anzeige ----------
 $('pse').innerHTML=Array.from({length:24},(_,c)=>{const z=c===0?1:c===7?2:c<8?0:c-5;return z?`<span data-z="${z}"></span>`:'<span class="x"></span>'}).join('');
 function ui(){
- $('cp').lastChild.textContent=S.p;$('cn').lastChild.textContent=S.n;$('ce').lastChild.textContent=S.e;
- const o=ORD[Math.min(S.i,ORD.length-1)],E=EL[o[0]],[per,gr]=place(o[0]);
+ const o=ORD[Math.min(S.i,ORD.length-1)],E=EL[o[0]],w=art(o),soll={p:o[0],n:o[1],e:o[0]},offen=w!=='zahl'&&!S.tipOn;
+ for(const[k,id]of[['p','cp'],['n','cn'],['e','ce']])$(id).lastChild.textContent=S[k]+(offen?'':' von '+soll[k]);
  const zahl=`${o[0]} Protonen, ${o[1]} Neutronen, ${o[0]} Elektronen`;
- let h;
- if(o[2]==='zahl')h=`<span>Baue ${E[1]}<small>${zahl}</small></span>`;
- else if(o[2]==='symbol')h=`<span class="tile"><i>${o[0]+o[1]}</i><i>${o[0]}</i><b>${E[0]}</b></span><span>Baue dieses Atom<small>${S.tipOn?zahl:T('oben Massenzahl, unten Ordnungszahl','oben: alle Teilchen im Kern, unten: Protonen')}</small></span>`;
- else h=`<span>${T(`Baue: ${per}. Periode, Hauptgruppe ${ROM[gr]}`,`Baue: Zeile ${per} (Periode), Spalte ${ROM[gr]} (Hauptgruppe)`)}<small>${S.tipOn?zahl:'Massenzahl '+(o[0]+o[1])}</small></span>`;
- $('order').innerHTML=h;
+ $('order').innerHTML=w==='zahl'?`${S.i<3?'':kachel(o)}<span>Baue ${E[1]}<small>Etappe ${Math.min(S.i+1,9)} von 9</small></span>`:w==='symbol'?`${kachel(o)}<span>Baue dieses Atom<small>${S.tipOn?zahl:T('oben Massenzahl, unten Ordnungszahl','oben: alle Teilchen im Kern, unten: Protonen')}</small></span>`:`<span>${adresse(o)}<small>${S.tipOn?zahl:'Massenzahl '+(o[0]+o[1])}</small></span>`;
+ $('ziel').innerHTML=`<div class="wer">${w==='zahl'?`<span>${E[1]}</span>`:w==='symbol'?`<span>${E[0]}<small>${o[0]+o[1]} · ${o[0]}</small></span>`:`<span>${adresse(o)}<small>Massenzahl ${o[0]+o[1]}</small></span>`}</div>`+TEIL.map(([k,b,m])=>{const x=soll[k]-S[k];return`<div class="teil${!offen&&!x?' da':''}${S.neu===k?' neu':''}"><img src="${BILD[b]}" alt="${m}"><span>${offen?`<b>${S[k]}</b>`:x>0?`<small>noch</small><b>${x}</b>`:x<0?`<small>zu viel</small><b>${-x}</b>`:'<b>✓</b>'}</span></div>`}).join('');S.neu='';
  $('now').textContent='Du bist gerade: '+EL[S.p][1];
  const q=charge(),k=nucleus();
- $('why').innerHTML=q?T(`Ladung ${q>0?'+':'−'}${Math.abs(q)} bremst`,q>0?'Zu viel plus. Du bist langsam.':'Zu viel minus. Du bist langsam.'):k<0?T('Kern wackelt: Neutronen fehlen','Der Kern braucht mehr Neutronen.'):k===1?T('Kern wackelt: zu viele Neutronen','Der Kern hat zu viele Neutronen.'):k===2?T('Kern wackelt: Neutronenzahl passt nicht','Der Kern hat nicht die richtige Zahl Neutronen.'):T('Neutral: volles Tempo','Plus und minus sind gleich. Du bist schnell.');
+ $('why').innerHTML=q?T(`Ladung ${q>0?'+':'−'}${Math.abs(q)} bremst`,q>0?'Zu viel plus. Du bist langsam.':'Zu viel minus. Du bist langsam.'):k<0?T('Dem Kern fehlen Neutronen','Der Kern braucht mehr Neutronen.'):k===1?T('Zu viele Neutronen im Kern','Der Kern hat zu viele Neutronen.'):k===2?T('Neutronenzahl passt nicht','Der Kern hat nicht die richtige Zahl Neutronen.'):T('Neutral: volles Tempo','Plus und minus sind gleich. Du bist schnell.');
  $('why').style.color=q?(q>0?'var(--rotX)':'#2D6F9D'):k?'var(--gelbX)':'var(--gruenX)';
  steine(Math.round(S.i*8/9),`Fortschritt: ${S.i} von 9 Atomen`);
  const done=ORD.slice(0,S.i).map(x=>x[0]);
@@ -501,9 +520,9 @@ function atom(g,cx,cy,R,time,wob){
 let W=0,H=0;
 const curve=()=>REDUCE?0:Math.sin(S.d*.0035)*W*.22;
 const REDUCE=matchMedia('(prefers-reduced-motion:reduce)').matches;
-function proj(l,z){const s=1/(1+z*.075),hy=H*.36,by=H*.86,half=Math.min(W*.46,H*.62);return[W/2+(l-1)*half*.62*s+curve()*(1-s)**2,hy+(by-hy)*s,s,half]}
+function proj(l,z){const s=1/(1+z*.027),hy=H*.32,by=H*.86,half=Math.min(W*.49,H*.7);return[W/2+(l-1)*half*.62*s+curve()*(1-s)**2,hy+(by-hy)*s,s,half]}
 function draw(time){
- const[g,w,h]=fit($('cv'));W=w;H=h;const hy=H*.36;
+ const[g,w,h]=fit($('cv'));W=w;H=h;const hy=H*.32;
  let gr=g.createLinearGradient(0,0,0,hy);gr.addColorStop(0,'#2F9FD0');gr.addColorStop(.7,'#A9E1F2');gr.addColorStop(1,'#FFE9C9');g.fillStyle=gr;g.fillRect(0,0,W,hy+1);
  g.fillStyle='#fff6';g.beginPath();g.arc(W*.78,hy*.55,H*.07,0,7);g.fill();
  const cu=curve(),u=H*.2;
@@ -511,16 +530,23 @@ function draw(time){
  gr=g.createLinearGradient(0,hy,0,H);gr.addColorStop(0,'#FFD48A');gr.addColorStop(1,'#E8963C');g.fillStyle=gr;g.fillRect(0,hy,W,H-hy);
  // Straße in Streifen
  const seg=7,off=S.d%(seg*2);
- for(let z=140;z>-8;z-=seg/2){const z0=z-(off%seg),a=proj(1,Math.max(-9,z0)),b=proj(1,Math.max(-9,z0-seg/2)),odd=Math.floor((S.d+z0)/seg)%2===0;
+ for(let z=2400;z>140;z*=.7){const a=proj(1,z),b=proj(1,Math.max(140,z*.7)-4),q=(k,c)=>{g.fillStyle=c;g.beginPath();g.moveTo(a[0]-k*a[3]*a[2],a[1]);g.lineTo(a[0]+k*a[3]*a[2],a[1]);g.lineTo(b[0]+k*b[3]*b[2],b[1]+1);g.lineTo(b[0]-k*b[3]*b[2],b[1]+1);g.fill()};q(1.06,'#E9A08B');q(.97,'#3B4562')}
+ for(let z=140;z>-14;z-=seg/2){const z0=z-(off%seg),a=proj(1,Math.max(-14,z0)),b=proj(1,Math.max(-14,z0-seg/2)),odd=Math.floor((S.d+z0)/seg)%2===0;
   const q=(k0,k1,c)=>{g.fillStyle=c;g.beginPath();g.moveTo(a[0]+k0*a[3]*a[2],a[1]);g.lineTo(a[0]+k1*a[3]*a[2],a[1]);g.lineTo(b[0]+k1*b[3]*b[2],b[1]+1);g.lineTo(b[0]+k0*b[3]*b[2],b[1]+1);g.fill()};
   q(-1.06,1.06,odd?'#fff':'#D64317');q(-.97,.97,odd?'#3E4866':'#39425E');if(odd){q(-.325,-.295,'#ffffffb0');q(.295,.325,'#ffffffb0')}}
- // Teilchen
- S.items.slice().sort((a,b)=>b.z-a.z).forEach(o=>{if(o.z<-3)return;const[x,y,s,hf]=proj(o.l,o.z),r=hf*.155*s,by=y-r*1.25-(REDUCE?0:Math.sin(time*4+o.l)*r*.12);
+ // Zielbogen am Ende der Etappe
+ if(S.tor>0){const[x,y,s,hf]=proj(1,S.tor),b=hf*1.12*s,ho=hf*1.12*s,d=hf*.1*s,f=hf*.3*s,n=12;g.fillStyle='#17394F';g.fillRect(x-b-d,y-ho,d,ho);g.fillRect(x+b,y-ho,d,ho);
+  g.fillStyle='#fff';g.fillRect(x-b-d,y-ho,2*(b+d),f);g.fillStyle='#17394F';const kb=2*(b+d)/n;for(let i=0;i<n;i++)for(let j=0;j<2;j++)if((i+j)%2)g.fillRect(x-b-d+i*kb,y-ho+j*f/2,kb,f/2);
+  const t=EL[S.p][1]+' ✓';g.font=`700 ${f*.72}px Bitter,serif`;g.textAlign='center';g.textBaseline='middle';const tb=g.measureText(t).width+f;g.fillStyle='#84A717';g.beginPath();g.roundRect(x-tb/2,y-ho-f*.1,tb,f*1.2,f*.3);g.fill();g.fillStyle='#14210A';g.fillText(t,x,y-ho+f*.52)}
+ // Teilchen. In den ersten zwei Etappen und nach zwei Fehlgriffen leuchten die gesuchten.
+ const oo=ORD[Math.min(S.i,8)],fehlt={p:oo[0]-S.p,n:oo[1]-S.n,e:oo[0]-S.e},hell=!S.profi&&(S.i<2||S.fehl>1);
+ S.items.slice().sort((a,b)=>b.z-a.z).forEach(o=>{if(o.z<-3)return;const[x,y,s,hf]=proj(o.l,o.z),r=hf*.19*s,by=y-r*1.25-(REDUCE?0:Math.sin(time*4+o.l)*r*.12);
   g.fillStyle='#0003';g.beginPath();g.ellipse(x,y,r*.9,r*.22,0,0,7);g.fill();
+  if(hell&&fehlt[o.k]>0){g.fillStyle='#FFE04D';g.beginPath();g.arc(x,by,r*1.42,0,7);g.fill()}
   if(o.k[0]==='-'){const k=o.k[1];g.fillStyle='#fff';g.beginPath();g.arc(x,by,r*1.12,0,7);g.fill();g.strokeStyle=COL[k];g.lineWidth=r*.18;g.stroke();ball(g,x,by,r*.62,k);g.strokeStyle='#1b2236';g.lineWidth=r*.2;g.beginPath();g.moveTo(x-r*.8,by+r*.8);g.lineTo(x+r*.8,by-r*.8);g.stroke()}
   else{g.fillStyle='#fff';g.beginPath();g.arc(x,by,r*1.09,0,7);g.fill();ball(g,x,by,r,o.k)}});
  // Auto
- const wob=nucleus()!==0&&S.boost<=0,[x0,y0,,hf]=proj(S.x,0),c=hf*.3,x=x0+(wob&&!REDUCE?Math.sin(time*22)*c*.05:0),y=y0;
+ const wob=nucleus()!==0&&S.boost<=0&&S.profi,[x0,y0,,hf]=proj(S.x,0),c=hf*.26,x=x0+(wob&&!REDUCE?Math.sin(time*22)*c*.05:0),y=y0;
  g.fillStyle='#0004';g.beginPath();g.ellipse(x,y+c*.06,c*1.05,c*.16,0,0,7);g.fill();
  if(S.boost>0){g.fillStyle='#ff9f1c';for(const d of[-.45,.45]){g.beginPath();g.moveTo(x+d*c-c*.13,y-c*.1);g.lineTo(x+d*c,y+c*(.45+Math.random()*.25));g.lineTo(x+d*c+c*.13,y-c*.1);g.fill()}}
  mal(g,'auto',x,y-c*.5,c*2.1);
@@ -528,34 +554,34 @@ function draw(time){
  g.fillStyle='#1b2236';g.font=`800 ${c*.23}px system-ui,sans-serif`;g.textAlign='center';g.textBaseline='middle';g.fillText(EL[S.p][0]+' '+S.p,x,y-c*.095);
  const by=y-c*1.45,gl=g.createRadialGradient(x-c*.25,by-c*.3,c*.05,x,by,c*.66);gl.addColorStop(0,'#FFFFFFF2');gl.addColorStop(.7,'#E3F6FFC8');gl.addColorStop(1,'#8FD6F0E0');g.fillStyle=gl;g.strokeStyle='#fff';g.lineWidth=c*.045;g.beginPath();g.arc(x,by,c*.66,0,7);g.fill();g.stroke();
  atom(g,x,by,c*.7,time,wob);g.fillStyle='#ffffffb0';g.beginPath();g.ellipse(x-c*.3,by-c*.42,c*.17,c*.08,-.6,0,7);g.fill();
- S.pops.forEach(o=>{g.globalAlpha=Math.max(0,o.t/.6);g.fillStyle='#fff';g.strokeStyle='#1b2236';g.lineWidth=5;g.font=`800 ${c*.4}px system-ui,sans-serif`;const t=(o.k[0]==='-'?'−1 ':'+1 ')+{p:'Proton',n:'Neutron',e:'Elektron'}[o.k.slice(-1)],yy=y-c*(2.25+(.6-o.t)*1.1);g.strokeText(t,x,yy);g.fillText(t,x,yy);g.globalAlpha=1});
- g.fillStyle='#17394FE0';g.beginPath();g.roundRect(12,12,226,44,22);g.fill();g.fillStyle='#fff';g.font='700 19px "Atkinson Hyperlegible",system-ui,sans-serif';g.textAlign='left';g.textBaseline='middle';g.fillText(`${fmt(S.t)}  ·  Atom ${Math.min(S.i+1,9)} von 9`,30,35);
+ S.pops.forEach(o=>{g.globalAlpha=Math.max(0,Math.min(1,o.t/.4));g.fillStyle='#fff';g.strokeStyle='#1b2236';g.lineWidth=5;g.font=`800 ${c*.4}px system-ui,sans-serif`;const t=o.x?'Genug '+{p:'Protonen',n:'Neutronen',e:'Elektronen'}[o.k]+'!':(o.k[0]==='-'?'−1 ':'+1 ')+{p:'Proton',n:'Neutron',e:'Elektron'}[o.k.slice(-1)],yy=y-c*(2.25+(.8-o.t)*.8);g.strokeText(t,x,yy);g.fillText(t,x,yy);g.globalAlpha=1});
+ g.fillStyle='#17394FE0';g.beginPath();g.roundRect(12,12,W<600?82:238,44,22);g.fill();g.fillStyle='#fff';g.font='700 19px "Atkinson Hyperlegible",system-ui,sans-serif';g.textAlign='left';g.textBaseline='middle';g.fillText(fmt(S.t)+(W<600?'':`  ·  Etappe ${Math.min(S.i+1,9)} von 9`),30,35);
  const[a,aw,ah]=fit($('atom'));a.clearRect(0,0,aw,ah);atom(a,aw/2,ah/2,aw/2*.98,time,wob);
 }
 // ---------- Ablauf ----------
 function step(dt){
  S.t+=dt;S.boost=Math.max(0,S.boost-dt);S.v+=(speed()-S.v)*Math.min(1,dt*4);const m=S.v*dt;S.d+=m;
- S.x+=(S.lane-S.x)*Math.min(1,dt*13);S.next-=m;if(S.next<=0){spawn();S.next+=21}
+ S.x+=(S.lane-S.x)*Math.min(1,dt*13);if(S.tor>0){S.tor-=m;if(S.tor<=0)return imZiel()}else{S.next-=m;if(S.next<=0){spawn();S.next+=REIHE}}
  for(const o of S.items){const b=o.z;o.z-=m;if(b>0&&o.z<=0&&Math.abs(S.x-o.l)<.5){o.z=-99;take(o.k);if(mode!=='run')return}}
  S.items=S.items.filter(o=>o.z>-8);S.pops.forEach(o=>o.t-=dt);S.pops=S.pops.filter(o=>o.t>0);
 }
 let last=0;
 function loop(ms){const dt=Math.min(.05,(ms-last)/1000);last=ms;if(mode==='run')step(dt);if(msgT>0&&(msgT-=dt)<=0)$('msg').classList.remove('on');draw(ms/1000);requestAnimationFrame(loop)}
-const dlg=(h,on=true)=>{$('dlg').hidden=!on;$('dc').innerHTML=h||'';kopfLogo();$('dlg').scrollTop=0;if(on){$('msg').classList.remove('on');msgT=0}for(const i of['L','R','tip','pause'])$(i).hidden=on};
-function start(){S=fresh();steinStand=0;mode='run';dlg('',false);ui();say('Baue zuerst Helium.')}
-function menu(){mode='menu';const b=load(tempo);dlg(startseite({titel:'Elementrennen',satz:T('Dein Auto ist ein Atom! Fang Teilchen und rase bis Argon.','Dein Auto ist ein Atom. Fang Teilchen!'),los:[['go','Rennen starten']],
- karten:[['proton','Proton: plus',T('Mit jedem Proton wirst du ein neues Element.','1 Proton mehr? Dann bist du ein neues Element.')],['elektron','Elektron: minus',T('Gleich viel Plus und Minus? Dann hast du volles Tempo.','Gleich viel plus und minus? Dann bist du schnell.')],['neutron','Neutron: neutral',T('Ohne genug Neutronen wackelt dein Kern.','Zu wenig Neutronen? Dann wackelt das Auto.')],['atomi-oh','Zu viel erwischt?','Durchgestrichene Teilchen nehmen eins weg.'],['atomi-jubel','Boxenstopp!',T('Richtige Antwort? Fünf Sekunden Turbo! Lenken: links oder rechts tippen oder wischen.','Richtig? Dann bekommst du Turbo. Lenken: Tippe links oder rechts.')]],
+const dlg=(h,on=true)=>{$('dlg').hidden=!on;$('dc').innerHTML=h||'';kopfLogo();$('dlg').scrollTop=0;if(on){$('msg').classList.remove('on');msgT=0}for(const i of['L','R','tip','pause','ziel'])$(i).hidden=on};
+function start(profi){S=fresh();S.profi=profi===true;steinStand=0;dlg('',false);ui();karte()}
+function menu(){mode='menu';const b=load(tempo);dlg(startseite({titel:'Elementrennen',satz:T('Dein Auto ist ein Atom! Neun Etappen, neun Elemente. Schaffst du es bis Argon?','Dein Auto ist ein Atom. Baue neun Elemente!'),los:[['go','Rennen starten','Du siehst immer, was noch fehlt'],['prof','Profi-Rennen','Finde die Zahlen selbst heraus']],
+ karten:[['proton','Proton: plus',T('Mit jedem Proton wirst du ein neues Element.','1 Proton mehr? Dann bist du ein neues Element.')],['elektron','Elektron: minus',T('Gleich viel Plus und Minus? Dann hast du volles Tempo.','Gleich viel plus und minus? Dann bist du schnell.')],['neutron','Neutron: neutral',T('Es hilft, den Kern zusammenzuhalten.','Es hilft dem Kern.')],['atomi-oh','Oben steht, was fehlt',T('Ein Teilchen ist schon voll? Dann prallt es ab und bremst dich.','Hast du genug? Dann bremst es dich.')],['atomi-jubel','Boxenstopp!',T('Richtige Antwort? Fünf Sekunden Turbo! Lenken: links oder rechts tippen oder wischen.','Richtig? Dann bekommst du Turbo. Lenken: Tippe links oder rechts.')]],
  mehr:`<h2>Tempo</h2><div class="gleit" role="group" aria-label="Tempo" style="--i:${Object.keys(TEMPO).indexOf(tempo)}">${Object.keys(TEMPO).map(t=>`<button class="tempo" data-t="${t}" aria-pressed="${t===tempo}">${t}</button>`).join('')}</div><div class="row"><button id="qz">10 Fragen üben</button>${uebKnoepfe()}</div><p><span id="bz">${b?`Bestzeit (${tempo}): ${fmt(b)}. `:''}</span>Ziele zuletzt richtig: ${ziele().size} von 22. Das bleibt nur auf diesem Gerät. <button id="del">Löschen</button></p>`}));
- $('go').onclick=start;uebStart(basis);$('qz').onclick=()=>quiz(0,0);$('del').onclick=()=>{vergiss();spracheVergessen();menu()};
+ $('go').onclick=()=>start();$('prof').onclick=()=>start(true);uebStart(basis);$('qz').onclick=()=>quiz(0,0);$('del').onclick=()=>{vergiss();spracheVergessen();menu()};
  document.querySelectorAll('.tempo').forEach(x=>x.onclick=()=>{tempo=x.dataset.t;x.parentNode.style.setProperty('--i',Object.keys(TEMPO).indexOf(tempo));document.querySelectorAll('.tempo').forEach(y=>y.setAttribute('aria-pressed',y===x));const b=load(tempo);$('bz').textContent=b?`Bestzeit (${tempo}): ${fmt(b)}. `:''})}
-function finish(){mode='end';ui();const b=load(tempo),neu=!b||S.t<b;if(neu)save(tempo,S.t.toFixed(1));
- dlg(`<h1 class="voll">Argon! Ziel in ${fmt(S.t)}</h1><p>${neu?'Das ist deine Bestzeit':'Deine Bestzeit: '+fmt(b)} im Tempo „${tempo}“. Fragen richtig: ${S.qOk} von ${S.qN}.</p>${schatzKiste()}${S.offen.length?`<p><b>Noch einmal üben:</b> ${S.offen.map(z=>ZIELE[z]).join('; ')}</p>`:''}
+function finish(){mode='end';ui();const wo=(S.profi?'profi-':'')+tempo,b=load(wo),neu=!b||S.t<b;if(neu)save(wo,S.t.toFixed(1));
+ dlg(`<h1 class="voll">Argon! Ziel in ${fmt(S.t)}</h1><p>${neu?'Das ist deine Bestzeit':'Deine Bestzeit: '+fmt(b)} im Tempo „${tempo}“. ${S.profi?'':S.falsch?`Abgeprallt: ${S.falsch}-mal. `:'Kein einziger Fehlgriff! '}Fragen richtig: ${S.qOk} von ${S.qN}.</p>${schatzKiste()}${S.offen.length?`<p><b>Noch einmal üben:</b> ${S.offen.map(z=>ZIELE[z]).join('; ')}</p>`:''}
  <div class="row"><button class="big" id="go">Noch einmal</button><button id="qz">10 Fragen üben</button>${uebKnoepfe()}<button id="mn">Startseite</button></div>
  <details class="mehr"><summary>Mehr entdecken</summary>${profi('Warum hat Argon mehr Neutronen als Protonen?',T('Protonen stoßen sich gegenseitig ab, weil alle positiv geladen sind. Neutronen tragen keine Ladung und helfen, den Kern zusammenzuhalten. Bei kleinen Kernen reichen oft gleich viele Neutronen wie Protonen. Das häufigste Argon-Atom hat 18 Protonen und 22 Neutronen. Schwere Kerne brauchen noch mehr: Blei hat 82 Protonen und meist 126 Neutronen.','Protonen sind alle positiv. Sie stoßen sich ab. Neutronen halten den Kern zusammen. Große Kerne brauchen viele Neutronen. Blei hat 82 Protonen und meist 126 Neutronen.'))}
  ${profi('Woher kommen die Elemente?',T('In Sternen verschmelzen leichte Kerne zu schwereren, etwa Wasserstoff zu Helium. So entstehen Elemente bis etwa zum Eisen. Noch schwerere Elemente entstehen vor allem, wenn Kerne viele Neutronen einfangen, zum Beispiel beim Zusammenstoß von Neutronensternen.','In Sternen werden aus kleinen Kernen große Kerne. Aus Wasserstoff wird Helium. So entstehen viele Elemente bis zum Eisen. Schwerere Elemente entstehen anders.'))}
- <details><summary>Was im Spiel anders ist als in echt</summary><ul><li>${T('Protonen kann man nicht einfach aufsammeln. Neue Elemente entstehen zum Beispiel in Sternen.','Man kann Protonen nicht einsammeln.')}</li><li>${T('Ladung bremst nur im Spiel.','Ladung macht Atome nicht langsam.')}</li><li>${T('Der Kern ist riesig gezeichnet. In echt ist das Atom etwa 100 000-mal so groß wie sein Kern.','Der Kern ist in echt viel kleiner.')}</li><li>${T('Elektronen laufen nicht auf festen Kreisbahnen. Die Ringe stehen für Schalen.','Elektronen fliegen nicht im Kreis. Die Ringe sind nur ein Bild.')}</li></ul></details></details>`);
+ <details><summary>Was im Spiel anders ist als in echt</summary><ul><li>${T('Protonen kann man nicht einfach aufsammeln. Neue Elemente entstehen zum Beispiel in Sternen.','Man kann Protonen nicht einsammeln.')}</li><li>${T('Ladung bremst nur im Spiel. Auch Teilchen, die zu viel sind, prallen nicht einfach ab.','Ladung macht Atome nicht langsam.')}</li><li>${T('Der Kern ist riesig gezeichnet. In echt ist das Atom etwa 100 000-mal so groß wie sein Kern.','Der Kern ist in echt viel kleiner.')}</li><li>${T('Elektronen laufen nicht auf festen Kreisbahnen. Die Ringe stehen für Schalen.','Elektronen fliegen nicht im Kreis. Die Ringe sind nur ein Bild.')}</li></ul></details></details>`);
  if(S.offen.length){const retry=S.offen.map(g=>waehle([g],[],S.zuletzt)[0]);$('mn').insertAdjacentHTML('beforebegin','<button id="repeat">Offene Ziele üben</button>');$('repeat').onclick=()=>{uebTeil=-1;basis(retry)}}
- $('go').onclick=start;uebStart(basis);$('qz').onclick=()=>quiz(0,0);$('mn').onclick=menu}
+ $('go').onclick=()=>start(S.profi);uebStart(basis);$('qz').onclick=()=>quiz(0,0);$('mn').onclick=menu}
 // Auswahl: erst falsch beantwortete Lernziele (mit anderer Frage), dann noch nicht geschaffte, dann beliebige
 function waehle(erlaubt,offen,weg){
  const g=ziele(),frei=erlaubt.filter(z=>!weg.some(id=>+id.slice(2,4)===z)),neu=frei.filter(z=>!g.has(z));
@@ -565,14 +591,14 @@ function boxenstopp(){mode='quiz';$('msg').classList.remove('on');msgT=0;
  const q=waehle(PIT[S.qN],S.offen,S.zuletzt),z=nr(q);S.zuletzt.push(q[0]);S.qN++;
  frage(q,`Boxenstopp ${S.qN} von 4 · ${S.offen.length?"Zweiter Versuch":EL[ORD[S.i-1][0]][1]} · ${T('Die Uhr steht.','Du hast Zeit.')}`,ok=>ok?'Mit Turbo weiter':'Weiterfahren',ok=>{
   S.offen=S.offen.filter(x=>x!==z);if(ok){S.qOk++;S.boost=5}else{S.boost=0;S.offen.push(z)}
-  mode='run';dlg('',false);ui();say(ok?'Turbo! Gut gewusst.':S.qN<4?'Beim nächsten Stopp kommt eine ähnliche Frage.':'Im Ziel kannst du eine Variante üben.');fund()})}
+  mode='run';dlg('',false);ui();say(ok?'Turbo! Gut gewusst.':S.qN<4?'Beim nächsten Stopp kommt eine ähnliche Frage.':'Im Ziel kannst du eine Variante üben.');karte()})}
 function basis(ids,i=0,hits=0){
  mode='menu';
  if(i===ids.length){dlg('<h1 class="voll">'+hits+' von '+ids.length+' richtig</h1>'+uebEnde('mn'));uebStart(basis);$('mn').onclick=menu;return}
  const q=POOL.find(q=>q[0]===ids[i]);frage(q,'Übung '+(i+1)+' von '+ids.length,()=>'Weiter',ok=>basis(ids,i+1,hits+Number(ok)))
 }
 function quiz(i,r,offen=[],weg=[]){mode='menu';const N=10,g=ziele();
- if(i>=N){dlg(`<h1 class="voll">${r} von ${N} richtig</h1><p>Ziele zuletzt richtig: ${g.size} von 22.</p>${liste(g)}<div class="row"><button class="big" id="qz">Weiter üben</button>${uebKnoepfe()}<button id="go">Rennen starten</button><button id="mn">Startseite</button></div>`);$('go').onclick=start;uebStart(basis);$('qz').onclick=()=>quiz(0,0);$('mn').onclick=menu;return}
+ if(i>=N){dlg(`<h1 class="voll">${r} von ${N} richtig</h1><p>Ziele zuletzt richtig: ${g.size} von 22.</p>${liste(g)}<div class="row"><button class="big" id="qz">Weiter üben</button>${uebKnoepfe()}<button id="go">Rennen starten</button><button id="mn">Startseite</button></div>`);$('go').onclick=()=>start();uebStart(basis);$('qz').onclick=()=>quiz(0,0);$('mn').onclick=menu;return}
  const alt=i%3===2?offen:[],q=waehle(Object.keys(ZIELE).map(Number),alt,weg),z=nr(q);
  frage(q,`Frage ${i+1} von ${N}. Ziele zuletzt richtig: ${g.size} von 22`,()=>'Weiter',ok=>{let o=offen.filter(x=>x!==z);if(!ok)o.push(z);quiz(i+1,r+ok,o,[...weg,q[0]])})}
 const liste=g=>g.size<22?`<details><summary>Das fehlt noch</summary><ul>${Object.entries(ZIELE).map(([k,t])=>g.has(+k)?'':`<li>${t}</li>`).join('')}</ul></details>`:'<p>Für jedes Ziel zuletzt eine Frage richtig.</p>';
@@ -582,13 +608,13 @@ $('L').onclick=()=>steer(-1);$('R').onclick=()=>steer(1);$('pause').onclick=paus
 // Hilfe in drei Stufen zum laufenden Auftrag. Die Uhr steht. Beispiele benutzen andere Atome als der Auftrag.
 const liste2=a=>`<ol>${a.map(x=>`<li>${x}</li>`).join('')}</ol>`;
 function rennHilfe(o){const[per]=place(o[0]);
- if(o[2]==='zahl')return[liste2([T('Die drei Zahlen stehen schon im Auftrag.','Lies die drei Zahlen im Auftrag.'),T('Vergleiche sie mit den Zahlen deines Atoms. Was fehlt noch, was ist zu viel?','Lies die Zahlen von deinem Atom. Was fehlt? Was ist zu viel?')]),kern2,T('Beispiel: Du hast 3 Protonen, 4 Neutronen und 3 Elektronen. Du sollst Bor mit 5, 6 und 5 bauen. Dann fehlen dir je 2 Teilchen von jeder Sorte.','Beispiel: Du hast 3 Protonen. Du brauchst 5 Protonen. Sammle noch 2 Protonen.')];
- if(o[2]==='symbol')return[liste2([T('Unten steht die Ordnungszahl. So viele Protonen brauchst du.','Unten steht die Zahl der Protonen.'),T('Neutral ist das Atom nur mit gleich vielen Elektronen.','Du brauchst gleich viele Elektronen.'),T('Die Massenzahl oben zählt Protonen und Neutronen zusammen. Wie viele Neutronen bleiben übrig?','Oben stehen Protonen und Neutronen zusammen. Wie viele Neutronen sind das?')]),
+ if(art(o)==='zahl')return[liste2([T('Oben auf der Straße steht, wie viele Teilchen noch fehlen.','Oben steht, was noch fehlt.'),T('Rot mit + ist ein Proton, grau mit 0 ein Neutron, blau mit − ein Elektron. Fahr auf die Spur, die du brauchst.','Rot +: Proton. Grau 0: Neutron. Blau −: Elektron. Fahr auf die richtige Spur.')]),kern2,T('Beispiel: Du hast 3 Protonen, 4 Neutronen und 3 Elektronen. Du sollst Bor mit 5, 6 und 5 bauen. Dann fehlen dir je 2 Teilchen von jeder Sorte.','Beispiel: Du hast 3 Protonen. Du brauchst 5 Protonen. Sammle noch 2 Protonen.')];
+ if(art(o)==='symbol')return[liste2([T('Unten steht die Ordnungszahl. So viele Protonen brauchst du.','Unten steht die Zahl der Protonen.'),T('Neutral ist das Atom nur mit gleich vielen Elektronen.','Du brauchst gleich viele Elektronen.'),T('Die Massenzahl oben zählt Protonen und Neutronen zusammen. Wie viele Neutronen bleiben übrig?','Oben stehen Protonen und Neutronen zusammen. Wie viele Neutronen sind das?')]),
   `<div class="bild"><svg viewBox="0 0 210 150" role="img" aria-label="Kachel mit Massenzahl oben und Ordnungszahl unten"><rect x="25" y="20" width="160" height="110" rx="12" fill="#fff" stroke="#1E293B" stroke-width="3"/><g font-family="system-ui,sans-serif" font-weight="700"><text x="76" y="66" font-size="28" text-anchor="end" fill="#8A5300">35</text><text x="76" y="112" font-size="28" text-anchor="end" fill="#A83412">17</text><text x="86" y="98" font-size="62" fill="#1E293B">Cl</text></g></svg><p>Oben: Protonen und Neutronen zusammen.<br>Unten: nur Protonen.</p></div>`,T('Beispiel Chlor mit 35 oben und 17 unten: 17 Protonen, 17 Elektronen und 35 − 17 = 18 Neutronen.','Beispiel Chlor: Unten steht 17. Das sind 17 Protonen und 17 Elektronen. Oben steht 35. 35 − 17 = 18. Das sind 18 Neutronen.')];
  return[liste2([T(`Die Periode verrät die Zahl der Schalen: ${per}. Die inneren sind voll. Wie viele Elektronen sind das zusammen?`,`Zeile ${per} heißt: ${per} Schalen. Die inneren Schalen sind voll. Zähle ihre Elektronen.`),T('Die Hauptgruppe verrät, wie viele Elektronen außen dazukommen.','Die Spalte sagt, wie viele Elektronen außen sind.'),T('Ein neutrales Atom hat genauso viele Protonen wie Elektronen.','Du brauchst gleich viele Protonen und Elektronen.'),T('Massenzahl minus Protonen ergibt die Neutronen.','Rechne: Massenzahl minus Protonen. Das sind die Neutronen.')]),
   atomBild([2,8,7],['Zeile 3: 3 Schalen.','Innen sind 2 und 8.','Spalte VII: Außen sind 7.'],'Cl'),T('Beispiel 3. Periode, Hauptgruppe VII, Massenzahl 35: 2 + 8 + 7 = 17 Elektronen, also auch 17 Protonen. 35 − 17 = 18 Neutronen. Das ist Chlor.','Beispiel: Zeile 3, Spalte VII, Massenzahl 35. 2 + 8 + 7 = 17. Also 17 Elektronen und 17 Protonen. 35 − 17 = 18 Neutronen. Das ist Chlor.')]}
 $('tip').onclick=()=>{if(mode!=='run')return;const o=ORD[S.i];mode='pause';
- dlg(`<h1>Hilfe</h1><div class="karte hi">${dreiStufen(rennHilfe(o))}</div><div class="row"><button class="big" id="go">Weiterfahren</button>${o[2]==='zahl'?'':'<button id="zz">Zahlen zeigen</button>'}</div>`);
+ dlg(`<h1>Hilfe</h1><div class="karte hi">${dreiStufen(rennHilfe(o))}</div><div class="row"><button class="big" id="go">Weiterfahren</button>${art(o)==='zahl'?'':'<button id="zz">Zahlen zeigen</button>'}</div>`);
  const ab=z=>{S.tipOn=z;mode='run';dlg('',false);ui()};$('go').onclick=()=>ab(false);if($('zz'))$('zz').onclick=()=>ab(true)};
 let sx=null;$('cv').addEventListener('pointerdown',e=>sx=e.clientX);
 $('cv').addEventListener('pointerup',e=>{if(sx===null)return;const d=e.clientX-sx,r=$('cv').getBoundingClientRect();steer(Math.abs(d)>24?Math.sign(d):e.clientX<r.left+r.width/2?-1:1);sx=null});

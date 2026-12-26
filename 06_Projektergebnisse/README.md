@@ -31,6 +31,7 @@ Eigenständige Beiträge von Claude und ChatGPT. Sie enthalten Vorschläge, kein
 
 | Skript | Prüft |
 |---|---|
+| [test_elementrennen.mjs](tests/test_elementrennen.mjs) | Elementrennen 6: Etappen, Zielanzeige, Abstände, simulierte Fahrweisen |
 | [test_atomwerft.mjs](tests/test_atomwerft.mjs) | Atomwerft im neuen Aussehen, alle drei Spiele und Schatztruhe |
 | [test-farben.mjs](../07_Design/Mockups/plattform/test-farben.mjs) | 36 Kombinationen, Übungsleiste und reduzierte Bewegung |
 | [test-klassenlabor.mjs](../07_Design/Mockups/plattform/test-klassenlabor.mjs) | R-24 mit Schüssen, Platzwahl, Quiz und Auftragswechsel |

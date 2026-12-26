@@ -11,7 +11,7 @@ Stand 26.12.2026, 20:13 Uhr (Claude). Alle Spiele haben das [neue Aussehen](#neu
 | [Modellstudio](Modellstudio.html) | 0.1 | [Klassenspiel für 3er-Teams](#modellstudio) |
 | [Sternenschmiede](Sternenschmiede.html) | 0.5 | [Klassenspiel für 4er-Crews](#sternenschmiede) |
 | [Atomwerft](Atomwerft.html) | 3 | [Frachtflug, Dock 18, Funkschatten](#atomwerft-version-3) |
-| [Elementrennen](Elementrennen.html) | 5 | [Rennen mit Boxenstopps](#elementrennen-version-5) |
+| [Elementrennen](Elementrennen.html) | 6 | [Neun Etappen mit Zielanzeige](#elementrennen-version-6) |
 | [Schalendreher](Schalendreher.html) | 2.2 | [Reise und Aufträge](#schalendreher-version-2) |
 | [Kernradar](Kernradar.html) | 2 | [fünf Level](#kernradar) |
 | [Periodensystem](Periodensystem.html) | 2 | Zehn Fälle als Element-Detektiv, dazu [Nachschlagen und Übung](#interaktives-periodensystem) |
@@ -241,3 +241,17 @@ Im Schalendreher steht das Voll-Logo jetzt auch nach der Übungsrunde (Hinweis a
 - **Offen:** Safari, echtes iPad, Bildrate, Screenreader, Spielspaß mit Menschen. Nicht online gestellt.
 
 **Kurzbericht Design und Touch:** Voll-Logo auf Start- und Abschlussseiten, Farbkreis im Spiel, PUG-Farben, „Einfache Sprache“ auf jeder Seite. Große Druckknöpfe, aufploppende Fenster, Truhe und Konfetti. Bei `prefers-reduced-motion` kein Konfetti.
+
+### Elementrennen, Version 6
+
+**26.12.2026 · 21:40 Uhr · Claude · Status: Prototyp** · Anlass: Rückmeldung von Max um 21:36 Uhr. Das Rennen war zu schwer, die Teilchen erschienen zu spät und lagen zu dicht.
+
+- **Ursache:** Im Tempo „normal“ kam etwa alle 0,8 Sekunden eine neue Reihe.
+- **Jetzt:** alle 2,5 Sekunden eine Reihe. Ein Teilchen ist rund fünf Sekunden zu sehen. Die Straße ist breiter und die Sicht weiter. Die beiden Teilchen einer Reihe liegen ganz außen.
+- **Etappen:** Eine Karte nennt das Element und die fehlenden Teilchen, zum Beispiel „Baue Stickstoff“. Beim Fahren steht oben, wie viele noch fehlen. Danach kommt ein Zielbogen.
+- **Fehlgriffe:** Was voll ist, prallt ab und bremst. In den ersten zwei Etappen und nach zwei Fehlgriffen leuchten die passenden Teilchen.
+- **Profi-Rennen:** Hier findet man die Zahlen selbst aus Symbol, Periode und Hauptgruppe heraus.
+- **Geändert:** Stickstoff ersetzt Aluminium. Bestzeiten beginnen neu, weil das Tempo anders ist.
+- **Geprüft:** [test_elementrennen.mjs](../../06_Projektergebnisse/tests/test_elementrennen.mjs) in drei Größen, dazu Ablauf-, Farben- und Übungstest. Ein simulierter Fahrer mit 1,3 Sekunden Bedenkzeit und Fehlern fuhr rund drei Minuten reine Fahrzeit. Karten und Quiz kommen dazu. Ob Kinder es gut schaffen, ist nicht gemessen.
+- **Grenze:** Auch blindes Lenken kommt im einfachen Rennen irgendwann ans Ziel, dauert aber etwa doppelt so lange.
+- **Kurzbericht Design und Touch:** PUG-Farben, „Einfache Sprache“ in Karten und Meldungen, nur Tippen oder Wischen. Bei `prefers-reduced-motion` keine Kurven und kein Konfetti.
