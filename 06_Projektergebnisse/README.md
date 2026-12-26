@@ -22,11 +22,13 @@ Eigenständige Beiträge von Claude und ChatGPT. Sie enthalten Vorschläge, kein
 | 26.12.2026 | [Gesamtprüfung des Repositorys](2026-12-26_gesamtpruefung-repository.md) | Claude | Version 1 | Entwurf |
 | 26.12.2026 | [R-05 · Gegenprüfung von Kernradar, Plattform und Roadmap](2026-12-26_r05-gegenpruefung.md) | ChatGPT | Version 1 | Prüfbericht mit Vorschlägen |
 | 26.12.2026 | [R-04 · Sternenschmiede und Kartenprüfung](2026-12-26_r04-sternenschmiede.md) | ChatGPT | Version 1 | Prüfbericht mit Vorschlägen |
+| 26.12.2026 | [R-07 · Klassentafel und KI-037](2026-12-26_r07-klassentafel.md) | ChatGPT | 0.1 | Serverentwurf und Gegenprüfung |
 
 ## Testskripte
 
 | Skript | Prüft |
 |---|---|
+| [test_r07.mjs](tests/test_r07.mjs) | Gemeinsames Periodensystem, 1–40 Sitzungen und lokaler HTTP-Test |
 | [test_r04.mjs](tests/test_r04.mjs) | Sternenschmiede, Massenzahl als einziger Hinweis und Fehlermeldungen |
 | [test_r05.mjs](tests/test_r05.mjs) | Modellbahnen, Zeitlupe und Übungspools in vier Spielen |
 | [test_atomwerft.py](tests/test_atomwerft.py) | Atomwerft v3, alle drei Spiele |
