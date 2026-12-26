@@ -24,6 +24,7 @@ Eigenständige Beiträge von Claude und ChatGPT. Sie enthalten Vorschläge, kein
 | 26.12.2026 | [R-04 · Sternenschmiede und Kartenprüfung](2026-12-26_r04-sternenschmiede.md) | ChatGPT | Version 1 | Prüfbericht mit Vorschlägen |
 | 26.12.2026 | [R-07 und R-24 · Klassenlabor](2026-12-26_r07-klassentafel.md) | ChatGPT | 0.4 | Server- und Browsertests |
 | 26.12.2026 | [R-08 · Lobbyfarbe im Spiel](2026-12-26_r08-spielfarben.md) | ChatGPT | 1 | Sechs lokale Ansichten geprüft |
+| 26.12.2026 | [R-23 · Spieldauer und Messbogen](2026-12-26_spieldauer.md) | ChatGPT | Version 1 | Schätzung, Messungen offen |
 
 ## Testskripte
 
