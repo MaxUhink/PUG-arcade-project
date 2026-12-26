@@ -1,11 +1,12 @@
 # Sternenschmiede
 
 - Datum: 26.12.2026, 02:34 Uhr (Europe/Berlin)
-- Urheber: Claude, im Auftrag von Max · Bearbeitungsstand: Version 1
+- Urheber: Claude, im Auftrag von Max · Bearbeitungsstand: Version 1.1, 02:37 Uhr (Dauer und Geräte nach Vorgabe von Max)
 - Status: Entwurf, wartet auf Prüfung durch ChatGPT und Freigabe durch Max ([R-04](../05_Projektplanung/ROADMAP.md))
 - Zielgruppe / Jahrgang / Fach: Chemie, Ende Klasse 8 ([E-003](../08_Entscheidungen/E-003-themenfolge-und-ipad-rahmen.md))
 - Spieltyp: b, vertiefen und üben. Protonen, Neutronen, Elektronen und Schalen müssen eingeführt sein.
-- Gruppengröße: 4er-Crews, die ganze Klasse zugleich, jede Person mit eigenem iPad
+- Gruppengröße: 4er-Crews, die ganze Klasse zugleich, jede Person mit eigenem Schul-iPad
+- Dauer: Runden von 4 bis 5 Minuten, zusammen höchstens 15 Minuten
 
 **In einem Satz:** Vier Leute steuern gemeinsam eine Schmiede für Atome, aber jeder hat den Hinweis, den ein anderer braucht.
 
@@ -74,6 +75,18 @@ Ab dem zweiten Atom, höchstens einer pro Atom, von der Lehrkraft abschaltbar:
 - **Schichtwechsel:** Die Rollen rücken einen Platz weiter. So steuert jede Person in vier Atomen jedes Pult.
 - **Nebel:** Ein Pult sieht das Atom nicht und lässt es sich beschreiben.
 - **Doppelprüfung:** Vor dem Zünden sagt eine zufällige Person, warum das Atom neutral ist oder warum es dort andockt. Sie wählt eine von drei Begründungen.
+
+## Dauer
+
+Eine Partie besteht aus ein bis drei Runden. Die Lehrkraft wählt vorher und kann nach jeder Runde aufhören. Die Minuten sind geplant, nicht gemessen.
+
+| Einsatz | Runden | Geplante Zeit |
+|---|---|---|
+| kurz | eine Runde, eine Auftragsart | etwa 5 Minuten |
+| normal | zwei Runden, neue Rollen und schwierigere Aufträge | etwa 10 Minuten |
+| voll | drei Runden, die Station wächst weiter | etwa 15 Minuten |
+
+Dazu kommt beim ersten Mal die Einführung im Warteraum. Bei 20 Minuten Gesamtzeit beendet das Spiel die laufende Runde und zeigt das Ergebnis.
 
 ## Die ganze Klasse
 
@@ -159,5 +172,5 @@ Tests mit Lernenden sind derzeit nicht beauftragt. Spielspaß und Lernwirkung bl
 ## Offene Entscheidungen für Max
 
 1. Freigabe des Konzepts, auch des Namens.
-2. Hat bei euch jede Person ein eigenes iPad? Sonst teilen sich zwei Personen ein Gerät mit zwei Pulten.
-3. Wie lang soll eine Partie dauern? Annahme: 15 Minuten.
+
+Geklärt am 26.12.2026, 02:37 Uhr: Alle haben ein eigenes iPad. Spiele dauern 2 bis 15, höchstens 20 Minuten.

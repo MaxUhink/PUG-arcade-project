@@ -6,6 +6,7 @@
 - Lernziel und Kriterien für Lernfortschritt:
 - Spieltyp (a erarbeiten / b vertiefen und üben):
 - Gruppengrößen, Restgruppen, Geräte je Gruppe, Aufgabe jeder Person:
+- Rundenlänge und Gesamtdauer (2 bis 15, höchstens 20 Minuten):
 - Unterhaltungswert: Was macht Spaß, warum noch eine Runde?
 - Grafik (2D/3D), sparsame Stufe, Quellen und Lizenzen:
 - Klasseneinsatz (AGENTS.md Teil E): Warteraum, Demo, Übersicht, Effekte, Skins:

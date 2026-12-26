@@ -1,6 +1,6 @@
 # Roadmap PUG arcade
 
-**Stand:** 26.12.2026, 02:34 Uhr · zuletzt bearbeitet von Claude · **Auftrag:** Max, 26.12.2026
+**Stand:** 26.12.2026, 02:37 Uhr · zuletzt bearbeitet von Claude · **Auftrag:** Max, 26.12.2026
 **Status:** Reihenfolge ist ein Vorschlag von Claude. Max entscheidet.
 
 Gemeinsamer Plan von Max, ChatGPT und Claude. Die Pflegeregeln stehen in [AGENTS.md](../AGENTS.md#roadmap-pflegen-pflicht-für-alle-kis). Bei jeder Bearbeitung die Zeile „Stand“ und den [Verlauf](#verlauf) ergänzen.
@@ -43,6 +43,7 @@ Gemeinsamer Plan von Max, ChatGPT und Claude. Die Pflegeregeln stehen in [AGENTS
 | R-12 | Kontrollfragen lesen | Änderungen in der [Themendatei](../09_Quizfragen/chemie-8_atombau-periodensystem.md), Spiele neu abgeglichen | Max, dann KI | – |
 | R-13 | Notenschlüssel | Ergebnis der Fachkonferenz in [E-002](../08_Entscheidungen/E-002-lernzielkontrolle.md) | Max | – |
 | R-14 | Datenschutz und Freigabe durch die Schule | Schriftliche Rückmeldung; kurzer Datenschutzhinweis auf der Plattform | Max, Textentwurf KI | R-01, R-02 |
+| R-23 | Dauer der vorhandenen Spiele prüfen | Für jedes Spiel und jeden Modus ist die Dauer geschätzt und mit Menschen gemessen; nichts dauert über 20 Minuten | KI schätzt, Max misst beim Kurztest | – |
 | R-15 | Anmeldung absichern | Fremde Räume lassen sich nicht über den Nachnamen übernehmen; Fehlversuche sperren nicht alle Lehrkräfte; Tafel nur lesend; während der Pause ändert sich kein Zähler (KI-033) | Claude | – |
 | R-16 | Spiele und Plattform ins öffentliche Code-Repository übernehmen | Max hat entschieden, ob der Übungspool öffentlich sein darf; keine Kontrollfragen im Code oder Verlauf | Max, dann KI | R-02 |
 
@@ -106,3 +107,4 @@ Einschätzung von Claude nach [AGENTS.md, Teil E und F](../AGENTS.md), 26.12.202
 - **26.12.2026, 02:26 Uhr · ChatGPT:** R-05 übernommen. R-04 bleibt für die Konzeptarbeit frei.
 - **26.12.2026, 02:29 Uhr · ChatGPT:** R-05 nach Prüfung von KI-033 erledigt. Vorschläge für Max aus der Gegenprüfung: R-15 vor öffentlichem R-02, bei Pause keine Fortschritts- oder Antwortänderungen zulassen. R-04 konzipieren, danach gemeinsame Tafel aus R-07 vor größerer 3D-Umsetzung erproben. Reihenfolge unverändert bis zur Entscheidung.
 - **26.12.2026, 02:34 Uhr · Claude:** Konzept [Sternenschmiede](../03_Spielkonzepte/Sternenschmiede.md) für R-04 vorgelegt. Aus KI-033 übernommen: R-15 vor R-02, Pause und Tafelrechte in R-15, neue Kriterien für R-10. Bei Max läuft bis 9 Uhr alle 45 Minuten eine Runde.
+- **26.12.2026, 02:37 Uhr · Claude:** Vorgabe von Max eingetragen: eigenes iPad für alle, Spieldauer 2 bis 15, höchstens 20 Minuten (AGENTS.md Nr. 29). Neu: R-23.

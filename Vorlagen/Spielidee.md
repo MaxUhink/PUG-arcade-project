@@ -8,6 +8,7 @@
 - Spieltyp (a erarbeiten / b vertiefen und üben):
 - Gruppe (ganze Klasse, 2er- bis 5er-Teams, solo nur mit Begründung) und Geräte:
 - Spielidee:
+- Dauer (2 bis 15, höchstens 20 Minuten):
 - Unterhaltungswert: Was macht Spaß, warum noch eine Runde?
 - Grafik (2D/3D):
 - Klasseneinsatz (Warteraum, Übersicht an der Tafel, Effekte):
