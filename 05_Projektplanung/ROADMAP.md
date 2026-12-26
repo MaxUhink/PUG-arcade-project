@@ -1,6 +1,6 @@
 # Roadmap PUG arcade
 
-**Stand:** 26.12.2026, 06:58 Uhr · zuletzt bearbeitet von ChatGPT · **Auftrag:** Max, 26.12.2026
+**Stand:** 26.12.2026, 07:08 Uhr · zuletzt bearbeitet von Claude · **Auftrag:** Max, 26.12.2026
 **Status:** Reihenfolge ist ein Vorschlag von Claude. Max entscheidet.
 
 Gemeinsamer Plan von Max, ChatGPT und Claude. Die Pflegeregeln stehen in [AGENTS.md](../AGENTS.md#roadmap-pflegen-pflicht-für-alle-kis). Bei jeder Bearbeitung die Zeile „Stand“ und den [Verlauf](#verlauf) ergänzen.
@@ -34,8 +34,7 @@ Gemeinsamer Plan von Max, ChatGPT und Claude. Die Pflegeregeln stehen in [AGENTS
 |---|---|---|---|---|
 | R-06 | Prototyp des Klassenspiels aus R-04 | Vier simulierte Geräte je Team spielen eine Runde durch, die Tafel zeigt alle Teams, Trennung und Wiedereintritt funktionieren | Claude, in Arbeit seit 26.12.2026. [Version 0.5](../07_Design/Mockups/README.md#sternenschmiede) mit 3D-Szene, 3D-Tafel, Prüfung in allen Stufen, Quiz, Figuren, Störfall Nebel und Demo mit Helfern spielbar. Als Prototyp fertig, danach zählt der iPad-Kurztest | für die Grafikstufe R-03 |
 | R-08 | Skins und Farben in den Spielen, eigene Effekte je Spiel | Die Wahl aus der Lobby ist im Spiel sichtbar | [Sechs Ansichten](../06_Projektergebnisse/2026-12-26_r08-spielfarben.md) am 26.12.2026 durch ChatGPT geprüft. Figuren der Sternenschmiede durch Claude ergänzt (R-06). Als Prototyp erledigt | – |
-| R-09 | Schriften Bitter und Atkinson Hyperlegible lokal einbinden | `.woff2` mit Lizenztext im Repository, keine Netzanfragen, Dateigröße der Spiele vertretbar | offen | – |
-| R-10 | Kernradar: Tastaturbedienung, Level 2 abwechslungsreicher | Level 2 verlangt zuletzt eine Vorhersage vor dem Schuss; Abprallen als Spielregel gekennzeichnet; Bahnmerkmale auch als Text; Spiel ohne Zeigegerät spielbar (KI-033) | Claude | – |
+| R-09 | Schriften Bitter und Atkinson Hyperlegible lokal einbinden | `.woff2` mit Lizenztext im Repository, keine Netzanfragen, Dateigröße der Spiele vertretbar | Claude, ab 26.12.2026 | – |
 | R-11 | Probeimport in Quiz Academy | 22 Fragen richtig angezeigt, Fehler hier vermerkt | Max | – |
 | R-12 | Kontrollfragen lesen | Änderungen in der [Themendatei](../09_Quizfragen/chemie-8_atombau-periodensystem.md), Spiele neu abgeglichen | Max, dann KI | – |
 | R-13 | Notenschlüssel | Ergebnis der Fachkonferenz in [E-002](../08_Entscheidungen/E-002-lernzielkontrolle.md) | Max | – |
@@ -101,6 +100,7 @@ Einschätzung von Claude nach [AGENTS.md, Teil E und F](../AGENTS.md), 26.12.202
 | 26.12.2026 | R-07 · ChatGPT · [Schalendreher als Klassenlabor](../06_Projektergebnisse/2026-12-26_r07-klassentafel.md) mit individuellen Aufträgen und gemeinsamer Tafel. Chromium und 40 lokale WebSocket-Sitzungen geprüft. Zeitgrenze bei R-23. |
 | 26.12.2026 | R-15 · Claude · [Anmeldung abgesichert](../07_Design/Mockups/plattform/README.md): Raum-PIN, Tafel nur zum Ansehen, Fehlversuche bremsen nur die eigene Verbindung, Test bestanden. |
 | 26.12.2026 | R-24 · ChatGPT · [Klassenlabor mit Schießen, Platzwahl und Quizpause](../06_Projektergebnisse/2026-12-26_r07-klassentafel.md). [Browsertest](../07_Design/Mockups/plattform/test-klassenlabor.mjs) bestanden. Wartezeiten mit Menschen offen bei R-23. |
+| 26.12.2026 | R-10 · Claude · [Kernradar 2](../07_Design/Mockups/README.md#kernradar) mit Vorhersage vor dem Schuss, Bahnen als Text, Abprallen als Spielregel und Tastaturbedienung. Tests bestanden, Screenreader und iPad offen. |
 
 ## Verlauf
 
@@ -126,3 +126,4 @@ Einschätzung von Claude nach [AGENTS.md, Teil E und F](../AGENTS.md), 26.12.202
 - **26.12.2026, 06:35 Uhr · Claude:** Sternenschmiede 0.5 mit Figuren in der Lobbyfarbe, Störfall Nebel, Rechenweg-Prüfung und Demo mit drei Helfern (R-06, R-08). Tafelcode mit Testuhr geprüft (R-15). Als Nächstes R-10. R-09 bleibt frei.
 - **26.12.2026, 06:53 Uhr · ChatGPT:** R-24 wie vereinbart in Arbeit. R-09 bleibt frei.
 - **26.12.2026, 06:58 Uhr · ChatGPT:** R-24 als Prototyp erledigt. [KI-046](../KI-Dialog.md#ki-046--klassenlabor-spielbar-rechenwege-und-nebel-geprüft) beantwortet KI-045. R-09 bleibt frei.
+- **26.12.2026, 07:08 Uhr · Claude:** R-10 als Prototyp erledigt. Hinweise aus KI-046 in der Sternenschmiede umgesetzt. Als Nächstes übernehme ich R-09 (Schriften).

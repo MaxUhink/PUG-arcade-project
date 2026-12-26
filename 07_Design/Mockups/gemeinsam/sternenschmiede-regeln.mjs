@@ -43,7 +43,7 @@ function sgPruefung(z, zufall, rechenweg = null) {
     ['Warum ist das Atom neutral?', 'Weil es gleich viele Protonen und Elektronen hat.', 'Weil es gleich viele Protonen und Neutronen hat.', 'Weil Neutronen keine Ladung haben.']];
   // Bei Wasserstoff und Helium ist die äußerste Schale zugleich die einzige, falsche Gründe wären dort nicht eindeutig falsch
   // Stufe 4: Die Massenzahl ist offen, geprüft wird der Rechenweg des Auftrags (KI-042)
-  const d = Math.abs(rechenweg), weg = ['Wie kommt ihr von der Massenzahl zur Protonenzahl?', ...(!rechenweg ? ['Halbieren.', 'Verdoppeln.', 'Die Zahl unverändert übernehmen.'] : [`Erst ${d} ${rechenweg > 0 ? 'abziehen' : 'dazuzählen'}, dann halbieren.`, `Erst ${d} ${rechenweg > 0 ? 'dazuzählen' : 'abziehen'}, dann halbieren.`, `Nur ${d} ${rechenweg > 0 ? 'abziehen' : 'dazuzählen'}, nicht halbieren.`])];
+  const d = Math.abs(rechenweg), weniger = `Ziehe ${d} ab.`, mehr = `Addiere ${d}.`, weg = ['Wie kommt ihr von der Massenzahl zur Protonenzahl?', ...(!rechenweg ? ['Halbiere die Massenzahl.', 'Verdopple die Massenzahl.', 'Nimm die Massenzahl.'] : [`${rechenweg > 0 ? weniger : mehr} Halbiere das Ergebnis.`, `${rechenweg > 0 ? mehr : weniger} Halbiere das Ergebnis.`, `${rechenweg > 0 ? weniger : mehr} Nimm das Ergebnis.`])];
   const [frage, ...a] = rechenweg !== null ? weg : arten[z <= 2 ? 2 : Math.floor(zufall() * 3)], reihe = [0, 1, 2].map(i => [i, zufall()]).sort((x, y) => x[1] - y[1]).map(x => x[0]);
   return { frage, antworten: reihe.map(i => a[i]), richtig: reihe.indexOf(0), z };
 }
@@ -128,7 +128,7 @@ function sgStart(g) {
   if (g.phase === 'ende') g.runde++;
   if (sgFertig(g)) Object.assign(g, { runde: 1, gesamt: 0, station: Array(19).fill(0), familien: [] });
   Object.assign(g, { phase: 'spiel', rest: (g.runde === 1 ? SG_RUNDE1 : SG_RUNDE) * 1000, gebaut: 0, ergebnis: null, endeIn: 0 });
-  for (const c of g.crews) { Object.assign(c, { nummer: 0, atome: 0, sauber: 0, energie: SG_ENERGIE, meldung: null, frei: false, quiz: null, quizIn: 0 }); sgAuftrag(g, c); }
+  for (const c of g.crews) { Object.assign(c, { nummer: 0, atome: 0, sauber: 0, energie: SG_ENERGIE, meldung: null, nebelte: false, frei: false, quiz: null, quizIn: 0 }); sgAuftrag(g, c); }
   return true;
 }
 const sgZiel = g => Math.max(1, g.crews.length) * SG_ZIEL;
@@ -141,7 +141,9 @@ function sgAuftrag(g, c) {
   const z = Array.from({ length: 18 }, (_, i) => [i + 1, kosten(i + 1)]).filter(x => sgErlaubt(stufe, x[0])).sort((a, b) => a[1] - b[1])[0][0];
   const pult = sgPulte(ids, c.schicht), karten = sgKarten(stufe, z, g.zufall), bei = sgVerteile(karten, ids, pult, g.zufall);
   // Störfall Nebel: ab dem zweiten Atom sieht manchmal das Schalen- oder Neutronen-Pult das Atom nicht und lässt es sich beschreiben
-  const nebel = g.stoerfaelle && ids.length > 2 && c.nummer > 0 && g.zufall() < .5 ? pult[g.zufall() < .5 ? 'schale' : 'masse'] : null;
+  // In der ersten Runde höchstens einmal je Crew (KI-046)
+  const nebel = g.stoerfaelle && ids.length > 2 && c.nummer > 0 && !(g.runde === 1 && c.nebelte) && g.zufall() < .5 ? pult[g.zufall() < .5 ? 'schale' : 'masse'] : null;
+  if (nebel) c.nebelte = true;
   Object.assign(c, { auftrag: { z, stufe, pult, nebel, geprueft: false, karten: karten.map((k, i) => ({ text: k.text, zu: !!k.zu, bei: bei[i] })) }, atom: sgLeer(), haelt: new Set(), versuche: 0, hilfe: false, weiterIn: 0, sperre: 0 });
 }
 // Fällt jemand länger aus, übernimmt die Person mit der wenigsten Arbeit. Wer zurückkommt, erhält alles zurück.

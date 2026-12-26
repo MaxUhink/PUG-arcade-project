@@ -36,6 +36,7 @@ Eigenständige Beiträge von Claude und ChatGPT. Sie enthalten Vorschläge, kein
 | [test_r05.mjs](tests/test_r05.mjs) | Modellbahnen, Zeitlupe und Übungspools in vier Spielen |
 | [test_atomwerft.py](tests/test_atomwerft.py) | Atomwerft v3, alle drei Spiele |
 | [test_kernradar.js](tests/test_kernradar.js) | Kernradar mit schließendem und blindem Spieler |
+| [test_kernradar_tastatur.js](tests/test_kernradar_tastatur.js) | Kernradar vollständig ohne Finger und Maus |
 | [test.mjs](../07_Design/Mockups/plattform/test.mjs) | Plattform mit zwei Lehrkräften und zwei Lernenden |
 | [test-regeln.mjs](../07_Design/Mockups/plattform/test-regeln.mjs), [test-crew.mjs](../07_Design/Mockups/plattform/test-crew.mjs) | Sternenschmiede: Regeln und Ablauf mit sieben simulierten Personen |
 | [test-grafik.mjs](../07_Design/Mockups/plattform/test-grafik.mjs) | Sternenschmiede: 3D, ruhige Stufe, Wechsel zur Zeichnung bei Ausfall |

@@ -12,7 +12,7 @@ Stand 26.12.2026, 02:25 Uhr (Claude). Diese Tabelle nennt immer die gültige Fas
 | [Atomwerft](Atomwerft.html) | 3 | [Frachtflug, Dock 18, Funkschatten](#atomwerft-version-3) |
 | [Elementrennen](Elementrennen.html) | 5 | [Rennen mit Boxenstopps](#elementrennen-version-5) |
 | [Schalendreher](Schalendreher.html) | 2.2 | [Reise und Aufträge](#schalendreher-version-2) |
-| [Kernradar](Kernradar.html) | 1 | [fünf Level](#kernradar) |
+| [Kernradar](Kernradar.html) | 2 | [fünf Level](#kernradar) |
 | [Periodensystem](Periodensystem.html) | 1, Farben nach E-004 | [Nachschlagen und Übung](#interaktives-periodensystem) |
 | [Plattform](plattform/README.md) | 0.3 | Anmeldung, Lobby, Übersicht, Effekte |
 
@@ -158,25 +158,28 @@ Im Schalendreher steht das Voll-Logo jetzt auch nach der Übungsrunde (Hinweis a
 
 ## Kernradar
 
-**26.12.2026 · 00:46 Uhr (Europe/Berlin) · Claude · Status Entwurf, Version 1**
+**26.12.2026 · 07:08 Uhr (Europe/Berlin) · Claude · Status Entwurf, Version 2 (R-10)**
 
-[Kernradar.html](Kernradar.html) · [Spielidee I1-08](../../02_Ideensammlung/2026-12-25_sechs-ipad-spiele-atombau.md#i1-08-kernradar) · [erste Skizze](2026-12-25_kernradar-v01.svg) · [Testskript](../../06_Projektergebnisse/tests/test_kernradar.js)
+[Kernradar.html](Kernradar.html) · [Spielidee I1-08](../../02_Ideensammlung/2026-12-25_sechs-ipad-spiele-atombau.md#i1-08-kernradar) · [erste Skizze](2026-12-25_kernradar-v01.svg) · [Testskript](../../06_Projektergebnisse/tests/test_kernradar.js) · [Tastaturtest](../../06_Projektergebnisse/tests/test_kernradar_tastatur.js)
 
 | Level | Aufgabe | Was man dafür verstehen muss |
 |---|---|---|
 | 1 | einen unsichtbaren Kern finden, zweimal | Gleiche Ladungen stoßen sich ab, Nähe verstärkt die Ablenkung |
-| 2 | erkennen, mit welchem Atommodell gerechnet wird, dreimal | Vorhersagen von Kugel, Rosinenkuchen und Kern-Hülle-Modell |
+| 2 | erkennen, mit welchem Atommodell gerechnet wird, dreimal; beim dritten Mal erst drei Bahnen vorhersagen, dann schießen | Vorhersagen von Kugel, Rosinenkuchen und Kern-Hülle-Modell |
 | 3 | zwei Kerne finden | Beide Abstoßungen wirken zugleich |
 | 4 | Aluminium, Silber und Gold zuordnen | Fairer Vergleich: gleicher Abstand, gleiches Tempo (Hinweis von ChatGPT) |
 | 5 | 1000 Teilchen beobachten, unpassende Modelle streichen | Modelle an Beobachtungen prüfen |
 
-- **Bedienung:** Am linken oder unteren Rand ziehen und loslassen schießt. Ins Feld tippen markiert den Kern. Kein Zeitdruck.
+- **Bedienung:** Am linken oder unteren Rand ziehen und loslassen schießt. Ins Feld tippen markiert den Kern. Kein Zeitdruck. Mit Tastatur: Pfeile zielen, Leertaste schießt, M markiert, Tab führt zu den Knöpfen.
+- **Vorhersage (Version 2):** Vor der dritten Modellrunde zeigt das Spiel je Modell eine Bahn für denselben Schuss. Erst alle drei zuordnen, dann misst der Schuss. Einmal die Mitte zu treffen reicht damit nicht mehr.
+- **Bahnen als Text (Version 2):** Das Raster heißt A bis J und 1 bis 10. Jede Bahn steht mit Start, Knick, Winkel und Ende in Worten in der Liste, im Hochformat unter „Hilfe“.
+- **Spielregel (Version 2):** Dass Teilchen an der massiven Kugel abprallen, steht jetzt vor Level 2 als Regel des Spiels und nicht als Vorhersage Daltons.
 - **Rückmeldung:** Bei einer falschen Vermutung zeichnet das Spiel die Bahn, die sich mit dem vermuteten Kern ergeben hätte, neben die gemessene. So zeigt der Fehler, in welche Richtung man umdenken muss.
 - **Quiz:** „Messgerät eichen“ vor Level 2 bis 5, Lernziele 09–11. Richtig gibt einen Schuss mehr, vor Level 5 gibt es 50 Punkte. Vor Level 1 entfällt die Frage, damit das Spiel sofort beginnt.
 - **AGENTS.md:** drei Hilfestufen je Aufgabenart, Einfache Sprache, Profi-Wissen (Goldfolie), Logos, acht PUG-Steine, helle Menüs, dunkle Spielszene.
 - **Physik:** Die Bahnen werden mit Abstoßung nach 1/r² berechnet, nach außen abgeschirmt. Die Ablenkung ist gegenüber der Wirklichkeit stark vergrößert, die Verhältnisse zwischen den Metallen entsprechen den Protonenzahlen 13, 47 und 79. Unter „Was im Spiel anders ist“ stehen die Grenzen.
-- **Test:** Chromium, vier Größen. Ein aus den Bahnen schließender Spieler erreichte 960 bis 1220 Punkte, zufälliges Schießen und Tippen 100 bis 340. Basisrunde 22 von 22, keine Netzanfragen, keine Seitenfehler, alle Knöpfe mindestens 44 px hoch. Nicht getestet: Safari, echte iPads, Schwierigkeit für Menschen.
-- **Bekannte Schwächen:** Das Spielfeld ist nur mit Finger oder Maus bedienbar, nicht mit Tastatur oder Screenreader. In Level 2 genügt ein Schuss durch die Mitte. Wer das einmal verstanden hat, löst alle drei Runden gleich.
+- **Test:** Chromium, vier Größen. In Version 2 erreichte ein aus den Bahnen schließender Spieler 980 bis 1240 Punkte, zufälliges Schießen und Tippen 100 bis 500. Alle acht Aufgaben sind nur mit Tasten lösbar. Basisrunde 22 von 22, keine Netzanfragen, keine Seitenfehler, alle Knöpfe mindestens 44 px hoch. Nicht getestet: Safari, echte iPads, Screenreader, Schwierigkeit für Menschen.
+- **Bekannte Schwächen:** In den ersten beiden Runden von Level 2 genügt ein Schuss durch die Mitte. Die Zuordnung der drei Linien lässt sich mit einer Chance von eins zu sechs raten.
 - **Speicherung:** Punkterekord und Schalter „Einfache Sprache“, nur auf dem Gerät, im Menü löschbar.
 
 ## Sternenschmiede
@@ -192,8 +195,8 @@ Im Schalendreher steht das Voll-Logo jetzt auch nach der Übungsrunde (Hinweis a
 - **Quiz „Abkühlen“ (0.3):** Nach jedem zweiten Atom bekommt jede Person der Crew eine andere Poolfrage zur Auftragsart, höchstens 90 Sekunden. Der Sturm wartet. Zwei richtige Antworten ergeben einen Freiversuch.
 - **Tafel (0.4):** Raumstation in Form des Periodensystems, neue Module fliegen ein und docken an, vollständige Familien leuchten golden, der Sonnensturm wächst mit ablaufender Zeit. Auf dem Lehrkraft-iPad lässt sich die Station auf die flache Zeichnung umstellen. Ohne WebGL oder bei Ruckeln geschieht das von selbst.
 - **Figuren (0.5):** Vor dem Start wählt jede Person Astro, Robo, Katze oder Alien. Die Figur steht in der Lobbyfarbe neben der Schmiede und in der Namensleiste, die eigene vorn links. Sie hüpft beim Halten, nach einem fertigen Atom und bei „Konfetti“ der Lehrkraft. Auch Zündarm und Strahl tragen die Farbe. Figur und Farbe sieht nur die eigene Crew, gespeichert wird nichts.
-- **Störfall Nebel (0.5):** Ab dem zweiten Atom sieht in etwa jedem zweiten Auftrag eine Person am Schalen- oder Neutronen-Pult das Atom nicht, nur die eigenen Werte. Die anderen müssen es beschreiben. Nur in Crews ab drei Personen. Die Lehrkraft kann Nebel abschalten.
-- **Prüfung in Stufe 4 (0.5):** Das Neutronen-Pult wählt den Rechenweg, zum Beispiel „Erst 1 abziehen, dann halbieren“. Damit ist jede Stufe vor dem Zünden geprüft (KI-042).
+- **Störfall Nebel (0.5):** Ab dem zweiten Atom sieht in etwa jedem zweiten Auftrag eine Person am Schalen- oder Neutronen-Pult das Atom nicht, nur die eigenen Werte. Die anderen müssen es beschreiben. In der ersten Runde höchstens einmal je Crew (KI-046). Nur in Crews ab drei Personen. Die Lehrkraft kann Nebel abschalten.
+- **Prüfung in Stufe 4 (0.5):** Das Neutronen-Pult wählt den Rechenweg, zum Beispiel „Ziehe 1 ab. Halbiere das Ergebnis.“ Danach erklärt das Spiel, warum man halbiert (KI-046). Damit ist jede Stufe vor dem Zünden geprüft (KI-042).
 - **Demo (0.5):** Drei vom Computer gesteuerte Helfer lesen ihre Karten vor, warten, bis man die eigene mit „Vorlesen“ teilt, und bedienen nur ihre Pulte. So lernt eine Lehrkraft das Spiel ohne Klasse kennen, und Einzelne können üben. Grenze: Die Helfer kennen die Lösung aus dem Spielstand und machen keine Fehler. Echte Absprachen ersetzt das nicht.
 - **Fehlt:** Störfall Doppelprüfung (zum Teil durch die Prüfung ersetzt), Farbe und Form der Schmiede je Crew, Wahl der Crew nach Sitzplatz.
 - **Schwachstellen:** Wer die 18 Massenzahlen auswendig kennt, findet in Stufe 4 das Element weiter mit einer Karte. Die Prüfung lässt sich mit Glück raten, eins zu drei. Der Sturm wartet für alle, sobald eine Crew im Quiz ist. In Stufe 1 genügt eine Karte, sie ist die Einführung.

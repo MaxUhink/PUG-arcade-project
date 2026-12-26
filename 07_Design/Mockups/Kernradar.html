@@ -36,7 +36,7 @@ summary{cursor:pointer;font-weight:700;padding:10px 0;min-height:44px}.ps{margin
 #kopf{display:grid;grid-template-columns:48px minmax(0,1fr);gap:12px;align-items:center}
 #order{font:700 19px/1.25 var(--titel);min-height:46px}#order small{display:block;font:400 16px/1.35 "Atkinson Hyperlegible",system-ui,sans-serif;color:var(--ink2)}
 #stat{display:flex;justify-content:space-between;align-items:center;gap:8px 14px;font-weight:700;font-size:16px;flex-wrap:wrap}
-#liste{display:none;margin:0;padding:0;list-style:none;font-size:17px}#liste li{padding:5px 0;border-bottom:1px solid var(--rand)}
+#liste{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0;padding:0;list-style:none;font-size:17px}#liste small,.bahnen small{display:block;font-size:16px;color:var(--ink2)}#dc:focus{outline:none}#cv:focus-visible{outline:4px solid var(--amber);outline-offset:-4px}#liste li{padding:5px 0;border-bottom:1px solid var(--rand)}
 #feld{position:relative;overflow:hidden;background:#0b1626}#cv{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
 #top{position:absolute;top:10px;right:10px;display:flex;gap:8px}
 #unten{position:absolute;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));display:flex;justify-content:flex-end;gap:10px}#ok{min-height:56px;border-color:#fff}#ok:disabled{background:#33465c;border-color:#8aa0b8}#proben{flex:1;max-width:260px}#proben button{min-height:48px}
@@ -44,12 +44,13 @@ summary{cursor:pointer;font-weight:700;padding:10px 0;min-height:44px}.ps{margin
 #dlg.halb{inset:auto 0 0 0;max-height:78%;border-top:4px solid var(--petrol);padding-top:12px}
 .karten{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.karten button{padding:8px 4px;display:grid;justify-items:center;gap:4px;font-size:16px;hyphens:auto}.karten svg{width:84px;height:84px;max-width:100%}.karten button:disabled{color:var(--ink);cursor:default}.karten .weg{border-color:var(--rot);background:var(--rotT);text-decoration:line-through}.karten .weg svg{opacity:.45}.karten .ok{border-color:var(--gruen);background:var(--gruenT)}.karten .no{border-color:var(--rot);background:var(--rotT)}
 .zu{display:grid;grid-template-columns:auto repeat(3,minmax(0,1fr));gap:8px;align-items:center}.zu button{padding:8px 2px;font-size:16px}.zu button[aria-pressed=true]{background:var(--petrol);border-color:var(--petrol);color:#fff}
+#pr:disabled{background:var(--ruhig);border-color:var(--rand);color:var(--ink2)}
 @media(max-width:420px){.zu button{font-size:15px}}
-@media(min-width:900px) and (orientation:landscape){#app{grid-template-rows:none;grid-template-columns:minmax(0,1fr) 350px}#feld{order:-1}#panel{align-content:start;padding:18px;gap:18px;border:0;border-left:1px solid var(--rand);overflow:auto}#kopf{grid-template-columns:84px minmax(0,1fr)}#steine svg{width:84px;height:84px}#order{font-size:22px;min-height:86px;align-content:center}#liste{display:block}#dlg.halb{inset:0 0 0 auto;width:clamp(448px,48%,500px);padding-inline:16px;max-height:none;border-top:0;border-left:4px solid var(--petrol)}}
+@media(min-width:900px) and (orientation:landscape){#app{grid-template-rows:none;grid-template-columns:minmax(0,1fr) 350px}#feld{order:-1}#panel{align-content:start;padding:18px;gap:18px;border:0;border-left:1px solid var(--rand);overflow:auto}#kopf{grid-template-columns:84px minmax(0,1fr)}#steine svg{width:84px;height:84px}#order{font-size:22px;min-height:86px;align-content:center}#liste{position:static;width:auto;height:auto;clip-path:none}#dlg.halb{inset:0 0 0 auto;width:clamp(448px,48%,500px);padding-inline:16px;max-height:none;border-top:0;border-left:4px solid var(--petrol)}}
 </style></head><body>
 <div id="app"><div id="panel"><div id="kopf"><div id="steine" role="img"></div><div id="order"></div></div><div id="stat"><span id="sch"></span><span id="pt"></span><button class="schalter" aria-pressed="false"><i></i>Einfache Sprache</button></div><ol id="liste" aria-label="Beobachtungen"></ol></div>
-<div id="feld"><canvas id="cv" aria-label="Messfeld: am linken oder unteren Rand ziehen und loslassen schießt ein Teilchen"></canvas><div id="top"><button id="hilfe">Hilfe</button><button id="pause">Pause</button></div><div id="msg" role="status"></div><div id="unten"><div id="proben" class="gleit" role="group" aria-label="Probe wählen"><button data-i="0">A</button><button data-i="1">B</button><button data-i="2">C</button></div><button class="big" id="ok"></button></div></div></div>
-<div id="dlg"><div id="dkopf"><img id="logo" alt=""><button class="schalter" aria-pressed="false"><i></i>Einfache Sprache</button></div><div id="dc"></div></div>
+<div id="feld"><canvas id="cv" tabindex="0" role="application" aria-label="Messfeld. Pfeil hoch und runter zielt von links, Pfeil links und rechts von unten. Leertaste schießt. M setzt eine Markierung. Mit Finger oder Maus am Rand ziehen und loslassen."></canvas><div id="top"><button id="hilfe">Hilfe</button><button id="pause">Pause</button></div><div id="msg" role="status"></div><div id="unten"><div id="proben" class="gleit" role="group" aria-label="Probe wählen"><button data-i="0">A</button><button data-i="1">B</button><button data-i="2">C</button></div><button class="big" id="ok"></button></div></div></div>
+<div id="dlg"><div id="dkopf"><img id="logo" alt=""><button class="schalter" aria-pressed="false"><i></i>Einfache Sprache</button></div><div id="dc" tabindex="-1"></div></div>
 <script>
 'use strict';
 // POOL-ANFANG
@@ -278,6 +279,11 @@ function bahn(seite,q,ks,grob=.01){let[x,y,u,v]=seite==='l'?[0,q,1,0]:[q,1,0,-1]
  const w=seite==='l'?Math.atan2(v,u):Math.atan2(u,-v);return{seite,q,p,t,w:w*180/Math.PI}}
 const art=b=>{const g=Math.abs(b.w);return g>90?'zurück':g<5?'gerade':'schräg'};
 function wort(b){const a=art(b);if(a==='zurück')return T('zurückgestreut','kommt zurück');if(a==='gerade')return T('fast geradeaus','fast gerade');const r=b.seite==='l'?b.w>0?'unten':'oben':b.w>0?'rechts':'links';return T('nach '+r+' abgelenkt','biegt nach '+r)}
+// Eine Bahn in Worten, ohne Farbe und Bild: Start, Knick, Richtung, Ende. Felder heißen wie im Raster, zum Beispiel C4.
+const feld=(x,y)=>'ABCDEFGHIJ'[Math.max(0,Math.min(9,Math.floor(x*10)))]+(Math.max(0,Math.min(9,Math.floor(y*10)))+1);
+function knick(b){let m=0,o=null;const v=(a,c)=>Math.atan2(c[1]-a[1],c[0]-a[0]);for(let i=5;i<b.p.length-5;i++){let d=v(b.p[i],b.p[i+5])-v(b.p[i-5],b.p[i]);d=Math.abs(Math.atan2(Math.sin(d),Math.cos(d)))/((b.p[i+5][2]-b.p[i-5][2])||1);if(d>m){m=d;o=b.p[i]}}return o}
+function inWorten(b){const a=art(b),k=knick(b),e=b.p.at(-1),g=Math.round(Math.abs(b.w)/5)*5,rand=e[0]<.01?'links':e[0]>.99?'rechts':e[1]<.01?'oben':'unten';
+ return `Start ${b.seite==='l'?'links':'unten'} bei ${b.seite==='l'?feld(0,b.q):feld(b.q,1)}. `+(a==='gerade'?T('Kein deutlicher Knick.','Kein Knick.'):T(`Knick bei ${feld(k[0],k[1])}, um etwa ${g} Grad.`,`Knick bei ${feld(k[0],k[1])}.`))+` Ende ${rand} bei ${feld(e[0],e[1])}.`}
 // Wie weit liegt eine vorhergesagte Bahn neben der gemessenen? Vergleich an Austrittsort und Richtung.
 const daneben=(a,b)=>Math.hypot(a.p.at(-1)[0]-b.p.at(-1)[0],a.p.at(-1)[1]-b.p.at(-1)[1])+Math.abs(a.w-b.w)/180;
 
@@ -286,7 +292,8 @@ const MODELL=[['Massive Kugel','kugel'],['Rosinenkuchen','teig'],['Kern und Hül
 const mini=i=>`<svg viewBox="0 0 84 84" aria-hidden="true">${i===0?'<circle cx="42" cy="42" r="34" fill="#94a3b8"/>':i===1?'<circle cx="42" cy="42" r="34" fill="#FDF0EC" stroke="#D64317" stroke-width="2"/>'+[[-14,-10],[12,-14],[-4,12],[17,10]].map(d=>`<circle cx="${42+d[0]}" cy="${42+d[1]}" r="5" fill="#2D6F9D"/>`).join(''):'<circle cx="42" cy="42" r="34" fill="#EAF2F7" stroke="#2D6F9D" stroke-width="2"/><circle cx="42" cy="42" r="4" fill="#D64317"/>'}</svg>`;
 const bild=(s,t)=>`<svg viewBox="0 0 400 130" role="img" aria-label="${t}">${s}</svg>`;
 const pfad=d=>`<path d="${d}" fill="none" stroke="#8A5300" stroke-width="3"/>`,kernp=(x,y)=>`<circle cx="${x}" cy="${y}" r="7" fill="#D64317"/>`,plus=(x,y)=>`<circle cx="${x}" cy="${y}" r="9" fill="#EA9300"/><path d="M${x-5} ${y}h10M${x} ${y-5}v10" stroke="#1E293B" stroke-width="2"/>`;
-const AUFGABEN=[{art:'kern',n:1,schuss:6},{art:'kern',n:1,schuss:5},{art:'modell',schuss:3},{art:'modell',schuss:3},{art:'modell',schuss:3},{art:'kern',n:2,schuss:8},{art:'ladung',schuss:6},{art:'finale',schuss:0}];
+const AUFGABEN=[{art:'kern',n:1,schuss:6},{art:'kern',n:1,schuss:5},{art:'modell',schuss:3},{art:'modell',schuss:3},{art:'modell',schuss:3,vorher:true},{art:'kern',n:2,schuss:8},{art:'ladung',schuss:6},{art:'finale',schuss:0}];
+const modellKern=i=>({x:.5,y:.5,d:.035,R:.4,art:MODELL[i][1]});
 const LEVEL={0:1,2:2,5:3,6:4,7:5},FRAGEN={2:[9],5:[10],6:[11],7:[9,10,11]};
 const SPIELHILFE={
  kern:()=>[T('Kern und Teilchen sind beide positiv. Sie stoßen sich ab. Auf welcher Seite einer gekrümmten Bahn liegt also der Kern?','Kern: plus. Teilchen: plus. Plus und plus stoßen sich ab. Wo ist der Kern: innen oder außen an der Kurve?'),bild(pfad('M20 45Q180 45 230 36L380 6')+pfad('M20 95Q180 95 230 102L380 126')+plus(20,45)+plus(20,95)+kernp(222,70),'Eine Bahn biegt nach oben, eine nach unten, der Kern liegt dazwischen'),T('Beispiel: Schuss 1 biegt nach oben, Schuss 2 darunter biegt nach unten. Der Kern liegt zwischen beiden. Dort, wo die Bahnen knicken, ist er am nächsten. Ein Schuss von der anderen Seite prüft deine Vermutung.','Beispiel: Schuss 1 biegt nach oben. Schuss 2 ist tiefer und biegt nach unten. Der Kern ist dazwischen. Er ist nahe am Knick.')],
@@ -301,27 +308,27 @@ function start(){let m;do m=[0,1,2].map(()=>Math.floor(Math.random()*3));while(n
 function naechste(){S.i++;if(S.i===AUFGABEN.length)return ende();const f=FRAGEN[S.i];f?eichen(f,()=>aufgabe()):aufgabe()}
 function aufgabe(){const a=AUFGABEN[S.i];A={...a,rest:a.schuss+(a.schuss?S.extra:0),shots:[],marken:[],kerne:[],flug:null,zeig:false,soll:null,versuch:0,probe:0};S.extra=0;
  if(a.art==='kern'){const ks=[];while(ks.length<a.n){const k={x:zufall(.22,.78),y:zufall(.22,.78),d:a.n>1?.055:.07,R:a.n>1?.5:.7,art:'punkt'};if(ks.every(o=>Math.hypot(o.x-k.x,o.y-k.y)>.38))ks.push(k)}A.kerne=ks}
- if(a.art==='modell'){A.m=S.modelle[S.i-2];A.kerne=[{x:.5,y:.5,d:.035,R:.4,art:MODELL[A.m][1]}]}
+ if(a.art==='modell'){A.m=S.modelle[S.i-2];A.kerne=[modellKern(A.m)];if(a.vorher){A.q=wahl([.42,.44,.56,.58]);A.ord=mix([0,1,2]);A.linien=A.ord.map(i=>bahn('l',A.q,[modellKern(i)]));A.wahl=[-1,-1,-1];A.offen=true}}
  if(a.art==='ladung'){A.ord=mix([0,1,2]);A.proben=A.ord.map(i=>[{x:.5,y:.5,d:.09*METALL[i][1]/79,R:.7,art:'punkt'}]);A.kerne=A.proben[0];A.wahl=[-1,-1,-1]}
  if(a.art==='finale'){const ks=[{x:.5,y:.4803,d:.00088,R:.5,art:'punkt'}];A.kerne=ks;A.viele=mix(Array.from({length:1000},(_,i)=>bahn('l',(i+.5)/1000,ks,.04)));A.n=0;A.gem=0}
  const l=LEVEL[S.i];l?vorstellen(l):los()}
 const EIN={1:['Finde den Kern',T('Irgendwo im Feld liegt ein unsichtbarer Atomkern. Schieße positiv geladene Alpha-Teilchen hindurch und schließe aus den Bahnen, wo er ist.','Im Feld ist ein Atomkern. Du siehst ihn nicht. Schieße Teilchen durch das Feld. Die Bahnen verraten den Ort.'),T('<b>Zielen:</b> Ziehe am linken oder unteren Rand. Loslassen schießt. Ziehst du ins Feld, bricht der Schuss ab.','<b>Zielen:</b> Ziehe am linken oder unteren Rand. <b>Loslassen</b> schießt.'),T('<b>Markieren:</b> Tippe ins Feld, wo du den Kern vermutest. Ein falscher Tipp kostet einen Schuss.','<b>Markieren:</b> Tippe auf den Ort im Feld. Falsch kostet einen Schuss.')],
- 2:['Welches Modell steckt dahinter?',T('Der Computer rechnet mit einem von drei Atommodellen. Du siehst nur die Bahnen. Mit welchem Modell rechnet er?','Der Computer benutzt ein Modell vom Atom. Du siehst nur die Bahnen. Welches Modell ist es?'),T('Drei Runden mit je drei Schüssen. Ein Modell kann mehrmals vorkommen.','Drei Runden. Drei Schüsse pro Runde. Ein Modell kann zweimal kommen.')],
+ 2:['Welches Modell steckt dahinter?',T('Der Computer rechnet mit einem von drei Atommodellen. Du siehst nur die Bahnen. Mit welchem Modell rechnet er?','Der Computer benutzt ein Modell vom Atom. Du siehst nur die Bahnen. Welches Modell ist es?'),T('Drei Runden mit je drei Schüssen. Ein Modell kann mehrmals vorkommen. In der dritten Runde sagst du die Bahnen vorher.','Drei Runden. Drei Schüsse pro Runde. Ein Modell kann zweimal kommen. In Runde 3 sagst du zuerst: So fliegt das Teilchen.'),T('<b>Spielregel:</b> An der massiven Kugel prallen Teilchen ab. Das ist eine Annahme für dieses Spiel. Dalton hat dazu nichts vorhergesagt.','<b>Regel im Spiel:</b> Von der massiven Kugel prallen Teilchen ab.')],
  3:['Zwei Kerne',T('Jetzt liegen zwei Atomkerne im Feld. Beide lenken die Teilchen ab. Setze zwei Markierungen.','Jetzt sind zwei Kerne im Feld. Finde beide. Setze zwei Punkte.')],
  4:['Welche Probe ist Gold?',T('Drei Proben, drei Metalle: Aluminium mit 13, Silber mit 47 und Gold mit 79 Protonen im Kern. Der Kern liegt sichtbar in der Mitte. Alle Teilchen starten gleich schnell.','Drei Proben: Aluminium (13 Protonen), Silber (47) und Gold (79). Du siehst den Kern. Alle Teilchen starten gleich schnell.'),T('Wechsle unten die Probe. Ordne dann jeder Probe ihr Metall zu.','Unten wählst du die Probe. Welches Metall ist es?')],
  5:['Tausend Teilchen',T('Bisher war der Kern stark vergrößert, damit du ihn finden kannst. Jetzt ist er viel kleiner. Beobachte, was tausend Teilchen tun.','Der Kern war bisher viel zu groß. Jetzt ist er viel kleiner. Schau zu: 1000 Teilchen fliegen.')]};
 function vorstellen(l){mode='pause';const e=EIN[l];ui();auf(`<p>Level ${l} von 5</p><h2>${e[0]}</h2>${e.slice(1).map(x=>`<p>${x}</p>`).join('')}<button class="big" id="go">Los geht’s</button>`,true);$('go').onclick=los}
-function los(){mode=A.art==='finale'?'finale':'run';zu();ui();if(A.art==='kern'&&S.i<2)sag(T('Ziehe am Rand und lass los.','Ziehe am Rand. Lass los.'),4)}
+function los(){mode=A.art==='finale'?'finale':'run';zu();ui();if(A.offen)sag(T('Drei gestrichelte Bahnen, eine je Modell. Ordne sie zu, bevor geschossen wird.','Drei Linien. Eine Linie für jedes Modell. Ordne sie zu.'),7);if(A.art==='kern'&&S.i<2)sag(T('Ziehe am Rand und lass los.','Ziehe am Rand. Lass los.'),4)}
 const sag=(t,d=3.2)=>{$('msg').innerHTML=t;$('msg').classList.add('on');msgT=d};
 
 // ---------- Schießen und Markieren ----------
 const RASTER=.06;
-function schuss(seite,q){if(mode!=='run'||A.flug)return;if(!A.rest)return sag(A.art==='kern'?T('Keine Schüsse mehr. Markiere jetzt den Kern.','Keine Schüsse mehr. Wo ist der Kern?'):T('Keine Schüsse mehr. Entscheide dich jetzt.','Keine Schüsse mehr. Wähle jetzt.'));
+function schuss(seite,q){if(mode!=='run'||A.flug)return;if(A.offen)return sag(T('Sage zuerst vorher, welche Linie zu welchem Modell gehört.','Zuerst: Welche Linie passt zu welchem Modell?'));if(!A.rest)return sag(A.art==='kern'?T('Keine Schüsse mehr. Markiere jetzt den Kern.','Keine Schüsse mehr. Wo ist der Kern?'):T('Keine Schüsse mehr. Entscheide dich jetzt.','Keine Schüsse mehr. Wähle jetzt.'));
  A.rest--;S.schuesse++;A.soll=null;const b=bahn(seite,q,A.kerne);b.probe=A.probe;A.shots.push(b);A.flug={b,t:0};if(RUHE)A.flug.t=99;ui()}
 function gelandet(){const b=A.flug.b;A.flug=null;sag((A.art==='ladung'?'Probe '+'ABC'[b.probe]:'Schuss '+A.shots.length)+': '+wort(b),2.6);ui()}
 const TREFF=.075;
 function pruefen(){if(mode!=='run'||A.flug)return;
- if(A.art==='modell')return modellWahl();if(A.art==='ladung')return zuordnen();
+ if(A.offen)return vorhersagen();if(A.art==='modell')return modellWahl();if(A.art==='ladung')return zuordnen();
  const offen=A.kerne.filter(k=>!k.da),frei=A.marken.filter(m=>!m.fest);let neu=0;
  for(const k of offen){const m=frei.filter(m=>!m.fest).sort((a,b)=>Math.hypot(a.x-k.x,a.y-k.y)-Math.hypot(b.x-k.x,b.y-k.y))[0];if(m&&Math.hypot(m.x-k.x,m.y-k.y)<=TREFF){m.fest=k.da=true;neu++}}
  if(A.kerne.every(k=>k.da)){if(!A.versuch)S.erst++;const p=100*A.n+20*A.rest;S.punkte+=p;return zeigen(true,p)}
@@ -339,9 +346,20 @@ function fertig(ok,p,text){mode='pause';auf(`<p class="rueck ${ok?'gut':'noch'}"
 const WARUM=[T('Durch die Kugel kam kein Teilchen hindurch. Das passt zu einer massiven Kugel.','Alles prallt am Rand ab. Das passt zur massiven Kugel.'),T('Auch mitten hindurch fliegen die Teilchen fast gerade. Die positive Ladung ist im ganzen Atom verteilt und nirgends stark genug.','Alle fliegen fast gerade durch, auch in der Mitte. Plus ist überall ein bisschen, aber nirgends viel.'),T('Weit außen fliegen die Teilchen fast gerade, nahe der Mitte werden sie stark abgelenkt. Dort sitzt die positive Ladung auf engem Raum.','Außen fliegen sie fast gerade. In der Mitte werden sie stark abgelenkt. Dort ist der Kern.')];
 const karten=()=>`<div class="karten">${MODELL.map((m,i)=>`<button data-m="${i}">${mini(i)}<span>${m[0]}</span></button>`).join('')}</div>`;
 function modellWahl(){if(!A.shots.length)return sag('Schieße zuerst.');mode='pause';auf(`<h2>${T('Zu welchem Modell passen die Bahnen?','Welches Modell passt?')}</h2>${karten()}<div id="fb" role="status"></div><button id="zr">${T('Noch einmal ansehen','Zurück')}</button>`,true);$('zr').onclick=()=>{mode='run';zu()};
- const bs=[...document.querySelectorAll('.karten button')];bs.forEach((b,i)=>b.onclick=()=>{const ok=i===A.m,p=ok?60+20*A.rest:0;bs.forEach(x=>x.disabled=true);bs[A.m].classList.add('ok');if(ok){S.erst++;S.punkte+=p}else{b.classList.add('no');merke('Vorhersagen der Atommodelle')}
+ const bs=[...document.querySelectorAll('.karten button')];bs.forEach((b,i)=>b.onclick=()=>{const ok=i===A.m,p=ok?(A.vorher?20:60)+20*A.rest:0;bs.forEach(x=>x.disabled=true);bs[A.m].classList.add('ok');if(ok){if(!A.vorher||A.sicher)S.erst++;S.punkte+=p}else{b.classList.add('no');merke('Vorhersagen der Atommodelle')}
   A.zeig=true;$('zr').remove();ui();const nichtMitte=!ok&&A.m!==0&&!A.shots.some(s=>Math.abs(s.q-.5)<.06);
   $('fb').innerHTML=`<p class="rueck ${ok?'gut':'noch'}"><b>${ok?`✓ Richtig. ${p} Punkte.`:`↻ Noch nicht ganz. Es war: ${MODELL[A.m][0]}.`}</b> ${WARUM[A.m]} ${nichtMitte?T('Kein Schuss ging durch die Mitte. Gerade dort unterscheiden sich die Modelle.','Schieße nächstes Mal auch in die Mitte.'):''}</p><button class="big" id="nx">Weiter</button>`;$('nx').onclick=naechste;$('nx').scrollIntoView({block:'nearest'})})}
+
+// Dritte Runde: erst alle drei Bahnen den Modellen zuordnen, dann misst der Schuss, welches Modell der Computer benutzt.
+const VORTIPP=[T('Eine massive Kugel lässt nichts hinein. Wo endet dann die Bahn?','In die massive Kugel kommt nichts hinein. Wohin fliegt das Teilchen?'),T('Im Rosinenkuchen ist die positive Ladung überall dünn verteilt. Stößt sie an einer Stelle besonders stark ab?','Im Rosinenkuchen ist überall ein bisschen Plus. Biegt das die Bahn stark?'),T('Beim Modell mit Kern und Hülle sitzt die positive Ladung in der Mitte. Das Teilchen fliegt knapp daran vorbei. Was macht der Kern mit ihm?','Kern und Hülle: Das Plus ist in der Mitte. Das Teilchen fliegt nah vorbei. Was passiert?')];
+const linienBild=()=>`<svg viewBox="0 0 400 270" style="display:block;width:100%;max-width:420px;margin:0 auto 10px;border-radius:10px;background:#10233b" role="img" aria-label="Drei Bahnen durch ein Atom, unten in Worten beschrieben"><circle cx="200" cy="135" r="160" fill="none" stroke="#8fb7d8" stroke-width="2" stroke-dasharray="6 8"/>${A.linien.map((b,l)=>{const q=b.p[Math.max(0,b.p.length-9)],y=v=>(v-.5)*400+135,h=y(q[1])+(Math.abs(b.w)>90?Math.sign(q[1]-b.q)*26:0);return`<path d="M${b.p.filter((_,i)=>i%4===0||i===b.p.length-1).map(p=>(p[0]*400).toFixed(1)+' '+y(p[1]).toFixed(1)).join('L')}" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="${['2 7','12 7','18 5 3 5'][l]}"/><circle cx="${q[0]*400}" cy="${h}" r="13" fill="#fff"/><text x="${q[0]*400}" y="${h+6}" text-anchor="middle" font-weight="800" font-size="17" fill="#10233b">${l+1}</text>`}).join('')}</svg>`;
+function vorhersagen(){mode='pause';auf(`<h2>${T('Ein Teilchen, drei Vorhersagen. Welche Linie gehört zu welchem Modell?','Welche Linie passt zu welchem Modell?')}</h2>${linienBild()}<div class="zu">${[0,1,2].map(l=>`<b>Linie ${l+1}</b>`+MODELL.map((m,i)=>`<button data-p="${l}" data-i="${i}">${m[0]}</button>`).join('')).join('')}</div><details><summary>Linien in Worten</summary>${[0,1,2].map(l=>`<p><b>Linie ${l+1}:</b> ${inWorten(A.linien[l])}</p>`).join('')}</details><div id="fb" role="status"></div><div class="row"><button class="big" id="pr">Prüfen</button><button id="zr">${T('Noch einmal ansehen','Zurück')}</button></div>`,true);
+ const bs=[...document.querySelectorAll('.zu button')],mal=()=>{bs.forEach(b=>b.setAttribute('aria-pressed',A.wahl[+b.dataset.p]===+b.dataset.i));$('pr').disabled=A.wahl.includes(-1)};mal();
+ bs.forEach(b=>b.onclick=()=>{const p=+b.dataset.p,i=+b.dataset.i;A.wahl=A.wahl.map((w,j)=>j===p?i:w===i?-1:w);mal()});$('zr').onclick=()=>{mode='run';zu()};
+ $('pr').onclick=()=>{const falsch=A.ord.findIndex((m,l)=>A.wahl[l]!==m),ok=falsch<0;
+  if(!ok&&!A.versuch){A.versuch++;const m=A.ord[falsch];A.wahl=A.wahl.map((w,l)=>w===A.ord[l]?w:-1);mal();$('fb').innerHTML=`<p class="rueck noch"><b>↻ Noch nicht, du hast noch einen Versuch.</b> ${VORTIPP[m]}</p>`;$('fb').scrollIntoView({block:'nearest'});return}
+  const p=ok?(A.versuch?30:60):0;S.punkte+=p;A.offen=false;A.sicher=ok&&!A.versuch;if(!ok)merke('Vorhersagen der Atommodelle');bs.forEach(b=>{b.disabled=true;b.setAttribute('aria-pressed',A.ord[+b.dataset.p]===+b.dataset.i)});$('pr').remove();$('zr').remove();
+  $('fb').innerHTML=`<p class="rueck ${ok?'gut':'noch'}"><b>${ok?`✓ Gut vorhergesagt. ${p} Punkte.`:'↻ Noch nicht ganz. So passt es.'}</b> ${T('Jetzt kommt der Versuch: Welche der drei Linien fliegt das Teilchen wirklich?','Jetzt schießen wir. Welche Linie fliegt das Teilchen?')}</p><button class="big" id="nx">Schießen</button>`;$('nx').onclick=()=>{mode='run';zu();schuss('l',A.q)};$('nx').scrollIntoView({block:'nearest'})}}
 
 // ---------- Drei Metalle ----------
 const stufe=b=>Math.round(Math.abs(b.q-.5)/RASTER);
@@ -371,14 +389,15 @@ function runde(ids,i=0,r=0){mode='menu';if(i===ids.length){auf(`<h1 class="voll"
  frage(POOL.find(q=>q[0]===ids[i]),`Übung ${i+1} von ${ids.length}`,()=>'Weiter',ok=>runde(ids,i+1,r+ok))}
 
 // ---------- Anzeige ----------
-const auf=(h,halb)=>{$('dlg').hidden=false;$('dlg').classList.toggle('halb',!!halb);$('dc').innerHTML=h;kopfLogo();$('dlg').scrollTop=0;$('msg').classList.remove('on');msgT=0;ziel=null;$('top').hidden=$('unten').hidden=true},zu=()=>{$('dlg').hidden=true;$('top').hidden=$('unten').hidden=false};
+const auf=(h,halb)=>{$('dlg').hidden=false;$('dlg').classList.toggle('halb',!!halb);$('dc').innerHTML=h;kopfLogo();$('dlg').scrollTop=0;$('msg').classList.remove('on');msgT=0;ziel=null;$('top').hidden=$('unten').hidden=true;if(tasten)$('dc').focus()},zu=()=>{$('dlg').hidden=true;$('top').hidden=$('unten').hidden=false;if(tasten)$('cv').focus()};
+let tasten=false;addEventListener('keydown',()=>tasten=true,true);addEventListener('pointerdown',()=>tasten=false,true);
 function ui(){if(!S||!A)return;const i=Math.min(S.i,7);steine(Math.min(8,mode==='ende'?8:S.i),`Fortschritt: ${S.i} von 8 Aufgaben`);
  $('order').innerHTML={kern:A.n>1?'Finde beide Kerne':'Finde den Kern',modell:'Welches Modell ist es?',ladung:'Aluminium, Silber oder Gold?',finale:'Tausend Teilchen'}[A.art]+`<small>Aufgabe ${i+1} von 8</small>`;
  $('sch').innerHTML=A.art==='finale'?'':`Schüsse: ${A.rest}`;$('pt').textContent=S.punkte+' Punkte';
- $('ok').innerHTML={kern:A.n>1?'Kerne prüfen':'Kern prüfen',modell:'Modell wählen',ladung:'Zuordnen',finale:'Auswerten'}[A.art];
- $('ok').disabled=!!A.flug||mode==='warte'||(A.art==='kern'?A.marken.length<A.n||!A.shots.length:A.art==='finale'?A.gem<1000:!A.shots.length);
+ $('ok').innerHTML={kern:A.n>1?'Kerne prüfen':'Kern prüfen',modell:A.offen?'Bahnen vorhersagen':'Modell wählen',ladung:'Zuordnen',finale:'Auswerten'}[A.art];
+ $('ok').disabled=!!A.flug||mode==='warte'||(A.art==='kern'?A.marken.length<A.n||!A.shots.length:A.art==='finale'?A.gem<1000:!A.shots.length&&!A.offen);
  $('proben').hidden=A.art!=='ladung';$('proben').style.setProperty('--i',A.probe);[...$('proben').children].forEach((b,j)=>b.setAttribute('aria-pressed',j===A.probe));
- $('liste').innerHTML=A.shots.filter(b=>b!==A.flug?.b).map((b,j)=>`<li><b>${A.art==='ladung'?'Probe '+'ABC'[b.probe]:'Schuss '+(j+1)}:</b> ${wort(b)}</li>`).join('')}
+ $('liste').innerHTML=A.shots.filter(b=>b!==A.flug?.b).map((b,j)=>`<li><b>${A.art==='ladung'?'Probe '+'ABC'[b.probe]:'Schuss '+(j+1)}:</b> ${wort(b)}<small>${inWorten(b)}</small></li>`).join('')}
 $('ok').onclick=()=>mode==='finale'?auswerten():pruefen();
 $('proben').onclick=e=>{const b=e.target.closest('button');if(b&&mode==='run'&&!A.flug){A.probe=+b.dataset.i;A.kerne=A.proben[A.probe];ui()}};
 
@@ -395,6 +414,7 @@ function malen(){const c=$('cv'),b=c.getBoundingClientRect(),d=Math.min(devicePi
  const g=c.getContext('2d');g.setTransform(d,0,0,d,0,0);g.fillStyle='#0b1626';g.fillRect(0,0,W,H);
  const L=Math.max(120,Math.min(W-RAND-14,H-70-RAND-72));geo={x0:Math.round((W-L-RAND-14)/2)+RAND,y0:70+Math.max(0,Math.round((H-70-RAND-72-L)/2)),L};const{x0,y0}=geo;
  g.fillStyle='#10233b';g.fillRect(x0,y0,L,L);g.strokeStyle='#ffffff14';g.lineWidth=1;for(let i=1;i<10;i++){g.beginPath();g.moveTo(x0+i*L/10,y0);g.lineTo(x0+i*L/10,y0+L);g.moveTo(x0,y0+i*L/10);g.lineTo(x0+L,y0+i*L/10);g.stroke()}
+ if(A&&A.art!=='finale'){g.fillStyle='#9db8d3';g.font='600 12px system-ui,sans-serif';g.textAlign='center';g.textBaseline='middle';for(let i=0;i<10;i++){g.fillText('ABCDEFGHIJ'[i],x0+(i+.5)*L/10,y0+9);g.fillText(i+1,x0+L-11,y0+(i+.5)*L/10+(i?0:9))}}
  g.strokeStyle='#5d83a8';g.lineWidth=2;g.strokeRect(x0,y0,L,L);if(!A)return;const er=Math.max(8,L*.017),unten=A.art!=='ladung'&&A.art!=='finale';
  if(A.art==='finale')return viele(g,d,W,H);
  // Schienen am Rand
@@ -404,6 +424,7 @@ function malen(){const c=$('cv'),b=c.getBoundingClientRect(),d=Math.min(devicePi
  if(A.art==='modell'){const[x,y]=px(.5,.5);g.strokeStyle='#8fb7d8';g.lineWidth=2;g.setLineDash([6,8]);g.beginPath();g.arc(x,y,.4*L,0,7);g.stroke();g.setLineDash([]);
   if(A.zeig){g.globalAlpha=.4;g.fillStyle=A.m===0?'#94a3b8':A.m===1?'#d6643a':'#2D6F9D';g.beginPath();g.arc(x,y,.4*L,0,7);g.fill();g.globalAlpha=1;if(A.m===1)[[-.16,-.12],[.14,-.2],[-.05,.14],[.2,.1],[.02,-.05],[-.22,.1]].forEach(q=>{g.fillStyle='#5fe0ff';g.beginPath();g.arc(x+q[0]*L,y+q[1]*L,er*.8,0,7);g.fill()})}}
  if(ziel?.ok){g.strokeStyle='#ffd23f90';g.setLineDash([3,9]);g.lineWidth=2;g.beginPath();const[a,e]=ziel.seite==='l'?[px(0,ziel.q),px(1,ziel.q)]:[px(ziel.q,1),px(ziel.q,0)];g.moveTo(...a);g.lineTo(...e);g.stroke();g.setLineDash([])}
+ if(A.linien)A.linien.forEach((b,i)=>{g.strokeStyle='#ffffffb0';g.lineWidth=2.5;g.setLineDash([[2,7],[12,7],[18,5,3,5]][i]);linie(g,b.p);g.setLineDash([])});
  A.shots.forEach((s,i)=>{const fl=A.flug?.b===s;g.strokeStyle=fl?'#fff':farbe(s);g.lineWidth=3;g.globalAlpha=A.art==='ladung'&&s.probe!==A.probe?.55:1;linie(g,s.p,fl?A.flug.t:1e9);g.globalAlpha=1});
  if(A.soll){g.strokeStyle='#fff';g.lineWidth=3;g.setLineDash([10,8]);linie(g,A.soll.p);g.setLineDash([])}
  const sichtbar=A.art==='ladung'||A.zeig&&(A.art==='kern'||A.m===2);
@@ -412,8 +433,9 @@ function malen(){const c=$('cv'),b=c.getBoundingClientRect(),d=Math.min(devicePi
  if(A.flug){const p=A.flug.b.p,t=A.flug.t;let i=p.findIndex(q=>q[2]>=t);if(i<0)i=p.length-1;teilchen(g,...px(p[i][0],p[i][1]),er)}
  g.restore();
  // Beschriftung am Startpunkt, damit Bahnen nicht nur an der Farbe zu erkennen sind
+ if(A.linien)A.linien.forEach((b,i)=>{const q=b.p[Math.max(0,b.p.length-9)],[a,e]=px(q[0],q[1]+(Math.abs(b.w)>90?Math.sign(q[1]-b.q)*.045:0));g.fillStyle='#fff';g.beginPath();g.arc(a,e,13,0,7);g.fill();g.fillStyle='#10233b';g.font='800 16px system-ui,sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(i+1,a,e+1)});
  g.font='700 15px system-ui,sans-serif';g.textAlign='center';g.textBaseline='middle';A.shots.forEach((s,i)=>{let a,e;g.fillStyle=farbe(s);if(A.art==='ladung'){if(A.flug?.b===s)return;const q=s.p[Math.max(0,s.p.length-8)];[a,e]=px(q[0],q[1]);g.fillStyle='#10233b';g.beginPath();g.arc(a,e,12,0,7);g.fill();g.fillStyle=farbe(s)}else{[a,e]=s.seite==='l'?px(0,s.q):px(s.q,1);s.seite==='l'?a-=19:e+=19}g.fillText(A.art==='ladung'?'ABC'[s.probe]:i+1,a,e)});
- if(mode==='run'&&!A.flug&&A.rest)for(const s of unten?['l','u']:['l'])if(!ziel||ziel.seite===s)kanone(g,s,ziel?ziel.q:steht[s],ziel?.ok)}
+ if(mode==='run'&&!A.flug&&A.rest&&!A.offen)for(const s of unten?['l','u']:['l'])if(!ziel||ziel.seite===s)kanone(g,s,ziel?ziel.q:steht[s],ziel?.ok)}
 function viele(g,d,W,H){if(!schicht){schicht=document.createElement('canvas');schicht.width=Math.round(W*d);schicht.height=Math.round(H*d);A.gem=0}
  const s=schicht.getContext('2d');s.setTransform(d,0,0,d,0,0);s.save();s.beginPath();s.rect(geo.x0,geo.y0,geo.L,geo.L);s.clip();
  while(A.gem<A.n){const b=A.viele[A.gem++],w=Math.abs(b.w);s.strokeStyle=w>90?'#ff9d7a':w>10?'#ffd23f':'#9fc4e82e';s.lineWidth=w>10?2.5:1;linie(s,b.p)}s.restore();g.drawImage(schicht,0,0,W,H);
@@ -422,13 +444,21 @@ function viele(g,d,W,H){if(!schicht){schicht=document.createElement('canvas');sc
 // ---------- Bedienung ----------
 const ort=e=>{const r=$('cv').getBoundingClientRect();return[(e.clientX-r.left-geo.x0)/geo.L,(e.clientY-r.top-geo.y0)/geo.L]};
 const klemm=q=>{q=Math.max(.02,Math.min(.98,q));return A.art==='ladung'?.5+Math.max(-4,Math.min(4,Math.round((q-.5)/RASTER)))*RASTER:q};
-$('cv').onpointerdown=e=>{if(mode!=='run'||A.flug)return;const[x,y]=ort(e),rand=RAND/geo.L;try{$('cv').setPointerCapture(e.pointerId)}catch{}
+$('cv').onpointerdown=e=>{setzt=null;if(mode!=='run'||A.flug)return;const[x,y]=ort(e),rand=RAND/geo.L;try{$('cv').setPointerCapture(e.pointerId)}catch{}
  if(x<.02&&y<1.02)ziel={seite:'l',q:klemm(y),ok:true};else if(y>.98&&A.art!=='ladung')ziel={seite:'u',q:klemm(x),ok:true};
  else if(A.art==='kern'&&x>=0&&x<=1&&y>=0&&y<=1){if(!A.shots.length)return sag(T('Schieße zuerst. Ziehe dafür am Rand.','Schieße zuerst. Ziehe am Rand.'));const frei=A.marken.filter(m=>!m.fest).sort((a,b)=>Math.hypot(a.x-x,a.y-y)-Math.hypot(b.x-x,b.y-y));
   zieh=frei[0]&&(Math.hypot(frei[0].x-x,frei[0].y-y)<.1||A.marken.length>=A.n)?frei[0]:null;if(!zieh){zieh={};A.marken.push(zieh)}zieh.x=x;zieh.y=y;ui()}
  if(ziel&&!A.rest){ziel=null;schuss('l',.5)}};
 $('cv').onpointermove=e=>{const[x,y]=ort(e);if(ziel){ziel.q=klemm(ziel.seite==='l'?y:x);ziel.ok=ziel.seite==='l'?x<.25:y>.75}else if(zieh){zieh.x=Math.max(0,Math.min(1,x));zieh.y=Math.max(0,Math.min(1,y))}};
 $('cv').onpointerup=()=>{zieh=null;if(!ziel)return;const z=ziel;ziel=null;if(!z.ok)return;steht[z.seite]=z.q;schuss(z.seite,z.q)};$('cv').onpointercancel=()=>{ziel=zieh=null};
+// Tastatur: Pfeile zielen, Leertaste schießt, M wechselt zwischen Zielen und Markieren. Tab führt zu den Knöpfen.
+let setzt=null;const zeigeZiel=()=>sag(`Ziel ${ziel.seite==='l'?'links':'unten'}, ${ziel.seite==='l'?feld(0,ziel.q):feld(ziel.q,1)}`,3);
+$('cv').onkeydown=e=>{const pf={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]}[e.key],los=e.key===' '||e.key==='Enter';if(!pf&&!los&&e.key.toLowerCase()!=='m')return;e.preventDefault();if(mode!=='run'||A.flug)return;
+ if(e.key.toLowerCase()==='m'){if(A.art!=='kern')return;if(!A.shots.length)return sag('Schieße zuerst.');ziel=null;const frei=A.marken.filter(m=>!m.fest);if(A.marken.length<A.n){setzt={x:.5,y:.5};A.marken.push(setzt)}else setzt=setzt?(frei[frei.indexOf(setzt)+1]||null):frei[0]||null;ui();return sag(setzt?`Markierung auf ${feld(setzt.x,setzt.y)}. Pfeile verschieben, Leertaste setzt.`:'Zielen mit den Pfeilen.',4)}
+ if(setzt){if(los){sag(`Markierung steht auf ${feld(setzt.x,setzt.y)}.`);setzt=null;return}const w=e.shiftKey?.1:.02;setzt.x=Math.max(0,Math.min(1,setzt.x+pf[0]*w));setzt.y=Math.max(0,Math.min(1,setzt.y+pf[1]*w));return sag(`Markierung auf ${feld(setzt.x,setzt.y)}`,3)}
+ if(los){if(e.repeat)return;const z=ziel||{seite:'l',q:steht.l};ziel=null;steht[z.seite]=z.q;return schuss(z.seite,klemm(z.q))}
+ const seite=pf[1]||A.art==='ladung'?'l':'u',d=pf[1]||pf[0],w=A.art==='ladung'?RASTER:e.shiftKey?.1:.02,q=ziel?.seite===seite?ziel.q:steht[seite];if(A.art==='ladung'&&pf[0])return;ziel={seite,q:klemm(ziel?.seite===seite?q+d*w:q),ok:true};zeigeZiel()};
+$('cv').onblur=()=>{ziel=null;setzt=null};
 let letzte=0;function takt(ms){const dt=Math.min(.05,(ms-letzte)/1000);letzte=ms;if(mode==='run'&&A?.flug){A.flug.t+=dt*.95;if(A.flug.t>=A.flug.b.t)gelandet()}
  if(mode==='finale'&&A.n<1000)A.n=Math.min(1000,A.n+(RUHE?1000:Math.ceil(dt*240)));if(mode!=='pause'&&msgT>0&&(msgT-=dt)<=0)$('msg').classList.remove('on');malen();if(mode==='finale'&&A.gem===1000&&$('ok').disabled)ui();requestAnimationFrame(takt)}
 
@@ -447,7 +477,7 @@ function ende(){mode='ende';ui();const alt=lies(),neu=S.punkte>alt;if(neu)schrei
  $('b1').onclick=start;$('mn').onclick=menu;if($('b4'))$('b4').onclick=()=>runde(S.offen.map(z=>waehle([z])[0]))}
 let davor='run';function anhalten(h){if(mode!=='run'&&mode!=='finale')return false;davor=mode;mode='pause';auf(h,h.includes('hi-spiel'));$('go').onclick=()=>{mode=davor;zu()};return true}
 $('pause').onclick=()=>{if(anhalten(`<h1>Pause</h1><div class="row"><button class="big" id="go">Weiterspielen</button>${ENDE_KNOPF}</div>${ENDE_FRAGE}`))haltenKnopf(menu)};
-$('hilfe').onclick=()=>anhalten(`<div class="karte hi hi-spiel">${dreiStufen(SPIELHILFE[A.art]())}</div><p>${{kern:T('Am Rand ziehen und loslassen: schießen. Ins Feld tippen: markieren.','Am Rand ziehen: schießen. Ins Feld tippen: markieren.'),modell:T('Am Rand ziehen und loslassen: schießen.','Am Rand ziehen: schießen.'),ladung:T('Am linken Rand ziehen und loslassen: schießen. Unten die Probe wechseln.','Links am Rand ziehen: schießen. Unten: Probe wählen.'),finale:''}[A.art]}</p><button class="big" id="go">Weiterspielen</button>`);
+$('hilfe').onclick=()=>anhalten(`<div class="karte hi hi-spiel">${dreiStufen(SPIELHILFE[A.art]())}</div><p>${{kern:T('Am Rand ziehen und loslassen: schießen. Ins Feld tippen: markieren.','Am Rand ziehen: schießen. Ins Feld tippen: markieren.'),modell:T('Am Rand ziehen und loslassen: schießen.','Am Rand ziehen: schießen.'),ladung:T('Am linken Rand ziehen und loslassen: schießen. Unten die Probe wechseln.','Links am Rand ziehen: schießen. Unten: Probe wählen.'),finale:''}[A.art]}</p>${A.shots.length?`<details><summary>${T('Bisherige Bahnen in Worten','Die Bahnen in Worten')}</summary><ol class="bahnen">${$('liste').innerHTML}</ol></details>`:''}<details><summary>Mit Tastatur spielen</summary><p>Pfeile zielen, mit Umschalttaste in großen Schritten. Leertaste schießt.${A.art==='kern'?' M setzt eine Markierung, Pfeile verschieben sie, Leertaste legt sie fest.':''} Tab führt zu den Knöpfen.</p></details><button class="big" id="go">Weiterspielen</button>`);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)ziel=zieh=null});
 menu();sprache();requestAnimationFrame(takt);
 </script></body></html>
