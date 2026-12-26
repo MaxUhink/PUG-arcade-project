@@ -1,4 +1,4 @@
-// R-07 · ChatGPT · 26.12.2026 · node test-klassenlabor.mjs im Plattformordner
+// R-24 · ChatGPT · 26.12.2026 · node test-klassenlabor.mjs im Plattformordner
 import { spawn } from 'node:child_process';
 import { createRequire } from 'node:module';
 import assert from 'node:assert/strict';
@@ -26,37 +26,64 @@ try {
  const F=p=>p.frameLocator('iframe');
  const p=leute[0];
  await p.click('#ueben');await F(p).getByText('Proberunde').waitFor();
+ await F(p).locator('#cv').tap();
+ await F(p).getByText('Elektronen: 1 · 1',{exact:true}).waitFor();
  await p.getByText('Zum Warteraum').click();
  await lk.getByText('2 dabei').waitFor();
  await lk.getByText('Spiel starten',{exact:true}).click();
  const tafel=await seite(1180,820);await lk.getByText('Tafel verbinden',{exact:true}).click();await tafel.goto(URL_+'/tafel#'+await lk.textContent('#hinweis .code'));
  await lk.getByText('Klassenrunde starten').click();
- await F(p).locator('#klForm').waitFor();
+ await F(p).locator('.ans button').first().waitFor();
  await lk.getByText('Alle zur Tafel',{exact:true}).click();
  await p.getByText('Schau nach vorne zur Tafel.').waitFor();
  await lk.getByText('Weiterspielen lassen').click();
  await p.locator('.decke').waitFor({state:'detached'});
- const werte=['1','2','21','22','23','24','25','26','27','28','281','282','283','284','285','286','287','288'];
- await Promise.all(leute.map(async (page,i)=>{
-  const f=F(page);
-  for(let n=0;n<9;n++){
-   const ziel=f.locator('#klZiel'), text=await ziel.innerText(), z=Number(text.split(' ').pop()), s=werte[z-1];
-   const form=f.locator('#klForm');
-   assert(await form.evaluate(el=>el.ownerDocument.querySelector('#dlg').scrollWidth<=el.ownerDocument.querySelector('#dlg').clientWidth));
-   const set=async a=>{for(const [j,l] of [...'KLMPG'].entries()) await f.locator('#kl'+l).selectOption(String(a[j]))};
-   if(!i&&!n){
-    await set([0,0,0,1,1]);
-    for(let v=1;v<=2;v++){await form.locator('button').click();await f.getByText('Versuch '+v+' ·',{exact:false}).waitFor()}
+ // Die Probe oben nutzt Touch. Der Bot beschleunigt nur die Flugzeit.
+ const bauen=()=> {
+   for(let i=0;i<5000 && nE()<sollZ();i++){
+    if(S.ringe.at(-1).length===VOLL[aussen()]) $('neu').click();
+    if(!S.schuss&&!S.abprall) $('cv').dispatchEvent(new Event('pointerdown'));
+    schritt(.037);
    }
-   await set([s[0],s[1]||0,s[2]||0,s.length,z===2?8:s.at(-1)]);
-   await form.locator('button').click();
-   await f.getByText(text,{exact:true}).waitFor({state:'detached'});
+   if(nE()!==sollZ()) throw Error('Bau blieb stehen');
+   $('fertig').click();
+ };
+ const wechsel=[];
+ await Promise.all(leute.map(async (page,i)=>{
+  const f=F(page), frame=page.frames().at(-1);
+  for(let n=0;n<9;n++){
+   if(n%2===0){
+    await f.locator('.ans button').first().tap();
+    await f.locator('#nx').tap();
+   }
+   await f.locator('#fertig').waitFor();
+   const nr=await frame.evaluate(()=>klStand.auftrag.nr);
+   await frame.evaluate(bauen);
+   const z=await frame.evaluate(()=>nE());
+   const grid=f.locator('.platz');
+   await grid.waitFor();
+   assert(await grid.evaluate(el=>[...el.querySelectorAll('button')].every(b=>b.offsetWidth>=44&&b.offsetHeight>=44)));
+   if(!i&&!n){
+    for(let v=1;v<=2;v++){await grid.locator('button').first().tap();await f.getByText('↻ '+v+' ·',{exact:false}).waitFor()}
+   }
+   const vor=Date.now();
+   await grid.locator('button').nth(z-1).tap();
+   await frame.waitForFunction(old=>klStand.auftrag?.nr!==old,nr,{timeout:5000});
+   if(n<8) wechsel.push(Date.now()-vor);
   }
  }));
+ console.log('Wechsel einschließlich Touch und Browserabfrage in ms',wechsel);
  await tafel.getByText('Geschafft! Alle 18 Elemente').waitFor();
  for(const x of leute) await F(x).getByText('Alle 18 Felder gefüllt!').waitFor();
  await lk.getByText('Neue Klassenrunde').click();
- await F(p).locator('#klForm').waitFor();
+ await F(p).locator('.ans button').first().waitFor();
+ // Zusätzliche isolierte Darstellungsproben für Aufträge ab Person 19 bzw. 37.
+ const frame=p.frames().at(-1);
+ await frame.evaluate(()=>{klNummer=1;klZeige({phase:'spiel',auftrag:{art:'orten',nr:50,schalen:[2,8,1]},felder:[],fertig:0,anzahl:40})});
+ await F(p).getByText('Schalen: 2 · 8 · 1',{exact:true}).waitFor();
+ await frame.evaluate(()=>{klNummer=1;klZeige({phase:'spiel',auftrag:{art:'ableiten',nr:51,periode:1,hauptgruppe:8},felder:[],fertig:0,anzahl:40});window.melde=d=>{if(d.pug==='zug')window.probe=d.zug}});
+ await frame.evaluate(bauen);
+ assert.equal(await frame.evaluate(()=>window.probe.ordnungszahl),2);
  assert.deepEqual(fehler,[]);
  console.log('Klassenlabor OK: Probe, Pause, zwei Fehlversuche, 18 Elemente, Tafel, Neustart.');
 } finally {await b.close();server.kill()}
