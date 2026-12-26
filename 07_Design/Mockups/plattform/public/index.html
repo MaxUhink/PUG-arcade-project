@@ -94,7 +94,7 @@ function verbinde(){ws=new WebSocket((location.protocol==='https:'?'wss://':'ws:
  ws.onopen=()=>{if(drin){$('fehler').textContent='';ws.send(JSON.stringify(drin))}};
  ws.onclose=e=>{if(e.code===4000){if(drin)raumWeg(endText(e.reason))}else if(drin)$('fehler').textContent='Verbindung unterbrochen. Neuer Versuch …';setTimeout(verbinde,1500)};
  ws.onmessage=e=>{const m=JSON.parse(e.data);
-  if(m.t==='drin'&&drin){drin.wieder=true;if(!rahmen)zeig('warten')}
+  if(m.t==='drin'&&drin){drin.wieder=true;$('codefeld').hidden=true;if(!rahmen)zeig('warten')}
   if(m.t==='lobby'){probe=m.ueben;if(FARBEN.includes(m.ich.farbe))bestaetigt=m.ich.farbe;$('ueben').hidden=!probe;$('ich').textContent=`Du bist dabei, ${m.ich.name}!`;$('ich').style.color='var(--ink)';$('ich').style.borderBottom='8px solid '+m.ich.farbe;$('info').textContent=`${m.anzahl} im Raum${m.spiel?' · Gleich: '+m.spiel:''}`}
   if(m.t==='start')starte(m);
   if(m.t==='crew'){crew=m.sicht;crewWeiter()}
@@ -105,7 +105,7 @@ function verbinde(){ws=new WebSocket((location.protocol==='https:'?'wss://':'ws:
 function starte(m){if(m.extern){location.href=m.extern;return}
  if(imSpiel)return;
  spielWeg();imSpiel=true;lade(m);if(m.halt)halt(true)}
-$('form').onsubmit=e=>{e.preventDefault();drin={t:'beitreten',raum:$('code').value.trim(),name:$('name').value,farbe,kennung:neueKennung(),wieder:drin?.wieder===true};ws.readyState===1&&ws.send(JSON.stringify(drin))};
+$('form').onsubmit=e=>{e.preventDefault();drin={t:'beitreten',raum:drin?.wieder?drin.raum:$('code').value.trim(),name:$('name').value,farbe,kennung:neueKennung(),wieder:drin?.wieder===true};ws.readyState===1&&ws.send(JSON.stringify(drin))};
 $('aendern').onclick=()=>zeig('eintritt');
 verbinde();
 </script></body></html>
