@@ -29,7 +29,7 @@ try {
  await p.getByText('Zum Warteraum').click();
  await lk.getByText('2 dabei').waitFor();
  await lk.getByText('Spiel starten',{exact:true}).click();
- const tafel=await seite(1180,820);await login(tafel,'?tafel');
+ const tafel=await seite(1180,820);await lk.getByText('Tafel verbinden',{exact:true}).click();await tafel.goto(URL_+'/tafel#'+await lk.textContent('#hinweis .code'));
  await lk.getByText('Klassenrunde starten').click();
  await F(p).locator('#klForm').waitFor();
  await lk.getByText('Alle zur Tafel',{exact:true}).click();

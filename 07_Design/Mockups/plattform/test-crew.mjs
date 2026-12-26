@@ -24,8 +24,7 @@ try {
   await lk.getByText('Setzt euch als Crew zusammen').waitFor(); await shot(lk, 'c3-sammeln');
   const F = p => p.frameLocator('iframe'), S = p => p.frames().at(-1).evaluate(() => s);
   for (const p of leute) await F(p).getByText('Setzt euch zusammen.').first().waitFor(); await shot(leute[1], 'c4-sammeln');
-  const tafel = await lk.context().newPage(); await tafel.goto(URL_ + '/lehrkraft?tafel'); await tafel.setViewportSize({ width: 1600, height: 900 });
-  await tafel.fill('#nn', 'Beispiel'); await tafel.fill('#pw', PW); await tafel.click('#form button');
+  const tafel = await lk.context().newPage(); await lk.getByRole('button', { name: 'Tafel verbinden' }).click(); await tafel.goto(URL_ + '/tafel#' + await lk.textContent('#hinweis .code')); await tafel.setViewportSize({ width: 1600, height: 900 });
   await lk.getByRole('button', { name: 'Runde 1 starten' }).click(); for (const p of leute) await F(p).locator('#zuend').waitFor();
   const crews = Object.values(Object.groupBy(await Promise.all(leute.map(async p => ({ p, c: (await S(p)).crew }))), x => x.c)).map(x => x.map(y => y.p));
   assert.deepEqual(crews.map(c => c.length).sort(), [3, 4]);

@@ -14,6 +14,13 @@ Lehrkraft meldet sich mit Nachname und gemeinsamem Passwort an, wählt ein Spiel
 
 **Ergänzung 0.3.2, 26.12.2026 · 04:52 Uhr (Claude).** Der Server ist nicht mehr an die Sternenschmiede gebunden. Ein Klassenspiel braucht ein Regelmodul mit `neu`, `start`, `zug`, `takt`, `sicht`, `tafel`, `dazu`, `da` und `weg` ([KI-039](../../../KI-Dialog.md)), einen Eintrag in `KLASSENSPIELE` und einen im `KATALOG` mit `crew: true`. Liefert `start` nach einer beendeten Runde `false`, legt der Server eine neue Partie an.
 
+**Version 0.4, 26.12.2026 · 05:36 Uhr (Claude), Anmeldung abgesichert (R-15).**
+- Jede Anmeldung öffnet einen eigenen Raum. Ist unter demselben Nachnamen schon einer offen, führt nur die sechsstellige Raum-PIN dorthin zurück. Sie steht auf dem ersten Gerät unter „Raum-PIN“.
+- Die Tafel meldet sich unter `/tafel` mit einem Code vom iPad an, der einmal und 15 Minuten gilt. Sie sieht keine Antworten einzelner Personen und kann nichts steuern. Das Passwort muss nicht mehr am Tafelrechner eingegeben werden.
+- Eine falsche Angabe kostet eine Sekunde, nach fünf trennt der Server nur diese Verbindung. Fünf falsche PINs schließen für fünf Minuten nur den Weg über die PIN.
+- Fremde Internetseiten können sich nicht mit dem Server verbinden.
+- Test: `node test-anmeldung.mjs`.
+
 **Korrektur 0.2.1, 26.12.2026 · 02:25 Uhr (Claude).** Drei Arten kaputter Anfragen beendeten den ganzen Server und damit alle Räume. Behoben und im Lasttest abgesichert.
 
 | Anforderung | Stand |
@@ -22,14 +29,14 @@ Lehrkraft meldet sich mit Nachname und gemeinsamem Passwort an, wählt ein Spiel
 | Modi und Einstellungen | Modi bei Atomwerft, Schalendreher, Kernradar; Einfache Sprache |
 | Warteraum | „Schon mal ausprobieren“ startet das gewählte Spiel zum Kennenlernen; zählt nicht |
 | Demo für die Lehrkraft | auf dem eigenen Gerät mit Modus und Einfacher Sprache |
-| Übersicht | iPad und „Tafelansicht“ (gleiche Anmeldung); Fortschritt in PUG-Steinen und richtige Quizantworten |
+| Übersicht | iPad und Tafel (Anmeldung mit Tafel-Code); Fortschritt in PUG-Steinen und richtige Quizantworten |
 | Spielformen | Klassenziel, Farbteams (Durchschnitt) oder Einzelstand |
 | Effekte | Alle zur Tafel (Spiel pausiert), Konfetti, vier feste Kurznachrichten |
 | Skins und Farbe im Spiel | fehlt; Farbe bestimmt nur das Team |
 | Periodensystem | meldet keinen Fortschritt |
 | Ustinov-Rennen | eigene Lobby, Anmeldung und Effekte in [PUG-race](https://github.com/MaxUhink/PUG-race); die Plattform leitet nur weiter |
 
-**Grenze:** Klassenziel und Farbteams fassen Einzelspiele zusammen. Einen gemeinsamen Spielzustand hat bisher nur die Sternenschmiede.
+**Grenze:** Klassenziel und Farbteams fassen Einzelspiele zusammen. Einen gemeinsamen Spielzustand haben die Sternenschmiede und das Klassenlabor.
 
 ## Vorschläge für echtes Zusammenspiel je Spiel
 Nicht gebaut.
@@ -55,6 +62,6 @@ Für einen Dienst bei Render aus diesem (privaten) Repository, ohne Root Directo
 
 ## Offene Punkte vor dem Unterricht
 1. **Namen** sind personenbezogene Daten. Das widerspricht AGENTS.md Nr. 7 ("keine Erhebung personenbezogener Schülerdaten"). Entscheidung von Max und Klärung mit der Schule nötig. Die Namen liegen nur im Arbeitsspeicher, der Raum wird beim Schließen oder nach zwei Stunden ohne Lehrkraft gelöscht.
-2. **Gemeinsames Passwort:** Wer es kennt, kann sich mit jedem Nachnamen anmelden und so den Raum einer Kollegin oder eines Kollegen übernehmen. Der Nachname schützt nichts. Ein kurzes Passwort ist außerdem erratbar. Nach zehn Fehlversuchen ist die Anmeldung 30 Sekunden für alle gesperrt, also auch für andere Lehrkräfte.
+2. **Gemeinsames Passwort:** Wer es kennt, kann weiterhin eigene Räume öffnen, aber keine fremden übernehmen. Der Server bremst Raten, verhindert es aber nicht: Mit vielen Verbindungen zugleich lassen sich weiter viele Passwörter probieren. Für den Betrieb im Internet deshalb mindestens zwölf Zeichen, nicht aus Schulname oder Jahr gebildet. Bei kürzeren warnt der Server beim Start.
 3. **Öffentliches Code-Repository:** PUG-arcade ist öffentlich. Kontrollfragen und Lösungsschlüssel dürfen nicht hinein (E-002). Die Spiele enthalten nur Übungsfragen, markieren aber die 22 Basisübungen. Ob das öffentlich sein darf, entscheidet Max.
 4. **Hosting:** Der Anbieter verarbeitet IP-Adressen (siehe F-02 in der Ersteinschätzung).

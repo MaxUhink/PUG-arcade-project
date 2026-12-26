@@ -20,7 +20,7 @@ Stand 26.12.2026, 02:25 Uhr (Claude). Diese Tabelle nennt immer die gültige Fas
 
 | Ansicht | Datei | Status | Kommentar |
 |---|---|---|---|
-| Anmeldung, Spielauswahl, Lobby, Übersicht, Tafelansicht | [plattform](plattform/README.md) | Entwurf 0.2.1 | 26.12.2026, Claude |
+| Anmeldung, Spielauswahl, Lobby, Übersicht, Tafelansicht | [plattform](plattform/README.md) | Entwurf 0.4 | 26.12.2026, Claude |
 | Öffentliche Startseite | Offen | Geplant | Bisher gibt es nur Beitritt und Anmeldung |
 
 ## Ideenskizzen zu Lernspielen

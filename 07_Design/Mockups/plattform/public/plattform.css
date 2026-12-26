@@ -28,3 +28,4 @@ iframe.unterleiste{top:56px;height:calc(100% - 56px)}
 .tafel main{max-width:1700px}
 .drei-station{position:relative;height:clamp(260px,46vh,620px);border-radius:16px;overflow:hidden;margin:8px 0;background:#0a0f1d}.drei-station canvas{position:absolute;inset:0;width:100%;height:100%;display:block}.tafel .drei-station{height:clamp(300px,58vh,900px)}
 .station>button{margin:4px 8px 4px 0}
+header .row{justify-content:flex-end;margin:0}#hinweis{max-width:1100px;margin:0 auto 12px;padding:12px max(16px,4%);background:var(--gelbT);border-block:2px solid var(--amber);display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}#hinweis[hidden],#geraete[hidden]{display:none}#hinweis p{margin:0;flex:1 1 320px}.code{font:700 32px/1.2 ui-monospace,monospace;letter-spacing:.12em}

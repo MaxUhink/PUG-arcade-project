@@ -33,8 +33,9 @@ try {
   // Demo der Lehrkraft mit gewähltem Modus
   await lk.getByRole('button', { name: 'Demo auf diesem Gerät' }).click(); await lk.frameLocator('iframe').locator('#order').getByText('Auftrag 1 von 5').waitFor();
   await lk.getByRole('button', { name: 'Demo beenden' }).click(); await lk.getByText('2 dabei').waitFor();
-  const tafel = await lk.context().newPage(); await tafel.goto(URL_ + '/lehrkraft?tafel');
-  await tafel.fill('#nn', 'Beispiel'); await tafel.fill('#pw', PW); await tafel.click('#form button'); await tafel.getByText('2 dabei').waitFor();
+  await lk.getByRole('button', { name: 'Tafel verbinden' }).click(); const tcode = await lk.textContent('#hinweis .code'); await shot(lk, '10-tafelcode');
+  const tafel = await seite(); await tafel.goto(URL_ + '/tafel'); await tafel.fill('#tc', tcode.toLowerCase()); await tafel.click('#tform button'); await tafel.getByText('2 dabei').waitFor();
+  await tafel.reload(); await tafel.getByText('2 dabei').waitFor();
   await lk.getByRole('button', { name: 'Spiel starten' }).click();
   for (const p of [s1, s2]) { await p.waitForFunction(() => document.querySelector('iframe')?.contentWindow?.eval !== undefined);
     const f = p.frameLocator('iframe'); await f.locator('#order').getByText('Auftrag 1 von 5').waitFor(); await f.locator('body.leicht').waitFor(); }
@@ -67,6 +68,10 @@ try {
     await shot(s1, `5-${spiel}-${modus}`);
     await lk.getByRole('button', { name: 'Zurück zur Lobby' }).click(); await s1.locator('#warten').waitFor();
   }
+  // Dieselbe Lehrkraft auf einem anderen Gerät: mit PIN zurück, ohne PIN nur ein neuer Raum
+  await lk.getByRole('button', { name: 'Raum-PIN' }).click(); const pin = await lk.textContent('#hinweis .code'); await lk.getByRole('button', { name: 'Ausblenden' }).click();
+  const lk3 = await seite(1180, 820); await lk3.goto(URL_ + '/lehrkraft'); await lk3.fill('#nn', 'beispiel'); await lk3.fill('#pw', PW); await lk3.click('#los'); await lk3.getByText('schon ein Raum offen').waitFor(); await shot(lk3, '11-raumwahl');
+  await lk3.fill('#pin', pin); await lk3.click('#los'); await lk3.getByText('2 dabei').waitFor(); await lk3.close();
   // Zweite Lehrkraft erhält einen eigenen Raum
   const lk2 = await seite(); await lk2.goto(URL_ + '/lehrkraft'); await lk2.fill('#nn', 'Muster'); await lk2.fill('#pw', PW); await lk2.click('#form button');
   await lk2.getByRole('button', { name: /^Kernradar/ }).click(); assert.notEqual((await lk2.textContent('#adresse')).split('=')[1], code);

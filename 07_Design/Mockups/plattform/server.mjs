@@ -19,7 +19,7 @@ const PORT = process.env.PORT || 8090;
 
 // Nur diese Dateien werden ausgeliefert
 const DATEIEN = new Map([
-  ['/', path.join(HIER, 'public/index.html')], ['/lehrkraft', path.join(HIER, 'public/lehrkraft.html')],
+  ['/', path.join(HIER, 'public/index.html')], ['/lehrkraft', path.join(HIER, 'public/lehrkraft.html')], ['/tafel', path.join(HIER, 'public/lehrkraft.html')],
   ['/plattform.css', path.join(HIER, 'public/plattform.css')], ['/effekte.js', path.join(HIER, 'public/effekte.js')], ['/station.js', path.join(HIER, 'public/station.js')], ['/station-3d.js', path.join(SPIELE, 'gemeinsam/station-3d.js')], ['/drei.js', path.join(SPIELE, 'gemeinsam/drei/drei.min.js')], ['/stil.css', path.join(SPIELE, 'gemeinsam/stil.css')],
   ['/logo.svg', path.join(HIER, '../../../assets/branding/PUG_Logo.svg')], ['/kreis.svg', path.join(HIER, '../../../assets/branding/PUG_Farbkreis.svg')],
   ...['Atomwerft', 'Elementrennen', 'Kernradar', 'Schalendreher', 'Sternenschmiede', 'Periodensystem'].map(n => [`/spiele/${n}.html`, path.join(SPIELE, n + '.html')])
@@ -44,18 +44,24 @@ const TEXTE = ['Nutzt die Hilfe!', 'Noch zwei Minuten.', 'Helft euch gegenseitig
 export const FARBEN = ['#D64317', '#84A717', '#4F90B0', '#00809A', '#EA9300', '#AA2A8A'];
 
 const raeume = new Map();   // Code → Raum
-const sitzungen = new Map(); // Anmelde-Token → Raumcode
+const sitzungen = new Map(); // Token je Gerät → { code, art: 'leitung' oder 'tafel' }
 const zufall = (n, z = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789') => Array.from({ length: n }, () => z[crypto.randomInt(z.length)]).join('');
 const gleich = (a, b) => { const h = s => crypto.createHash('sha256').update(String(s)).digest(); return crypto.timingSafeEqual(h(a), h(b)); };
 const sauber = s => String(s ?? '').replace(/[\u0000-\u001f\u007f<>]/g, '').replace(/\s+/g, ' ').trim().slice(0, 20);
-let fehlversuche = 0, gesperrtBis = 0;
+const FRIST = +process.env.PUG_FRIST || 600000;
+if (PASSWORT.length < 12) console.warn('Das Passwort ist kurz. Für den Betrieb im Internet mindestens zwölf Zeichen wählen, die niemand errät.');
 
 const sende = (ws, d) => ws?.readyState === 1 && ws.send(JSON.stringify(d));
 const spiel = id => KATALOG.find(s => s.id === id);
-const anLeitung = (r, d) => { for (const ws of r.lehrkraefte) sende(ws, d); };
+const anLeitung = (r, d) => { for (const ws of r.lehrkraefte) sende(ws, d); for (const ws of r.tafeln) sende(ws, d); };
 function stand(r) {
   const leute = [...r.leute.values()].map(p => ({ id: p.id, name: p.name, farbe: p.farbe, da: !!p.ws, steine: p.steine, richtig: p.richtig, fragen: p.fragen }));
-  anLeitung(r, { t: 'raum', code: r.code, nachname: r.nachname, leute, spiel: r.spiel, modus: r.modus, form: r.form, ohneZeit: !!r.ohneZeit, leicht: r.leicht, laeuft: r.laeuft, halt: r.halt });
+  const richtig = leute.reduce((n, p) => n + p.richtig, 0), fragen = leute.reduce((n, p) => n + p.fragen, 0);
+  const d = { t: 'raum', code: r.code, nachname: r.nachname, richtig, fragen, leute, spiel: r.spiel, modus: r.modus, form: r.form, ohneZeit: !!r.ohneZeit, leicht: r.leicht, laeuft: r.laeuft, halt: r.halt };
+  for (const ws of r.lehrkraefte) sende(ws, d);
+  // Die Tafel sieht die ganze Klasse: keine Antworten einzelner Personen, keine Kennungen
+  const offen = { ...d, leute: leute.map(({ name, farbe, da, steine }) => ({ name, farbe, da, steine })) };
+  for (const ws of r.tafeln) sende(ws, offen);
   const s = r.spiel && spiel(r.spiel);
   const ueben = s?.ueben && (s.extern ? { extern: s.ueben } : { url: `/spiele/${s.datei}.html`, funktion: s.ueben[0], wert: s.ueben[1], leicht: r.leicht });
   for (const p of r.leute.values()) sende(p.ws, { t: 'lobby', ich: { name: p.name, farbe: p.farbe }, anzahl: leute.length, spiel: s?.name, ueben });
@@ -84,7 +90,7 @@ function schliesse(r) {
   for (const p of r.leute.values()) sende(p.ws, { t: 'ende' });
   anLeitung(r, { t: 'abgemeldet' });
   raeume.delete(r.code);
-  for (const [k, c] of sitzungen) if (c === r.code) sitzungen.delete(k);
+  for (const [k, x] of sitzungen) if (x.code === r.code) sitzungen.delete(k);
 }
 
 const gepackt = new Map();
@@ -113,10 +119,27 @@ const server = http.createServer(async (req, res) => {
   });
 });
 
-const wss = new WebSocketServer({ server, path: '/ws', maxPayload: 2048 });
+// Nur Seiten dieser Adresse dürfen sich verbinden
+const eigene = ({ origin, req }) => { if (!origin) return true; try { return new URL(origin).host === req.headers.host; } catch { return false; } };
+const wss = new WebSocketServer({ server, path: '/ws', maxPayload: 2048, verifyClient: eigene });
 wss.on('connection', ws => {
   let raum = null, ich = null, leitung = false, zaehler = 0, sekunde = 0;
+  let tafel = false, wartet = false, fehler = 0;
   ws.lebt = true;
+  // Wer sich nach zehn Minuten nirgends angemeldet hat, hält keine Verbindung offen
+  setTimeout(() => { if (!raum) ws.close(); }, FRIST).unref();
+  // Falsche Angaben kosten Zeit, sperren aber nur diese eine Verbindung und nie andere Lehrkräfte
+  function falsch(text) {
+    wartet = true;
+    setTimeout(() => { wartet = false; sende(ws, { t: 'fehler', text }); if (++fehler >= 5) ws.close(); }, 1000).unref();
+  }
+  function einlassen(r, art, token) {
+    if (!token) sitzungen.set(token = crypto.randomBytes(24).toString('hex'), { code: r.code, art });
+    raum = r; leitung = art === 'leitung'; tafel = !leitung;
+    (leitung ? r.lehrkraefte : r.tafeln).add(ws); if (leitung) r.seit = Date.now();
+    sende(ws, { t: 'angemeldet', token, katalog: KATALOG, texte: leitung ? TEXTE : [], pin: leitung ? r.pin : undefined });
+    stand(r); crewStand(r, true);
+  }
   // Ohne diese Zeile beendet eine einzige zu große Nachricht den ganzen Server
   ws.on('error', () => ws.terminate());
   ws.on('pong', () => (ws.lebt = true));
@@ -128,38 +151,43 @@ wss.on('connection', ws => {
     // Alle Felder sind Text, Zahl oder Wahrheitswert. Verschachteltes wird verworfen.
     if (!m || typeof m !== 'object' || Object.values(m).some(x => x && typeof x === 'object')) return;
 
-    if (m.t === 'anmelden' || m.t === 'weiter') {
-      let r = m.t === 'weiter' ? raeume.get(sitzungen.get(m.token)) : null, token = m.token;
-      if (m.t === 'anmelden') {
-        if (Date.now() < gesperrtBis) return sende(ws, { t: 'fehler', text: 'Zu viele Versuche. Bitte 30 Sekunden warten.' });
-        const nachname = sauber(m.nachname);
-        if (!nachname || !gleich(m.passwort, PASSWORT)) {
-          if (++fehlversuche >= 10) { gesperrtBis = Date.now() + 30000; fehlversuche = 0; }
-          return sende(ws, { t: 'fehler', text: 'Nachname oder Passwort stimmt nicht.' });
-        }
-        fehlversuche = 0;
-        // Gleicher Nachname erhält seinen Raum zurück
-        r = [...raeume.values()].find(x => x.nachname.toLowerCase() === nachname.toLowerCase());
-        if (!r) {
-          if (raeume.size >= 20) return sende(ws, { t: 'fehler', text: 'Zu viele offene Räume.' });
-          let code; do code = zufall(5); while (raeume.has(code));
-          r = { code, nachname, leute: new Map(), lehrkraefte: new Set(), spiel: null, modus: 'frei', form: 'klasse', halt: false, leicht: false, laeuft: false, seit: Date.now() };
-          raeume.set(code, r);
-        }
-        token = crypto.randomBytes(24).toString('hex');
-        sitzungen.set(token, r.code);
+    if (m.t === 'anmelden') {
+      if (wartet || leitung) return;
+      const nachname = sauber(m.nachname);
+      if (!nachname || !gleich(m.passwort, PASSWORT)) return falsch('Nachname oder Passwort stimmt nicht.');
+      const offene = [...raeume.values()].filter(x => x.nachname.toLowerCase() === nachname.toLowerCase());
+      let r = null;
+      if (m.pin) {
+        // Zurück in den eigenen Raum nur mit Raum-PIN. Nach fünf falschen PINs ist nur dieser Weg für fünf Minuten zu, laufende Geräte merken nichts.
+        r = offene.find(x => Date.now() >= x.pinZu && gleich(m.pin, x.pin));
+        if (!r) { for (const x of offene) if (++x.pinFehler >= 5) { x.pinFehler = 0; x.pinZu = Date.now() + 5 * 60000; } return falsch('Die Raum-PIN stimmt nicht oder ist gerade gesperrt. Du kannst einen neuen Raum öffnen.'); }
+        r.pinFehler = 0;
+      } else if (offene.length && m.neu !== true) return sende(ws, { t: 'offen' });
+      if (!r) {
+        if (raeume.size >= 30) return sende(ws, { t: 'fehler', text: 'Zu viele offene Räume.' });
+        let code; do code = zufall(5); while (raeume.has(code));
+        r = { code, nachname, pin: zufall(6, '0123456789'), pinFehler: 0, pinZu: 0, tafelCode: null, leute: new Map(), lehrkraefte: new Set(), tafeln: new Set(), spiel: null, modus: 'frei', form: 'klasse', halt: false, leicht: false, laeuft: false, seit: Date.now() };
+        raeume.set(code, r);
       }
-      if (!r) return sende(ws, { t: 'abgemeldet' });
-      // Mehrere Geräte derselben Lehrkraft, zum Beispiel iPad und Tafelrechner
-      raum = r; leitung = true; r.lehrkraefte.add(ws); r.seit = Date.now();
-      sende(ws, { t: 'angemeldet', token, katalog: KATALOG, texte: TEXTE });
-      stand(r);
-      return crewStand(r, true);
+      return einlassen(r, 'leitung');
+    }
+    // Tafel: Code vom Gerät der Lehrkraft, einmal gültig, 15 Minuten lang. Danach nur ansehen.
+    if (m.t === 'tafel') {
+      if (wartet || leitung || tafel) return;
+      const code = String(m.code ?? '').toUpperCase().replace(/[^A-Z0-9]/g, ''), r = code && [...raeume.values()].find(x => x.tafelCode && x.tafelBis > Date.now() && gleich(code, x.tafelCode));
+      if (!r) return falsch('Dieser Tafel-Code gilt nicht (mehr). Hole auf dem iPad einen neuen.');
+      r.tafelCode = null;
+      return einlassen(r, 'tafel');
+    }
+    if (m.t === 'weiter') {
+      const x = sitzungen.get(m.token), r = raeume.get(x?.code);
+      return r ? einlassen(r, x.art, m.token) : sende(ws, { t: 'abgemeldet' });
     }
 
     if (m.t === 'beitreten') {
       const r = raeume.get(String(m.raum).toUpperCase()), name = sauber(m.name);
-      if (!r) return sende(ws, { t: 'fehler', text: 'Diesen Raum gibt es nicht. Scanne den QR-Code noch einmal.' });
+      if (leitung || tafel || wartet) return;
+      if (!r) return falsch('Diesen Raum gibt es nicht. Scanne den QR-Code noch einmal.');
       if (!name) return sende(ws, { t: 'fehler', text: 'Bitte gib einen Namen ein.' });
       let p = [...r.leute.values()].find(x => x.kennung === m.kennung);
       if (!p) {
@@ -191,6 +219,7 @@ wss.on('connection', ws => {
     }
     if (!leitung || !raum?.lehrkraefte.has(ws) || !raeume.has(raum.code)) return;
     const r = raum;
+    if (m.t === 'tafelcode') { r.tafelCode = zufall(6); r.tafelBis = Date.now() + 15 * 60000; return sende(ws, { t: 'tafelcode', code: r.tafelCode }); }
     if (m.t === 'wahl' && !r.laeuft) {
       const s = spiel(m.spiel);
       r.spiel = s ? s.id : null;
@@ -230,6 +259,7 @@ wss.on('connection', ws => {
   ws.on('close', () => {
     if (!raum || !raeume.has(raum.code)) return;
     if (leitung) { raum.lehrkraefte.delete(ws); raum.seit = Date.now(); }
+    else if (tafel) raum.tafeln.delete(ws);
     else if (ich && ich.ws === ws) { ich.ws = null; if (raum.partie) { R(raum).da(raum.partie, ich.id, false); crewStand(raum); } stand(raum); }
   });
 });

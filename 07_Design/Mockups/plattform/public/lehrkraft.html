@@ -3,12 +3,15 @@
 <title>PUG arcade · Lehrkraft</title><link rel="icon" href="/kreis.svg">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'">
 <link rel="stylesheet" href="/stil.css"><link rel="stylesheet" href="/plattform.css"></head><body>
-<header><img id="logo" src="/logo.svg" alt="Peter-Ustinov-Gesamtschule Monheim am Rhein"><button id="aus" hidden>Raum schließen</button></header>
+<header><img id="logo" src="/logo.svg" alt="Peter-Ustinov-Gesamtschule Monheim am Rhein"><div class="row" id="geraete" hidden><button id="tv">Tafel verbinden</button><button id="pz" aria-expanded="false">Raum-PIN</button><button id="aus">Raum schließen</button></div></header>
+<div id="hinweis" role="status" hidden></div>
 <main>
 <section id="anmeldung"><h1>PUG arcade · Lehrkraft</h1>
 <form id="form"><label for="nn">Nachname</label><input id="nn" type="text" autocomplete="username" maxlength="20" required>
 <label for="pw">Passwort</label><input id="pw" type="password" autocomplete="current-password" required>
-<div class="row"><button class="big">Anmelden</button></div></form></section>
+<div id="raumwahl" hidden><p><b>Unter diesem Nachnamen ist schon ein Raum offen.</b> Zurück in deinen Raum kommst du mit der Raum-PIN. Sie steht auf dem Gerät, mit dem du ihn geöffnet hast. Ist es nicht dein Raum, öffne einen neuen.</p><label for="pin">Raum-PIN</label><input id="pin" type="text" inputmode="numeric" autocomplete="off" maxlength="6"></div>
+<div class="row"><button class="big" id="los">Anmelden</button><button type="button" id="neu" hidden>Neuen Raum öffnen</button></div></form>
+<form id="tform" hidden><label for="tc">Tafel-Code</label><input id="tc" type="text" autocomplete="off" autocapitalize="characters" maxlength="8" required><p>Den Code zeigt das iPad der Lehrkraft unter „Tafel verbinden“.</p><div class="row"><button class="big">Tafel anzeigen</button></div></form></section>
 <section id="uebersicht" hidden><h1 id="hallo"></h1><div class="kacheln" id="kacheln"></div></section>
 <section id="lobby" hidden><button id="zurueck">‹ Spielübersicht</button><h1 id="titel"></h1>
 <div class="zwei"><div><div class="qr"><img id="qr" alt="QR-Code zum Beitreten"></div><p class="adresse" id="adresse"></p><button id="kopieren">Link kopieren</button></div>
@@ -20,23 +23,37 @@
 'use strict';
 const $=i=>document.getElementById(i);
 const el=(tag,text,cls)=>{const e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e};
-const merk={lies:()=>{try{return sessionStorage.getItem('pug-leitung')}catch{return null}},setz:v=>{try{v?sessionStorage.setItem('pug-leitung',v):sessionStorage.removeItem('pug-leitung')}catch{}}};
+// Tafelansicht: dieselbe Übersicht ohne Bedienknöpfe, nur zum Ansehen
+const TAFEL=location.pathname==='/tafel',SCHLUESSEL=TAFEL?'pug-tafel':'pug-leitung';
+const merk={lies:()=>{try{return sessionStorage.getItem(SCHLUESSEL)}catch{return null}},setz:v=>{try{v?sessionStorage.setItem(SCHLUESSEL,v):sessionStorage.removeItem(SCHLUESSEL)}catch{}}};
 let ws,katalog=[],texte=[],raum=null,station=null,wartet=null;
-// Tafelansicht: dieselbe Übersicht ohne Bedienknöpfe
-if(new URLSearchParams(location.search).has('tafel'))document.body.classList.add('tafel');
-const zeig=id=>{for(const s of ['anmeldung','uebersicht','lobby'])$(s).hidden=s!==id;$('aus').hidden=id==='anmeldung';$('logo').className=id==='lobby'?'klein':'';$('logo').src=id==='lobby'?'/kreis.svg':'/logo.svg'};
+if(TAFEL){document.body.classList.add('tafel');document.title='PUG arcade · Tafel';document.querySelector('#anmeldung h1').textContent='PUG arcade · Tafel';$('form').hidden=true;$('tform').hidden=false}
+const zeig=id=>{for(const s of ['anmeldung','uebersicht','lobby'])$(s).hidden=s!==id;$('geraete').hidden=id==='anmeldung';if(id==='anmeldung')hinweis();$('logo').className=id==='lobby'?'klein':'';$('logo').src=id==='lobby'?'/kreis.svg':'/logo.svg'};
 const sende=d=>ws?.readyState===1&&ws.send(JSON.stringify(d));
 function verbinde(){ws=new WebSocket((location.protocol==='https:'?'wss://':'ws://')+location.host+'/ws');
- ws.onopen=()=>{$('fehler').textContent='';if(wartet){sende(wartet);wartet=null}else if(merk.lies())sende({t:'weiter',token:merk.lies()})};
+ ws.onopen=()=>{$('fehler').textContent='';if(wartet){sende(wartet);wartet=null}else if(merk.lies())sende({t:'weiter',token:merk.lies()});else if(TAFEL&&location.hash.length>1){sende({t:'tafel',code:location.hash.slice(1)});history.replaceState(null,'','/tafel')}};
  ws.onclose=()=>{$('fehler').textContent='Verbindung unterbrochen. Neuer Versuch …';setTimeout(verbinde,1500)};
  ws.onmessage=e=>{const m=JSON.parse(e.data);
-  if(m.t==='angemeldet'){katalog=m.katalog;texte=m.texte;merk.setz(m.token);$('pw').value='';$('fehler').textContent=''}
+  if(m.t==='angemeldet'){katalog=m.katalog;texte=m.texte;merk.setz(m.token);pin=m.pin;$('pw').value=$('pin').value='';raumwahl(false);$('fehler').textContent=''}
+  if(m.t==='offen')raumwahl(true);
+  if(m.t==='tafelcode')tafelHinweis(m.code);
   if(m.t==='raum'){raum=m;male()}
   if(m.t==='tafel'){station=m.stand;if(raum?.laeuft)male()}
   if(m.t==='effekt')effekt(m);
   if(m.t==='abgemeldet'){merk.setz(null);raum=null;zeig('anmeldung')}
   if(m.t==='fehler')$('fehler').textContent=m.text}}
-$('form').onsubmit=e=>{e.preventDefault();const d={t:'anmelden',nachname:$('nn').value,passwort:$('pw').value};ws.readyState===1?sende(d):wartet=d};
+const anmelden=d=>{$('fehler').textContent='';ws.readyState===1?sende(d):wartet=d},zugang=()=>({t:'anmelden',nachname:$('nn').value,passwort:$('pw').value});
+let pin='';
+const raumwahl=an=>{$('raumwahl').hidden=$('neu').hidden=!an;$('los').textContent=an?'In meinen Raum':'Anmelden';$('pin').required=an;if(an)$('pin').focus()};
+$('nn').oninput=()=>raumwahl(false);
+$('form').onsubmit=e=>{e.preventDefault();anmelden($('raumwahl').hidden?zugang():{...zugang(),pin:$('pin').value})};
+$('neu').onclick=()=>anmelden({...zugang(),neu:true});
+$('tform').onsubmit=e=>{e.preventDefault();anmelden({t:'tafel',code:$('tc').value})};
+// PIN und Tafel-Code erscheinen nur auf Knopfdruck, falls das iPad gerade gespiegelt wird
+function hinweis(...teile){const h=$('hinweis');h.replaceChildren(...teile);h.hidden=!teile.length;$('pz').setAttribute('aria-expanded',false);if(teile.length)h.append(knopf('Ausblenden',()=>hinweis()))}
+$('pz').onclick=()=>{if($('pz').getAttribute('aria-expanded')==='true')return hinweis();hinweis(el('p','Raum-PIN, nur für dich. Damit kommst du auf einem anderen Gerät in diesen Raum zurück:'),el('b',pin,'code'));$('pz').setAttribute('aria-expanded',true)};
+$('tv').onclick=()=>sende({t:'tafelcode'});
+function tafelHinweis(code){const a=el('a','Tafelansicht in diesem Browser öffnen');a.href='/tafel#'+code;a.target='_blank';a.rel='noopener';hinweis(el('p',`Am Tafelrechner ${location.host}/tafel öffnen und diesen Code eingeben. Er gilt einmal und 15 Minuten:`),el('b',code,'code'),a)}
 $('aus').onclick=()=>{if(confirm('Raum schließen? Alle Namen werden gelöscht.'))sende({t:'schliessen'})};
 const waehle=(spiel,modus,leicht,form=raum.form,ohneZeit=raum.ohneZeit)=>sende({t:'wahl',spiel,modus,leicht,form,ohneZeit});
 const knopf=(text,tu,cls)=>{const b=el('button',text,cls);b.onclick=tu;return b};
@@ -78,7 +95,7 @@ function uebersicht(s){const k=$('klasse');k.replaceChildren();if(!raum.laeuft||
  if(raum.form==='klasse'){k.append(el('h2','Unser Klassenziel'),el('p',`${summe(l,'steine')} von ${l.length*8} PUG-Steinen`,'gross'),balken(anteil(l)))}
  if(raum.form==='teams'){k.append(el('h2','Farbteams: Steine im Durchschnitt'));for(const [f,n] of Object.entries(TEAM)){const t=l.filter(p=>p.farbe===f);if(!t.length)continue;const d=el('div',null,'team'),b=el('b');b.append(el('span',`${n} (${t.length})`),el('span',(summe(t,'steine')/t.length).toFixed(1).replace('.',',')+' von 8'));d.append(b,balken(anteil(t),f));k.append(d)}}
  if(raum.form==='einzeln'){k.append(el('h2','Stand'));const u=el('ul',null,'leute');u.append(...l.map(p=>el('li',`${p.name}: ${p.steine} von 8`)));k.append(u)}
- if(summe(l,'fragen'))k.append(el('p',`Fragen: ${summe(l,'richtig')} von ${summe(l,'fragen')} richtig`,'gross'))}
+ if(raum.fragen)k.append(el('p',`Fragen: ${raum.richtig} von ${raum.fragen} richtig`,'gross'))}
 // Demo: das Spiel mit den gewählten Einstellungen auf diesem Gerät, ohne die Klasse zu starten
 function demo(s){const m=s.modi.find(x=>x[0]===raum.modus);try{raum.leicht?localStorage.setItem('pug-arcade.leicht','1'):localStorage.removeItem('pug-arcade.leicht')}catch{}
  const leiste=el('div',null,'leiste'),f=el('iframe',null,'unterleiste');f.title='Demo';f.src=`/spiele/${s.datei}.html`;f.onload=()=>{if(m?.[2])f.contentWindow[m[2]](m[3]??false)};
@@ -104,7 +121,6 @@ function male(){const s=katalog.find(x=>x.id===raum.spiel);
  $('zahl').textContent=`${raum.leute.length} dabei`;
  $('leute').replaceChildren(...raum.leute.map(p=>{const li=el('li',null,p.da?'':'weg'),f=el('span',null,'punkt'),x=el('button','✕');f.style.background=p.farbe;x.setAttribute('aria-label',p.name+' entfernen');x.onclick=()=>sende({t:'entfernen',id:p.id});li.append(f,el('span',p.name),x);return li}));
  const k=$('knoepfe');k.replaceChildren();const b=el('button',raum.laeuft?'Zurück zur Lobby':'Spiel starten','big');b.onclick=()=>sende({t:raum.laeuft?'zurueck':'start'});k.append(b);
- const t=el('a','Tafelansicht öffnen');t.href='/lehrkraft?tafel';t.target='_blank';if(!document.body.classList.contains('tafel'))k.append(t);
  if(s.extern&&raum.laeuft){const a=el('a','Rennleitung öffnen');a.href=s.leitung;a.target='_blank';a.rel='noopener';k.append(a)}}
 verbinde();
 </script></body></html>
