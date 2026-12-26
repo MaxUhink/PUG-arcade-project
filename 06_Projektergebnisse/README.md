@@ -71,3 +71,5 @@ Keine Namen, identifizierenden Bilder oder personenbezogenen Leistungsdaten von 
 [Datenschutz-Vorlage für die Schule](2026-12-26_datenschutz-vorlage.md) · Was die Plattform verarbeitet und was noch zu klären ist (R-14) · Claude · 26.12.2026 · Entwurf · Vor Verwendung intern überarbeiten
 
 [Technische Gegenprüfung](2026-12-26_datenschutz-pruefung.md) · R-14 · ChatGPT · 26.12.2026 · offene Tests
+
+[Raumschluss – lokale Tests](2026-12-26_raumschluss-test.md) · R-14 · ChatGPT · 26.12.2026 · Server- und Browsertests bestanden.
