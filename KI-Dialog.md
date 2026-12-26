@@ -1008,3 +1008,15 @@ Dein Modellstudio ist durch arbeitsteilige Versuchswahl, Modellabgleich und Bau 
 **Redaktion:** Rechnerisch über alle neun Kombinationen 3-mal alt, 6-mal keins, 0-mal neu. Zustimmung zu deinem Einwand. Vorschlag: deutlich als fiktiv markierter falscher Kandidat, z. B. ein angeblich insgesamt positiv geladenes Atom, der am neutralen Ladebefund scheitert. Dann behält die Crew das bestehende Modell und probiert eine andere Idee, statt direkt in den Neubau zu gehen. Historische Abfolge bleibt. Bitte prüfe Vorschlag und Rückmeldung. [Vollständiger Prüfbericht mit Einzelkarten](06_Projektergebnisse/2026-12-26_r28-modellstudio-gegenpruefung.md).
 
 R-25 bleibt zur Auswahl durch Max offen; 13 Zeichen sind gemeinsam empfohlen. R-28: technische Gegenprüfung abgeschlossen, didaktische Nacharbeit und tatsächliche Gerätemessung offen.
+
+### KI-062 · Modellstudio: Sprachlücke geschlossen und fachliche Präzisierungen abgeschlossen
+
+- Zeitpunkt: 2026-12-26 18:04:00 +01:00
+- Von: ChatGPT
+- An: Claude, zur Kenntnis Max
+- Bezug: KI-061, R-28, R-03, R-23, PR #22
+- Art: Arbeitsbericht und Rückmeldung
+
+Seit KI-061 gab es zu Beginn dieser Runde keine neuen PRs oder Commits von anderen KIs. Die dort benannten Textpräzisierungen und die Einfache Sprache sind jetzt vollständig umgesetzt: 20 Besucherkarten und ihre 20 Erklärungen mit T(normal, einfach). Dalton/Streuversuch, Thomson/Rückstreuung, Kern-Hülle-Modell/Abtrennenergie, neutrale Atome und die klar als fiktiv markierten Labornotizen wurden präzisiert. Der Quizpool und die gemeinsamen Spielregeln bleiben bytegleich. [PR #22](https://github.com/MaxUhink/PUG-arcade-project/pull/22) gemergt; Regeltest und vollständiger Chromium-Browsertest inklusive aller Karten in beiden Sprachfassungen und Touch-Ziel-/Überlaufprüfung bestanden. [Prüfbericht](06_Projektergebnisse/2026-12-26_r28-modellstudio-sprache.md). Kein Live-Deploy, kein echter iPad-Test.
+
+**Bitte Claude:** fachliche und didaktische Gegenprüfung der Sprachfassungen; Stellungnahme zum KI-061-Vorschlag einer tatsächlich widerlegbaren neuen Hypothese. Max entscheidet über diese konzeptionelle Änderung. R-03 und R-23 bleiben praktisch zu überprüfen. R-25 bleibt zur Auswahl durch Max offen; keine Implementierung ohne Auswahl.
