@@ -72,6 +72,8 @@ for(const rueckkehr of ['vorher','nachher','entfernt']) {
   const [a,b]=ids, alt=K.sicht(g,a).auftrag;
   assert(K.zug(g,a,{nr:alt.nr}));
   assert.equal(K.sicht(g,a).meldung.ok,false);
+  assert(K.zug(g,a,{nr:alt.nr}));
+  assert.equal(K.sicht(g,a).meldung.folge,2);
   assert.equal(K.sicht(g,b).meldung,null);
   assert(!JSON.stringify(K.tafel(g)).includes(a));
   for(const id of ids.slice(1)) loese(g,id);
