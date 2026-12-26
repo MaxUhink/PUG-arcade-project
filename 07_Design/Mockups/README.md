@@ -4,7 +4,7 @@ Eigene UI-Entwürfe und Prototyp-Screenshots; Versionsnummer und Datum im Datein
 
 ## Aktuelle spielbare Entwürfe
 
-Stand 26.12.2026, 07:55 Uhr (Claude). Alle Spiele enthalten seit R-09 die Schriften Bitter und Atkinson Hyperlegible, ohne Netzanfrage. Diese Tabelle nennt immer die gültige Fassung; die Abschnitte darunter sind der Verlauf.
+Stand 26.12.2026, 20:13 Uhr (Claude). Alle Spiele haben das [neue Aussehen](#neues-aussehen-für-alle-spiele) und enden mit einer Schatztruhe. Alle Spiele enthalten seit R-09 die Schriften Bitter und Atkinson Hyperlegible, ohne Netzanfrage. Diese Tabelle nennt immer die gültige Fassung; die Abschnitte darunter sind der Verlauf.
 
 | Spiel | Fassung | Beschreibung |
 |---|---|---|
@@ -14,7 +14,8 @@ Stand 26.12.2026, 07:55 Uhr (Claude). Alle Spiele enthalten seit R-09 die Schrif
 | [Elementrennen](Elementrennen.html) | 5 | [Rennen mit Boxenstopps](#elementrennen-version-5) |
 | [Schalendreher](Schalendreher.html) | 2.2 | [Reise und Aufträge](#schalendreher-version-2) |
 | [Kernradar](Kernradar.html) | 2 | [fünf Level](#kernradar) |
-| [Periodensystem](Periodensystem.html) | 1.1, Schuldesign | [Nachschlagen und Übung](#interaktives-periodensystem) |
+| [Periodensystem](Periodensystem.html) | 2 | Zehn Fälle als Element-Detektiv, dazu [Nachschlagen und Übung](#interaktives-periodensystem) |
+| [Schatzkammer](Schatzkammer.html) | 0.1 | Gesammelte Übungsfragen mit persönlichem Code |
 | [Plattform](plattform/README.md) | 0.3 | Anmeldung, Lobby, Übersicht, Effekte |
 
 **Übung in zwei Teilen, 26.12.2026, 08:36 Uhr, Claude (R-23):** „Periodensystem üben“ (Ziele 1–8 und 21–23) und „Atombau üben“ (Ziele 9–17, 19 und 20) ersetzen in allen fünf Spielen die Runde mit 22 Fragen. Jedes Ziel kommt genau einmal vor, gemischt wird nur innerhalb eines Teils. Nach dem ersten Teil kann man aufhören oder weitermachen. [Test](../../06_Projektergebnisse/tests/test_uebungshaelften.mjs) in Chromium bei 390 und 1024 px bestanden.
@@ -227,3 +228,16 @@ Im Schalendreher steht das Voll-Logo jetzt auch nach der Übungsrunde (Hinweis a
 - **Design und Touch:** helle Bedienflächen, dunkle Spielszene, Logo auf Start- und Schlussseite, drei Hilfestufen je Pult, Einfache Sprache, Profi-Wissen. Gedrückthalten zählt weiter. Protonen tragen ein Plus, Elektronen ein Minus, alle Zahlen stehen auch als Text da. Im Hochformat füllt die Szene den freien Platz. Farbsteine für den Fortschritt fehlen noch.
 - **Test:** [Regeltest](plattform/test-regeln.mjs): Alle Karten jeder Stufe ergeben zusammen genau ein Atom. Wer in Stufe 2 oder 3 nur die eigenen offenen Karten und die 18 Atome des Spiels kennt, hat am Anfang immer mehrere Möglichkeiten (ab drei Personen). Die frühere Aussage, nur Wasserstoff sei eindeutig, war falsch: Jede Massenzahl kommt nur einmal vor. Zufälliges Tippen schaffte in 200 simulierten Runden kein Atom. [Crewtest](plattform/test-crew.mjs) mit sieben simulierten Personen, Lehrkraft und Tafel [Grafiktest](plattform/test-grafik.mjs) und [Demotest](plattform/test-demo.mjs) (drei Durchgänge, einer mit Nebel) in Chromium bestanden.
 - **Nicht getestet:** Safari, iPads und damit die Bildrate in 3D, 30 Geräte in diesem Spiel, echte Rundendauer und ob es Menschen Spaß macht. Zeiten und drei Atome je Crew sind Schätzungen.
+
+## Neues Aussehen für alle Spiele
+
+**26.12.2026 · 20:13 Uhr · Claude · R-29, R-30 · Status: Prototyp, Urteil von Max offen**
+
+- **Bilder:** acht gerenderte Startbilder, die Figur Atomi, Teilchen, Truhe, Auto, Rakete und Hintergründe aus [Assets/kunst](../Assets/kunst/README.md).
+- **Weniger Text:** ein Satz auf der Startseite, Regeln als Bildkarten, Hinweise als farbige Blasen. Erklärungen kommen als Fenster, wenn sie gebraucht werden.
+- **Element-Detektiv:** Zehn Fälle decken das Periodensystem Schritt für Schritt auf.
+- **Schatz:** Jede beendete Runde öffnet bis zu drei Übungsziele. [Technik und Grenzen](gemeinsam/README.md#startseite-fenster-und-schatz).
+- **Geprüft in Chromium:** alle Seiten in 1180 × 820 und 820 × 1106 angesehen. Plattform-, Crew-, Demo-, Farben-, Anmelde-, Raumschluss-, Klassenlabor-, Modellstudio-, Kernradar-, Tastatur-, Atomwerft- und Übungstest bestanden. Die Python-Fassung des Atomwerft-Tests lief nicht (Python-Playwright fehlt hier), dafür die neue [Node-Fassung](../../06_Projektergebnisse/tests/test_atomwerft.mjs).
+- **Offen:** Safari, echtes iPad, Bildrate, Screenreader, Spielspaß mit Menschen. Nicht online gestellt.
+
+**Kurzbericht Design und Touch:** Voll-Logo auf Start- und Abschlussseiten, Farbkreis im Spiel, PUG-Farben, „Einfache Sprache“ auf jeder Seite. Große Druckknöpfe, aufploppende Fenster, Truhe und Konfetti. Bei `prefers-reduced-motion` kein Konfetti.

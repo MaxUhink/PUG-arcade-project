@@ -2,7 +2,7 @@
 
 Zentrale Wissensbasis für Planung, Ideen, Konzepte, Design und dokumentierte Projektergebnisse. Der produktive Spielcode gehört nicht in dieses Repository.
 
-**Stand:** 26.12.2026 · Vier Lernspiele, ein Periodensystem und die Plattform als Prototypen, noch nicht im Unterricht · [Was als Nächstes ansteht](05_Projektplanung/ROADMAP.md)
+**Stand:** 26.12.2026 · Sieben Lernspiele, eine Schatzkammer und die Plattform als Prototypen, noch nicht im Unterricht · [Was als Nächstes ansteht](05_Projektplanung/ROADMAP.md)
 
 ## Einstieg
 

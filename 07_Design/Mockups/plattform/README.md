@@ -77,3 +77,7 @@ Lokale Prüfungen: `node test-raumschluss.mjs` und `node test-raumschluss-browse
 2. **Gemeinsames Passwort:** Wer es kennt, kann weiterhin eigene Räume öffnen, aber keine fremden übernehmen. Der Server bremst Raten, verhindert es aber nicht: Mit vielen Verbindungen zugleich lassen sich weiter viele Passwörter probieren. Für den Betrieb im Internet deshalb mindestens zwölf Zeichen, nicht aus Schulname oder Jahr gebildet. Bei kürzeren warnt der Server beim Start.
 3. **Öffentliches Code-Repository:** PUG-arcade ist öffentlich. Die Spiele enthalten weiterhin ausschließlich Übungsfragen, markieren aber die 22 Basisübungen. Max hat den Übungspool und die bisherigen Kontrollfragen einschließlich Lösungen ausdrücklich zur öffentlichen Dokumentation freigegeben (E-002, 26.12.2026). Die Kontrollauswahl und ihr Lösungsschlüssel müssen für den Spielbetrieb nicht in den Code übernommen werden.
 4. **Hosting:** Der Anbieter verarbeitet IP-Adressen (siehe F-02 in der Ersteinschätzung).
+
+## Neues Aussehen und Schatzkammer
+
+**26.12.2026 · 20:13 Uhr · Claude (R-29, R-30).** Kacheln mit Startbildern, Lobby und Warteraum im Aussehen der Spiele. Neu in der Übersicht: Schatzkammer und der Modus „Element-Detektiv“ beim Periodensystem. Im Warteraum können Lernende ihre Schatzkammer öffnen. Der Schatzcode wandert im selben Tab von Spiel zu Spiel. Endet der Raum, zeigt die Seite ihn noch einmal zum Aufschreiben und vergisst ihn. Beendet die Lehrkraft ein Spiel, bevor eine Truhe geöffnet ist, geht dieser Fund verloren.

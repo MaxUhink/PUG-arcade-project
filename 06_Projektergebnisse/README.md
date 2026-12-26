@@ -25,11 +25,13 @@ Eigenständige Beiträge von Claude und ChatGPT. Sie enthalten Vorschläge, kein
 | 26.12.2026 | [R-07 und R-24 · Klassenlabor](2026-12-26_r07-klassentafel.md) | ChatGPT | 0.4 | Server- und Browsertests |
 | 26.12.2026 | [R-08 · Lobbyfarbe im Spiel](2026-12-26_r08-spielfarben.md) | ChatGPT | 1 | Sechs lokale Ansichten geprüft |
 | 26.12.2026 | [R-23 · Spieldauer und Messbogen](2026-12-26_spieldauer.md) | ChatGPT | Version 1 | Schätzung, Messungen offen |
+| 26.12.2026 | [R-31 · Ohne Buch vollständig?](2026-12-26_r31-ohne-buch.md) | Claude | Version 1 | Prüfung am Schreibtisch |
 
 ## Testskripte
 
 | Skript | Prüft |
 |---|---|
+| [test_atomwerft.mjs](tests/test_atomwerft.mjs) | Atomwerft im neuen Aussehen, alle drei Spiele und Schatztruhe |
 | [test-farben.mjs](../07_Design/Mockups/plattform/test-farben.mjs) | 36 Kombinationen, Übungsleiste und reduzierte Bewegung |
 | [test-klassenlabor.mjs](../07_Design/Mockups/plattform/test-klassenlabor.mjs) | R-24 mit Schüssen, Platzwahl, Quiz und Auftragswechsel |
 | [test_r07.mjs](tests/test_r07.mjs) | Gemeinsames Periodensystem, 1–40 Sitzungen und lokaler HTTP-Test |

@@ -9,7 +9,7 @@ const zu=async sel=>{for(let i=0;i<60;i++){if(await p.evaluate(s=>document.activ
 const imFeld=()=>p.evaluate(()=>document.activeElement.id==='cv');
 await zu('#b1');
 for(let i=0;i<250;i++){await p.waitForTimeout(80);const m=await p.evaluate(()=>({mode,art:A?.art,offen:A?.offen,rest:A?.rest,n:A?.n}));if(m.mode==='ende')break;
- if(m.mode==='quiz'){const n=await p.evaluate(()=>{const q=POOL.find(q=>q[1]===document.querySelector('#dc h2').textContent);return[...document.querySelectorAll('.ans button')].findIndex(x=>x.textContent.slice(3)===q[2][q[3]])});await zu(`.ans button:nth-child(${n+1})`);await zu('#nx');continue}
+ if(m.mode==='quiz'){const n=await p.evaluate(()=>{const q=POOL.find(q=>q[1]===document.querySelector('#dc h2').textContent);return[...document.querySelectorAll('.ans button')].findIndex(x=>x.querySelector('span').textContent===q[2][q[3]])});await zu(`.ans button:nth-child(${n+1})`);await zu('#nx');continue}
  if(m.mode==='pause'){if(await p.isVisible('#go')){await zu('#go');continue}if(await p.isVisible('#nx')){await zu('#nx');continue}
   if(await p.isVisible('.zu')){const o=await p.evaluate(()=>A.ord);for(let l=0;l<3;l++)await zu(`.zu button[data-p="${l}"][data-i="${o[l]}"]`);await zu('#pr');continue}
   if(m.art==='finale'){await zu('.karten button:nth-child(1)');await zu('.karten button:nth-child(2)');await zu('#pr');continue}

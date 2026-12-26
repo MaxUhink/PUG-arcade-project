@@ -25,3 +25,24 @@ Damit Hilfen, Farben und Einfache Sprache in allen Spielen gleich bleiben, stehe
 4. Texte in zwei Fassungen: `T('normal', 'einfach')`. Start- und Abschlussseiten bekommen `<h1 class="voll">` für das vollständige Logo.
 
 **Bei neuen Hilfen:** Beispiele dürfen nicht die Zahlen oder Elemente der passenden Kontrollfrage verwenden. Das Skript findet nur wörtliche Übereinstimmungen, der Sinn muss von Hand geprüft werden.
+
+## Startseite, Fenster und Schatz
+
+**26.12.2026 · 20:13 Uhr · Claude (R-29, R-30)**
+
+| Funktion in [bausteine.js](bausteine.js) | Zweck |
+|---|---|
+| `startseite({titel, satz, los, karten, mehr})` | Startbild, ein Satz, große Knöpfe, Regeln als Bildkarten |
+| `popup(html)` | Fenster über dem Spiel. Knöpfe mit `data-zu` schließen es |
+| `mal(g, name, x, y, b, h)`, `pic(name)` | Gerendertes Bild auf ein Canvas zeichnen |
+| `konfetti(n)` | Jubel, bei reduzierter Bewegung aus |
+| `schatzKiste(runde)` | Truhe für die Abschlussseite, öffnet je Runde einmal |
+| `schatzCode(name, bits)`, `schatzLesen(name, code)` | Code erzeugen und prüfen |
+
+`#msg` wird automatisch zur farbigen Hinweisblase. Welche Bilder ein Spiel braucht, steht in `BILDER` in [aktualisiere_spiele.py](../../../09_Quizfragen/aktualisiere_spiele.py). Welche Ziele es vergibt, steht in `FUNDORT`.
+
+**Schatzcode:** acht Zeichen. Darin stehen die 22 Ziele und eine Prüfsumme, in die der Vorname eingeht. Großschreibung, Akzente, Leerzeichen und Ziffern im Namen zählen nicht. Der Name wird nicht gespeichert.
+
+**Grenzen:** Wer den Vornamen eines anderen Kindes eintippt, kann dessen Code benutzen, und zwei Kinder mit gleichem Vornamen können tauschen. Wer den Quelltext liest, kann Codes herstellen. Ein geratener Code passt nur in etwa einem von 262 000 Fällen.
+
+**Nachrichten an die Plattform:** Das Spiel fragt mit `{pug:'schatz?'}` und meldet `{pug:'schatz', code}`. Die Seite antwortet mit `{pug:'schatz', name, code}`. Der Code liegt nur im Arbeitsspeicher des Tabs, der Server erhält ihn nie. Ohne Plattform merkt sich der Browser nur den Code.
