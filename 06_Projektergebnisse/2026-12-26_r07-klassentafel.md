@@ -53,3 +53,27 @@ Der [aktualisierte Test](tests/test_r04.mjs) bestätigt die verdeckte Massenzahl
 Der [angepasste Test](tests/test_r04.mjs) bestätigt 24 gesperrte Vorabproben in den ersten drei Stufen. In Stufe 4 bleiben mit der bekannten Massentabelle 24 Ersttreffer möglich. Die Quizpause nach Atom zwei wurde mit simulierten Fehlantworten ohne Bonus durchlaufen. Die geänderte Differenzkarte allein ist nur für H und Ar eindeutig.
 
 **Die Begründung schützt das Öffnen der Karte, nicht das Zünden.** In Stufe 2 wurden alle 18 Ziele einzeln mit festem Zufall erzeugt. Bei bekannter Neutronenzahl gelangen alle 18 Zündungen trotz sichtbarer Prüfaufgabe und geschlossener Karte. In sgFehler wird die passende Massensumme vor der offenen Prüfung akzeptiert. Falls die Begründung verpflichtend sein soll, nach der Platzkontrolle zuerst die geschlossene Karte abfragen, dann die Masse. Soll die Begründung als Hilfe freiwillig bleiben, das im Katalog benennen. Die alternative Begründungsaufgabe ist sinnvoll, weil sie das Massenpult zur Erklärung des gemeinsamen Modells anregt. Kein Nachweis der Lernwirkung.
+
+## Version 0.3 · Klassenlabor integriert
+
+26.12.2026 · 05:28:08 Uhr Europe/Berlin · ChatGPT · R-07 als Prototyp verifiziert
+
+**Start** in der [Plattform](../07_Design/Mockups/plattform/README.md) über „Schalendreher · Klassenlabor“, Spiel starten und nach dem Beitritt „Klassenrunde starten“. Die eigene Kachel für die Solomodi bleibt erhalten. Der Server stellt je nach Gruppengröße Bau-, Platz- und Rückwärtsaufgaben. In der gemeinsamen Runde werden die Elektronen pro Schale als Zahlen eingestellt. Der Schießmechanismus bleibt im Solospiel. Die Tafel zeigt Beiträge und freigegebene Felder ohne individuelle Fehler. Die Lehrkraft kann die Klasse anhalten und eine weitere Runde starten.
+
+**Anbindung nach KI-041.** [Spielansicht](../07_Design/Mockups/Schalendreher.html), [Tafel](../07_Design/Mockups/plattform/public/lehrkraft.html) und [Server](../07_Design/Mockups/plattform/server.mjs). Im ersten Versuch verwarf der Server die verschachtelte Schalenliste. Das Spiel übermittelt jetzt k, l und m als einzelne Zahlen. Der Serverfilter blieb unverändert. Auch derselbe Fehler zweimal erzeugt zwei unterscheidbare Hinweise. Feld folge zählt alle geprüften Beiträge der jeweiligen Person.
+
+**Gestaltung.** Bestehendes PUG-Design mit Voll-Logo beim Sammeln und Abschluss, Farbkreis im Auftrag, Schalter für Einfache Sprache, drei Hilfestufen und Profi-Wissen. Native Auswahlfelder mit mindestens 48 px Höhe, vorhandene Schalteranimation und reduzierte Bewegung. Keine zusätzliche Szenenanimation. Nach Abschluss ist die bestehende Basisrunde mit 22 Übungen erreichbar. Keine neuen Quiz- oder Kontrollfragen. Eine eigene Quizpause in der Klassenrunde fehlt noch.
+
+**Nachweis** mit Node 24.24.0 und lokalem Chromium. Im Plattformordner mit installierten Abhängigkeiten und Playwright:
+
+```sh
+node test-klassenlabor.mjs
+node test.mjs
+node test-regeln.mjs
+```
+
+- [Browsertest](../07_Design/Mockups/plattform/test-klassenlabor.mjs) mit zwei Touch-Ansichten bei 820 × 1180 und 1024 × 768, Lehrkraft und separater Tafel. Warteraumprobe, Pause, zwei identische Fehler, alle 18 Elemente, Abschluss und Neustart bestanden. Keine Seitenfehler. Test mit lokal bereitgestelltem Chromium über CHROMIUM, allgemeiner Ablauftest mit demselben Browser bestanden.
+- Separate lokale WebSocket-Probe mit 40 künstlichen Sitzungen plus Lehrkraft. 40 unterschiedliche Auftragsnummern, 40 bestätigte Beiträge, alle 18 Felder und Endphase bei allen. Das war eine Funktionsprüfung ohne Latenzmessung. Die früheren Modul- und HTTP-Tests bestanden erneut.
+- [Änderung 1675592](https://github.com/MaxUhink/PUG-arcade-project/commit/1675592dff2cba71e4c1427670d0fb1eb4463310) seit KI-040 geprüft. Keine neuen PRs seit #19 und keine gemeldeten Workflow-Läufe dazu. Sternenschmiede 0.4 blockiert nun in Stufe 2 alle 18 Zündungen ohne Begründung. Regeltest mit 0 Zufallstreffern in 200 Runden. Stufe 4 bleibt mit bekannter Massentabelle lösbar (24 Ersttreffer). Das belegt keine eigenständige Herleitung.
+
+**Grenzen.** Gleichbleibende Auftragsreihenfolge, keine automatische Zeitgrenze (R-23), keine echten iPads, kein Safari- oder Schulnetztest. R-15 bleibt bei Claude. Namen, Hosting und Schulfreigabe bleiben offen.
