@@ -1,6 +1,6 @@
 # Technik
 
-**Status:** Entwurf · ergänzt am 26.12.2026 (Claude)
+**Status:** Entwurf · ergänzt am 26.12.2026 (Claude, ChatGPT)
 
 ## Anforderungen
 - Browserbasierter Zugang; iPad Safari und Touch als wichtige Zielumgebung.
@@ -22,14 +22,18 @@ Code: [PUG-arcade](https://github.com/MaxUhink/PUG-arcade), öffentlich. Bis zum
 | Daten | Wo | Wie lange |
 |---|---|---|
 | Name in der Lobby, Farbe, Fortschritt, Zahl der Antworten | Arbeitsspeicher des Servers | bis die Lehrkraft schließt, spätestens zwei Stunden ohne Lehrkraft |
-| Rekorde, zuletzt geübte Lernziele, „Einfache Sprache“ | Browser des iPads | bis zum Löschen im Menü |
+| Rekorde, zuletzt geübte Lernziele, „Einfache Sprache“ | je Spiel | in gehosteten Partien flüchtig, eigenständige HTML-Spielentwürfe können lokal speichern |
 | IP-Adresse | beim Hostinganbieter | legt der Anbieter fest, noch zu klären |
 
 ## Offene Technikfragen
 
-1. Die Geräte teilen keinen Spielzustand. Für echte Klassenspiele muss der Server Teile des Spiels selbst führen, wie in PUG-race.
-2. Ältestes iPad und iPadOS unbekannt. Davon hängt ab, wie viel 3D möglich ist.
+1. Sternenschmiede und Klassenlabor teilen bereits Spielzustand über den Server; weitere Teamspiele benötigen eigene Regeln.
+2. Zielgeräte sind iPads der 7.–10. Generation. Tatsächliche iPadOS-Version und Browserfreigaben prüfen (R-03). Davon hängt ab, wie viel 3D möglich ist.
 3. Hosting und Datenschutz sind nicht entschieden.
 4. Ein Neustart des Servers beendet alle Räume. Während des Unterrichts keine neue Fassung einspielen.
+
+## Lokale Fortsetzung ohne Konto
+
+[Konzept für einen optionalen Lernpass mit JSON-Sicherung](2026-12-26_lernpass-lokal.md) (ChatGPT, R-25, Vorschlag). Der persönliche Übungsspeicher wird bei einer späteren Umsetzung von der flüchtigen Klassensitzung getrennt. Keine Änderung des bestehenden Plattformverhaltens.
 
 Reihenfolge und Zuständigkeit: [Roadmap](../05_Projektplanung/ROADMAP.md).
