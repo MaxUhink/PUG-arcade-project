@@ -6,6 +6,17 @@ const neu=typeof R.sgFertig==='function';
 const A = [0,1,4,7,9,11,12,14,16,19,20,23,24,27,28,31,32,35,40];
 const schalen = z => z <= 2 ? [z] : z <= 10 ? [2,z-2] : [2,8,z-10];
 assert.deepEqual(R.SG_MASSE,A);
+// Unabhängig vom Wortlaut der Ablenkantworten gilt A = 2Z + d.
+function rechenweg(z) {
+  const d=A[z]-2*z;
+  if (!d) return 'Halbiere die Massenzahl.';
+  return (d>0 ? 'Ziehe '+d+' ab.' : 'Addiere '+(-d)+'.')+' Halbiere das Ergebnis.';
+}
+for(let z=1; z<=18; z++){
+  const f=R.sgPruefung(z,Math.random,A[z]-2*z);
+  assert.equal(f.antworten[f.richtig],rechenweg(z),'Rechenweg Z='+z);
+  assert.equal(new Set(f.antworten).size,3);
+}
 const massen = new Map(), neutronen = new Map();
 for (let stufe=1; stufe<=4; stufe++) {
   for (let z=1; z<=18; z++) {
@@ -76,8 +87,7 @@ for(const modus of ['zahlen','platz','familie','rueck']) {
       if(modus==='rueck'){
         const f=R.sgSicht(g,c.auftrag.pult.masse).pruefung;
         // Für A = 2Z + d erst d ausgleichen, dann halbieren.
-        const d=A[z]-2*z;
-        const i=f.antworten.findIndex(t=>d?t.startsWith('Erst '+Math.abs(d)+' '+(d>0?'abziehen':'dazuzählen'))&&t.endsWith('dann halbieren.'):t==='Halbieren.');
+        const i=f.antworten.indexOf(rechenweg(z));
         assert(i>=0);
         assert(R.sgZug(g,c.auftrag.pult.masse,{art:'pruefen',i}));
       }
