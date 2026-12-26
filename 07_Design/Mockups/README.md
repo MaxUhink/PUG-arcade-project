@@ -200,6 +200,7 @@ Im Schalendreher steht das Voll-Logo jetzt auch nach der Übungsrunde (Hinweis a
 - **Touch:** alle Knöpfe mindestens 44 px, kein Ziehen nötig. Versuche brauchen zwei Tipps. Hoch- und Querformat ohne waagerechtes Rollen.
 - **Geprüft in Chromium:** eine ganze Partie mit fünf simulierten iPads (Dreier- und Zweierteam), Tafel, Pause, Geschenk, Wiedereinstieg, Neustart, Demo, 390 px Breite.
 - **Nicht geprüft:** Safari, echte iPads, Bildrate, Screenreader, Menschen.
+- **Gegenprüfung · 26.12.2026, 17:39 Uhr · ChatGPT:** [PR #21](https://github.com/MaxUhink/PUG-arcade-project/pull/21) auf main: 15 aktive Klassenminuten mit Zwischenstand, stabile Teamnummern, Quiz-Schrittbindung und Endzustände. Regel- und Browsertests bestanden, [fachliche Gegenprüfung aller 20 Besuchskarten](../../06_Projektergebnisse/2026-12-26_r28-modellstudio-gegenpruefung.md); einfache Fassungen und echte falsche neue Hypothese bleiben offen. Kein Live-Deploy.
 
 ## Sternenschmiede
 
