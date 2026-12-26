@@ -1,0 +1,69 @@
+// R-04 · ChatGPT · 26.12.2026 · Gegenprobe für Sternenschmiede 0.1
+import assert from 'node:assert/strict';
+import * as R from '../../07_Design/Mockups/gemeinsam/sternenschmiede-regeln.mjs';
+
+const A = [0,1,4,7,9,11,12,14,16,19,20,23,24,27,28,31,32,35,40];
+const schalen = z => z <= 2 ? [z] : z <= 10 ? [2,z-2] : [2,8,z-10];
+assert.deepEqual(R.SG_MASSE,A);
+const massen = new Map(), neutronen = new Map();
+for (let stufe=1; stufe<=4; stufe++) {
+  for (let z=1; z<=18; z++) {
+    if (!R.sgErlaubt(stufe,z)) continue;
+    assert.deepEqual(R.sgSchalen(z),schalen(z));
+    assert.deepEqual(R.sgOrt(z),[schalen(z).length,z===2?8:schalen(z).at(-1)]);
+    const k = R.sgKarten(stufe,z,()=>0);
+    assert.equal(k[0].text,'Massenzahl '+A[z]);
+    massen.set(k[0].text,z);
+    if(stufe===4) {
+      const t=k[1].text;
+      neutronen.set(t,[...(neutronen.get(t)??[]),z]);
+    }
+  }
+}
+console.log('Verschiedene Massenzahlen',massen.size,'Eindeutige N-Karten',
+  [...neutronen.values()].filter(a=>a.length===1).flat());
+
+function probe(z,p,n,ringe,platz) {
+  const g=R.sgNeu(['a']);
+  R.sgStart(g);
+  const c=g.crews[0];
+  c.auftrag.z=z;
+  c.atom={p,n,ringe,platz};
+  R.sgZug(g,'a',{art:'halten',an:true});
+  return c.meldung.art;
+}
+for(let z=1;z<=18;z++) {
+  const n=A[z]-z, falsch=z%18+1;
+  assert.equal(probe(z,z,n,schalen(z),z),'fertig');
+  assert.equal(probe(z,z,n+1,schalen(z),z),'masse');
+  assert.equal(probe(z,z,n,schalen(z),falsch),'platz');
+  assert.equal(probe(z,z,n,schalen(z-1),z),'plus');
+  if(z<18) assert.equal(probe(z,z,n,schalen(z+1),z),'minus');
+  assert.equal(probe(z,falsch,n,schalen(falsch),z),'auftrag');
+}
+console.log('Na ohne Elektronen',probe(11,11,12,[0],11),
+  'Ca aus der Hilfe im Na-Auftrag',probe(11,20,20,[2,8,8,2],11));
+
+// 30 logische Teilnehmer, keine Netzwerkverbindungen. Nur Karten lesen.
+const ids=Array.from({length:30},(_,i)=>'p'+i);
+for(const modus of ['zahlen','platz','familie','rueck']) {
+  const g=R.sgNeu(ids,{modus,zufall:()=>0.42});
+  R.sgStart(g);
+  for(let r=0;r<3;r++) {
+    for(const c of g.crews) {
+      const s=c.ids.map(id=>R.sgSicht(g,id));
+      const z=massen.get(s.flatMap(x=>x.karten).find(t=>t.startsWith('Massenzahl ')));
+      const zug=(art,daten)=>assert(R.sgZug(g,c.ids[s.findIndex(x=>x.pulte.includes(art))],{art,...daten}));
+      const setze=(art,n)=>{for(let i=0;i<n;i++) zug(art,{d:1})};
+      setze('kern',z);
+      setze('masse',A[z]-z);
+      schalen(z).forEach((e,i)=>{if(i) zug('schale',{neu:true}); setze('schale',e)});
+      zug('lotse',{z});
+      c.ids.forEach(id=>R.sgZug(g,id,{art:'halten',an:true}));
+      assert.equal(c.meldung.art,'fertig');
+    }
+    R.sgTakt(g,5000);
+  }
+  assert.equal(g.ergebnis,'geschafft');
+  console.log(modus,g.gebaut,R.sgTafel(g).crews.map(c=>c.sauber));
+}
