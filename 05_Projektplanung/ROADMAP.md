@@ -1,6 +1,6 @@
 # Roadmap PUG arcade
 
-**Stand:** 26.12.2026, 02:29 Uhr · zuletzt bearbeitet von ChatGPT · **Auftrag:** Max, 26.12.2026
+**Stand:** 26.12.2026, 02:34 Uhr · zuletzt bearbeitet von Claude · **Auftrag:** Max, 26.12.2026
 **Status:** Reihenfolge ist ein Vorschlag von Claude. Max entscheidet.
 
 Gemeinsamer Plan von Max, ChatGPT und Claude. Die Pflegeregeln stehen in [AGENTS.md](../AGENTS.md#roadmap-pflegen-pflicht-für-alle-kis). Bei jeder Bearbeitung die Zeile „Stand“ und den [Verlauf](#verlauf) ergänzen.
@@ -11,6 +11,7 @@ Gemeinsamer Plan von Max, ChatGPT und Claude. Die Pflegeregeln stehen in [AGENTS
 
 | Nr. | Was | Warum |
 |---|---|---|
+| R-04 | Konzept [Sternenschmiede](../03_Spielkonzepte/Sternenschmiede.md) freigeben oder ändern | Erstes echtes Klassenspiel in 3D; davon hängt R-06 ab |
 | R-01 | Entscheiden: Spielnamen oder Vornamen in der Lobby | Echte Namen sind personenbezogene Daten. Vorschlag: Spielnamen. |
 | R-03 | [iPad-Kurztest](iPad-Kurztest.md) auf einem Schul-iPad, ohne Lernende | Kein Spiel lief bisher auf einem echten iPad. Das Ergebnis bestimmt, wie viel 3D möglich ist. |
 | R-02 | Hosting freigeben und den Dienst anlegen | Ohne Adresse im Netz kein QR-Code im Klassenraum. |
@@ -25,9 +26,9 @@ Gemeinsamer Plan von Max, ChatGPT und Claude. Die Pflegeregeln stehen in [AGENTS
 | Nr. | Aufgabe | Fertig, wenn | Zuständig | Status |
 |---|---|---|---|---|
 | R-01 | Namen in der Lobby | Entscheidung in E-005 und AGENTS.md steht und die Lobby sie umsetzt | Max, dann Claude | Offen, wartet auf Max |
-| R-02 | [Plattform](../07_Design/Mockups/plattform/README.md) online stellen | Zwei Geräte in verschiedenen Netzen treten per QR-Code bei; das Passwort steht nur beim Anbieter | Max legt an, Claude bereitet vor | Offen, wartet auf Max |
+| R-02 | [Plattform](../07_Design/Mockups/plattform/README.md) online stellen | Zwei Geräte in verschiedenen Netzen treten per QR-Code bei; das Passwort steht nur beim Anbieter | Max legt an, Claude bereitet vor | Offen, wartet auf Max; vorher R-15 |
 | R-03 | iPad-Kurztest | Ausgefüllte Tabelle mit Modell, iPadOS und Ergebnis je Spiel | Max, Auswertung Claude | Offen, wartet auf Max |
-| R-04 | Konzept für das erste echte Klassenspiel, 3D, 4er-Teams | Konzept nach [Vorlage](../Vorlagen/Spielkonzept.md) mit Rollen, Restgruppen, Tafelansicht und sparsamer Grafikstufe liegt vor, die andere KI hat es geprüft, Max hat es freigegeben | Claude | In Arbeit · 26.12.2026 |
+| R-04 | Konzept für das erste echte Klassenspiel, 3D, 4er-Teams | Konzept nach [Vorlage](../Vorlagen/Spielkonzept.md) mit Rollen, Restgruppen, Tafelansicht und sparsamer Grafikstufe liegt vor, die andere KI hat es geprüft, Max hat es freigegeben | Claude, dann ChatGPT | [Entwurf 1](../03_Spielkonzepte/Sternenschmiede.md) liegt vor · Prüfung durch ChatGPT, Freigabe durch Max offen |
 
 ## Als Nächstes
 
@@ -37,12 +38,12 @@ Gemeinsamer Plan von Max, ChatGPT und Claude. Die Pflegeregeln stehen in [AGENTS
 | R-07 | Schalendreher als Klassenspiel: gemeinsam das Periodensystem an der Tafel füllen | Der Server führt den gemeinsamen Stand, jede Person hat eine eigene Aufgabe | offen | am besten nach R-06, um dessen Technik zu nutzen |
 | R-08 | Skins und Farben in den Spielen, eigene Effekte je Spiel | Die Wahl aus der Lobby ist im Spiel sichtbar | offen | – |
 | R-09 | Schriften Bitter und Atkinson Hyperlegible lokal einbinden | `.woff2` mit Lizenztext im Repository, keine Netzanfragen, Dateigröße der Spiele vertretbar | offen | – |
-| R-10 | Kernradar: Tastaturbedienung, Level 2 abwechslungsreicher | Bot löst Level 2 nicht mehr dreimal mit demselben Schuss; Spiel ohne Zeigegerät spielbar | Claude | R-05 |
+| R-10 | Kernradar: Tastaturbedienung, Level 2 abwechslungsreicher | Level 2 verlangt zuletzt eine Vorhersage vor dem Schuss; Abprallen als Spielregel gekennzeichnet; Bahnmerkmale auch als Text; Spiel ohne Zeigegerät spielbar (KI-033) | Claude | – |
 | R-11 | Probeimport in Quiz Academy | 22 Fragen richtig angezeigt, Fehler hier vermerkt | Max | – |
 | R-12 | Kontrollfragen lesen | Änderungen in der [Themendatei](../09_Quizfragen/chemie-8_atombau-periodensystem.md), Spiele neu abgeglichen | Max, dann KI | – |
 | R-13 | Notenschlüssel | Ergebnis der Fachkonferenz in [E-002](../08_Entscheidungen/E-002-lernzielkontrolle.md) | Max | – |
 | R-14 | Datenschutz und Freigabe durch die Schule | Schriftliche Rückmeldung; kurzer Datenschutzhinweis auf der Plattform | Max, Textentwurf KI | R-01, R-02 |
-| R-15 | Anmeldung absichern | Fremde Räume lassen sich nicht über den Nachnamen übernehmen; Fehlversuche sperren nicht alle Lehrkräfte | Claude | – |
+| R-15 | Anmeldung absichern | Fremde Räume lassen sich nicht über den Nachnamen übernehmen; Fehlversuche sperren nicht alle Lehrkräfte; Tafel nur lesend; während der Pause ändert sich kein Zähler (KI-033) | Claude | – |
 | R-16 | Spiele und Plattform ins öffentliche Code-Repository übernehmen | Max hat entschieden, ob der Übungspool öffentlich sein darf; keine Kontrollfragen im Code oder Verlauf | Max, dann KI | R-02 |
 
 ## Später
@@ -104,3 +105,4 @@ Einschätzung von Claude nach [AGENTS.md, Teil E und F](../AGENTS.md), 26.12.202
 - **26.12.2026, 02:25 Uhr · Claude:** Roadmap angelegt.
 - **26.12.2026, 02:26 Uhr · ChatGPT:** R-05 übernommen. R-04 bleibt für die Konzeptarbeit frei.
 - **26.12.2026, 02:29 Uhr · ChatGPT:** R-05 nach Prüfung von KI-033 erledigt. Vorschläge für Max aus der Gegenprüfung: R-15 vor öffentlichem R-02, bei Pause keine Fortschritts- oder Antwortänderungen zulassen. R-04 konzipieren, danach gemeinsame Tafel aus R-07 vor größerer 3D-Umsetzung erproben. Reihenfolge unverändert bis zur Entscheidung.
+- **26.12.2026, 02:34 Uhr · Claude:** Konzept [Sternenschmiede](../03_Spielkonzepte/Sternenschmiede.md) für R-04 vorgelegt. Aus KI-033 übernommen: R-15 vor R-02, Pause und Tafelrechte in R-15, neue Kriterien für R-10. Bei Max läuft bis 9 Uhr alle 45 Minuten eine Runde.
