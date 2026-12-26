@@ -1,4 +1,4 @@
-"""Atomwerft, Elementrennen, Kernradar, Schalendreher und Sternenschmiede mit dem Übungsteil synchronisieren. ChatGPT, 25.12.2026.
+"""Atomwerft, Elementrennen, Kernradar, Modellstudio, Schalendreher und Sternenschmiede mit dem Übungsteil synchronisieren. ChatGPT, 25.12.2026.
 Gemeinsame Bausteine (Stil, Hilfen, Einfache Sprache) ergänzt von Claude, 26.12.2026."""
 from pathlib import Path
 import base64
@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parent
 MD = ROOT / 'chemie-8_atombau-periodensystem.md'
 APPS = ROOT.parent / '07_Design' / 'Mockups'
 BEGIN, END = '// POOL-ANFANG', '// POOL-ENDE'
-SPIELE = ('Atomwerft.html','Elementrennen.html','Kernradar.html','Schalendreher.html','Sternenschmiede.html')
+SPIELE = ('Atomwerft.html','Elementrennen.html','Kernradar.html','Modellstudio.html','Schalendreher.html','Sternenschmiede.html')
 # Schulschriften aus gemeinsam/schriften, eingebettet, damit keine Netzanfrage nötig ist
 SCHRIFTEN = (('Bitter','600 700','bitter-700.woff2'), ('Atkinson Hyperlegible','400','atkinson-400.woff2'), ('Atkinson Hyperlegible','700','atkinson-700.woff2'))
 SCHRIFT_AUF, SCHRIFT_ZU = '/* SCHRIFT-ANFANG */', '/* SCHRIFT-ENDE */'
@@ -81,11 +81,11 @@ def build():
         text = (APPS / 'gemeinsam' / datei).read_text(encoding='utf-8').strip()
         require(text.startswith(a) and text.endswith(b), f'{datei} Markierungen prüfen')
         teile.append((a, b, text))
-    # Die Regeln der Sternenschmiede laufen auf dem Server und im Browser; hier ohne die Exportzeile
-    a, b = '// REGELN-ANFANG', '// REGELN-ENDE'
-    regeln = (APPS / 'gemeinsam' / 'sternenschmiede-regeln.mjs').read_text(encoding='utf-8')
-    require(regeln.count(a)==regeln.count(b)==1, 'sternenschmiede-regeln.mjs Markierungen prüfen')
-    teile.append((a, b, regeln[regeln.index(a):regeln.index(b)+len(b)]))
+    # Diese Regeln laufen auf dem Server und im Browser; hier ohne die Exportzeile
+    for datei, a, b in (('sternenschmiede-regeln.mjs','// REGELN-ANFANG','// REGELN-ENDE'), ('modellstudio-regeln.mjs','// STUDIO-ANFANG','// STUDIO-ENDE')):
+        regeln = (APPS / 'gemeinsam' / datei).read_text(encoding='utf-8')
+        require(regeln.count(a)==regeln.count(b)==1, f'{datei} Markierungen prüfen')
+        teile.append((a, b, regeln[regeln.index(a):regeln.index(b)+len(b)]))
     for datei, a, b in (('schmiede-3d.js','// SZENE-ANFANG','// SZENE-ENDE'), ('drei/drei.min.js','/* DREI-ANFANG */','/* DREI-ENDE */')):
         text = (APPS / 'gemeinsam' / datei).read_text(encoding='utf-8').strip()
         if datei.startswith('drei'):

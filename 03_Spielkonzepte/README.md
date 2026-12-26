@@ -46,6 +46,7 @@ Stand 26.12.2026, Claude. Für drei Spiele gibt es statt eines eigenen Konzepts 
 **Entwurf · Version 1 · 25.12.2026 · 15:31 Uhr (Europe/Berlin) · Claude**
 
 - [Atom-Peilung](Atom-Peilung.md) · Ein verstecktes Atom über Schalen und Außenelektronen finden
+- [Modellstudio](Modellstudio.md) · In Dreierteams Atommodelle prüfen, widerlegen und neu bauen ([Prototyp](../07_Design/Mockups/Modellstudio.html))
 - [Goldfolie](Goldfolie.md) · Mit Schüssen herausfinden, welches Atommodell verdeckt liegt
 - [Druckset für beide (PDF)](2026-12-25_papiertest-druckset.pdf)
 

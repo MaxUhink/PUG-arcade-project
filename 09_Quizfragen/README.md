@@ -77,6 +77,7 @@ Das Programm prüft nur die Form. Ob eine Frage fachlich stimmt, muss ein Mensch
 | [Schalendreher](../07_Design/Mockups/Schalendreher.html) (eingebaut) | wenn eine Schale voll ist, sonst zwischen zwei Aufträgen | zehn Sekunden Zeitlupe | 01, 15, 19–22 |
 | [Klassenlabor](../07_Design/Mockups/Schalendreher.html) (R-24) | vor Auftrag 1, 3, 5 usw., bei Fehler erneut dasselbe Ziel bevorzugt | zehn Sekunden Zeitlupe oder Tipp bei „Orten“ | Bauen 15, 19 · Orten und Ableiten 02, 20, 21 |
 | [Kernradar](../07_Design/Mockups/Kernradar.html) (eingebaut) | „Messgerät eichen“ vor Level 2 bis 5 | ein zusätzlicher Schuss, vor Level 5 50 Punkte | 09–11 |
+| [Modellstudio](../07_Design/Mockups/Modellstudio.html) (**eingebaut**) | nach jedem Saal und nach dem dritten Besuch | ein Tipp für das Team | 09–11, 12 |
 | Elementlinge | bevor ein Ei schlüpft | ein Hinweis auf den fehlenden Elementling | 03–08, 22 |
 | Elementhotel | Zimmertelefon zwischen zwei Schichten | die Warteschlange beruhigt sich | 02–04, 21 |
 | Das falsche Atom | Gruppenfrage vor der Abstimmung, alle beraten gemeinsam | eine weitere wahre Aussage wird gezeigt | 20, 22 |

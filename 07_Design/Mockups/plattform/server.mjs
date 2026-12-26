@@ -21,10 +21,10 @@ const PORT = process.env.PORT || 8090;
 const DATEIEN = new Map([
   ['/', path.join(HIER, 'public/index.html')], ['/lehrkraft', path.join(HIER, 'public/lehrkraft.html')], ['/tafel', path.join(HIER, 'public/lehrkraft.html')],
   ['/raumbereinigung.js', path.join(HIER, 'public/raumbereinigung.js')],
-  ['/plattform.css', path.join(HIER, 'public/plattform.css')], ['/effekte.js', path.join(HIER, 'public/effekte.js')], ['/station.js', path.join(HIER, 'public/station.js')], ['/station-3d.js', path.join(SPIELE, 'gemeinsam/station-3d.js')], ['/drei.js', path.join(SPIELE, 'gemeinsam/drei/drei.min.js')], ['/stil.css', path.join(SPIELE, 'gemeinsam/stil.css')],
+  ['/plattform.css', path.join(HIER, 'public/plattform.css')], ['/effekte.js', path.join(HIER, 'public/effekte.js')], ['/station.js', path.join(HIER, 'public/station.js')], ['/studio.js', path.join(HIER, 'public/studio.js')], ['/station-3d.js', path.join(SPIELE, 'gemeinsam/station-3d.js')], ['/drei.js', path.join(SPIELE, 'gemeinsam/drei/drei.min.js')], ['/stil.css', path.join(SPIELE, 'gemeinsam/stil.css')],
   ['/schriften/bitter-700.woff2', path.join(SPIELE, 'gemeinsam/schriften/bitter-700.woff2')], ['/schriften/atkinson-400.woff2', path.join(SPIELE, 'gemeinsam/schriften/atkinson-400.woff2')], ['/schriften/atkinson-700.woff2', path.join(SPIELE, 'gemeinsam/schriften/atkinson-700.woff2')],
   ['/logo.svg', path.join(HIER, '../../../assets/branding/PUG_Logo.svg')], ['/kreis.svg', path.join(HIER, '../../../assets/branding/PUG_Farbkreis.svg')],
-  ...['Atomwerft', 'Elementrennen', 'Kernradar', 'Schalendreher', 'Sternenschmiede', 'Periodensystem'].map(n => [`/spiele/${n}.html`, path.join(SPIELE, n + '.html')])
+  ...['Atomwerft', 'Elementrennen', 'Kernradar', 'Modellstudio', 'Schalendreher', 'Sternenschmiede', 'Periodensystem'].map(n => [`/spiele/${n}.html`, path.join(SPIELE, n + '.html')])
 ]);
 const TYP = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.svg': 'image/svg+xml', '.woff2': 'font/woff2' };
 
@@ -34,6 +34,7 @@ const TYP = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=ut
 export const KATALOG = [
   { id: 'klassenlabor', name: 'Schalendreher · Klassenlabor', datei: 'Schalendreher', crew: true, ueben: ['klDemoStart'], text: 'Gemeinsam das Periodensystem füllen', modi: [['klasse','Klassentafel','klDemoStart']] },
   { id: 'sternenschmiede', name: 'Sternenschmiede', datei: 'Sternenschmiede', crew: true, ueben: ['uebung'], text: 'Klassenspiel in 4er-Crews: gemeinsam Atome bauen', modi: [['steigend', 'Wird schwerer', 'demo', 'steigend'], ['zahlen', 'Zahlen', 'demo', 'zahlen'], ['platz', 'Periode und Hauptgruppe', 'demo', 'platz'], ['familie', 'Elementfamilien', 'demo', 'familie'], ['rueck', 'Rückwärts rechnen', 'demo', 'rueck']] },
+  { id: 'modellstudio', name: 'Modellstudio', datei: 'Modellstudio', crew: true, ueben: ['probe'], text: 'In 3er-Teams Atommodelle prüfen, widerlegen und neu bauen', modi: [['ausstellung', 'Ausstellung bauen', 'demo', 'ausstellung'], ['besuch', 'Nur Besuchertag (Übung)', 'demo', 'besuch']] },
   { id: 'atomwerft', name: 'Atomwerft', datei: 'Atomwerft', ueben: ['pairMenu'], text: 'Teilchen, Schalen und Elementfamilien', modi: [['frei', 'Freie Wahl'], ['flug', 'Frachtflug', 'chooseFlight'], ['dock', 'Dock 18', 'dockStart'], ['paare', 'Funkschatten', 'pairMenu']] },
   { id: 'elementrennen', name: 'Elementrennen', datei: 'Elementrennen', ueben: [], text: 'Protonen, Neutronen, Elektronen im Rennen', modi: [['frei', 'Freie Wahl']] },
   { id: 'schalendreher', name: 'Schalendreher', datei: 'Schalendreher', ueben: ['start', 'reise'], text: 'Elektronen auf Schalen und Periodensystem', modi: [['frei', 'Freie Wahl'], ['reise', 'Reise von H bis Ar', 'start', 'reise'], ['auftrag', 'Fünf Aufträge', 'start', 'auftrag']] },
@@ -70,7 +71,8 @@ function stand(r) {
 }
 // Klassenspiele: Der Server führt die Partie. Jedes Regelmodul liefert neu, start, zug, takt, sicht, tafel, dazu, da und weg (KI-039).
 import * as Klassenlabor from '../gemeinsam/schalendreher-klasse.mjs';
-const KLASSENSPIELE = { klassenlabor: Klassenlabor, sternenschmiede: Sternenschmiede };
+import * as Modellstudio from '../gemeinsam/modellstudio-regeln.mjs';
+const KLASSENSPIELE = { klassenlabor: Klassenlabor, sternenschmiede: Sternenschmiede, modellstudio: Modellstudio };
 const R = r => KLASSENSPIELE[r.spiel];
 const neuePartie = r => R(r).neu([...r.leute.values()].filter(p => p.ws).map(p => p.id), { modus: r.modus, ohneZeit: r.ohneZeit, stoerfaelle: r.stoerfaelle !== false });
 const namen = r => Object.fromEntries([...r.leute.values()].map(p => [p.id, p.name]));
@@ -273,6 +275,10 @@ wss.on('connection', ws => {
       // Manche Spiele legen je Runde eine neue Partie an
       if (!R(r).start(r.partie) && R(r).tafel(r.partie).phase === 'ende') { r.partie = neuePartie(r); R(r).start(r.partie); }
       return crewStand(r);
+    } else if (m.t === 'geschenk' && r.partie && !r.halt) {
+      // Spielpassender Effekt, sofern das Regelmodul einen kennt
+      if (R(r).geschenk?.(r.partie)) { crewStand(r, true); const d = { t: 'effekt', art: 'text', text: 'Neue Beobachtung! Jedes Team bekommt einen Tipp.' }; for (const p of r.leute.values()) sende(p.ws, d); anLeitung(r, d); }
+      return;
     } else if (m.t === 'zurueck') {
       r.partie = null;
       r.laeuft = false; r.halt = false;

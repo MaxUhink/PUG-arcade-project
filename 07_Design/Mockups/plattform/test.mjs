@@ -17,7 +17,7 @@ try {
   await lk.fill('#nn', 'Beispiel'); await lk.fill('#pw', 'falsch'); await lk.click('#form button');
   await lk.getByText('stimmt nicht').waitFor();
   await lk.fill('#pw', PW); await lk.click('#form button'); await lk.locator('.kacheln button').first().waitFor(); await shot(lk, '1-uebersicht');
-  assert.equal(await lk.locator('.kacheln button').count(), 8);
+  assert.equal(await lk.locator('.kacheln button').count(), 9);
   await lk.getByRole('button', { name: /^Schalendreher(?! ·)/ }).click(); await lk.locator('#qr').waitFor();
   const link = await lk.textContent('#adresse'), code = link.split('=')[1];
   assert.equal((await lk.request.get(`${URL_}/qr.svg?r=${code}`)).status(), 200);

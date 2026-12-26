@@ -8,6 +8,7 @@ Stand 26.12.2026, 07:55 Uhr (Claude). Alle Spiele enthalten seit R-09 die Schrif
 
 | Spiel | Fassung | Beschreibung |
 |---|---|---|
+| [Modellstudio](Modellstudio.html) | 0.1 | [Klassenspiel für 3er-Teams](#modellstudio) |
 | [Sternenschmiede](Sternenschmiede.html) | 0.5 | [Klassenspiel für 4er-Crews](#sternenschmiede) |
 | [Atomwerft](Atomwerft.html) | 3 | [Frachtflug, Dock 18, Funkschatten](#atomwerft-version-3) |
 | [Elementrennen](Elementrennen.html) | 5 | [Rennen mit Boxenstopps](#elementrennen-version-5) |
@@ -82,7 +83,7 @@ Eigene Vektorgrafiken für PUG arcade, keine externen Medien. Die Illustration z
 
 - [Atomwerft v2](Atomwerft.html) · Frachtflug, Dock 18 und Funkschatten. Quizpausen, Schutzschild, Teamradar und vier Aufgaben mit Schalenbild.
 - [Elementrennen v4](Elementrennen.html) · Version 4 von Claude mit aufklappbarem Periodensystem, Version 3 von ChatGPT als Weiterentwicklung von Claudes [Version 2](2026-12-25_elementrennen-v02.html) nach der Rennidee von Max. Vier thematische Boxenstopps, gezielte Wiederholung im Ziel und Basisrunde.
-- [Pflege und Prüfung](../../09_Quizfragen/README.md) · Ältere, datierte Prototypen bleiben als historische Stände erhalten. Synchronisiert werden inzwischen fünf Spiele: Atomwerft, Elementrennen, Schalendreher, Kernradar und Sternenschmiede.
+- [Pflege und Prüfung](../../09_Quizfragen/README.md) · Ältere, datierte Prototypen bleiben als historische Stände erhalten. Synchronisiert werden inzwischen sechs Spiele: Modellstudio, Atomwerft, Elementrennen, Schalendreher, Kernradar und Sternenschmiede.
 
 ## Interaktives Periodensystem
 
@@ -187,6 +188,18 @@ Im Schalendreher steht das Voll-Logo jetzt auch nach der Übungsrunde (Hinweis a
 - **Test:** Chromium, vier Größen. In Version 2 erreichte ein aus den Bahnen schließender Spieler 980 bis 1240 Punkte, zufälliges Schießen und Tippen 100 bis 500. Alle acht Aufgaben sind nur mit Tasten lösbar. Basisrunde 22 von 22, keine Netzanfragen, keine Seitenfehler, alle Knöpfe mindestens 44 px hoch. Nicht getestet: Safari, echte iPads, Screenreader, Schwierigkeit für Menschen.
 - **Bekannte Schwächen:** In den ersten beiden Runden von Level 2 genügt ein Schuss durch die Mitte. Die Zuordnung der drei Linien lässt sich mit einer Chance von eins zu sechs raten.
 - **Speicherung:** Punkterekord und Schalter „Einfache Sprache“, nur auf dem Gerät, im Menü löschbar.
+
+## Modellstudio
+
+**Prototyp 0.1 · 26.12.2026, 17:26 Uhr · Claude, Auswahl durch Max, Grundidee ChatGPT**
+
+[Modellstudio.html](Modellstudio.html) · [Konzept](../../03_Spielkonzepte/Modellstudio.md) · [Spielregeln](gemeinsam/modellstudio-regeln.mjs), dieselbe Datei für Server und Browser
+
+**Pflicht-Kurzbericht**
+- **Design:** dunkle Bühne im Scheinwerferlicht, helle Bedienfläche mit PUG-Farben, Schulschriften und Farbkreis. Rollen haben Farbe und Namen.
+- **Touch:** alle Knöpfe mindestens 44 px, kein Ziehen nötig. Versuche brauchen zwei Tipps. Hoch- und Querformat ohne waagerechtes Rollen.
+- **Geprüft in Chromium:** eine ganze Partie mit fünf simulierten iPads (Dreier- und Zweierteam), Tafel, Pause, Geschenk, Wiedereinstieg, Neustart, Demo, 390 px Breite.
+- **Nicht geprüft:** Safari, echte iPads, Bildrate, Screenreader, Menschen.
 
 ## Sternenschmiede
 

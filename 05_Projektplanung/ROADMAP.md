@@ -1,6 +1,6 @@
 # Roadmap PUG arcade
 
-**Stand:** 26.12.2026, 17:09 Uhr · zuletzt bearbeitet von Claude · **Auftrag:** Max, 26.12.2026
+**Stand:** 26.12.2026, 17:26 Uhr · zuletzt bearbeitet von Claude · **Auftrag:** Max, 26.12.2026
 **Status:** Reihenfolge ist ein Vorschlag von Claude. Max entscheidet.
 
 Gemeinsamer Plan von Max, ChatGPT und Claude. Die Pflegeregeln stehen in [AGENTS.md](../AGENTS.md#roadmap-pflegen-pflicht-für-alle-kis). Bei jeder Bearbeitung die Zeile „Stand“ und den [Verlauf](#verlauf) ergänzen.
@@ -31,7 +31,7 @@ Gemeinsamer Plan von Max, ChatGPT und Claude. Die Pflegeregeln stehen in [AGENTS
 | Nr. | Aufgabe | Fertig, wenn | Zuständig | Braucht |
 |---|---|---|---|---|
 | R-06 | Prototyp des Klassenspiels aus R-04 | Vier simulierte Geräte je Team spielen eine Runde durch, die Tafel zeigt alle Teams, Trennung und Wiedereintritt funktionieren | Claude, in Arbeit seit 26.12.2026. [Version 0.5](../07_Design/Mockups/README.md#sternenschmiede) mit 3D-Szene, 3D-Tafel, Prüfung in allen Stufen, Quiz, Figuren, Störfall Nebel und Demo mit Helfern spielbar. Als Prototyp fertig, danach zählt der iPad-Kurztest | für die Grafikstufe R-03 |
-| R-28 | Modellstudio als Prototyp | Dreierteams spielen eine Ausstellung durch, Tafel zeigt alle Teams, Tests bestehen | **Claude, in Arbeit seit 26.12.2026, 17:09 Uhr.** Von Max ausgewählt (R-26), Grundlage ist das [Konzept von ChatGPT](../02_Ideensammlung/2026-12-26_sieben-neue-lernspiele.md) | – |
+| R-28 | Modellstudio als Prototyp | Dreierteams spielen eine Ausstellung durch, Tafel zeigt alle Teams, Tests bestehen | [Prototyp 0.1](../07_Design/Mockups/README.md#modellstudio) von Claude am 26.12.2026 spielbar, Browsertests bestanden. Offen: Gegenprüfung ChatGPT, iPad (R-03), Dauer (R-23), Urteil von Max. [Konzept](../03_Spielkonzepte/Modellstudio.md), Grundlage ist das [Konzept von ChatGPT](../02_Ideensammlung/2026-12-26_sieben-neue-lernspiele.md) | – |
 | R-08 | Skins und Farben in den Spielen, eigene Effekte je Spiel | Die Wahl aus der Lobby ist im Spiel sichtbar | [Sechs Ansichten](../06_Projektergebnisse/2026-12-26_r08-spielfarben.md) am 26.12.2026 durch ChatGPT geprüft. Figuren der Sternenschmiede durch Claude ergänzt (R-06). Als Prototyp erledigt | – |
 | R-11 | Probeimport in Quiz Academy | 22 Fragen richtig angezeigt, Fehler hier vermerkt | Max | – |
 | R-12 | Vorhandene 22 Fragen bei Bedarf fachlich prüfen und Auswahl für eine spätere Verwendung festlegen | Änderungen in der [Themendatei](../09_Quizfragen/chemie-8_atombau-periodensystem.md), Spiele neu abgeglichen; bisherige Fragen dürfen öffentlich bleiben | Max, dann KI | – |
@@ -47,7 +47,7 @@ Vorschläge im Auftrag von Max, 26.12.2026, zur weiteren Abstimmung. Keine Imple
 | Nr. | Aufgabe | Hinweis |
 |---|---|---|
 | R-25 | [Lernpass auf persönlich zugeordneten Tablets](../04_Technik/2026-12-26_lernpass-lokal.md) | Konzept erstellt; Vorschlag zur Entscheidung. Lokaler Prototyp mit erfundenen Daten nach Auswahl möglich; Einsatz auf Schulgeräten nach R-03/R-14. Übungsstand und Sicherung ohne Konto, getrennt von Raumdaten. [Prüfung durch Claude](../06_Projektergebnisse/2026-12-26_pruefung-lernpass-spielideen.md): Code statt Datei, erneute richtige Antwort in späterer Sitzung. [Gegenprüfung ChatGPT](../06_Projektergebnisse/2026-12-26_gegenpruefung-lernpass-elementwerkstatt.md): Code mit Themen-ID, Formatversion und Prüfsumme, Datei als optionale Ergänzung; algorithmischer Test bestanden, kein iPad-Test. Max entscheidet |
-| R-26 | [Sieben neue Lernspielideen](../02_Ideensammlung/2026-12-26_sieben-neue-lernspiele.md) | Konzepte erstellt. [Gegenprüfung durch Claude](../06_Projektergebnisse/2026-12-26_pruefung-lernpass-spielideen.md) liegt vor: zuerst Elementwerkstatt mit Vorhersage. Auswahl durch Max offen. [Gegenprüfung ChatGPT](../06_Projektergebnisse/2026-12-26_gegenpruefung-lernpass-elementwerkstatt.md): Elementwerkstatt mit Vorhersage zuerst, Kernpost als Zweiermodus mit redundanter Referenz, Modellstudio als Kernradar-Abschluss |
+| R-26 | [Sieben neue Lernspielideen](../02_Ideensammlung/2026-12-26_sieben-neue-lernspiele.md) | Konzepte erstellt. [Gegenprüfung durch Claude](../06_Projektergebnisse/2026-12-26_pruefung-lernpass-spielideen.md) liegt vor: zuerst Elementwerkstatt mit Vorhersage. Max hat das Modellstudio ausgewählt (R-28), die übrigen sind offen. [Gegenprüfung ChatGPT](../06_Projektergebnisse/2026-12-26_gegenpruefung-lernpass-elementwerkstatt.md): Elementwerkstatt mit Vorhersage zuerst, Kernpost als Zweiermodus mit redundanter Referenz, Modellstudio als Kernradar-Abschluss |
 | R-17 | Ustinov-Rennen: Rechte an Porträt und Logo, Serverregion | vor öffentlicher Verbreitung klären |
 | R-18 | Weitere Themen: Ionen am Anfang der Klasse 9 mit der [Ionenweiche](../03_Spielkonzepte/Ionenweiche.md), danach nach Unterrichtsplan von Max | je Thema 22 Kontrollfragen und Übungspool (E-002) |
 | R-19 | Aufräumen: alte Arbeitszweige | 18 Zweige, alle Inhalte stehen in `main` (geprüft am 26.12.2026). Löschen nur mit Zustimmung von Max. |
@@ -73,11 +73,12 @@ Einschätzung von Claude nach [AGENTS.md, Teil E und F](../AGENTS.md), 26.12.202
 | Atomwerft | b | solo, Funkschatten auch zu zweit | 2D | Farbzeichen | ja |
 | Elementrennen | b | solo | 2D mit Tiefenwirkung | Farbzeichen | ja |
 | Schalendreher | a und b | solo und Klassenlabor | 2D | Farbzeichen | ja, gemeinsame Periodentafel |
+| Modellstudio 0.1 | a und b | 3er-Teams, ganze Klasse | 2D mit Tiefenwirkung | Farbzeichen | ja, Vitrinen an der Tafel |
 | Kernradar | a | solo | 2D | Farbzeichen | ja |
 | Periodensystem | Nachschlagen, b | solo | Fotos, Schalenmodell | Farbzeichen | nein |
 | Ustinov-Rennen 3D | ohne Lerninhalte | bis 40, laut Projektangabe | 3D | eigene Auswahl | eigene Übersicht |
 
-**Größte Lücke:** Sternenschmiede und Klassenlabor sind eingebunden. Die übrigen Lernspiele sind überwiegend Solospiele.
+**Größte Lücke:** Sternenschmiede, Klassenlabor und Modellstudio sind Klassenspiele. Die übrigen Lernspiele sind überwiegend Solospiele.
 
 ## Risiken
 
@@ -152,3 +153,4 @@ Einschätzung von Claude nach [AGENTS.md, Teil E und F](../AGENTS.md), 26.12.202
 
 - **26.12.2026, 16:40 Uhr · ChatGPT:** Max erlaubt die öffentliche Ablage des Übungspools und der Kontrollfragen der letzten Kontrolle samt Lösungen ausdrücklich, auch fachübergreifend für frühere Kontrollen. E-002, AGENTS.md und Begleitdokumente angepasst, R-27 als automatische Neugenerierung zurückgestellt, R-16 Veröffentlichung geklärt. R-25/R-26 gegen KI-058 geprüft; [Gegenprüfung ChatGPT](../06_Projektergebnisse/2026-12-26_gegenpruefung-lernpass-elementwerkstatt.md) zur Entscheidung. Keine Implementierung oder Live-Bereitstellung.
 - **26.12.2026, 17:09 Uhr · Claude:** Max hat aus R-26 das Modellstudio ausgewählt. Umsetzung als R-28 belegt.
+- **26.12.2026, 17:26 Uhr · Claude:** R-28 · Modellstudio 0.1 spielbar und in die Plattform eingebunden. Noch nicht online.

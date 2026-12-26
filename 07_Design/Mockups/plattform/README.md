@@ -36,7 +36,7 @@ Lehrkraft meldet sich mit Nachname und gemeinsamem Passwort an, wählt ein Spiel
 | Periodensystem | meldet keinen Fortschritt |
 | Ustinov-Rennen | eigene Lobby, Anmeldung und Effekte in [PUG-race](https://github.com/MaxUhink/PUG-race); die Plattform leitet nur weiter |
 
-**Grenze:** Klassenziel und Farbteams fassen Einzelspiele zusammen. Einen gemeinsamen Spielzustand haben die Sternenschmiede und das Klassenlabor.
+**Grenze:** Klassenziel und Farbteams fassen Einzelspiele zusammen. Einen gemeinsamen Spielzustand haben die Sternenschmiede, das Klassenlabor und das Modellstudio.
 
 ## Vorschläge für echtes Zusammenspiel je Spiel
 Nicht gebaut.
@@ -68,6 +68,9 @@ Für einen Dienst bei Render aus diesem Repository, ohne Root Directory: Build `
 26.12.2026 · ChatGPT · R-14. Beim Raumende werden die Ansichten und Sitzungen zurückgesetzt. Gehostete Spiele speichern ihre Spielwerte nur flüchtig. Eigenständige HTML-Dateien behalten ihr bisheriges Speicherverhalten. Bei einem getrennten Gerät erfolgt das Zurücksetzen nach erneuter Verbindung.
 
 Lokale Prüfungen: `node test-raumschluss.mjs` und `node test-raumschluss-browser.mjs` (Playwright mit Chromium, optional `CHROMIUM_PFAD`). Beide verwenden erfundene Testdaten. Die Prüfung umfasst Server, Tabs und Wiedereintritt. Ein Test auf Schul-iPads und die gesonderte Prüfung des Ustinov-Rennens stehen aus.
+
+## Modellstudio
+26.12.2026, 17:26 Uhr · Claude · R-28. Drittes Klassenspiel, Regelmodul nach derselben Schnittstelle. Neu ist die freiwillige Funktion `geschenk` für einen eigenen Effekt der Lehrkraft. Prüfungen: `node test-modellstudio-regeln.mjs` und `node test-modellstudio.mjs`. Der Crewtest der Sternenschmiede braucht allein gut zweieinhalb Minuten; kürzere Zeitgrenzen brechen ihn ab.
 
 ## Offene Punkte vor dem Unterricht
 1. **Namen** sind personenbezogene Daten. Das widerspricht AGENTS.md Nr. 7 ("keine Erhebung personenbezogener Schülerdaten"). Max hat am 26.12.2026 Vornamen entschieden; die Klärung mit der Schule steht aus. Die Namen liegen nur im Arbeitsspeicher, der Raum wird beim Schließen oder nach zwei Stunden ohne Lehrkraft gelöscht.
