@@ -8,6 +8,17 @@ Hier werden aus Ideen umsetzbare Spielkonzepte mit Lernziel, Spielmechanik, Abla
 
 Freigabe und Umsetzung erfolgen erst nach abgestimmter Priorisierung.
 
+## Spielbare Entwürfe
+
+Stand 26.12.2026, Claude. Für drei Spiele gibt es statt eines eigenen Konzepts die Spielidee und den Katalogeintrag. Angaben zu Spieltyp und Gruppen stehen in der [Roadmap](../05_Projektplanung/ROADMAP.md#spiele-im-vergleich-mit-den-vorgaben).
+
+| Spiel | Grundlage | Beschreibung und Tests |
+|---|---|---|
+| Atomwerft | [Konzept](Atomwerft.md) | [Fassung 3](../07_Design/Mockups/README.md#atomwerft-version-3) |
+| Elementrennen | [Idee I1-06](../02_Ideensammlung/2026-12-25_sechs-ipad-spiele-atombau.md#i1-06-elementrennen) | [Fassung 5](../07_Design/Mockups/README.md#elementrennen-version-5) |
+| Schalendreher | [Idee I1-07](../02_Ideensammlung/2026-12-25_sechs-ipad-spiele-atombau.md#i1-07-schalendreher) | [Fassung 2.2](../07_Design/Mockups/README.md#schalendreher-version-22) |
+| Kernradar | [Idee I1-08](../02_Ideensammlung/2026-12-25_sechs-ipad-spiele-atombau.md#i1-08-kernradar) | [Fassung 1](../07_Design/Mockups/README.md#kernradar) |
+
 ## Chemie 8 · Atombau und Periodensystem
 
 **Entwurf · Version 1 · 25.12.2026 · 15:14 Uhr (Europe/Berlin) · ChatGPT**
@@ -23,11 +34,11 @@ Freigabe und Umsetzung erfolgen erst nach abgestimmter Priorisierung.
 
 **Entwurf · Version 2 · 25.12.2026 · 17:25 Uhr (Europe/Berlin) · ChatGPT**
 
-[Spielkonzept](Atomwerft.md) · [HTML-Entwurf](../07_Design/Mockups/Atomwerft.html) · [Vorschau](../07_Design/Mockups/Atomwerft-Vorschau.svg) · [Prüfung](../06_Projektergebnisse/2026-12-25_atomwerft-und-elementrennen.md)
+[Spielkonzept](Atomwerft.md) · [HTML-Entwurf, inzwischen Fassung 3](../07_Design/Mockups/Atomwerft.html) · [Vorschau](../07_Design/Mockups/Atomwerft-Vorschau.svg) · [Prüfung](../06_Projektergebnisse/2026-12-25_atomwerft-und-elementrennen.md)
 
 ### Gemeinsamer Fragenpool
 
-[Quizpausen und Basisrunde](../09_Quizfragen/README.md) · [Elementrennen v3](../07_Design/Mockups/Elementrennen.html) · [Übersicht der Spielentwürfe](../07_Design/Mockups/README.md)
+[Quizpausen und Basisrunde](../09_Quizfragen/README.md) · [Elementrennen](../07_Design/Mockups/Elementrennen.html) · [Übersicht der Spielentwürfe](../07_Design/Mockups/README.md)
 
 ## Chemie 8 · Papiertests
 

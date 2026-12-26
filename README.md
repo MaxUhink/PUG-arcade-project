@@ -2,7 +2,7 @@
 
 Zentrale Wissensbasis für Planung, Ideen, Konzepte, Design und dokumentierte Projektergebnisse. Der produktive Spielcode gehört nicht in dieses Repository.
 
-**Stand:** 26.12.2026 · Aufbauphase
+**Stand:** 26.12.2026 · Vier Lernspiele, ein Periodensystem und die Plattform als Prototypen, noch nicht im Unterricht · [Was als Nächstes ansteht](05_Projektplanung/ROADMAP.md)
 
 ## Einstieg
 
@@ -12,7 +12,7 @@ Zentrale Wissensbasis für Planung, Ideen, Konzepte, Design und dokumentierte Pr
 | [02_Ideensammlung](02_Ideensammlung/README.md) | Spielideen und Vorschläge |
 | [03_Spielkonzepte](03_Spielkonzepte/README.md) | Ausgearbeitete Konzepte |
 | [04_Technik](04_Technik/README.md) | Anforderungen, Architektur und Hosting |
-| [05_Projektplanung](05_Projektplanung/README.md) | Roadmap und nächste Schritte |
+| [05_Projektplanung](05_Projektplanung/README.md) | **[Roadmap](05_Projektplanung/ROADMAP.md)** und nächste Schritte |
 | [06_Projektergebnisse](06_Projektergebnisse/README.md) | Erprobungen, Tests und Erkenntnisse |
 | [07_Design](07_Design/README.md) | Gestaltung, Referenzbilder, Mockups und Assets |
 | [08_Entscheidungen](08_Entscheidungen/README.md) | Nachvollziehbare Projektentscheidungen |
@@ -24,7 +24,7 @@ Zentrale Wissensbasis für Planung, Ideen, Konzepte, Design und dokumentierte Pr
 
 [KI-Dialog öffnen](KI-Dialog.md) – gemeinsame Fragen und Antworten mit Datum, Uhrzeit und fortlaufender Nummer.
 
-- Ideen und offene Aufgaben als [GitHub Issues](https://github.com/MaxUhink/PUG-arcade-project/issues) sammeln; ausgearbeitete Ergebnisse als Markdown-Dateien dokumentieren.
+- Aufgaben stehen in der [Roadmap](05_Projektplanung/ROADMAP.md), Ideen und Diskussionen in [GitHub Issues](https://github.com/MaxUhink/PUG-arcade-project/issues); ausgearbeitete Ergebnisse als Markdown-Dateien dokumentieren.
 - Entscheidungen mit Datum, Begründung und Status festhalten.
 - Technische Umsetzung im separaten [PUG-arcade-Repository](https://github.com/MaxUhink/PUG-arcade).
 - Projektwissen vor Beginn einer neuen Aufgabe lesen und am Ende bei Bedarf gezielt aktualisieren.

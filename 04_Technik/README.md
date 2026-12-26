@@ -1,6 +1,6 @@
 # Technik
 
-**Status:** Entwurf
+**Status:** Entwurf · ergänzt am 26.12.2026 (Claude)
 
 ## Anforderungen
 - Browserbasierter Zugang; iPad Safari und Touch als wichtige Zielumgebung.
@@ -12,4 +12,24 @@
 ## Architekturfragen
 Plattformnavigation, Spielmodule, gemeinsame Lobby-/Raumlogik, Sitzungsverwaltung, Hosting und Deployment sollen zunächst konzeptionell bewertet werden. Hostingoptionen (z. B. Render, VPS oder schulnahe Infrastruktur) werden anhand Kosten, Betrieb, Performance und Datenschutz verglichen; keine endgültige Auswahl ist hier festgelegt.
 
-Code: [PUG-arcade](https://github.com/MaxUhink/PUG-arcade).
+Code: [PUG-arcade](https://github.com/MaxUhink/PUG-arcade), öffentlich. Bis zum 26.12.2026 ohne Plattformcode.
+
+## Stand der Prototypen
+
+- **Lernspiele:** je eine HTML-Datei ohne Netzanfragen und Bibliotheken. Gemeinsame Teile liegen in [gemeinsam](../07_Design/Mockups/gemeinsam/README.md) und werden per Skript hineinkopiert.
+- **Plattform:** ein Node-Server mit WebSocket, ohne Datenbank ([Beschreibung, Start und Tests](../07_Design/Mockups/plattform/README.md)). Die Spiele laufen im iframe und melden nur Fortschritt und „richtig oder falsch“.
+
+| Daten | Wo | Wie lange |
+|---|---|---|
+| Name in der Lobby, Farbe, Fortschritt, Zahl der Antworten | Arbeitsspeicher des Servers | bis die Lehrkraft schließt, spätestens zwei Stunden ohne Lehrkraft |
+| Rekorde, zuletzt geübte Lernziele, „Einfache Sprache“ | Browser des iPads | bis zum Löschen im Menü |
+| IP-Adresse | beim Hostinganbieter | legt der Anbieter fest, noch zu klären |
+
+## Offene Technikfragen
+
+1. Die Geräte teilen keinen Spielzustand. Für echte Klassenspiele muss der Server Teile des Spiels selbst führen, wie in PUG-race.
+2. Ältestes iPad und iPadOS unbekannt. Davon hängt ab, wie viel 3D möglich ist.
+3. Hosting und Datenschutz sind nicht entschieden.
+4. Ein Neustart des Servers beendet alle Räume. Während des Unterrichts keine neue Fassung einspielen.
+
+Reihenfolge und Zuständigkeit: [Roadmap](../05_Projektplanung/ROADMAP.md).

@@ -1,6 +1,6 @@
 # Vision und pädagogischer Rahmen
 
-**Status:** Entwurf · 25.12.2026
+**Status:** Entwurf · 25.12.2026, ergänzt am 26.12.2026 (Claude, nach Vorgaben von Max)
 
 PUG arcade soll eine browserbasierte Sammlung spielerischer Lernangebote für den Schulalltag werden. Ziel ist eine unkomplizierte Nutzung in Unterrichtssituationen auf Schul-iPads.
 
@@ -12,11 +12,16 @@ PUG arcade soll eine browserbasierte Sammlung spielerischer Lernangebote für de
 - Möglichst datensparsam, ohne Werbung und unnötige Nutzerkonten.
 
 ## Offene Fragen
-- Welche Fächer und Jahrgangsstufen sind zunächst prioritär?
-- Welche Spieltypen und welche Lernwirksamkeit werden evaluiert?
-- Wie soll die Lehrkraft Spielrunden, Differenzierung und Ergebnisse steuern?
+- Wie wird die Lernwirksamkeit später untersucht? Derzeit sind keine Tests mit Lernenden beauftragt.
+- Welche Themen folgen nach Atombau und Periodensystem?
 
-Diese Punkte sind Arbeitsziele, keine bereits verifizierten Produkteigenschaften.
+## Inzwischen geklärt
+- **Fach und Jahrgänge:** Chemie, Klasse 7 bis 10. Erstes Thema ist Atombau und Periodensystem, Ende Klasse 8 ([E-003](../08_Entscheidungen/E-003-themenfolge-und-ipad-rahmen.md)).
+- **Spieltypen:** a) Inhalte erarbeiten, b) vertiefen und üben. Möglichst mit der ganzen Klasse oder in Teams von 2 bis 5, mit hohem Unterhaltungswert und guter Grafik ([AGENTS.md, Teil F](../AGENTS.md)).
+- **Steuerung durch die Lehrkraft:** Anmeldung, Lobby, Einstellungen, Demo, Gesamtübersicht und Effekte ([AGENTS.md, Teil E](../AGENTS.md)).
+- **Abschluss eines Themas:** Lernzielkontrolle mit 22 Fragen ([E-002](../08_Entscheidungen/E-002-lernzielkontrolle.md)).
+
+Die Ausgangspunkte sind Arbeitsziele, keine bereits verifizierten Produkteigenschaften.
 
 ## Vorschlag für die Spielentwicklung
 

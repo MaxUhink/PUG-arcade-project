@@ -1,4 +1,4 @@
-// PUG arcade Plattform, Entwurf 0.1, 26.12.2026, Claude im Auftrag von Max.
+// PUG arcade Plattform, Entwurf 0.2.1, 26.12.2026, Claude im Auftrag von Max.
 // Lehrkraft meldet sich mit Nachname und gemeinsamem Passwort an, Klassen treten per QR-Code oder Link bei.
 // Namen liegen nur im Arbeitsspeicher. Das Passwort steht nie im Code, sondern in LEHRKRAFT_PASSWORT.
 import http from 'node:http';
@@ -67,8 +67,9 @@ function schliesse(r) {
 }
 
 const server = http.createServer(async (req, res) => {
-  const url = new URL(req.url, 'http://x');
   const kopf = { 'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'no-referrer', 'Cache-Control': 'no-cache' };
+  let url;
+  try { url = new URL(req.url, 'http://x'); } catch { res.writeHead(400, kopf); return res.end(); }
   if (url.pathname === '/healthz') { res.writeHead(200, kopf); return res.end('ok'); }
   if (url.pathname === '/qr.svg') {
     const code = url.searchParams.get('r');
@@ -90,13 +91,16 @@ const wss = new WebSocketServer({ server, path: '/ws', maxPayload: 2048 });
 wss.on('connection', ws => {
   let raum = null, ich = null, leitung = false, zaehler = 0, sekunde = 0;
   ws.lebt = true;
+  // Ohne diese Zeile beendet eine einzige zu große Nachricht den ganzen Server
+  ws.on('error', () => ws.terminate());
   ws.on('pong', () => (ws.lebt = true));
   ws.on('message', roh => {
     const jetzt = Math.floor(Date.now() / 1000);
     if (jetzt !== sekunde) { sekunde = jetzt; zaehler = 0; }
     if (++zaehler > 20) return;
     let m; try { m = JSON.parse(roh); } catch { return; }
-    if (!m || typeof m !== 'object') return;
+    // Alle Felder sind Text, Zahl oder Wahrheitswert. Verschachteltes wird verworfen.
+    if (!m || typeof m !== 'object' || Object.values(m).some(x => x && typeof x === 'object')) return;
 
     if (m.t === 'anmelden' || m.t === 'weiter') {
       let r = m.t === 'weiter' ? raeume.get(sitzungen.get(m.token)) : null, token = m.token;

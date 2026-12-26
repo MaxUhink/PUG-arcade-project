@@ -3,7 +3,7 @@
 - Datum: 25.12.2026, 15:54 Uhr (Europe/Berlin)
 - Urheber: Claude, im Auftrag von Max. Die Grundidee des Autorennens stammt von Max.
 - Bearbeitungsstand: Version 3, 17:19 Uhr (Kritik aus KI-012 eingearbeitet); Version 2, 17:16 Uhr (Quizfragen ergänzt)
-- Status: Idee. Elementrennen liegt zusätzlich als spielbarer Entwurf vor.
+- Status: Idee. Elementrennen, Schalendreher und Kernradar liegen als spielbare Entwürfe vor (Stand 26.12.2026).
 - Zielgruppe/Fach: Chemie, Ende Klasse 8 ([E-003](../08_Entscheidungen/E-003-themenfolge-und-ipad-rahmen.md))
 
 **Kurzfassung.** Sechs sehr verschiedene Spiele: Rennen, Geschicklichkeit, Physik-Rätsel, Sammelalbum, Zeitmanagement und Partyspiel. Jedes soll zuerst als Spiel funktionieren. Der Atombau steckt in der Spielregel, nicht in Fragen, die das Spiel unterbrechen. Ich empfehle als Nächstes **Elementrennen** und **Schalendreher**.
@@ -11,8 +11,8 @@
 | ID | Spiel | Art | Was man über Atome braucht, um besser zu spielen | Personen | Aufwand |
 |---|---|---|---|---|---|
 | I1-06 | [Elementrennen](#i1-06-elementrennen) | Rennen | Protonen, Neutronen, Elektronen, Ladungsausgleich, Platz im Periodensystem | 1 | spielbar |
-| I1-07 | [Schalendreher](#i1-07-schalendreher) | Geschick und Timing | Schalen füllen sich von innen. Volle Schale heißt neue Zeile. | 1 | gering |
-| I1-08 | [Kernradar](#i1-08-kernradar) | Zielen und Schließen | Ablenkung verrät den Kern | 1–2 | mittel |
+| I1-07 | [Schalendreher](#i1-07-schalendreher) | Geschick und Timing | Schalen füllen sich von innen. Volle Schale heißt neue Zeile. | 1 | spielbar |
+| I1-08 | [Kernradar](#i1-08-kernradar) | Zielen und Schließen | Ablenkung verrät den Kern | 1–2 | spielbar |
 | I1-09 | [Elementlinge](#i1-09-elementlinge) | Sammeln und Vorhersagen | Gleiche Gruppe, ähnlicher Bau, ähnliches Verhalten | 1 | mittel |
 | I1-10 | [Elementhotel](#i1-10-elementhotel) | Zeitmanagement | Schalenzahl gibt die Zeile, Außenelektronen die Spalte | 1–2 | gering bis mittel |
 | I1-11 | [Das falsche Atom](#i1-11-das-falsche-atom) | Partyspiel | Gemeinsamkeiten und Unterschiede zweier Atome | 4–6 an einem iPad | gering |
@@ -39,7 +39,7 @@ Ionen kommen erst zu Beginn der Klasse 9. Im Elementrennen ist schon zu sehen, d
 
 ![Spielbild Elementrennen: gelbes Auto mit Atom in der Glaskuppel auf einer Straße mit Teilchen](../07_Design/Mockups/2026-12-25_elementrennen-v01.png)
 
-**Spielbarer Entwurf:** [HTML-Datei, Version 4 mit Boxenstopps](../07_Design/Mockups/Elementrennen.html). Herunterladen und im Browser öffnen, GitHub selbst zeigt nur den Quelltext.
+**Spielbarer Entwurf:** [aktuelle HTML-Datei mit Boxenstopps](../07_Design/Mockups/Elementrennen.html). Herunterladen und im Browser öffnen, GitHub selbst zeigt nur den Quelltext.
 
 **Ablauf.** Drei Spuren, Lenken durch Tippen, Wischen oder Pfeiltasten. Neun Aufträge von Helium bis Argon. Über dem Auto schwebt das eigene Atom im Schalenmodell, auf dem Nummernschild steht das Element.
 

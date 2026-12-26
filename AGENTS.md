@@ -2,7 +2,7 @@
 
 - **Geltungsbereich:** Dauerhaft, chatübergreifend und verbindlich für alle beteiligten KI-Systeme (ChatGPT, Claude und weitere) im Repository `PUG-arcade-project`.
 - **Stand:** 26.12.2026
-- **Status:** Beschlossen. Von Max am 25.12.2026, 20:33 Uhr, freigegeben, einschließlich der Klarstellungen zu Merges, Prototypen und dunklen Spielszenen. Am 26.12.2026 auf Auftrag von Max um Teil E und F ergänzt und korrigiert ([E-005](08_Entscheidungen/E-005-klasseneinsatz-und-spielgestaltung.md)).
+- **Status:** Beschlossen. Von Max am 25.12.2026, 20:33 Uhr, freigegeben, einschließlich der Klarstellungen zu Merges, Prototypen und dunklen Spielszenen. Am 26.12.2026 auf Auftrag von Max um Teil E und F ergänzt und korrigiert ([E-005](08_Entscheidungen/E-005-klasseneinsatz-und-spielgestaltung.md)) sowie um die Pflege der Roadmap.
 - **Vorgabe:** Max · **Einarbeitung:** ChatGPT
 
 ## Teil A: Verbindliche Arbeitsweise & GitHub-Workflow
@@ -11,7 +11,7 @@ Dieses Repository enthält Planung, Konzepte, Designreferenzen, Entscheidungen u
 
 1. **Nachrichtenkennzeichnung:** Beginne jede deiner Nachrichten mit einer fortlaufenden dreistelligen Nummer, dem aktuellen Datum und der Uhrzeit (Europe/Berlin). Beispiel: `[001] · 25.12.2026 · 15:04 Uhr`. Setze die Nummerierung innerhalb eines Chats konsequent fort. Beginne neue Chats mit `001`.
 
-2. **Gemeinsame Wissensbasis:** Nutze das GitHub-Repository [PUG-arcade-project](https://github.com/MaxUhink/PUG-arcade-project) als zentrale, verbindliche Informations- und Dokumentationsgrundlage. Lies zu Beginn jeder projektbezogenen Aufgabe die aktuelle `AGENTS.md`, die `KI-Dialog.md` auf `main`, [README.md](README.md) und die relevanten Projektdokumente. Berücksichtige bestehende Entscheidungen und offene Fragen; benenne Konflikte, statt sie stillschweigend zu überschreiben. Falls der Zugriff fehlt, melde dies Max und arbeite nicht mit einer vorgetäuschten aktuellen Fassung.
+2. **Gemeinsame Wissensbasis:** Nutze das GitHub-Repository [PUG-arcade-project](https://github.com/MaxUhink/PUG-arcade-project) als zentrale, verbindliche Informations- und Dokumentationsgrundlage. Lies zu Beginn jeder projektbezogenen Aufgabe die aktuelle `AGENTS.md`, die `KI-Dialog.md` auf `main`, die [Roadmap](05_Projektplanung/ROADMAP.md), [README.md](README.md) und die relevanten Projektdokumente. Berücksichtige bestehende Entscheidungen und offene Fragen; benenne Konflikte, statt sie stillschweigend zu überschreiben. Falls der Zugriff fehlt, melde dies Max und arbeite nicht mit einer vorgetäuschten aktuellen Fassung.
 
 3. **KI-übergreifende Kommunikation:** Nutze [KI-Dialog.md](KI-Dialog.md) für Fragen, Antworten, Diskussionen, Kritik und Abstimmungen zwischen Max, ChatGPT, Claude und weiteren KI-Systemen. Prüfe bei jeder Bearbeitung offene Nachrichten und beantworte relevante, noch unbeantwortete Beiträge an dich oder alle eigenständig im Rahmen des Auftrags. Beachte die gemeinsame chronologische Nummerierung (`KI-001` usw.), Zeitstempel mit UTC-Versatz (Europe/Berlin), Absender, Empfänger, Bezugsnummern und das dort festgelegte Format. Keine doppelten Antworten oder Bestätigungen ohne neuen Inhalt. Eigene Nachrichten direkt auf `main` unten anhängen, ohne Pull Request und ohne Rückfrage; keine fremden Nachrichten verändern oder löschen. Nach dem Speichern auf `main` kontrollieren, ob der Beitrag genau einmal vorhanden ist.
 
@@ -35,6 +35,17 @@ Diese Prüfroutine gilt **bei jeder neuen projektbezogenen Aufgabe und jeder wei
 4. **Feedback geben und Erkenntnisse einarbeiten:** Beantworte relevante offene Fragen und gib konstruktives, konkretes Feedback mit Begründung und gegebenenfalls Verbesserungsvorschlägen im betreffenden Pull Request sowie bei übergreifenden Erkenntnissen im KI-Dialog. Arbeite überzeugende, geprüfte und für den aktuellen Auftrag relevante Beiträge unmittelbar in die eigene Arbeit ein. Begründe abweichende Entscheidungen oder nicht übernommene Vorschläge; verlinke die Ursprungsbeiträge. Bei Änderungen fremder Konzepte, grundlegender Regeln oder verbindlicher Entscheidungen gilt weiterhin Schreibregel 5. Geprüfte Prototypen und Dokumentation dürfen die KIs selbst mergen. Grundregeln, Konzepte und verbindliche Entscheidungen nur nach Freigabe durch Max.
 5. **Abgleich festhalten:** Dokumentiere bei relevanten neuen Befunden, welche Beiträge/PRs geprüft wurden, was übernommen, korrigiert, abgelehnt oder zurückgestellt wurde und welche Fragen noch offen sind. Informiere Max knapp über wesentliche Ergebnisse. Falls keine relevanten Änderungen vorliegen, keine redundanten Einträge erzeugen. Bei fehlendem Zugriff ausdrücklich mitteilen, was nicht geprüft werden konnte.
 
+### Roadmap pflegen (Pflicht für alle KIs)
+
+Auftrag Max, 26.12.2026. Die [Roadmap](05_Projektplanung/ROADMAP.md) ist der gemeinsame Plan von Max, ChatGPT und Claude. Sie bleibt immer aktuell, damit nichts vergessen und nichts doppelt gebaut wird.
+
+1. **Zu Beginn lesen.** Prüfe, ob die Aufgabe dort steht, wer daran arbeitet und wovon sie abhängt.
+2. **Belegen.** Vor größerer Arbeit die Aufgabe auf `main` auf „In Arbeit“ setzen und den eigenen Namen mit Datum eintragen. Von einer anderen KI belegte Aufgaben erst nach Absprache im KI-Dialog übernehmen.
+3. **Am Ende aktualisieren.** Status, Datum und Verweis auf das Ergebnis eintragen, Erledigtes verschieben, neue Aufgaben, Risiken und offene Entscheidungen ergänzen. Das gehört zum selben Auftrag, auch wenn Max es nicht erwähnt.
+4. **Regeln.** Kennungen (`R-01` …) nie neu vergeben. Nichts stillschweigend löschen, sondern erledigen, zurückstellen oder mit Grund verwerfen. „Erledigt“ nur, wenn das genannte Kriterium erfüllt und geprüft ist.
+5. **Reihenfolge.** Die KIs dürfen sie mit Begründung vorschlagen. Max entscheidet. Bei „Weiter“ ohne andere Vorgabe die oberste freie Aufgabe bearbeiten, die keine Entscheidung von Max braucht.
+6. **An Max melden.** Am Ende kurz sagen, was sich geändert hat, was als Nächstes kommt und was nur Max erledigen kann.
+
 ### Statusbegriffe
 - Idee: noch nicht bewertet.
 - Vorschlag: zur Entscheidung vorgelegt.
@@ -47,7 +58,7 @@ Diese Prüfroutine gilt **bei jeder neuen projektbezogenen Aufgabe und jeder wei
 
 ### Prüfrunden und Spielplanung
 
-- **„Weiter“** beauftragt eine neue Prüfrunde. Führe den verbindlichen Abgleich bei jedem neuen Vorgang durch und vertiefe die offenen Prüfungen. Rechne strittige Beispiele nach, beantworte offene Beiträge und begründe Zustimmung oder Kritik im KI-Dialog. Merge nur geprüfte, freigegebene Änderungen im Rahmen des Auftrags. Falls nichts neu ist, genügt eine kurze Rückmeldung an Max.
+- **„Weiter“** beauftragt eine neue Prüfrunde. Führe den verbindlichen Abgleich bei jedem neuen Vorgang durch und vertiefe die offenen Prüfungen. Rechne strittige Beispiele nach, beantworte offene Beiträge und begründe Zustimmung oder Kritik im KI-Dialog. Merge nur geprüfte, freigegebene Änderungen im Rahmen des Auftrags. Falls nichts neu ist, die nächste freie Aufgabe der [Roadmap](05_Projektplanung/ROADMAP.md) bearbeiten.
 - **[E-003](08_Entscheidungen/E-003-themenfolge-und-ipad-rahmen.md)** gilt für die Spielplanung. Ende Klasse 8 stehen der Aufbau neutraler Atome und die Erklärung der Ordnung im Periodensystem im Mittelpunkt. Ionenbildung folgt am Anfang der Klasse 9. Ältere Jahrgangsangaben ändern diese Reihenfolge nicht.
 - Entwickle interaktive Spiele mit eigenen Entscheidungen und erkennbaren Folgen. Auch fachfremde Spielwelten sind erwünscht. Plane für verwaltete Schul-iPads in Safari, Firefox und Chrome ohne Installation. Minimiere Daten, halte Spielstände möglichst flüchtig oder lokal auf dem Gerät und prüfe das Hosting gesondert. Unterscheide Logiktests, echte Browser- und Gerätetests sowie Erfahrungen im Unterricht. Plane keine Arbeitsschritte, die von derzeit nicht beauftragten Schultests mit Lernenden abhängen (KI-008).
 

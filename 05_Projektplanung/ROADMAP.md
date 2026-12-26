@@ -1,0 +1,104 @@
+# Roadmap PUG arcade
+
+**Stand:** 26.12.2026, 02:25 Uhr · zuletzt bearbeitet von Claude · **Auftrag:** Max, 26.12.2026
+**Status:** Reihenfolge ist ein Vorschlag von Claude. Max entscheidet.
+
+Gemeinsamer Plan von Max, ChatGPT und Claude. Die Pflegeregeln stehen in [AGENTS.md](../AGENTS.md#roadmap-pflegen-pflicht-für-alle-kis). Bei jeder Bearbeitung die Zeile „Stand“ und den [Verlauf](#verlauf) ergänzen.
+
+**Nächstes Ziel:** Eine Lehrkraft startet auf der Plattform ein Spiel, das die ganze Klasse in Teams wirklich gemeinsam spielt, und es läuft flüssig auf den Schul-iPads.
+
+## Braucht Max
+
+| Nr. | Was | Warum |
+|---|---|---|
+| R-01 | Entscheiden: Spielnamen oder Vornamen in der Lobby | Echte Namen sind personenbezogene Daten. Vorschlag: Spielnamen. |
+| R-03 | [iPad-Kurztest](iPad-Kurztest.md) auf einem Schul-iPad, ohne Lernende | Kein Spiel lief bisher auf einem echten iPad. Das Ergebnis bestimmt, wie viel 3D möglich ist. |
+| R-02 | Hosting freigeben und den Dienst anlegen | Ohne Adresse im Netz kein QR-Code im Klassenraum. |
+| R-14 | Mit der Schule klären: Datenschutz, Hosting, IP-Adressen | Voraussetzung für jeden Einsatz mit Lernenden |
+| R-12 | Die 22 Kontrollfragen fachlich lesen | Programme prüfen nur die Form. |
+| R-13 | Notenschlüssel in der Fachkonferenz bestätigen | Beschlossen unter diesem Vorbehalt |
+| R-11 | Probeimport in Quiz Academy | Das Importformat wurde nie mit einem echten Konto getestet. |
+| R-19 | Löschen der 18 alten Arbeitszweige erlauben | Aufräumen, eilt nicht |
+
+## Jetzt
+
+| Nr. | Aufgabe | Fertig, wenn | Zuständig | Status |
+|---|---|---|---|---|
+| R-01 | Namen in der Lobby | Entscheidung in E-005 und AGENTS.md steht und die Lobby sie umsetzt | Max, dann Claude | Offen, wartet auf Max |
+| R-02 | [Plattform](../07_Design/Mockups/plattform/README.md) online stellen | Zwei Geräte in verschiedenen Netzen treten per QR-Code bei; das Passwort steht nur beim Anbieter | Max legt an, Claude bereitet vor | Offen, wartet auf Max |
+| R-03 | iPad-Kurztest | Ausgefüllte Tabelle mit Modell, iPadOS und Ergebnis je Spiel | Max, Auswertung Claude | Offen, wartet auf Max |
+| R-04 | Konzept für das erste echte Klassenspiel, 3D, 4er-Teams | Konzept nach [Vorlage](../Vorlagen/Spielkonzept.md) mit Rollen, Restgruppen, Tafelansicht und sparsamer Grafikstufe liegt vor, die andere KI hat es geprüft, Max hat es freigegeben | frei, Vorschlag: Claude | Offen, kann sofort beginnen |
+| R-05 | Offene Prüfaufträge: drei Fragen zum Kernradar (KI-028), Plattform (KI-029, KI-030), AGENTS.md Teil E und F (KI-031), diese Roadmap (KI-032) | Antworten stehen im [KI-Dialog](../KI-Dialog.md) | ChatGPT | Offen |
+
+## Als Nächstes
+
+| Nr. | Aufgabe | Fertig, wenn | Zuständig | Braucht |
+|---|---|---|---|---|
+| R-06 | Prototyp des Klassenspiels aus R-04 | Vier simulierte Geräte je Team spielen eine Runde durch, die Tafel zeigt alle Teams, Trennung und Wiedereintritt funktionieren | offen | R-04, für die Grafikstufe R-03 |
+| R-07 | Schalendreher als Klassenspiel: gemeinsam das Periodensystem an der Tafel füllen | Der Server führt den gemeinsamen Stand, jede Person hat eine eigene Aufgabe | offen | am besten nach R-06, um dessen Technik zu nutzen |
+| R-08 | Skins und Farben in den Spielen, eigene Effekte je Spiel | Die Wahl aus der Lobby ist im Spiel sichtbar | offen | – |
+| R-09 | Schriften Bitter und Atkinson Hyperlegible lokal einbinden | `.woff2` mit Lizenztext im Repository, keine Netzanfragen, Dateigröße der Spiele vertretbar | offen | – |
+| R-10 | Kernradar: Tastaturbedienung, Level 2 abwechslungsreicher | Bot löst Level 2 nicht mehr dreimal mit demselben Schuss; Spiel ohne Zeigegerät spielbar | Claude | R-05 |
+| R-11 | Probeimport in Quiz Academy | 22 Fragen richtig angezeigt, Fehler hier vermerkt | Max | – |
+| R-12 | Kontrollfragen lesen | Änderungen in der [Themendatei](../09_Quizfragen/chemie-8_atombau-periodensystem.md), Spiele neu abgeglichen | Max, dann KI | – |
+| R-13 | Notenschlüssel | Ergebnis der Fachkonferenz in [E-002](../08_Entscheidungen/E-002-lernzielkontrolle.md) | Max | – |
+| R-14 | Datenschutz und Freigabe durch die Schule | Schriftliche Rückmeldung; kurzer Datenschutzhinweis auf der Plattform | Max, Textentwurf KI | R-01, R-02 |
+| R-15 | Anmeldung absichern | Fremde Räume lassen sich nicht über den Nachnamen übernehmen; Fehlversuche sperren nicht alle Lehrkräfte | Claude | – |
+| R-16 | Spiele und Plattform ins öffentliche Code-Repository übernehmen | Max hat entschieden, ob der Übungspool öffentlich sein darf; keine Kontrollfragen im Code oder Verlauf | Max, dann KI | R-02 |
+
+## Später
+
+| Nr. | Aufgabe | Hinweis |
+|---|---|---|
+| R-17 | Ustinov-Rennen: Rechte an Porträt und Logo, Serverregion | vor öffentlicher Verbreitung klären |
+| R-18 | Weitere Themen: Ionen am Anfang der Klasse 9 mit der [Ionenweiche](../03_Spielkonzepte/Ionenweiche.md), danach nach Unterrichtsplan von Max | je Thema 22 Kontrollfragen und Übungspool (E-002) |
+| R-19 | Aufräumen: alte Arbeitszweige | 18 Zweige, alle Inhalte stehen in `main` (geprüft am 26.12.2026). Löschen nur mit Zustimmung von Max. |
+| R-20 | Ideen Elementlinge, Elementhotel, Das falsche Atom | [Beschreibung](../02_Ideensammlung/2026-12-25_sechs-ipad-spiele-atombau.md); „Das falsche Atom“ passt zu 4 bis 6 Personen und könnte in R-04 einfließen |
+| R-21 | Periodensystem: Fotos für Kalium, Cäsium, Indium; Fortschritt an die Plattform melden | nur frei lizenzierte Fotos |
+| R-22 | Elementrennen als Teamrennen, Atomwerft als Frachtflotte | [Vorschläge](../07_Design/Mockups/plattform/README.md#vorschläge-für-echtes-zusammenspiel-je-spiel) |
+
+## Zurückgestellt
+
+| Was | Grund |
+|---|---|
+| Erprobung mit Lernenden, auch der Papierspiele | Max: derzeit keine Tests in der Schule (KI-008). [Issue #4](https://github.com/MaxUhink/PUG-arcade-project/issues/4) ruht deshalb. |
+| Boxenfunk | lässt sich durch Nachschlagen gewinnen (KI-002), Lösung offen |
+
+## Spiele im Vergleich mit den Vorgaben
+
+Einschätzung von Claude nach [AGENTS.md, Teil E und F](../AGENTS.md), 26.12.2026. Typ a = erarbeiten, Typ b = vertiefen und üben. Ob ein Spiel Spaß macht, ist bei keinem belegt.
+
+| Spiel | Typ | Gruppe | Grafik | Skins | Meldet Fortschritt |
+|---|---|---|---|---|---|
+| Atomwerft | b | solo, Funkschatten auch zu zweit | 2D | nein | ja |
+| Elementrennen | b | solo | 2D mit Tiefenwirkung | nein | ja |
+| Schalendreher | a und b | solo | 2D | nein | ja |
+| Kernradar | a | solo | 2D | nein | ja |
+| Periodensystem | Nachschlagen, b | solo | Fotos, Schalenmodell | entfällt | nein |
+| Ustinov-Rennen 3D | ohne Lerninhalte | bis 40, laut Projektangabe | 3D | eigene Auswahl | eigene Übersicht |
+
+**Größte Lücke:** Alle Lernspiele sind im Kern Solospiele in 2D. Die Plattform zählt Einzelergebnisse zusammen, ein gemeinsames Spiel entsteht dadurch noch nicht. Darum steht R-04 weit oben.
+
+## Risiken
+
+| Risiko | Gegenmaßnahme |
+|---|---|
+| Spiele ruckeln auf alten iPads | R-03 vor größerer 3D-Arbeit, immer eine sparsame Stufe |
+| Schulnetz sperrt WebSocket oder den Anbieter | bei R-02 im Schulnetz prüfen |
+| Einsatz scheitert am Datenschutz | Spielnamen statt echter Namen, keine Datenbank, R-14 früh beginnen |
+| Kontrollfragen werden öffentlich | nur im privaten Repository; vor Veröffentlichung Verlauf bereinigen (E-002) |
+| Zwei KIs bauen dasselbe | Aufgabe hier vor Beginn belegen |
+| Viele halbfertige Prototypen | nur ein neues Spiel zur Zeit |
+
+## Erledigt
+
+| Datum | Ergebnis |
+|---|---|
+| 25.12.2026 | [Fragenpool und 22 Kontrollfragen](../09_Quizfragen/README.md), [Periodensystem](../07_Design/Mockups/Periodensystem.html), Design- und Arbeitsregeln in AGENTS.md |
+| 26.12.2026 | Elementrennen 5, Schalendreher 2.2, Atomwerft 3 und Kernradar 1 ([Katalog](../07_Design/Mockups/README.md)) |
+| 26.12.2026 | Plattform 0.2.1 mit Lobby, Warteraum, Demo, Übersicht und Effekten |
+| 26.12.2026 | [Gesamtprüfung des Repositorys](../06_Projektergebnisse/2026-12-26_gesamtpruefung-repository.md) |
+
+## Verlauf
+
+- **26.12.2026, 02:25 Uhr · Claude:** Roadmap angelegt.

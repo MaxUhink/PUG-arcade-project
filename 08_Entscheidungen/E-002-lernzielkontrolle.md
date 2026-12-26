@@ -89,3 +89,10 @@ Entscheidung: Max · Dokumentation: Claude · Status: beschlossen, Notenschlüss
 ## Ergänzung: Quizfragen ohne Einfache Sprache
 
 **Beschlossen von Max am 26.12.2026, 00:12 Uhr (Europe/Berlin), eingetragen von Claude.** Die Quizfragen bekommen keine Fassung in Einfacher Sprache. Der Schalter in den Spielen vereinfacht Anleitung, Aufträge, Rückmeldungen und Hilfen.
+
+## Klarstellung zu überholten Stellen
+
+**26.12.2026 · Claude.** Der Text der Version 1 oben bleibt als Verlauf stehen. Heute gilt:
+
+- Übungsfragen sind gleichwertig, nie identisch mit der Kontrollfrage ([AGENTS.md, Nr. 9](../AGENTS.md)).
+- Plattform, Hilfsmittel und Notenschlüssel sind entschieden, der Notenschlüssel vorbehaltlich der Fachkonferenz.

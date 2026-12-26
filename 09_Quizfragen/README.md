@@ -39,7 +39,7 @@ python3 quizacademy_export.py chemie-8_atombau-periodensystem.md quizacademy_che
 python3 pruefe_stand.py
 ```
 
-[Gesamtprüfung](pruefe_stand.py) benötigt openpyxl und prüft beide aktuellen Spiele sowie alle vier Importdateien gegen die Themendatei. Damit werden auch veraltete Tabellen erkannt. Die historische Rennversion 2 ist kein aktueller Übungsstand.
+[Gesamtprüfung](pruefe_stand.py) benötigt openpyxl und prüft alle vier Spiele mit Fragenpool sowie alle vier Importdateien gegen die Themendatei. Damit werden auch veraltete Tabellen erkannt. Die historische Rennversion 2 ist kein aktueller Übungsstand.
 
 ## Fragen ergänzen oder ändern
 
@@ -68,7 +68,7 @@ Das Programm prüft nur die Form. Ob eine Frage fachlich stimmt, muss ein Mensch
 - **Das Periodensystem ist bei jeder Frage aufklappbar**, ohne Elementnamen, wie in der Kontrolle.
 - **Zusatzfragen** (18 Isotope, 24 Mol) kommen nicht in die Spiele.
 - **Alle 22 Lernziele sind im Übungsmenü erreichbar**, auch ohne gut zu spielen.
-- **Speicherung** · In der Atomwerft bleibt alles im Arbeitsspeicher. Das Elementrennen merkt sich bei verfügbarem Browserspeicher die Bestzeit und Nummern zuletzt richtig beantworteter Lernziele auf dem Gerät. Im Menü löschbar. Kein Export von Lerndaten. Elementrennen und Schalendreher merken sich außerdem den Schalter „Einfache Sprache“.
+- **Speicherung** · In der Atomwerft bleiben Spielstände im Arbeitsspeicher. Das Elementrennen merkt sich bei verfügbarem Browserspeicher die Bestzeit und Nummern zuletzt richtig beantworteter Lernziele auf dem Gerät. Im Menü löschbar. Kein Export von Lerndaten. Schalendreher und Kernradar merken sich den Punkterekord. Alle vier Spiele merken sich den Schalter „Einfache Sprache“.
 - **Einfache Sprache** · Die Quizfragen behalten ihren Wortlaut (Entscheidung von Max, 26.12.2026). Vereinfacht sind nur die Texte darum herum, und die Hilfe öffnet sich von selbst.
 
 | Spiel | Wann kommt die Frage? | Was bringt die richtige Antwort? | Lernziele |
@@ -90,22 +90,24 @@ Das Programm prüft nur die Form. Ob eine Frage fachlich stimmt, muss ein Mensch
 
 Die [Themendatei](chemie-8_atombau-periodensystem.md) bleibt die gemeinsame Quelle. Teil 1 enthält die Übungen. Teil 2 enthält den vertraulichen Auswahlentwurf der Lehrkraft. Die letzte Spalte weist jeder Kontrollfrage eine konkrete Parallelaufgabe zu. Für eine neue Variante den Denkschritt, das Niveau und die Erklärung prüfen. Lernziele 19 und 22 prüfen unterschiedliche Begründungen für Zeile und Spalte. Eine zufällige Spielrunde allein garantiert keine vollständige Vorbereitung.
 
-Für die Übernahme im Ordner `09_Quizfragen` ausführen und die Änderungen an beiden HTML-Dateien gemeinsam mit der Themendatei prüfen.
+Für die Übernahme im Ordner `09_Quizfragen` ausführen und die Änderungen an den vier HTML-Dateien gemeinsam mit der Themendatei prüfen.
 
 ```sh
 python3 aktualisiere_spiele.py
 python3 aktualisiere_spiele.py --check
 ```
 
-[Das Skript](aktualisiere_spiele.py) nutzt Claudes [Vorprüfung](pruefe_fragen.py). Es prüft außerdem die Ziele 01–17 und 19–23, Abschnittsgrenzen und die Zuordnung zur Basisrunde. Für beide Spiele übernimmt es nur die Übungsdatensätze und eine nach Ziel sortierte Liste der 22 Übungs-IDs. Keine Kontrolltexte oder Kontrolllösungen. Der Vergleich erkennt wörtliche Übereinstimmungen, keine sinngleichen Aufgaben oder fachlichen Fehler. Bei neuen Zielnummern auch die Spielanlässe und Menüs anpassen.
+[Das Skript](aktualisiere_spiele.py) nutzt Claudes [Vorprüfung](pruefe_fragen.py). Es prüft außerdem die Ziele 01–17 und 19–23, Abschnittsgrenzen und die Zuordnung zur Basisrunde. Für alle vier Spiele (Atomwerft, Elementrennen, Schalendreher, Kernradar) übernimmt es nur die Übungsdatensätze und eine nach Ziel sortierte Liste der 22 Übungs-IDs. Keine Kontrolltexte oder Kontrolllösungen. Der Vergleich erkennt wörtliche Übereinstimmungen, keine sinngleichen Aufgaben oder fachlichen Fehler. Bei neuen Zielnummern auch die Spielanlässe und Menüs anpassen.
 
 ## Warum diese Spielpausen?
 
 Beim Elementrennen sitzt der Boxenstopp nach Atom 2, 4, 6 und 8. Die vier Abschnitte greifen nacheinander Teilchen und Neutralität, Kern und Masse, Periodenwechsel und Familien auf. Nach einer falschen Antwort hat die Wiederholung Vorrang vor dem nächsten Abschnitt. Die Uhr steht auch während des Feedbacks. Wer beim letzten Stopp falsch liegt, erhält im Ziel eine neue Variante. Eine richtige Antwort gibt fünf Sekunden Turbo. Ohne Quizbonus fährt das Auto regulär weiter.
 
-In der [Atomwerft](../03_Spielkonzepte/Atomwerft.md) passt ein gemeinsamer Kartenvorteil zum Paarspiel. Bei einem Flug wäre ein Lesetempo-Bonus unfair. Darum liegt die Frage zwischen zwei Flügen. Beide Spiele haben eine Basisrunde mit 22 gezielten Übungsvarianten. Weder ein gewonnener Lauf noch ein Häkchen im Menü belegt die Beherrschung eines Lernziels.
+In der [Atomwerft](../03_Spielkonzepte/Atomwerft.md) passt ein gemeinsamer Kartenvorteil zum Paarspiel. Bei einem Flug wäre ein Lesetempo-Bonus unfair. Darum liegt die Frage zwischen zwei Flügen. Alle vier Spiele haben eine Basisrunde mit 22 gezielten Übungsvarianten. Weder ein gewonnener Lauf noch ein Häkchen im Menü belegt die Beherrschung eines Lernziels.
 
 ## Stand der Prüfung
+
+Dieser Abschnitt ist der Verlauf vom 25.12.2026. Prüfungen der aktuellen Fassungen stehen im [Mockup-Katalog](../07_Design/Mockups/README.md).
 
 ChatGPT hat die Logik der neuen Fassungen in Node.js mit simulierter Oberfläche geprüft. Pro Spiel der Atomwerft liefen 60 Serien, im Rennen 40 Fahrten mit je vier Boxenstopps. Geprüft wurden auch alle 132 Übungsaufgaben mit richtiger und falscher Antwort in der Atomwerft, beide Basisrunden, die Fehlerwiederholung im Ziel und der Turbo. Das sind keine Unterrichts- oder iPad-Tests. Für die neuen Versionen liegt kein echter Browsertest vor.
 

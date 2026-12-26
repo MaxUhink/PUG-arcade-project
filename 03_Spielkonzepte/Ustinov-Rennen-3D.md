@@ -11,10 +11,14 @@ Die [Spielbeschreibung in PUG-race](https://github.com/MaxUhink/PUG-race/blob/c9
 
 [Anleitung für die Lehrkraft](https://github.com/MaxUhink/PUG-race/blob/main/docs/LEHRKRAFT.md) · [Technik](https://github.com/MaxUhink/PUG-race/blob/main/docs/TECHNIK.md) · [Lernspielideen mit Bezug zum Rennen](../01_Vision/Lernspiele.md)
 
+## Rolle in der Plattform
+
+**26.12.2026 · Vorgabe Max, eingetragen von Claude.** Das Rennen gehört als fertiges Spiel ohne Lerninhalte zur Plattform. Lernziele, Quiz und Hilfen sind dafür nicht nötig ([AGENTS.md Nr. 23](../AGENTS.md)). Der [Plattform-Entwurf](../07_Design/Mockups/plattform/README.md) leitet auf das Rennen weiter; Lobby, Anmeldung und Effekte bringt es selbst mit.
+
 ## Weiterentwicklung
 - Latenz, Bildrate und Mobilsteuerung reproduzierbar prüfen.
 - Belastungstest mit einer vollständigen Lerngruppe planen.
 - Gemeinsame Plattformkomponenten identifizieren.
-- Lernziele und pädagogische Einbindung bei künftigen Spielmodi ausdrücklich ausarbeiten.
+- Nur falls später Lernmodi entstehen: Lernziele und pädagogische Einbindung ausdrücklich ausarbeiten.
 
 Keine neuen Leistungsnachweise oder Codeänderungen sind mit diesem Eintrag verbunden.

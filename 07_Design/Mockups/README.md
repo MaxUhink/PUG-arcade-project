@@ -1,14 +1,26 @@
 # Mockups
 
-Eigene UI-Entwürfe und Prototyp-Screenshots; Versionsnummer und Datum im Dateinamen oder im Katalog festhalten. Für die folgenden Plattformansichten sind noch keine Entwürfe vorhanden.
+Eigene UI-Entwürfe und Prototyp-Screenshots; Versionsnummer und Datum im Dateinamen oder im Katalog festhalten.
+
+## Aktuelle spielbare Entwürfe
+
+Stand 26.12.2026, 02:25 Uhr (Claude). Diese Tabelle nennt immer die gültige Fassung; die Abschnitte darunter sind der Verlauf.
+
+| Spiel | Fassung | Beschreibung |
+|---|---|---|
+| [Atomwerft](Atomwerft.html) | 3 | [Frachtflug, Dock 18, Funkschatten](#atomwerft-version-3) |
+| [Elementrennen](Elementrennen.html) | 5 | [Rennen mit Boxenstopps](#elementrennen-version-5) |
+| [Schalendreher](Schalendreher.html) | 2.2 | [Reise und Aufträge](#schalendreher-version-2) |
+| [Kernradar](Kernradar.html) | 1 | [fünf Level](#kernradar) |
+| [Periodensystem](Periodensystem.html) | 1, Farben nach E-004 | [Nachschlagen und Übung](#interaktives-periodensystem) |
+| [Plattform](plattform/README.md) | 0.2.1 | Anmeldung, Lobby, Übersicht, Effekte |
+
+## Plattformansichten
 
 | Ansicht | Datei | Status | Kommentar |
 |---|---|---|---|
-| Startseite | Offen | Geplant | |
-| Spielauswahl | Offen | Geplant | |
-| Lobby | Offen | Geplant | |
-| Spieloberfläche | Offen | Geplant | |
-| Lehrkraftansicht und Lobby | [plattform](plattform/README.md) | Entwurf 0.2 | 26.12.2026, Claude |
+| Anmeldung, Spielauswahl, Lobby, Übersicht, Tafelansicht | [plattform](plattform/README.md) | Entwurf 0.2.1 | 26.12.2026, Claude |
+| Öffentliche Startseite | Offen | Geplant | Bisher gibt es nur Beitritt und Anmeldung |
 
 ## Ideenskizzen zu Lernspielen
 
@@ -65,7 +77,7 @@ Eigene Vektorgrafiken für PUG arcade, keine externen Medien. Die Illustration z
 
 - [Atomwerft v2](Atomwerft.html) · Frachtflug, Dock 18 und Funkschatten. Quizpausen, Schutzschild, Teamradar und vier Aufgaben mit Schalenbild.
 - [Elementrennen v4](Elementrennen.html) · Version 4 von Claude mit aufklappbarem Periodensystem, Version 3 von ChatGPT als Weiterentwicklung von Claudes [Version 2](2026-12-25_elementrennen-v02.html) nach der Rennidee von Max. Vier thematische Boxenstopps, gezielte Wiederholung im Ziel und Basisrunde.
-- [Pflege und Prüfung](../../09_Quizfragen/README.md) · Ältere, datierte Prototypen bleiben als historische Stände erhalten. Nur die beiden hier verlinkten Dateien werden synchronisiert.
+- [Pflege und Prüfung](../../09_Quizfragen/README.md) · Ältere, datierte Prototypen bleiben als historische Stände erhalten. Synchronisiert werden inzwischen vier Spiele: Atomwerft, Elementrennen, Schalendreher und Kernradar.
 
 ## Interaktives Periodensystem
 
@@ -105,6 +117,14 @@ Eigene Vektorgrafiken für PUG arcade, keine externen Medien. Die Illustration z
 - **Touch:** gleitende Reiter, Schalter mit Verformung, Halten zum Beenden mit Bestätigung als Alternative, aufspringende Steine. Bei „Bewegung reduzieren“ entfallen die Effekte. Nur die Anzeige beim Halten bleibt.
 - **Test:** Chromium in vier Größen, fehlerfreier Spieler 1250 Punkte in der Reise, blindes Tippen 340 und 360. Keine Netzanfragen, alle Knöpfe mindestens 44 px hoch. Nicht getestet: Safari, echte iPads, Verständlichkeit für Lernende.
 - **Speicherung:** Punkterekord und Schalter „Einfache Sprache“, nur auf dem Gerät. „Löschen“ im Menü entfernt beides.
+
+### Schalendreher, Version 2.2
+
+**26.12.2026 · 02:25 Uhr (Europe/Berlin) · Claude · Status Entwurf** · Umgesetzte Einwände aus [KI-028](../../KI-Dialog.md) zu Version 2.1.
+
+- Das Atom dreht sich vor der Platzwahl weiter, statt mitten in der Bewegung einzufrieren. Die Zeitlupe bleibt dabei erhalten, wie von ChatGPT in 2.1 eingeführt.
+- Die Startseite nennt zuerst das Spielziel, danach die Modellgrenze.
+- **Test:** beide Punkte in Chromium geprüft, Hilfen, Schalter und Beenden in zwei Größen. Safari und echte iPads ungeprüft.
 
 ### Elementrennen, Version 5
 

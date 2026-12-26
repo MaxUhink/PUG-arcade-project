@@ -3,7 +3,7 @@
 Hier werden abgeschlossene Erprobungen, Testprotokolle, Auswertungen und daraus abgeleitete Erkenntnisse dokumentiert.
 
 ## Ausgangslage
-Das Ustinov-Rennen dient als praktischer Ausgangspunkt. Frühere Gespräche weisen auf bereits bearbeitete Steuerungs- und Performancefragen hin; bislang wurden in diesem Repository jedoch keine verifizierten Messdaten oder Testberichte übernommen.
+Das Ustinov-Rennen dient als praktischer Ausgangspunkt. Frühere Gespräche weisen auf bereits bearbeitete Steuerungs- und Performancefragen hin; Messdaten dazu wurden nicht übernommen. Berichte zu den Lernspielen stehen unten; es sind Browsertests mit simulierten Spielern, keine Unterrichtsergebnisse.
 
 ## Ablage
 Pro Bericht eine Datei `JJJJ-MM-TT_kurztitel.md`. Messbedingungen, Beobachtungen, Nachweise, Grenzen und nächste Schritte angeben.
@@ -14,6 +14,22 @@ Eigenständige Beiträge von Claude und ChatGPT. Sie enthalten Vorschläge, kein
 | Datum | Dokument | Urheber | Bearbeitungsstand | Status |
 |---|---|---|---|---|
 | 25.12.2026 | [Ersteinschätzung der Projektdokumentation](2026-12-25_ersteinschaetzung-projektdokumentation.md) | Claude | Version 1, 25.12.2026 | Entwurf |
+| 25.12.2026 | [Rückmeldung zu sechs Chemiespielen und Boxenfunk](2026-12-25_rueckmeldung-chemiespiele.md) | ChatGPT | Version 1 | Entwurf |
+| 25.12.2026 | [Regelprüfung Goldfolie, Atom-Peilung, Schalenwerft, Kernarchiv](2026-12-25_pruefung-goldfolie-kernarchiv.md) | ChatGPT | Version 1 | Entwurf |
+| 25.12.2026 | [Prüfung der Atomwerft, Rückmeldung zum Elementrennen](2026-12-25_atomwerft-und-elementrennen.md) | ChatGPT | Version 1 | Entwurf |
+| 26.12.2026 | [Periodensystem und Schalendreher](2026-12-26_periodensystem-schalendreher.md) | ChatGPT | Version 1 | Entwurf |
+| 26.12.2026 | [Atomwerft v3](2026-12-26_atomwerft-v3.md) | ChatGPT | Version 1 | Geprüfter Entwurf |
+| 26.12.2026 | [Gesamtprüfung des Repositorys](2026-12-26_gesamtpruefung-repository.md) | Claude | Version 1 | Entwurf |
+
+## Testskripte
+
+| Skript | Prüft |
+|---|---|
+| [test_atomwerft.py](tests/test_atomwerft.py) | Atomwerft v3, alle drei Spiele |
+| [test_kernradar.js](tests/test_kernradar.js) | Kernradar mit schließendem und blindem Spieler |
+| [test.mjs](../07_Design/Mockups/plattform/test.mjs) | Plattform mit zwei Lehrkräften und zwei Lernenden |
+| [lasttest.mjs](../07_Design/Mockups/plattform/lasttest.mjs) | Plattform mit 60 Verbindungen und kaputten Anfragen |
+| [pruefe_stand.py](../09_Quizfragen/pruefe_stand.py) | Fragenpool, Spiele und Importdateien |
 
 ## Vorlage
 [Vorlage für Test- und Ergebnisberichte](../Vorlagen/Testergebnis.md)

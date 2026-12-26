@@ -8,6 +8,8 @@ Lehrkraft meldet sich mit Nachname und gemeinsamem Passwort an, wählt ein Spiel
 ## Stand
 **Version 0.2, 26.12.2026 · 02:06 Uhr.** Maßstab ist [AGENTS.md, Teil E](../../../AGENTS.md).
 
+**Korrektur 0.2.1, 26.12.2026 · 02:25 Uhr (Claude).** Drei Arten kaputter Anfragen beendeten den ganzen Server und damit alle Räume. Behoben und im Lasttest abgesichert.
+
 | Anforderung | Stand |
 |---|---|
 | Anmeldung, Spielübersicht, QR-Code, Link, Lobby | ja |
@@ -41,10 +43,12 @@ LEHRKRAFT_PASSWORT=... npm start     # http://localhost:8090/lehrkraft
 Für einen Dienst bei Render aus diesem (privaten) Repository, ohne Root Directory: Build `npm install --prefix 07_Design/Mockups/plattform`, Start `node 07_Design/Mockups/plattform/server.mjs`, Region Frankfurt, Variable `LEHRKRAFT_PASSWORT`.
 
 ## Test
-`node test.mjs` (Playwright mit Chromium): falsches Passwort, Warteraum, Demo, Übersicht auf zwei Lehrkraftgeräten, Effekte, Beitritt von zwei Personen mit gleichem Namen, Start mit Modus und Einfacher Sprache, Wiedereintritt, alle Spielkacheln außer dem Rennen, zwei getrennte Räume, Entfernen, Schließen. Bestanden am 26.12.2026. Nicht getestet: iPads, Safari, Schulnetz, 30 gleichzeitige Geräte, Verweis auf das Rennen.
+`node test.mjs` (Playwright mit Chromium): falsches Passwort, Warteraum, Demo, Übersicht auf zwei Lehrkraftgeräten, Effekte, Beitritt von zwei Personen mit gleichem Namen, Start mit Modus und Einfacher Sprache, Wiedereintritt, alle Spielkacheln außer dem Rennen, zwei getrennte Räume, Entfernen, Schließen. Bestanden am 26.12.2026. Nicht getestet: iPads, Safari, Schulnetz, Verweis auf das Rennen.
+
+`node lasttest.mjs`: kaputte Anfragen, danach zwei Räume mit je 30 simulierten Verbindungen. Am 26.12.2026 kamen alle rund 1200 Antworten an. Das misst nur den Server auf einem Rechner, nicht 30 echte iPads im WLAN.
 
 ## Offene Punkte vor dem Unterricht
 1. **Namen** sind personenbezogene Daten. Das widerspricht AGENTS.md Nr. 7 ("keine Erhebung personenbezogener Schülerdaten"). Entscheidung von Max und Klärung mit der Schule nötig. Die Namen liegen nur im Arbeitsspeicher, der Raum wird beim Schließen oder nach zwei Stunden ohne Lehrkraft gelöscht.
-2. **Gemeinsames Passwort:** Wer es kennt, kann sich mit jedem Nachnamen anmelden und so den Raum einer Kollegin oder eines Kollegen übernehmen. Der Nachname schützt nichts. Ein kurzes Passwort ist außerdem erratbar.
+2. **Gemeinsames Passwort:** Wer es kennt, kann sich mit jedem Nachnamen anmelden und so den Raum einer Kollegin oder eines Kollegen übernehmen. Der Nachname schützt nichts. Ein kurzes Passwort ist außerdem erratbar. Nach zehn Fehlversuchen ist die Anmeldung 30 Sekunden für alle gesperrt, also auch für andere Lehrkräfte.
 3. **Öffentliches Code-Repository:** PUG-arcade ist öffentlich. Kontrollfragen und Lösungsschlüssel dürfen nicht hinein (E-002). Die Spiele enthalten nur Übungsfragen, markieren aber die 22 Basisübungen. Ob das öffentlich sein darf, entscheidet Max.
 4. **Hosting:** Der Anbieter verarbeitet IP-Adressen (siehe F-02 in der Ersteinschätzung).

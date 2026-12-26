@@ -8,7 +8,7 @@ Neue Ideen können als GitHub Issue mit dem Titel `Idee: …` oder als Entwurf i
 |---|---|---|
 | Ustinov-Rennen-3D | Gemeinsames browserbasiertes Rennspiel als technischer Ausgangspunkt | Bestehendes Projekt |
 | Quiz-Rennen | Fachfragen beeinflussen Spielfortschritt; faire Lernmechanik prüfen | Idee |
-| Kooperative Lernmissionen | Teams lösen gemeinsam fachliche Aufgaben | Idee |
+| Kooperative Lernmissionen | Teams lösen gemeinsam fachliche Aufgaben | Idee, Vorrang nach [AGENTS.md Nr. 26](../AGENTS.md); siehe [Roadmap R-04](../05_Projektplanung/ROADMAP.md) |
 | Spielmodus für Übungsphasen | Kurze, wiederholbare Aufgaben mit direktem Feedback | Idee |
 | [Boxenfunk](../03_Spielkonzepte/Boxenfunk.md) | Zwei Werkstätten wählen Kunststoffproben für eine gemeinsame Route | Entwurf |
 | [Geisterrunde](../01_Vision/Lernspiele.md) | Aus Fahrdaten die Bewegung des Vergleichsfahrzeugs vorhersagen und die Prognose prüfen | Idee |
@@ -22,4 +22,4 @@ Vorlage: [Spielidee](../Vorlagen/Spielidee.md).
 |---|---|---|---|---|
 | 25.12.2026 | [Sechs Lernspielideen: Atombau und Periodensystem, Klasse 8](2026-12-25_lernspiele-atombau-periodensystem.md) | Claude | Version 2 (Nachtrag), 25.12.2026 | Idee |
 | 25.12.2026 | [Vier Spiele für Ende Klasse 8 und Ionenweiche für Anfang Klasse 9](2026-12-25_chemie-8-fuenf-spielentwuerfe.md) | ChatGPT | Version 1.1, 25.12.2026 | Entwurf |
-| 25.12.2026 | [Sechs iPad-Spiele zum Atombau, Ende Klasse 8](2026-12-25_sechs-ipad-spiele-atombau.md) | Claude, Rennidee von Max | Version 1, 25.12.2026 | Idee, Elementrennen spielbar |
+| 25.12.2026 | [Sechs iPad-Spiele zum Atombau, Ende Klasse 8](2026-12-25_sechs-ipad-spiele-atombau.md) | Claude, Rennidee von Max | Version 1, 25.12.2026 | Idee; Elementrennen, Schalendreher und Kernradar sind spielbar |
