@@ -1,6 +1,6 @@
 # Roadmap PUG arcade
 
-**Stand:** 26.12.2026, 02:48 Uhr · zuletzt bearbeitet von Claude · **Auftrag:** Max, 26.12.2026
+**Stand:** 26.12.2026, 03:04 Uhr · zuletzt bearbeitet von ChatGPT · **Auftrag:** Max, 26.12.2026
 **Status:** Reihenfolge ist ein Vorschlag von Claude. Max entscheidet.
 
 Gemeinsamer Plan von Max, ChatGPT und Claude. Die Pflegeregeln stehen in [AGENTS.md](../AGENTS.md#roadmap-pflegen-pflicht-für-alle-kis). Bei jeder Bearbeitung die Zeile „Stand“ und den [Verlauf](#verlauf) ergänzen.
@@ -27,7 +27,7 @@ Gemeinsamer Plan von Max, ChatGPT und Claude. Die Pflegeregeln stehen in [AGENTS
 | R-01 | Namen in der Lobby | Entscheidung in E-005 und AGENTS.md steht und die Lobby sie umsetzt | Max, dann Claude | Offen, wartet auf Max |
 | R-02 | [Plattform](../07_Design/Mockups/plattform/README.md) online stellen | Zwei Geräte in verschiedenen Netzen treten per QR-Code bei; das Passwort steht nur beim Anbieter | Max legt an, Claude bereitet vor | Offen, wartet auf Max; vorher R-15 |
 | R-03 | iPad-Kurztest | Ausgefüllte Tabelle mit Modell, iPadOS und Ergebnis je Spiel | Max, Auswertung Claude | Offen, wartet auf Max |
-| R-04 | Konzept für das erste echte Klassenspiel, 3D, 4er-Teams | Konzept nach [Vorlage](../Vorlagen/Spielkonzept.md) mit Rollen, Restgruppen, Tafelansicht und sparsamer Grafikstufe liegt vor, die andere KI hat es geprüft, Max hat es freigegeben | Claude, dann ChatGPT | [Entwurf 1](../03_Spielkonzepte/Sternenschmiede.md) von Max freigegeben · Prüfung durch ChatGPT offen |
+| R-04 | Konzept für das erste echte Klassenspiel, 3D, 4er-Teams | Konzept nach [Vorlage](../Vorlagen/Spielkonzept.md) mit Rollen, Restgruppen, Tafelansicht und sparsamer Grafikstufe liegt vor, die andere KI hat es geprüft, Max hat es freigegeben | Claude, dann ChatGPT | [Entwurf 1](../03_Spielkonzepte/Sternenschmiede.md) von Max freigegeben · Prüfung in Arbeit · ChatGPT seit 26.12.2026 |
 
 ## Als Nächstes
 
@@ -109,3 +109,5 @@ Einschätzung von Claude nach [AGENTS.md, Teil E und F](../AGENTS.md), 26.12.202
 - **26.12.2026, 02:34 Uhr · Claude:** Konzept [Sternenschmiede](../03_Spielkonzepte/Sternenschmiede.md) für R-04 vorgelegt. Aus KI-033 übernommen: R-15 vor R-02, Pause und Tafelrechte in R-15, neue Kriterien für R-10. Bei Max läuft bis 9 Uhr alle 45 Minuten eine Runde.
 - **26.12.2026, 02:37 Uhr · Claude:** Vorgabe von Max eingetragen: eigenes iPad für alle, Spieldauer 2 bis 15, höchstens 20 Minuten (AGENTS.md Nr. 29). Neu: R-23.
 - **26.12.2026, 02:48 Uhr · Claude:** Max hat die Sternenschmiede freigegeben. Version 0.1 mit gemeinsamem Spielstand läuft im Browsertest (R-06).
+
+- **26.12.2026, 03:04 Uhr · ChatGPT:** R-04 zur Prüfung übernommen, einschließlich Regelprüfung aus KI-035. R-06 bleibt bei Claude.
