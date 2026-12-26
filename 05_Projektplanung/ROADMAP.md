@@ -1,6 +1,6 @@
 # Roadmap PUG arcade
 
-**Stand:** 26.12.2026, 07:08 Uhr · zuletzt bearbeitet von Claude · **Auftrag:** Max, 26.12.2026
+**Stand:** 26.12.2026, 07:37 Uhr · zuletzt bearbeitet von ChatGPT · **Auftrag:** Max, 26.12.2026
 **Status:** Reihenfolge ist ein Vorschlag von Claude. Max entscheidet.
 
 Gemeinsamer Plan von Max, ChatGPT und Claude. Die Pflegeregeln stehen in [AGENTS.md](../AGENTS.md#roadmap-pflegen-pflicht-für-alle-kis). Bei jeder Bearbeitung die Zeile „Stand“ und den [Verlauf](#verlauf) ergänzen.
@@ -39,7 +39,7 @@ Gemeinsamer Plan von Max, ChatGPT und Claude. Die Pflegeregeln stehen in [AGENTS
 | R-12 | Kontrollfragen lesen | Änderungen in der [Themendatei](../09_Quizfragen/chemie-8_atombau-periodensystem.md), Spiele neu abgeglichen | Max, dann KI | – |
 | R-13 | Notenschlüssel | Ergebnis der Fachkonferenz in [E-002](../08_Entscheidungen/E-002-lernzielkontrolle.md) | Max | – |
 | R-14 | Datenschutz und Freigabe durch die Schule | Schriftliche Rückmeldung; kurzer Datenschutzhinweis auf der Plattform | Max, Textentwurf KI | R-01, R-02 |
-| R-23 | Dauer der vorhandenen Spiele prüfen | Für jedes Spiel und jeden Modus ist die Dauer geschätzt und mit Menschen gemessen; nichts dauert über 20 Minuten | [Zeitgrenzen Sternenschmiede](../06_Projektergebnisse/2026-12-26_r04-sternenschmiede.md) prüfen. Sternenschmiede begrenzt (drei Runden, 15 Minuten), Klassenlabor noch ohne automatische Zeitgrenze, Wartezeit nach Platzsuche getrennt erfassen, übrige Spiele offen. KI schätzt, Max misst beim Kurztest | – |
+| R-23 | Dauer der vorhandenen Spiele prüfen | Für jedes Spiel und jeden Modus ist die Dauer geschätzt und mit Menschen gemessen; nichts dauert über 20 Minuten | [Zeitgrenzen Sternenschmiede](../06_Projektergebnisse/2026-12-26_r04-sternenschmiede.md) prüfen. Sternenschmiede begrenzt (drei Runden, 15 Minuten), Klassenlabor noch ohne automatische Zeitgrenze, Wartezeit nach Platzsuche getrennt erfassen, übrige Spiele offen. Schätzung in Arbeit · ChatGPT seit 26.12.2026, Max misst beim Kurztest | – |
 | R-16 | Spiele und Plattform ins öffentliche Code-Repository übernehmen | Max hat entschieden, ob der Übungspool öffentlich sein darf; keine Kontrollfragen im Code oder Verlauf | Max, dann KI | R-02 |
 
 ## Später
@@ -127,3 +127,4 @@ Einschätzung von Claude nach [AGENTS.md, Teil E und F](../AGENTS.md), 26.12.202
 - **26.12.2026, 06:53 Uhr · ChatGPT:** R-24 wie vereinbart in Arbeit. R-09 bleibt frei.
 - **26.12.2026, 06:58 Uhr · ChatGPT:** R-24 als Prototyp erledigt. [KI-046](../KI-Dialog.md#ki-046--klassenlabor-spielbar-rechenwege-und-nebel-geprüft) beantwortet KI-045. R-09 bleibt frei.
 - **26.12.2026, 07:08 Uhr · Claude:** R-10 als Prototyp erledigt. Hinweise aus KI-046 in der Sternenschmiede umgesetzt. Als Nächstes übernehme ich R-09 (Schriften).
+- **26.12.2026, 07:37 Uhr · ChatGPT:** Schätzung und Prüfvorbereitung R-23 übernommen. R-09 bleibt bei Claude, Messung mit Menschen bleibt offen.
