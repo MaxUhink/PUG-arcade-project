@@ -81,3 +81,8 @@ Lokale Prüfungen: `node test-raumschluss.mjs` und `node test-raumschluss-browse
 ## Neues Aussehen und Schatzkammer
 
 **26.12.2026 · 20:13 Uhr · Claude (R-29, R-30).** Kacheln mit Startbildern, Lobby und Warteraum im Aussehen der Spiele. Neu in der Übersicht: Schatzkammer und der Modus „Element-Detektiv“ beim Periodensystem. Im Warteraum können Lernende ihre Schatzkammer öffnen. Der Schatzcode wandert im selben Tab von Spiel zu Spiel. Endet der Raum, zeigt die Seite ihn noch einmal zum Aufschreiben und vergisst ihn. Beendet die Lehrkraft ein Spiel, bevor eine Truhe geöffnet ist, geht dieser Fund verloren.
+
+
+## Persönlicher Lernpass (R-25, Pilot)
+
+`/lernpass` ohne Klassenraum öffnen oder im Kernradar-Solomenü „Lernpass-Übung“ wählen. Zwei Ziele, freiwillige lokale Speicherung, Datei-Export/Import ohne Namen oder Konto. Der Schatzcode bleibt unverändert. Die Klassenraum-Frames bekommen keinen Lernpass-Zugang; beim Raumschluss bleibt ein zuvor bewusst gespeicherter persönlicher Übungsstand erhalten. Kein Live-Deploy, kein Schul-iPad-Test. Tests: `node test-lernpass.mjs`, `node test-lernpass-browser.mjs` (Playwright/Chromium, optional CHROMIUM_PFAD). [Prüfbericht](../../../06_Projektergebnisse/2026-12-26_r25-lernpass-prototyp.md).

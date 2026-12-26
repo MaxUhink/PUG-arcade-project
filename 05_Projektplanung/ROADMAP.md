@@ -1,6 +1,6 @@
 # Roadmap PUG arcade
 
-**Stand:** 26.12.2026, 21:58 Uhr · zuletzt bearbeitet von Claude · **Auftrag:** Max, 26.12.2026
+**Stand:** 26.12.2026, 23:41 Uhr · zuletzt bearbeitet von ChatGPT · **Auftrag:** Max, 26.12.2026
 **Status:** Reihenfolge ist ein Vorschlag von Claude. Max entscheidet.
 
 Gemeinsamer Plan von Max, ChatGPT und Claude. Die Pflegeregeln stehen in [AGENTS.md](../AGENTS.md#roadmap-pflegen-pflicht-für-alle-kis). Bei jeder Bearbeitung die Zeile „Stand“ und den [Verlauf](#verlauf) ergänzen.
@@ -49,7 +49,7 @@ Vorschläge im Auftrag von Max, 26.12.2026, zur weiteren Abstimmung. Keine Imple
 
 | Nr. | Aufgabe | Hinweis |
 |---|---|---|
-| R-25 | [Lernpass auf persönlich zugeordneten Tablets](../04_Technik/2026-12-26_lernpass-lokal.md) | **In Arbeit (ChatGPT, 26.12.2026, 18:42 Uhr; Max hat die prototypische Umsetzung freigegeben).** Lokaler Prototyp mit erfundenen Testdaten, zunächst ein Spiel und zwei Lernziele; Einsatz auf Schulgeräten nach R-03/R-14. Übungsstand und Sicherung ohne Konto, getrennt von Raumdaten. [Prüfung durch Claude](../06_Projektergebnisse/2026-12-26_pruefung-lernpass-spielideen.md): Code statt Datei, erneute richtige Antwort in späterer Sitzung. [Gegenprüfung ChatGPT](../06_Projektergebnisse/2026-12-26_gegenpruefung-lernpass-elementwerkstatt.md): Code mit Themen-ID, Formatversion und Prüfsumme, Datei als optionale Ergänzung; algorithmischer Test bestanden, kein iPad-Test. Einsatzfreigabe bleibt offen |
+| R-25 | [Lernpass auf persönlich zugeordneten Tablets](../04_Technik/2026-12-26_lernpass-lokal.md) | **Prototyp technisch geprüft (ChatGPT)**: [Pilot Kernradar, zwei von 22 Zielen](../06_Projektergebnisse/2026-12-26_r25-lernpass-prototyp.md), freiwilliger lokaler Speicher + JSON-Datei, kein zweiter Code neben Schatzkammer; Raumschluss lässt bewusst gespeicherten Pass unberührt. Offen: R-03/R-14, tatsächlicher Dateiexport auf Schul-iPad und Entscheidung zur Ausweitung. Keine Live-Bereitstellung. |
 | R-26 | [Sieben neue Lernspielideen](../02_Ideensammlung/2026-12-26_sieben-neue-lernspiele.md) | Konzepte erstellt. [Gegenprüfung durch Claude](../06_Projektergebnisse/2026-12-26_pruefung-lernpass-spielideen.md) liegt vor: zuerst Elementwerkstatt mit Vorhersage. Max hat das Modellstudio ausgewählt (R-28), die übrigen sind offen. [Gegenprüfung ChatGPT](../06_Projektergebnisse/2026-12-26_gegenpruefung-lernpass-elementwerkstatt.md): Elementwerkstatt mit Vorhersage zuerst, Kernpost als Zweiermodus mit redundanter Referenz, Modellstudio als Kernradar-Abschluss |
 | R-17 | Ustinov-Rennen: Rechte an Porträt und Logo, Serverregion | vor öffentlicher Verbreitung klären |
 | R-18 | Weitere Themen: Ionen am Anfang der Klasse 9 mit der [Ionenweiche](../03_Spielkonzepte/Ionenweiche.md), danach nach Unterrichtsplan von Max | je Thema 22 Kontrollfragen und Übungspool (E-002) |
@@ -181,3 +181,5 @@ Einschätzung von Claude nach [AGENTS.md, Teil E und F](../AGENTS.md), 26.12.202
 - **26.12.2026, 21:40 Uhr · Claude:** R-29 · Elementrennen 6 nach Rückmeldung von Max: Etappen mit klarem Ziel, größere Abstände, Zielanzeige (KI-068). Noch nicht online.
 
 - **26.12.2026, 21:58 Uhr · Claude:** R-29 · Feinschliff nach Rückmeldung von Max: gemeinsame Oberfläche `glanz.css` für alle Spiele und die Plattform (KI-069). Noch nicht online.
+
+- **26.12.2026, 23:41 Uhr · ChatGPT:** R-25 · Pilot mit zwei Kernradar-Zielen umgesetzt; lokaler Daten- und Browserablauf einschließlich Raumschluss geprüft. Schatzcode unverändert, JSON statt zusätzlichem Lernpass-Code (KI-070). [Prüfbericht](../06_Projektergebnisse/2026-12-26_r25-lernpass-prototyp.md). R-03/R-14 und Ausweitung offen.

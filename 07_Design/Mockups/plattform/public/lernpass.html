@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; connect-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'">
+<title>PUG arcade · Mein Lernpass</title><link rel="icon" href="/kreis.svg"><link rel="stylesheet" href="/stil.css"><link rel="stylesheet" href="/glanz.css"><link rel="stylesheet" href="/lernpass.css">
+</head>
+<body>
+<header><a href="/" class="home" aria-label="PUG arcade – Start"><img src="/logo.svg" alt="Peter-Ustinov-Gesamtschule Monheim am Rhein"></a><button type="button" class="sprache" id="sprache" aria-pressed="false">Einfache Sprache</button></header>
+<main>
+<section class="hero box">
+<div><p class="eyebrow">Chemie · Atombau &amp; Periodensystem</p><h1>Mein Lernpass</h1>
+<p class="normal">Dein persönlicher Übungsstand – ohne Namen und ohne Konto. Du entscheidest, ob du ihn auf diesem Gerät speicherst.</p>
+<p class="einfach">Hier siehst du, was du geübt hast. Du brauchst keinen Namen und kein Konto. Du entscheidest, ob dein Stand gespeichert wird.</p>
+<p id="status" role="status" class="status"></p></div>
+<div class="ring"><img src="/kreis.svg" alt=""><span id="ringtext">0 / 2</span><small>erneut richtig</small></div>
+</section>
+<div class="layout">
+<section class="karte">
+<h2>Deine Lernziele</h2><p class="klein">Prototyp · 2 von 22 Lernzielen sind eingebunden.</p>
+<div id="ziele"></div>
+<button class="big" id="kernradar">Kernradar-Lernpassübung starten</button>
+<p class="klein" id="codehinweis" hidden>Ohne Speicherung: Sichere deinen Stand als Datei und öffne sie in der Kernradar-Übung.</p>
+<p class="klein normal">Eine richtige Antwort zählt als Übungsstand, nicht als Note. Eine zweite, andere Frage musst du in einer später neu begonnenen Übung selbstständig richtig lösen.</p>
+<p class="klein einfach">Eine richtige Antwort ist keine Note. Übe später eine andere Frage. Löse sie selbst.</p>
+</section>
+<section class="karte">
+<h2>Auf dem iPad speichern</h2>
+<p class="normal">Der Browser kann Website-Daten löschen. Sichere deinen Stand zusätzlich mit einer Datei. Die Lernpass-Daten werden nicht an einen Klassenraum oder eine Lehrkraft gesendet.</p>
+<p class="einfach">Der Browser kann deinen Stand verlieren. Speichere die Datei. Niemand in deinem Klassenraum bekommt deinen Lernpass.</p>
+<button type="button" id="aktivieren" class="big">Auf diesem Gerät merken</button>
+<p id="modus" class="modus" aria-live="polite"></p>
+<details id="loeschbox"><summary>Speicherung ausschalten / löschen</summary><p>Der Lernpass in diesem Browser wird gelöscht. Gesicherte Dateien musst du selbst löschen. Andere Website-Daten bleiben unverändert.</p><button id="loeschen" type="button" class="danger">Ja, Lernpass hier löschen</button></details>
+</section>
+<section class="karte sicherung">
+<h2>Stand sichern</h2><p>Deine Lernpass-Datei enthält nur den Übungsstand. Den Schatzcode findest du weiterhin in der Schatzkammer.</p>
+<button id="export" type="button" class="outline">Lernpass-Datei herunterladen</button><p class="klein">Wenn erlaubt: in Dateien → „Auf meinem iPad“ sichern. Keine Cloud-Ablage erforderlich.</p>
+</section>
+<section class="karte">
+<h2>Stand wiederherstellen</h2>
+<label for="datei">Lernpass-Datei auswählen</label><input id="datei" type="file" accept=".json,application/json">
+<div id="vorschau" hidden><h3>Vorschau</h3><div id="importstand"></div>
+<p class="klein">Zusammenführen behält zusätzliche Ziele; bei widersprüchlichen geübten Ständen gilt der niedrigere. Ersetzen übernimmt den Sicherungsstand vollständig.</p>
+<div class="row"><button id="zusammen" type="button" class="big">Zusammenführen</button><button id="ersetzen" type="button">Ersetzen</button><button id="abbruch" type="button">Abbrechen</button></div></div>
+</section>
+</div>
+<footer><a href="/">Zum Klassenraum</a><span>Entwurf · kein Leistungsnachweis · kein Schülerbetrieb vor Freigabe</span></footer>
+</main><script type="module" src="/lernpass-ui.js"></script>
+</body></html>
