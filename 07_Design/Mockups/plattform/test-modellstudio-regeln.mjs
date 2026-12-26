@@ -48,7 +48,7 @@ console.log('Blindes Tippen, im Mittel: Sterne von 9 und Besucher von 5 beim ers
 // Unsinnige Nachrichten
 {const g=neu(3);for(const m of[{},{art:'x'},{art:'bau',plus:'1',el:null},{art:'test',v:'__proto__'},{art:'wahl',m:-1},{art:'quiz',ok:1}])for(const id of g.leute.keys())assert.equal(zug(g,id,m),false);assert.equal(M.zug(g,'fremd',{art:'test'}),false)}
 // ChatGPT, R-28: Regressionen der Gegenprüfung.
-{const g=neu(3);assert.equal(M.takt(g,15*60000-1),false);assert.equal(g.phase,'spiel');
+{const g=neu(3);assert.equal(M.takt(g,13*60000-1),false);assert(!M.tafel(g).knapp);assert(M.takt(g,1));assert(M.tafel(g).knapp&&M.sicht(g,crew(g).ids[0]).knapp);assert.equal(M.takt(g,2*60000-1),false);assert.equal(g.phase,'spiel');
  assert(M.takt(g,1));assert.equal(g.phase,'ende');assert.equal(g.endgrund,'zeit');assert.equal(g.ms,900000);
  assert.equal(crew(g).phase,'teilstand');assert.equal(M.tafel(g).minuten,15);
  assert.equal(M.sicht(g,crew(g).ids[0]).stand,0);assert(!zug(g,crew(g).ids[0],{art:'test',v:'roehre'}));
@@ -58,5 +58,10 @@ console.log('Blindes Tippen, im Mittel: Sterne von 9 und Besucher von 5 beim ers
 {const g=neu(3),c=crew(g);zug(g,hat(g,c,0),{art:'test',v:'roehre'});zug(g,hat(g,c,2),{art:'urteil',u:'alt'});zug(g,hat(g,c,1),{art:'bau',plus:1,el:1});const id=c.ids[0];
  assert(!M.zug(g,id,{art:'quiz',nr:c.schritt-1,ok:true}));assert(!M.zug(g,id,{art:'quiz',ok:true}));assert.equal(c.tipps,1);
  assert(zug(g,id,{art:'quiz',ok:true}));assert.equal(c.tipps,2);}
-{const g=neu(6,'besuch'),a=crew(g);for(let i=0;i<5;i++)bediene(g,a);assert.equal(a.phase,'fertig');assert.equal(g.phase,'spiel');assert(!zug(g,a.ids[0],{art:'mehr'}));}
+{const g=neu(6,'besuch'),a=crew(g);for(let i=0;i<5;i++)bediene(g,a);assert.equal(a.phase,'fertig');assert.equal(g.phase,'spiel');
+ // Claude: Fertige Teams üben freiwillig weiter. Das Ergebnis bleibt, und die Klasse wartet nicht auf sie.
+ const b=g.crews[1];assert(!zug(g,b.ids[0],{art:'mehr'}));assert(zug(g,a.ids[0],{art:'mehr'}));assert.equal(a.phase,'besuch');assert(M.sicht(g,a.ids[0]).extra);assert.equal(M.tafel(g).crews[0].schritt,'fertig');
+ bediene(g,a);assert.deepEqual([a.bedient,a.sofort],[5,5]);M.dazu(g,'neu');assert(b.ids.includes('neu'));
+ for(let i=0;i<5;i++)bediene(g,b);assert.equal(g.phase,'ende');assert.equal(g.endgrund,'fertig');assert.equal(a.phase,'fertig');assert.equal(M.tafel(g).besucher,10)}
+{const g=neu(6,'besuch'),a=crew(g);for(let i=0;i<5;i++)bediene(g,a);zug(g,a.ids[0],{art:'mehr'});M.takt(g,900000);assert.equal(a.phase,'fertig');assert.equal(g.crews[1].phase,'teilstand')}
 console.log('Regeltest Modellstudio bestanden');

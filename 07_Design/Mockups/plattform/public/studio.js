@@ -10,7 +10,7 @@ function studioBild(g,{start,schenke,halt}){
   if(g.modus!=='besuch'){const v=e('div',null,'vitrinen');MS_BILD.forEach((m,i)=>{const k=i?g.ausgestellt[i-1]:n,x=e('div',null,'vitrine'+(k?' hell':''));
    const b=e('div');b.innerHTML=k?msMini(i):'<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="26" fill="#4a5578"/><text x="32" y="43" text-anchor="middle" font-size="30" fill="#fff">?</text></svg>';
    x.append(b,e('b',k?m[0]:'Noch unbekannt'),e('span',k?m[1]:''),e('small',i?`${k} von ${n} Teams`:'steht seit Beginn'));v.append(x)});d.append(v)}
-  d.append(e('p',`${g.besucher} ${g.besucher===1?'Besuch':'Besuche'} beraten · ${g.minuten} min`,'gross'))}
+  d.append(e('p',`${g.besucher} ${g.besucher===1?'Besuch':'Besuche'} beraten · ${g.minuten} min${g.knapp?' · die letzten zwei Minuten laufen':''}`,'gross'))}
  const SCHRITT={warten:'bereit',test:'wählt einen Versuch',pruefen:'wertet aus',bauen:'baut ein Modell',schau:'stellt aus',besuch:'berät Besuch',antwort:'berät Besuch',fertig:'fertig ✓',teilstand:'Zwischenstand'};
  const c=e('div',null,'crews');for(const x of g.crews){const k=e('div',null,'crew');k.style.borderColor=['#D64317','#84A717','#4F90B0','#00809A','#EA9300','#AA2A8A'][(x.nr-1)%6];k.append(e('b','Team '+x.nr));
   if(g.phase==='sammeln')k.append(e('span',x.leute.join(', ')));

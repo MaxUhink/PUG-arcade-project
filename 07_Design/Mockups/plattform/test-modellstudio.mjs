@@ -53,6 +53,7 @@ try {
     if (c === t && i === 1) { for (const p of c) await passt(p, 'Besuch'); const f = (ziel + 1) % 4; await tipp(c[0], `[data-m="${f}"]`); await tipp(c[1], `[data-m="${ziel}"]`); await F(c[2]).getByText('Ihr seid euch noch nicht einig.').filter({ visible: true }).first().waitFor(); await shot(c[2], 'm6-uneinig'); await tipp(c[1], `[data-m="${f}"]`); await tipp(c[2], `[data-m="${f}"]`); await F(c[0]).getByText('Noch nicht.').filter({ visible: true }).first().waitFor(); await shot(c[1], 'm6-falsch'); }
     for (const p of c) await tipp(p, `[data-m="${ziel}"]`); await bisSchritt(c, 'antwort'); if (c === t && i === 1) { await passt(c[0], 'Antwort'); await shot(c[0], 'm7-antwort'); }
     await weiter(c, i === 3, (await st(c[0])).nr);
+    if (c === t && i === 5) { await bisSchritt(c, 'fertig'); await passt(c[0], 'Fertig, andere spielen'); await shot(c[0], 'm8-weiterueben'); await tipp(c[0], '#extra'); await bisSchritt(c, 'besuch'); await F(c[1]).getByText('Zusatzbesuch', { exact: false }).first().waitFor(); await shot(c[1], 'm8-zusatz'); }
   }
   await bisSchritt(leute, 'fertig'); await passt(leute[1], 'Ende'); await shot(leute[1], 'm8-ende'); await tafel.getByText('Die Ausstellung ist eröffnet!').waitFor(); await shot(tafel, 'm8-tafel'); await shot(lk, 'm8-lehrkraft');
   assert.equal((await st(leute[0])).stand, 8); await lk.getByText('Fragen: ').waitFor({ timeout: 500 }).catch(() => {});
@@ -65,6 +66,7 @@ try {
   const sol = await seite(1024, 768); await sol.goto(URL_ + '/spiele/Modellstudio.html'); await sol.locator('#b1').tap();
   for(let i=0;i<5;i++){const ziel=await sol.evaluate(()=>lokal.crews[0].besuch.ziel);await sol.locator(`[data-m="${ziel}"]`).tap();await sol.locator('#weiter').tap();if(i===2){await sol.locator('.ans button').first().tap();await sol.locator('#nx').tap();}}
   await sol.getByText('Besuchertag geschafft!').waitFor();await sol.locator('#mehr').tap();await sol.waitForFunction(()=>S.schritt==='besuch'&&S.besuche===1);
+  await sol.evaluate(()=>{msTakt(lokal,800000);zeige(msSicht(lokal,'ich',{ich:'Du'},{ich:'#D64317'}))});await sol.getByText('Die letzten zwei Minuten laufen.').waitFor();
   await sol.evaluate(()=>{msTakt(lokal,900000);zeige(msSicht(lokal,'ich',{ich:'Du'},{ich:'#D64317'}))});
   await sol.getByText('Runde beendet',{exact:true}).waitFor();await sol.getByText('0 von 5 Besuchen geschafft.').waitFor();await sol.locator('#menue').tap();await sol.locator('#b0').waitFor();
   // R-28/ChatGPT: vollständige Sprachabdeckung der Besucherkarten im echten Einzelspieler-UI.

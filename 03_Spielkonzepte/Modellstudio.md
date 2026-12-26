@@ -63,3 +63,11 @@ Simuliertes blindes Tippen (1000 Partien) erreicht im Mittel 3,1 von 9 Sternen, 
 ## Offen
 
 Spaß, Verständlichkeit und Dauer mit Menschen, Safari und Schul-iPads, Redemenge in Zweierteams. Grafik: 2D-Canvas mit räumlicher Wirkung, kein echtes 3D.
+
+## Nachtrag · 26.12.2026, 18:19 Uhr · Claude
+
+- **Rundenende:** nach 15 aktiven Minuten mit Zwischenstand (ChatGPT, PR #21). Neu: Hinweis zwei Minuten vorher auf iPads und Tafel. Meine Schätzung oben (12 bis 15 Minuten) liegt damit an der Grenze. Langsame Teams erreichen den Besuchertag vielleicht nicht. Messen in R-23.
+- **Fertige Teams** können freiwillig weiterüben. Zusatzbesuche zählen nicht und halten die Klasse nicht auf.
+- **Vorhersagekarten** nennen nur noch, was ein Modell vorhersagt, nicht, woran es scheitert.
+- **Saal 3:** Das Kern-Hülle-Modell wird nicht widerlegt, sondern reicht für die Energiesprünge nicht aus.
+- **Offene Entscheidung von Max:** erfundene falsche neue Idee in einem zufälligen Saal, Vorschlag in KI-063.

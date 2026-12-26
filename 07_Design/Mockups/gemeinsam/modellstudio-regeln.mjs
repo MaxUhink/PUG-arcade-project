@@ -6,7 +6,7 @@ const MS_MODELLE=[{plus:0,el:0},{plus:1,el:1},{plus:2,el:2},{plus:2,el:3}];
 // Was sagt welches Modell voraus? Gleiche Zahl = gleiche Vorhersage. In der Natur kommt immer heraus, was das Schalenmodell sagt.
 const MS_VERSUCHE={wiegen:[0,0,0,0],laden:[0,0,0,0],roehre:[0,1,1,1],folie:[0,1,2,2],trennen:[0,1,1,2]};
 const MS_SAELE=[{alt:0,neu:1,angebot:['roehre','wiegen','laden']},{alt:1,neu:2,angebot:['folie','roehre','laden']},{alt:2,neu:3,angebot:['trennen','folie','wiegen']}];
-const MS_LABOR=0,MS_BAU=1,MS_REDAKTION=2,MS_BESUCHE=5,MS_JE_STUFE=5,MS_PARTIE=15*60000;
+const MS_LABOR=0,MS_BAU=1,MS_REDAKTION=2,MS_BESUCHE=5,MS_JE_STUFE=5,MS_PARTIE=15*60000,MS_KNAPP=2*60000;
 const msNatur=v=>MS_VERSUCHE[v][3];
 const msTrennt=(saal,v)=>{const s=MS_SAELE[saal],x=MS_VERSUCHE[v];return x[s.alt]!==x[s.neu]};
 const msUrteil=(saal,v)=>{const s=MS_SAELE[saal],x=MS_VERSUCHE[v],n=msNatur(v);return x[s.alt]!==n?'alt':x[s.neu]!==n?'neu':'keins'};
@@ -29,7 +29,7 @@ function msNeu(ids,{modus='ausstellung',zufall=Math.random}={}){
 function msTeilen(g){const ids=msMix(g.leute.keys(),g.zufall),n=ids.length;g.crews=[];g.naechsteNr=1;
  const zweier=n<2?0:n%3===1?2:n%3===2?1:0,gr=[...Array(Math.max(0,(n-2*zweier)/3|0)).fill(3),...Array(zweier).fill(2)];if(n===1)gr.push(1);
  for(const k of gr)msCrew(g,ids.splice(0,k))}
-function msCrew(g,ids){g.crews.push({nr:g.naechsteNr++,ids,schritt:0,saal:0,phase:'warten',versuch:null,weg:[],fehler:0,sterne:[],tipps:1,tipp:null,meldung:null,bereit:new Set(),quiz:new Set(),stehtMs:0,besuch:null,besuche:0,bedient:0,sofort:0,protokoll:[],bau:null,reihe:[],alteKarten:[]});return g.crews.at(-1)}
+function msCrew(g,ids){g.crews.push({nr:g.naechsteNr++,ids,schritt:0,saal:0,phase:'warten',versuch:null,weg:[],fehler:0,sterne:[],tipps:1,tipp:null,meldung:null,bereit:new Set(),quiz:new Set(),stehtMs:0,extra:false,besuch:null,besuche:0,bedient:0,sofort:0,protokoll:[],bau:null,reihe:[],alteKarten:[]});return g.crews.at(-1)}
 function msStart(g){if(g.phase!=='sammeln'||!g.leute.size)return false;g.phase='spiel';for(const c of g.crews)msLos(g,c);return true}
 function msLos(g,c){g.modus==='besuch'?msBesuch(g,c):msSaal(g,c,0)}
 function msPhase(c,p){c.phase=p;c.schritt++;c.bereit.clear();c.stehtMs=0;c.tipp=null}
@@ -49,8 +49,10 @@ const msAktiv=(g,c)=>{const a=c.ids.filter(id=>{const p=g.leute.get(id);return p
 // Aufgaben rotieren von Saal zu Saal. Zu zweit hat eine Person zwei Aufgaben, zu viert teilen sich zwei eine.
 function msRollen(g,c,id){const a=msAktiv(g,c),i=a.indexOf(id),n=a.length,runde=c.phase==='besuch'||c.phase==='antwort'?c.besuche:c.saal,r=[];if(i<0)return r;
  for(let k=0;k<Math.max(3,n);k++)if(k%n===i)r.push((k+runde)%3);return[...new Set(r)].sort()}
-function msEnde(g,grund){g.phase='ende';g.endgrund=grund;for(const c of g.crews)if(c.phase!=='fertig'){msPhase(c,'teilstand');c.meldung=null}}
-function msFertigWennAlle(g){if(g.phase==='spiel'&&g.crews.length&&g.crews.every(c=>c.phase==='fertig'||!msAktiv(g,c).length)&&g.crews.some(c=>c.phase==='fertig'))msEnde(g,'fertig')}
+// Fertige Teams dürfen freiwillig weiterüben (extra). Das zählt nicht mit und hält die Klasse nicht auf.
+const msDurch=c=>c.phase==='fertig'||c.extra;
+function msEnde(g,grund){g.phase='ende';g.endgrund=grund;for(const c of g.crews)if(c.phase!=='fertig'){msPhase(c,c.extra?'fertig':'teilstand');c.meldung=null}}
+function msFertigWennAlle(g){if(g.phase==='spiel'&&g.crews.length&&g.crews.every(c=>msDurch(c)||!msAktiv(g,c).length)&&g.crews.some(msDurch))msEnde(g,'fertig')}
 function msWeiter(g,c){
  if(c.phase==='schau'){if(c.saal<2)msSaal(g,c,c.saal+1);else msBesuch(g,c)}
  else if(c.phase==='antwort'){if(c.besuche%MS_BESUCHE===0)msPhase(c,'fertig'),msFertigWennAlle(g);else msBesuch(g,c)}}
@@ -58,7 +60,7 @@ function msPruefeWahl(g,c){const b=c.besuch,da=msAktiv(g,c);
  if(!da.length||!da.every(id=>b.wahl.has(id)))return;
  const w=new Set(da.map(id=>b.wahl.get(id)));if(w.size>1)return;
  const m=[...w][0];
- if(m===b.ziel){c.bedient++;if(!b.fehler)c.sofort++;c.meldung={art:'besuch',ok:true};msPhase(c,'antwort');return}
+ if(m===b.ziel){if(!c.extra){c.bedient++;if(!b.fehler)c.sofort++}c.meldung={art:'besuch',ok:true};msPhase(c,'antwort');return}
  b.fehler++;b.wahl.clear();c.schritt++;
  c.meldung=m>b.ziel?{art:'besuch',ok:false,grund:'zuviel',m}:{art:'besuch',ok:false,grund:'zuwenig',m,karte:b.karten.findIndex(k=>+k[0]>m)}}
 
@@ -94,10 +96,12 @@ function msZug(g,id,m){
  if(m.art==='wahl'&&c.phase==='besuch'){
   if(![0,1,2,3].includes(m.m)||m.m===c.besuch.gestrichen)return false;
   c.besuch.wahl.set(id,m.m);msPruefeWahl(g,c);return true}
+ if(m.art==='mehr'&&c.phase==='fertig'){c.extra=true;msBesuch(g,c);return true}
  if(m.art==='weiter'&&['schau','antwort'].includes(c.phase)){c.bereit.add(id);if(msAktiv(g,c).every(x=>c.bereit.has(x)))msWeiter(g,c);return true}
  return false}
 
-function msTakt(g,ms){if(g.phase!=='spiel'||!(ms>0))return false;g.ms=Math.min(MS_PARTIE,g.ms+ms);if(g.ms>=MS_PARTIE){msEnde(g,'zeit');return true}let neu=false;
+const msKnapp=g=>g.phase==='spiel'&&g.ms>=MS_PARTIE-MS_KNAPP;
+function msTakt(g,ms){if(g.phase!=='spiel'||!(ms>0))return false;const vorher=msKnapp(g);g.ms=Math.min(MS_PARTIE,g.ms+ms);if(g.ms>=MS_PARTIE){msEnde(g,'zeit');return true}let neu=vorher!==msKnapp(g);
  for(const p of g.leute.values())if(!p.da&&p.ms<10000){p.ms+=ms;if(p.ms>=10000)neu=true}
  for(const c of g.crews){
   if(neu&&c.phase==='besuch')msPruefeWahl(g,c);
@@ -109,7 +113,7 @@ function msDa(g,id,ja){const p=g.leute.get(id);if(!p||p.da===ja)return false;p.d
 function msDazu(g,id){if(g.leute.has(id))return msDa(g,id,true);if(g.phase==='ende')return false;g.leute.set(id,{da:true,ms:0});
  if(g.phase==='sammeln'){msTeilen(g);return true}
  // Wer später kommt, geht in das kleinste Team, das noch spielt
- const frei=g.crews.filter(c=>c.phase!=='fertig'&&msAktiv(g,c).length).sort((a,b)=>msAktiv(g,a).length-msAktiv(g,b).length)[0];
+ const frei=g.crews.filter(c=>!msDurch(c)&&msAktiv(g,c).length).sort((a,b)=>msAktiv(g,a).length-msAktiv(g,b).length)[0];
  if(frei&&msAktiv(g,frei).length<5)frei.ids.push(id);else msLos(g,msCrew(g,[id]));
  return true}
 function msWeg(g,id){if(!g.leute.delete(id))return false;const c=msCrewVon(g,id);
@@ -120,15 +124,15 @@ function msWeg(g,id){if(!g.leute.delete(id))return false;const c=msCrewVon(g,id)
 function msGeschenk(g){if(g.phase!=='spiel')return false;for(const c of g.crews)c.tipps=Math.min(3,c.tipps+1);return true}
 
 const msFortschritt=c=>c.sterne.filter(Boolean).length+Math.min(MS_BESUCHE,c.bedient);
-function msTafel(g,namen={}){return{studio:true,phase:g.phase,modus:g.modus,endgrund:g.endgrund,minuten:Math.floor(g.ms/60000),
- crews:g.crews.map(c=>({nr:c.nr,leute:g.phase==='sammeln'?c.ids.map(id=>namen[id]||''):undefined,saal:c.saal,schritt:c.phase,saele:c.sterne.filter(Boolean).length,sterne:c.sterne.reduce((a,b)=>a+(b||0),0),besucher:c.bedient,sofort:c.sofort,tipps:c.tipps})),
+function msTafel(g,namen={}){return{studio:true,phase:g.phase,modus:g.modus,endgrund:g.endgrund,knapp:msKnapp(g),minuten:Math.floor(g.ms/60000),
+ crews:g.crews.map(c=>({nr:c.nr,leute:g.phase==='sammeln'?c.ids.map(id=>namen[id]||''):undefined,saal:c.saal,schritt:msDurch(c)?'fertig':c.phase,saele:c.sterne.filter(Boolean).length,sterne:c.sterne.reduce((a,b)=>a+(b||0),0),besucher:c.bedient,sofort:c.sofort,tipps:c.tipps})),
  besucher:g.crews.reduce((n,c)=>n+c.bedient,0),ausgestellt:[1,2,3].map(i=>g.crews.filter(c=>c.sterne[i-1]).length)}}
 // Jede Person sieht nur, was zu ihrer Aufgabe gehört
 function msSicht(g,id,namen={},farben={}){const c=msCrewVon(g,id);if(!c)return g.phase==='ende'?{studio:true,phase:'ende',spaet:true}:null;const rollen=msRollen(g,c,id),s={studio:true,phase:g.phase,modus:g.modus,crew:c.nr,ich:id,
  leute:c.ids.map(x=>({name:namen[x]||'',farbe:farben[x],da:!!g.leute.get(x)?.da,ich:x===id,rollen:msRollen(g,c,x),bereit:c.bereit.has(x),wahl:c.besuch?.wahl.get(x)??null}))};
  if(g.phase==='sammeln')return s;
  const saal=MS_SAELE[c.saal],voraus=m=>c.angebot.filter(v=>!c.weg.includes(v)).map(v=>[v,MS_VERSUCHE[v][m]]);
- Object.assign(s,{nr:c.schritt,schritt:c.phase,saal:c.saal,rollen,tipps:c.tipps,tipp:c.tipp,meldung:c.meldung,sterne:[...c.sterne],bedient:c.bedient,sofort:c.sofort,besuche:c.besuche,stand:msFortschritt(c),endgrund:g.endgrund,gefragt:c.quiz.has(id)});
+ Object.assign(s,{nr:c.schritt,schritt:c.phase,saal:c.saal,rollen,tipps:c.tipps,tipp:c.tipp,meldung:c.meldung,sterne:[...c.sterne],bedient:c.bedient,sofort:c.sofort,besuche:c.besuche,stand:msFortschritt(c),endgrund:g.endgrund,knapp:msKnapp(g)&&!msDurch(c),extra:c.extra,gefragt:c.quiz.has(id)});
  if(['test','pruefen','bauen'].includes(c.phase)){
   s.alt=saal.alt;
   if(rollen.includes(MS_LABOR)){if(c.phase==='test'){s.angebot=[...c.angebot];s.weg=[...c.weg]}else s.ergebnis={v:c.versuch,k:msNatur(c.versuch)}}
