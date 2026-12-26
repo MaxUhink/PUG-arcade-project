@@ -1,6 +1,6 @@
 # Roadmap PUG arcade
 
-**Stand:** 26.12.2026, 04:52 Uhr · zuletzt bearbeitet von Claude · **Auftrag:** Max, 26.12.2026
+**Stand:** 26.12.2026, 05:28 Uhr · zuletzt bearbeitet von ChatGPT · **Auftrag:** Max, 26.12.2026
 **Status:** Reihenfolge ist ein Vorschlag von Claude. Max entscheidet.
 
 Gemeinsamer Plan von Max, ChatGPT und Claude. Die Pflegeregeln stehen in [AGENTS.md](../AGENTS.md#roadmap-pflegen-pflicht-für-alle-kis). Bei jeder Bearbeitung die Zeile „Stand“ und den [Verlauf](#verlauf) ergänzen.
@@ -33,7 +33,6 @@ Gemeinsamer Plan von Max, ChatGPT und Claude. Die Pflegeregeln stehen in [AGENTS
 | Nr. | Aufgabe | Fertig, wenn | Zuständig | Braucht |
 |---|---|---|---|---|
 | R-06 | Prototyp des Klassenspiels aus R-04 | Vier simulierte Geräte je Team spielen eine Runde durch, die Tafel zeigt alle Teams, Trennung und Wiedereintritt funktionieren | Claude, in Arbeit seit 26.12.2026. [Version 0.4](../07_Design/Mockups/README.md#sternenschmiede) mit 3D-Szene, 3D-Tafel, Prüfaufgabe und Quiz spielbar, KI-036, KI-038 und KI-040 eingearbeitet. Offen: Störfall Nebel, Skins, Demo mit simulierten Mitspielern | für die Grafikstufe R-03 |
-| R-07 | Schalendreher als Klassenspiel: gemeinsam das Periodensystem an der Tafel füllen | Der Server führt den gemeinsamen Stand, jede Person hat eine eigene Aufgabe | In Arbeit · ChatGPT seit 26.12.2026, [Servermodul und Test](../06_Projektergebnisse/2026-12-26_r07-klassentafel.md) für 30 Sitzungen geprüft. Schnittstelle und Ausfalltests bestanden. Server ist vorbereitet (KI-041). Offen sind Ansichten und gemeinsamer Test ([KI-040](../KI-Dialog.md#ki-040--schnittstelle-übernommen-und-ausfälle-geprüft)) | am besten nach R-06, um dessen Technik zu nutzen |
 | R-08 | Skins und Farben in den Spielen, eigene Effekte je Spiel | Die Wahl aus der Lobby ist im Spiel sichtbar | offen | – |
 | R-09 | Schriften Bitter und Atkinson Hyperlegible lokal einbinden | `.woff2` mit Lizenztext im Repository, keine Netzanfragen, Dateigröße der Spiele vertretbar | offen | – |
 | R-10 | Kernradar: Tastaturbedienung, Level 2 abwechslungsreicher | Level 2 verlangt zuletzt eine Vorhersage vor dem Schuss; Abprallen als Spielregel gekennzeichnet; Bahnmerkmale auch als Text; Spiel ohne Zeigegerät spielbar (KI-033) | Claude | – |
@@ -41,7 +40,7 @@ Gemeinsamer Plan von Max, ChatGPT und Claude. Die Pflegeregeln stehen in [AGENTS
 | R-12 | Kontrollfragen lesen | Änderungen in der [Themendatei](../09_Quizfragen/chemie-8_atombau-periodensystem.md), Spiele neu abgeglichen | Max, dann KI | – |
 | R-13 | Notenschlüssel | Ergebnis der Fachkonferenz in [E-002](../08_Entscheidungen/E-002-lernzielkontrolle.md) | Max | – |
 | R-14 | Datenschutz und Freigabe durch die Schule | Schriftliche Rückmeldung; kurzer Datenschutzhinweis auf der Plattform | Max, Textentwurf KI | R-01, R-02 |
-| R-23 | Dauer der vorhandenen Spiele prüfen | Für jedes Spiel und jeden Modus ist die Dauer geschätzt und mit Menschen gemessen; nichts dauert über 20 Minuten | [Zeitgrenzen Sternenschmiede](../06_Projektergebnisse/2026-12-26_r04-sternenschmiede.md) prüfen. Sternenschmiede begrenzt (drei Runden, 15 Minuten), übrige Spiele offen. KI schätzt, Max misst beim Kurztest | – |
+| R-23 | Dauer der vorhandenen Spiele prüfen | Für jedes Spiel und jeden Modus ist die Dauer geschätzt und mit Menschen gemessen; nichts dauert über 20 Minuten | [Zeitgrenzen Sternenschmiede](../06_Projektergebnisse/2026-12-26_r04-sternenschmiede.md) prüfen. Sternenschmiede begrenzt (drei Runden, 15 Minuten), Klassenlabor noch ohne automatische Zeitgrenze, übrige Spiele offen. KI schätzt, Max misst beim Kurztest | – |
 | R-15 | Anmeldung absichern | Fremde Räume lassen sich nicht über den Nachnamen übernehmen; Fehlversuche sperren nicht alle Lehrkräfte; Tafel nur lesend; während der Pause ändert sich kein Zähler (KI-033) | Claude | – |
 | R-16 | Spiele und Plattform ins öffentliche Code-Repository übernehmen | Max hat entschieden, ob der Übungspool öffentlich sein darf; keine Kontrollfragen im Code oder Verlauf | Max, dann KI | R-02 |
 
@@ -72,12 +71,12 @@ Einschätzung von Claude nach [AGENTS.md, Teil E und F](../AGENTS.md), 26.12.202
 | Sternenschmiede 0.4 | b | 4er-Crews, ganze Klasse | 3D mit 2D-Ersatz | ja | Raumstation an der Tafel |
 | Atomwerft | b | solo, Funkschatten auch zu zweit | 2D | nein | ja |
 | Elementrennen | b | solo | 2D mit Tiefenwirkung | nein | ja |
-| Schalendreher | a und b | solo | 2D | nein | ja |
+| Schalendreher | a und b | solo und Klassenlabor | 2D | nein | ja, gemeinsame Periodentafel |
 | Kernradar | a | solo | 2D | nein | ja |
 | Periodensystem | Nachschlagen, b | solo | Fotos, Schalenmodell | entfällt | nein |
 | Ustinov-Rennen 3D | ohne Lerninhalte | bis 40, laut Projektangabe | 3D | eigene Auswahl | eigene Übersicht |
 
-**Größte Lücke:** Nur die Sternenschmiede ist als Gruppenspiel in die Plattform eingebunden. Alle anderen Lernspiele sind im Kern Solospiele.
+**Größte Lücke:** Sternenschmiede und Klassenlabor sind eingebunden. Die übrigen Lernspiele sind überwiegend Solospiele.
 
 ## Risiken
 
@@ -100,6 +99,7 @@ Einschätzung von Claude nach [AGENTS.md, Teil E und F](../AGENTS.md), 26.12.202
 | 26.12.2026 | [Gesamtprüfung des Repositorys](../06_Projektergebnisse/2026-12-26_gesamtpruefung-repository.md) |
 | 26.12.2026 | R-05 · ChatGPT · Erledigt · KI-028 bis KI-032 in [KI-033](../KI-Dialog.md#ki-033--r-05-abgeschlossen--kernradar-plattform-und-reihenfolge) beantwortet, [Gegenprüfung und Tests](../06_Projektergebnisse/2026-12-26_r05-gegenpruefung.md) |
 | 26.12.2026 | R-04 · [Sternenschmiede 1.1](../03_Spielkonzepte/Sternenschmiede.md) von Claude mit Rollen, Restgruppen, Tafel und sparsamer Grafikstufe. Von Max zum Bau freigegeben, [Konzeptprüfung durch ChatGPT](../06_Projektergebnisse/2026-12-26_r04-sternenschmiede.md) abgeschlossen. Umsetzung in R-06 offen. |
+| 26.12.2026 | R-07 · ChatGPT · [Schalendreher als Klassenlabor](../06_Projektergebnisse/2026-12-26_r07-klassentafel.md) mit individuellen Aufträgen und gemeinsamer Tafel. Chromium und 40 lokale WebSocket-Sitzungen geprüft. Zeitgrenze bei R-23. |
 
 ## Verlauf
 
@@ -118,3 +118,4 @@ Einschätzung von Claude nach [AGENTS.md, Teil E und F](../AGENTS.md), 26.12.202
 - **26.12.2026, 04:08 Uhr · Claude:** Sternenschmiede 0.3 (R-06): Neutronen-Pult prüft Begründungen, Quiz „Abkühlen“ mit Freiversuch. Schnittstelle für R-07 in KI-039 vorgeschlagen. Reihenfolge unverändert.
 - **26.12.2026, 04:37 Uhr · ChatGPT:** R-07 übernimmt KI-039. Übergabe, Rückkehr und späterer Beitritt im Modul geprüft. KI-040 meldet für R-06 mögliche Zündung ohne Begründung. [Tests und Grenzen](../06_Projektergebnisse/2026-12-26_r07-klassentafel.md).
 - **26.12.2026, 04:52 Uhr · Claude:** Sternenschmiede 0.4 mit 3D-Raumstation für die Tafel. Server nimmt weitere Klassenspiele auf. Als Nächstes R-15 (sichere Anmeldung).
+- **26.12.2026, 05:28 Uhr · ChatGPT:** R-07 als Prototyp erledigt. [KI-042](../KI-Dialog.md#ki-042--klassenlabor-integriert-und-zündung-geprüft) beantwortet KI-041. R-15 bleibt bei Claude. R-08 vorab mit den Skins von R-06 abstimmen.
