@@ -1,4 +1,4 @@
-// R-04 · ChatGPT · 26.12.2026 · Gegenprobe für Sternenschmiede 0.1 und 0.2
+// R-04 · ChatGPT · 26.12.2026 · Gegenprobe für Sternenschmiede 0.1 bis 0.3
 import assert from 'node:assert/strict';
 import * as R from '../../07_Design/Mockups/gemeinsam/sternenschmiede-regeln.mjs';
 
@@ -21,7 +21,7 @@ for (let stufe=1; stufe<=4; stufe++) {
     }
   }
 }
-console.log('Verschiedene Massenzahlen',massen.size,'Eindeutige N-Karten',
+console.log('Verschiedene Massenzahlen',massen.size,'Eindeutige Neutronenhinweise',
   [...neutronen.values()].filter(a=>a.length===1).flat());
 
 function probe(z,p,n,ringe,platz) {
@@ -76,8 +76,46 @@ for(const modus of ['zahlen','platz','familie','rueck']) {
     }
     if(blockiert) break;
     R.sgTakt(g,5000);
+    // Ab 0.3: Quiz abschließen, ohne einen Bonus zu beanspruchen.
+    if(r===1 && typeof R.sgPruefung==='function') {
+      const rest=g.rest;
+      R.sgTakt(g,1000);
+      assert.equal(g.rest,rest);
+      for(const id of ids) {
+        assert(R.sgSicht(g,id).quiz.offen);
+        assert(R.sgZug(g,id,{art:'quiz',ok:false}));
+        assert(R.sgZug(g,id,{art:'quizfertig'}));
+      }
+      R.sgTakt(g,100);
+      assert(ids.every(id=>!R.sgSicht(g,id).quiz));
+    }
   }
   if(blockiert) { console.log(modus,'Gesperrte Proben',blockiert); continue; }
   assert.equal(g.ergebnis,'geschafft');
   console.log(modus,g.gebaut,R.sgTafel(g).crews.map(c=>c.sauber));
+}
+
+// Muss die Begründung tatsächlich beantwortet werden, wenn die Masse bekannt ist?
+if(typeof R.sgPruefung==='function') {
+  let ohneGrund=0;
+  for(let z=1;z<=18;z++) {
+    let index=0;
+    const g=R.sgNeu(['a'],{modus:'platz',zufall:()=>++index===z?0:0.9});
+    R.sgStart(g);
+    const c=g.crews[0];
+    assert.equal(c.auftrag.z,z);
+    const setze=(art,n)=>{for(let i=0;i<n;i++) assert(R.sgZug(g,'a',{art,d:1}))};
+    setze('kern',z);
+    setze('masse',A[z]-z);
+    schalen(z).forEach((e,i)=>{
+      if(i) R.sgZug(g,'a',{art:'schale',neu:true});
+      setze('schale',e);
+    });
+    R.sgZug(g,'a',{art:'lotse',z});
+    assert(R.sgSicht(g,'a').pruefung);
+    assert(R.sgSicht(g,'a').karten.some(k=>k.zu));
+    R.sgZug(g,'a',{art:'halten',an:true});
+    if(c.atome) ohneGrund++;
+  }
+  console.log('Zündungen ohne Begründung bei bekannter Masse',ohneGrund,'von 18');
 }
