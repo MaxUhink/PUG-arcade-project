@@ -9,6 +9,8 @@ Damit Hilfen, Farben und Einfache Sprache in allen Spielen gleich bleiben, stehe
 | [stil.css](stil.css) | PUG-Farben, Schriften, Knöpfe, Schalter, Reiter, Hilfe- und Quizkarten |
 | [bausteine.js](bausteine.js) | Logos, Schalter „Einfache Sprache“, dreistufige Hilfe zu allen 22 Lernzielen, Zeichnungen, Quizfrage, Fortschritt mit PUG-Steinen, Halten zum Beenden |
 | [sternenschmiede-regeln.mjs](sternenschmiede-regeln.mjs) | Spielregeln der Sternenschmiede für Server und Browser |
+| [schmiede-3d.js](schmiede-3d.js) | 3D-Szene der Sternenschmiede, Markierungen `// SZENE-ANFANG` und `// SZENE-ENDE` |
+| [drei/](drei/) | Auswahl aus three.js 0.170.0 ([MIT-Lizenz](drei/LIZENZ-three.txt)), 515 KB, vom Server gepackt übertragen. Markierungen `/* DREI-ANFANG */` und `/* DREI-ENDE */` in einem eigenen `<script>`. Neu bauen: `npm i three@0.170.0 esbuild`, dann `npx esbuild eingang.js --bundle --minify --format=iife --global-name=DREI --target=safari15 --legal-comments=none`, Lizenzzeile voranstellen |
 
 ## In ein weiteres Spiel einbauen
 

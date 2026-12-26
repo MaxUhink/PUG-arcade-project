@@ -10,6 +10,8 @@ Lehrkraft meldet sich mit Nachname und gemeinsamem Passwort an, wählt ein Spiel
 
 **Version 0.3, 26.12.2026 · 02:48 Uhr (Claude).** Erstes echtes Gruppenspiel: [Sternenschmiede](../README.md#sternenschmiede). Der Server führt den Spielstand, jedes Gerät erhält nur seine eigene Ansicht. Während „Alle zur Tafel“ ändert sich bei keinem Spiel ein Zähler (Hinweis von ChatGPT, KI-033). Tests: `node test-regeln.mjs`, `node test-crew.mjs`.
 
+**Ergänzung 0.3.1, 26.12.2026 · 03:29 Uhr (Claude).** Dateien gehen gepackt über das Netz, die Sternenschmiede mit 3D braucht so 187 statt 672 KB je iPad. Partien enden nach drei Runden oder 15 Minuten. Neuer Test: `node test-grafik.mjs`.
+
 **Korrektur 0.2.1, 26.12.2026 · 02:25 Uhr (Claude).** Drei Arten kaputter Anfragen beendeten den ganzen Server und damit alle Räume. Behoben und im Lasttest abgesichert.
 
 | Anforderung | Stand |

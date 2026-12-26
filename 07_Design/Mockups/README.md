@@ -177,12 +177,15 @@ Im Schalendreher steht das Voll-Logo jetzt auch nach der Übungsrunde (Hinweis a
 
 ## Sternenschmiede
 
-**26.12.2026 · 02:48 Uhr (Europe/Berlin) · Claude · Status Entwurf, Version 0.1 (Schritt 1 von 4)**
+**26.12.2026 · 03:28 Uhr (Europe/Berlin) · Claude · Status Entwurf, Version 0.2 (Schritte 1 und 2 fertig, Schritt 3 ohne 3D-Tafel)**
 
-[Sternenschmiede.html](Sternenschmiede.html) · [Konzept](../../03_Spielkonzepte/Sternenschmiede.md) · [Spielregeln](gemeinsam/sternenschmiede-regeln.mjs), dieselbe Datei für Server und Browser
+[Sternenschmiede.html](Sternenschmiede.html) · [Konzept](../../03_Spielkonzepte/Sternenschmiede.md) · [Spielregeln](gemeinsam/sternenschmiede-regeln.mjs), dieselbe Datei für Server und Browser · [3D-Szene](gemeinsam/schmiede-3d.js)
 
 - **Fertig:** 4er-Crews mit eigenen Karten und Pulten, gemeinsames Zünden, Rollenwechsel nach jedem Atom, vier Auftragsarten, Sonnensturm oder ohne Zeitdruck, Raumstation an der Tafel, Crews mit zwei bis fünf Personen, Ausfall und Rückkehr mitten im Atom, Pause bei „Alle zur Tafel“. Allein geöffnet steuert man alle Pulte (Warteraum und Demo).
-- **Fehlt:** 3D, Quiz zwischen den Atomen, Störfälle Nebel und Doppelprüfung, Skins, Demo mit simulierten Mitspielern, Wahl der Crew nach Sitzplatz.
-- **Design und Touch:** helle Bedienflächen, dunkle Spielszene, Logo auf Start- und Schlussseite, drei Hilfestufen je Pult, Einfache Sprache, Profi-Wissen. Gedrückthalten zählt weiter. Bei „Bewegung reduzieren“ stehen die Elektronen still. Farbsteine für den Fortschritt fehlen noch.
-- **Test:** [Regeltest](plattform/test-regeln.mjs): Alle Karten jeder Stufe ergeben zusammen genau ein Atom, ab drei Personen genügen die eigenen Karten nie. Ausnahme ist Wasserstoff, dessen Massenzahl 1 alles verrät. Zufälliges Tippen schaffte in 200 simulierten Runden kein Atom. [Browsertest](plattform/test-crew.mjs) in Chromium mit sieben simulierten Personen, Lehrkraft und Tafel bestanden.
-- **Nicht getestet:** Safari, iPads, 30 Geräte in diesem Spiel, echte Rundendauer und ob es Menschen Spaß macht. Die 4:30 Minuten und drei Atome je Crew sind Schätzungen.
+- **3D:** Glaskugel mit Atom, ein Zündarm je Person, der beim Halten leuchtet, fertige Atome fliegen zur Raumstation. Drei Stufen unter „Hilfe“: 3D, 3D ohne Bewegung, Zeichnung. Bei „Bewegung reduzieren“ startet die ruhige Stufe. Ruckelt es, sinkt zuerst die Auflösung, danach übernimmt die Zeichnung, ebenso ohne WebGL.
+- **Neu nach [KI-036](../../KI-Dialog.md):** In den Stufen 1 bis 3 bleibt die Massenzahl verdeckt, bis Kern, Hülle und Platz zusammenpassen. Eine Partie hat höchstens drei Runden und 15 Minuten Spielzeit, auch ohne Zeitdruck. Die erste Runde dauert 6:00 statt 4:30 Minuten. Eigene Meldungen für leere Hülle, zu viele Teilchen und Helium.
+- **Fehlt:** 3D an der Tafel, Quiz zwischen den Atomen, Störfälle Nebel und Doppelprüfung, Skins, Demo mit simulierten Mitspielern, Wahl der Crew nach Sitzplatz.
+- **Schwachstellen:** In Stufe 4 kann das Neutronen-Pult seine Zahl nur übernehmen, und acht der Neutronenkarten verraten allein das Element. Solange die Massenzahl verdeckt ist, hat das Neutronen-Pult nichts einzustellen und soll mitdenken. In Stufe 1 genügt eine Karte, sie ist die Einführung.
+- **Design und Touch:** helle Bedienflächen, dunkle Spielszene, Logo auf Start- und Schlussseite, drei Hilfestufen je Pult, Einfache Sprache, Profi-Wissen. Gedrückthalten zählt weiter. Protonen tragen ein Plus, Elektronen ein Minus, alle Zahlen stehen auch als Text da. Im Hochformat füllt die Szene den freien Platz. Farbsteine für den Fortschritt fehlen noch.
+- **Test:** [Regeltest](plattform/test-regeln.mjs): Alle Karten jeder Stufe ergeben zusammen genau ein Atom. Wer in Stufe 2 oder 3 nur die eigenen offenen Karten und die 18 Atome des Spiels kennt, hat am Anfang immer mehrere Möglichkeiten (ab drei Personen). Die frühere Aussage, nur Wasserstoff sei eindeutig, war falsch: Jede Massenzahl kommt nur einmal vor. Zufälliges Tippen schaffte in 200 simulierten Runden kein Atom. [Crewtest](plattform/test-crew.mjs) mit sieben simulierten Personen, Lehrkraft und Tafel und [Grafiktest](plattform/test-grafik.mjs) in Chromium bestanden.
+- **Nicht getestet:** Safari, iPads und damit die Bildrate in 3D, 30 Geräte in diesem Spiel, echte Rundendauer und ob es Menschen Spaß macht. Zeiten und drei Atome je Crew sind Schätzungen.

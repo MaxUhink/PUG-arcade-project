@@ -8,7 +8,9 @@ const SG_MASSE = [0, 1, 4, 7, 9, 11, 12, 14, 16, 19, 20, 23, 24, 27, 28, 31, 32,
 const SG_ROM = ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII'];
 const SG_PULTE = ['kern', 'masse', 'schale', 'lotse'];
 const SG_CREWS = [['Sirius', '#2D6F9D'], ['Wega', '#D64317'], ['Rigel', '#84A717'], ['Polaris', '#EA9300'], ['Atair', '#AA2A8A'], ['Deneb', '#00809A'], ['Spica', '#AD3818'], ['Kapella', '#F2B409'], ['Mira', '#4F90B0'], ['Kastor', '#475569']];
-const SG_RUNDE = 270, SG_ZIEL = 3, SG_ENERGIE = 3, SG_AUSFALL = 10000;
+const SG_RUNDE = 270, SG_RUNDE1 = 360, SG_ZIEL = 3, SG_ENERGIE = 3, SG_AUSFALL = 10000;
+// Eine Partie endet nach drei Runden oder 15 Minuten Spielzeit, damit sie mit Einführung unter 20 Minuten bleibt
+const SG_RUNDEN = 3, SG_PARTIE = 15 * 60000, SG_BONUS = 15000;
 
 const sgSchalen = z => [Math.min(z, 2), Math.min(8, z - 2), z - 10].filter(x => x > 0);
 const sgOrt = z => { const s = sgSchalen(z); return [s.length, z === 2 ? 8 : s.at(-1)]; };
@@ -30,12 +32,14 @@ function sgGroessen(n) {
 // Ein Auftrag besteht aus drei Karten. fuer = Pult, das die Karte braucht; dort soll sie nicht liegen.
 function sgKarten(stufe, z, zufall) {
   const A = SG_MASSE[z], [per, hg] = sgOrt(z), wahl = a => a[Math.floor(zufall() * a.length)], nenne = x => `${SG_NAME[x]} (${SG_SY[x]})`;
-  const masse = { fuer: 'masse', text: `Massenzahl ${A}` };
+  // Jede Massenzahl kommt nur bei einem Element vor. Die Karte bleibt deshalb zu, bis die Crew Element, Hülle und Platz selbst bestimmt hat (KI-036).
+  const masse = { fuer: 'masse', text: `Massenzahl ${A}`, zu: true };
   if (stufe === 1) return [masse, { fuer: 'kern', text: `Protonenzahl ${z}` }, { fuer: 'lotse', text: `Symbol ${SG_SY[z]}` }];
   if (stufe === 2) return [masse, { fuer: 'lotse', text: `${per}. Periode` }, { fuer: 'lotse', text: `Hauptgruppe ${SG_ROM[hg]}` }];
   if (stufe === 3) {
-    const reihe = Array.from({ length: 18 }, (_, i) => i + 1).filter(x => x !== z && sgOrt(x)[0] === per);
-    return [masse, { fuer: 'lotse', text: `Gleiche Familie wie ${nenne(wahl(sgFamilie(z).filter(x => x !== z)))}` }, { fuer: 'lotse', text: `So viele Schalen wie ${nenne(wahl(reihe))}` }];
+    // Das gesuchte Element darf selbst vorkommen, sonst wäre bei Lithium und Natrium die Familienkarte die Lösung
+    const reihe = Array.from({ length: 18 }, (_, i) => i + 1).filter(x => sgOrt(x)[0] === per);
+    return [masse, { fuer: 'lotse', text: `Gleiche Familie wie ${nenne(wahl(sgFamilie(z)))}` }, { fuer: 'lotse', text: `So viele Schalen wie ${nenne(wahl(reihe))}` }];
   }
   return [{ fuer: 'kern', text: `Massenzahl ${A}` }, { fuer: 'masse', text: `Neutronenzahl ${A - z}` }, { fuer: 'lotse', text: `Außenelektronen: ${sgSchalen(z).at(-1)}` }];
 }
@@ -70,7 +74,7 @@ function sgStufe(modus, runde, nummer) {
 }
 
 function sgNeu(ids, { modus = 'steigend', ohneZeit = false, zufall = Math.random } = {}) {
-  const g = { modus, ohneZeit, zufall, phase: 'sammeln', runde: 1, rest: SG_RUNDE * 1000, station: Array(19).fill(0), gebaut: 0, familien: [], crews: [], personen: new Map(), ergebnis: null };
+  const g = { modus, ohneZeit, zufall, phase: 'sammeln', runde: 1, rest: SG_RUNDE1 * 1000, gesamt: 0, station: Array(19).fill(0), gebaut: 0, familien: [], crews: [], personen: new Map(), ergebnis: null };
   const misch = [...ids];
   for (let i = misch.length - 1; i > 0; i--) { const j = Math.floor(zufall() * (i + 1)); [misch[i], misch[j]] = [misch[j], misch[i]]; }
   for (const n of sgGroessen(misch.length)) sgCrew(g, misch.splice(0, n));
@@ -98,10 +102,13 @@ function sgDa(g, id, da) { const p = g.personen.get(id); if (!p) return; p.da = 
 const sgAktiv = (g, c) => c.ids.filter(id => { const p = g.personen.get(id); return p.da || p.wegSeit < SG_AUSFALL; });
 const sgVerbunden = (g, c) => c.ids.filter(id => g.personen.get(id).da);
 
+// Unter zwei Minuten Restzeit lohnt keine neue Runde mehr
+const sgFertig = (g, runde = g.runde) => runde > SG_RUNDEN || g.gesamt > SG_PARTIE - 120000;
 function sgStart(g) {
   if (g.phase === 'spiel') return;
   if (g.phase === 'ende') g.runde++;
-  Object.assign(g, { phase: 'spiel', rest: SG_RUNDE * 1000, gebaut: 0, ergebnis: null, endeIn: 0 });
+  if (sgFertig(g)) Object.assign(g, { runde: 1, gesamt: 0, station: Array(19).fill(0), familien: [] });
+  Object.assign(g, { phase: 'spiel', rest: (g.runde === 1 ? SG_RUNDE1 : SG_RUNDE) * 1000, gebaut: 0, ergebnis: null, endeIn: 0 });
   for (const c of g.crews) { Object.assign(c, { nummer: 0, atome: 0, sauber: 0, energie: SG_ENERGIE, meldung: null }); sgAuftrag(g, c); }
 }
 const sgZiel = g => Math.max(1, g.crews.length) * SG_ZIEL;
@@ -112,7 +119,7 @@ function sgAuftrag(g, c) {
   const kosten = z => g.station[z] * 3 + (belegt.includes(z) ? 2 : 0) + (c.auftrag?.z === z ? 9 : 0) + g.zufall();
   const z = Array.from({ length: 18 }, (_, i) => [i + 1, kosten(i + 1)]).filter(x => sgErlaubt(stufe, x[0])).sort((a, b) => a[1] - b[1])[0][0];
   const pult = sgPulte(ids, c.schicht), karten = sgKarten(stufe, z, g.zufall), bei = sgVerteile(karten, ids, pult, g.zufall);
-  Object.assign(c, { auftrag: { z, stufe, pult, karten: karten.map((k, i) => ({ text: k.text, bei: bei[i] })) }, atom: sgLeer(), haelt: new Set(), versuche: 0, hilfe: false, weiterIn: 0, sperre: 0 });
+  Object.assign(c, { auftrag: { z, stufe, pult, karten: karten.map((k, i) => ({ text: k.text, zu: !!k.zu, bei: bei[i] })) }, atom: sgLeer(), haelt: new Set(), versuche: 0, hilfe: false, weiterIn: 0, sperre: 0 });
 }
 // Fällt jemand länger aus, übernimmt die Person mit der wenigsten Arbeit. Wer zurückkommt, erhält alles zurück.
 function sgBesitz(g, c) {
@@ -124,19 +131,24 @@ function sgBesitz(g, c) {
   return { pult, karten };
 }
 
+// Neutral, richtig gefüllt und mit Platz: Dann öffnet die Waage. Ob es das bestellte Atom ist, verrät sie nicht.
+const sgStimmig = a => { const e = a.ringe.reduce((x, y) => x + y, 0), soll = sgSchalen(e), ringe = a.ringe.filter(x => x > 0); return e > 0 && e <= 18 && e === a.p && a.platz > 0 && ringe.length === soll.length && ringe.every((x, i) => x === soll[i]); };
 function sgFehler(a, atom) {
   const soll = sgSchalen(atom.ringe.reduce((x, y) => x + y, 0)), e = atom.ringe.reduce((x, y) => x + y, 0), ringe = atom.ringe.filter(x => x > 0);
   if (!atom.p || !atom.platz) return 'unfertig';
-  if (e > 18 || ringe.length !== soll.length || ringe.some((x, i) => x !== soll[i])) return 'schale';
+  if (!e) return 'leer';
+  // Ab Kalium füllen sich die Schalen anders, das kommt im Spiel nicht vor
+  if (atom.p > 18 || e > 18) return 'modell';
+  if (ringe.length !== soll.length || ringe.some((x, i) => x !== soll[i])) return 'schale';
   if (e !== atom.p) return e < atom.p ? 'plus' : 'minus';
   if (atom.p !== a.z) return 'auftrag';
   if (atom.p + atom.n !== SG_MASSE[a.z]) return 'masse';
-  return atom.platz === a.z ? null : 'platz';
+  return atom.platz === a.z ? null : a.z === 2 ? 'helium' : 'platz';
 }
 function sgZuenden(g, c) {
   const fehler = sgFehler(c.auftrag, c.atom);
   c.haelt.clear();
-  if (fehler === 'unfertig') { c.meldung = { art: fehler, nr: Math.random() }; c.sperre = 1500; return; }
+  if (fehler === 'unfertig' || fehler === 'leer') { c.meldung = { art: fehler, nr: Math.random() }; c.sperre = 1500; return; }
   c.versuche++;
   if (fehler) {
     c.energie--; c.sperre = 3000;
@@ -147,7 +159,7 @@ function sgZuenden(g, c) {
   const z = c.auftrag.z;
   c.atome++; g.gebaut++; g.station[z]++; if (c.versuche === 1) c.sauber++;
   let familie = null;
-  SG_FAMILIEN.forEach((f, i) => { if (!g.familien.includes(i) && f.every(x => g.station[x])) { g.familien.push(i); familie = f; if (!g.ohneZeit) g.rest += 20000; } });
+  SG_FAMILIEN.forEach((f, i) => { if (!g.familien.includes(i) && f.every(x => g.station[x])) { g.familien.push(i); familie = f; if (!g.ohneZeit) g.rest += SG_BONUS; } });
   c.meldung = { art: 'fertig', nr: Math.random(), z, sauber: c.versuche === 1, familie };
   c.weiterIn = 5000; c.nummer++; c.schicht++;
   // Kurz warten, damit die Crew ihr letztes Atom noch sieht
@@ -177,6 +189,8 @@ function sgZug(g, id, m) {
   }
   if (JSON.stringify(a) === vorher) return false;
   c.haelt.clear();
+  // Einmal geöffnet, bleibt die Karte offen
+  if (sgStimmig(a)) for (const k of c.auftrag.karten) k.zu = false;
   return true;
 }
 
@@ -185,7 +199,9 @@ function sgTakt(g, ms) {
   let neu = false;
   for (const p of g.personen.values()) if (!p.da) { const vor = p.wegSeit; p.wegSeit += ms; if (vor < SG_AUSFALL && p.wegSeit >= SG_AUSFALL) neu = true; }
   if (g.phase !== 'spiel') return neu;
+  g.gesamt += ms;
   if (g.endeIn > 0) { if ((g.endeIn -= ms) > 0) return neu; g.phase = 'ende'; g.ergebnis = 'geschafft'; return true; }
+  if (g.gesamt >= SG_PARTIE) { g.phase = 'ende'; g.ergebnis = 'zeit'; return true; }
   if (!g.ohneZeit && (g.rest -= ms) <= 0) { g.rest = 0; g.phase = 'ende'; g.ergebnis = 'sturm'; return true; }
   for (const c of g.crews) {
     if (c.sperre > 0 && (c.sperre -= ms) <= 0) neu = true;
@@ -195,16 +211,16 @@ function sgTakt(g, ms) {
   return neu;
 }
 
-const sgGemeinsam = g => ({ phase: g.phase, runde: g.runde, rest: g.ohneZeit ? null : Math.ceil(g.rest / 1000), gebaut: g.gebaut, ziel: sgZiel(g), station: g.station.slice(1), ergebnis: g.ergebnis });
+const sgGemeinsam = g => ({ phase: g.phase, runde: g.runde, rest: g.ohneZeit ? null : Math.ceil(g.rest / 1000), gebaut: g.gebaut, ziel: sgZiel(g), station: g.station.slice(1), ergebnis: g.ergebnis, fertig: g.phase === 'ende' && sgFertig(g, g.runde + 1) });
 // Ansicht einer Person. Enthält nur die eigenen Karten und nie das gesuchte Element.
 function sgSicht(g, id, namen = {}) {
   const c = g.personen.get(id)?.crew; if (!c) return null;
   const b = c.auftrag && sgBesitz(g, c), du = id;
-  return { ...sgGemeinsam(g), crew: c.name, farbe: c.farbe, atome: c.atome, sauber: c.sauber, energie: c.energie, meldung: c.meldung, hilfe: c.hilfe, stufe: c.auftrag?.stufe, atom: c.atom, gesperrt: c.sperre > 0 || c.weiterIn > 0,
-    pulte: b ? SG_PULTE.filter(p => b.pult[p] === du) : [], karten: b ? c.auftrag.karten.filter((_, i) => b.karten[i] === du).map(k => k.text) : [],
+  return { ...sgGemeinsam(g), crew: c.name, farbe: c.farbe, atome: c.atome, sauber: c.sauber, energie: c.energie, meldung: c.meldung, hilfe: c.hilfe, stufe: c.auftrag?.stufe, masseZu: !!c.auftrag?.karten.some(k => k.zu), atom: c.atom, gesperrt: c.sperre > 0 || c.weiterIn > 0,
+    pulte: b ? SG_PULTE.filter(p => b.pult[p] === du) : [], karten: b ? c.auftrag.karten.filter((_, i) => b.karten[i] === du).map(k => k.zu ? { text: 'Massenzahl', zu: true } : { text: k.text }) : [],
     leute: c.ids.map(x => ({ name: namen[x] || '', du: x === du, da: g.personen.get(x).da, haelt: c.haelt.has(x), pulte: b ? SG_PULTE.filter(p => b.pult[p] === x) : [] })) };
 }
 // Ansicht für Tafel und Lehrkraft: Crews, keine Fehler einzelner Personen
 const sgTafel = (g, namen = {}) => ({ ...sgGemeinsam(g), familien: g.familien.map(i => SG_FAMILIEN[i]), crews: g.crews.map(c => ({ name: c.name, farbe: c.farbe, atome: c.atome, sauber: c.sauber, hilfe: c.hilfe, leute: c.ids.map(x => namen[x] || '') })) });
 // REGELN-ENDE
-export { SG_MASSE, SG_PULTE, SG_RUNDE, sgSchalen, sgOrt, sgGroessen, sgNeu, sgStart, sgZug, sgTakt, sgSicht, sgTafel, sgDazu, sgDa, sgWeg, sgKarten, sgErlaubt, sgZiel };
+export { SG_ZIEL, sgFertig, SG_MASSE, SG_PULTE, SG_RUNDE, sgSchalen, sgOrt, sgGroessen, sgNeu, sgStart, sgZug, sgTakt, sgSicht, sgTafel, sgDazu, sgDa, sgWeg, sgKarten, sgErlaubt, sgZiel };

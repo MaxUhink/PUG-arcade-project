@@ -2,6 +2,7 @@
 // Lehrkraft meldet sich mit Nachname und gemeinsamem Passwort an, Klassen treten per QR-Code oder Link bei.
 // Namen liegen nur im Arbeitsspeicher. Das Passwort steht nie im Code, sondern in LEHRKRAFT_PASSWORT.
 import http from 'node:http';
+import { gzipSync } from 'node:zlib';
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
@@ -80,6 +81,7 @@ function schliesse(r) {
   for (const [k, c] of sitzungen) if (c === r.code) sitzungen.delete(k);
 }
 
+const gepackt = new Map();
 const server = http.createServer(async (req, res) => {
   const kopf = { 'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'no-referrer', 'Cache-Control': 'no-cache' };
   let url;
@@ -96,8 +98,12 @@ const server = http.createServer(async (req, res) => {
   if (!datei) { res.writeHead(404, kopf); return res.end('Nicht gefunden'); }
   fs.readFile(datei, (e, d) => {
     if (e) { res.writeHead(500, kopf); return res.end(); }
-    res.writeHead(200, { ...kopf, 'Content-Type': TYP[path.extname(datei)] });
-    res.end(d);
+    const art = { ...kopf, 'Content-Type': TYP[path.extname(datei)] };
+    // Die 3D-Bibliothek macht Spiele groß. Gepackt bleibt rund ein Viertel, das zählt bei 30 iPads in einem WLAN.
+    if (!/\bgzip\b/.test(req.headers['accept-encoding'] || '') || d.length < 2000) { res.writeHead(200, art); return res.end(d); }
+    if (gepackt.get(datei)?.roh.equals(d) !== true) gepackt.set(datei, { roh: d, zip: gzipSync(d) });
+    res.writeHead(200, { ...art, 'Content-Encoding': 'gzip', Vary: 'Accept-Encoding' });
+    res.end(gepackt.get(datei).zip);
   });
 });
 

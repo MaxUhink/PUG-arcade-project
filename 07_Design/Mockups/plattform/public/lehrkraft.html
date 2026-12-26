@@ -68,7 +68,7 @@ function male(){const s=katalog.find(x=>x.id===raum.spiel);
  const e=$('einstellungen');e.replaceChildren();
  if(s.extern)e.append(el('p','Das Rennen hat eine eigene Lobby und eigene Effekte. Öffne nach dem Start die Rennleitung.'));
  else if(!raum.laeuft){if(s.modi.length>1)e.append(reihe('Modus',s.modi.map(m=>wahlKnopf(m[1],m[0]===raum.modus,()=>waehle(s.id,m[0],raum.leicht)))));
-  if(s.crew)e.append(reihe('Zeit',[wahlKnopf('Sonnensturm, 4:30 Minuten je Runde',!raum.ohneZeit,()=>waehle(s.id,raum.modus,raum.leicht,raum.form,false)),wahlKnopf('Ohne Zeitdruck',raum.ohneZeit,()=>waehle(s.id,raum.modus,raum.leicht,raum.form,true))]),el('p','Vierer-Crews werden beim Start ausgelost. Geht es nicht auf, gibt es Crews mit drei oder fünf Personen.'));
+  if(s.crew)e.append(reihe('Zeit',[wahlKnopf('Sonnensturm, 4:30 Minuten je Runde (erste 6:00)',!raum.ohneZeit,()=>waehle(s.id,raum.modus,raum.leicht,raum.form,false)),wahlKnopf('Ohne Zeitdruck',raum.ohneZeit,()=>waehle(s.id,raum.modus,raum.leicht,raum.form,true))]),el('p','Vierer-Crews werden beim Start ausgelost. Geht es nicht auf, gibt es Crews mit drei oder fünf Personen.'));
   if(s.id!=='pse'){if(!s.crew)e.append(reihe('Spielform',FORM.map(f=>wahlKnopf(f[1],f[0]===raum.form,()=>waehle(s.id,raum.modus,raum.leicht,f[0])))));
    e.append(wahlKnopf('Mit Einfacher Sprache starten: '+(raum.leicht?'an':'aus'),raum.leicht,()=>waehle(s.id,raum.modus,!raum.leicht)))}
   const r=el('div',null,'row');r.append(knopf('Demo auf diesem Gerät',()=>demo(s)));e.append(r)}

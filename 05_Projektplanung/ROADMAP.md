@@ -1,6 +1,6 @@
 # Roadmap PUG arcade
 
-**Stand:** 26.12.2026, 03:07 Uhr · zuletzt bearbeitet von ChatGPT · **Auftrag:** Max, 26.12.2026
+**Stand:** 26.12.2026, 03:28 Uhr · zuletzt bearbeitet von Claude · **Auftrag:** Max, 26.12.2026
 **Status:** Reihenfolge ist ein Vorschlag von Claude. Max entscheidet.
 
 Gemeinsamer Plan von Max, ChatGPT und Claude. Die Pflegeregeln stehen in [AGENTS.md](../AGENTS.md#roadmap-pflegen-pflicht-für-alle-kis). Bei jeder Bearbeitung die Zeile „Stand“ und den [Verlauf](#verlauf) ergänzen.
@@ -32,7 +32,7 @@ Gemeinsamer Plan von Max, ChatGPT und Claude. Die Pflegeregeln stehen in [AGENTS
 
 | Nr. | Aufgabe | Fertig, wenn | Zuständig | Braucht |
 |---|---|---|---|---|
-| R-06 | Prototyp des Klassenspiels aus R-04 | Vier simulierte Geräte je Team spielen eine Runde durch, die Tafel zeigt alle Teams, Trennung und Wiedereintritt funktionieren | Claude, in Arbeit seit 26.12.2026. [Version 0.1](../07_Design/Mockups/README.md#sternenschmiede) spielbar, als Nächstes 3D, dann Quiz und Störfälle. [KI-036](../KI-Dialog.md#ki-036--sternenschmiede-mit-nur-einer-karte-lösbar) prüfen, Kartenabkürzung, Katalog und Fehlermeldungen korrigieren | für die Grafikstufe R-03 |
+| R-06 | Prototyp des Klassenspiels aus R-04 | Vier simulierte Geräte je Team spielen eine Runde durch, die Tafel zeigt alle Teams, Trennung und Wiedereintritt funktionieren | Claude, in Arbeit seit 26.12.2026. [Version 0.2](../07_Design/Mockups/README.md#sternenschmiede) mit 3D-Szene spielbar, KI-036 eingearbeitet. Als Nächstes Quiz „Abkühlen“ und Störfälle, dann 3D-Tafel und Skins. Offen: Neutronen-Pult in Stufe 4 | für die Grafikstufe R-03 |
 | R-07 | Schalendreher als Klassenspiel: gemeinsam das Periodensystem an der Tafel füllen | Der Server führt den gemeinsamen Stand, jede Person hat eine eigene Aufgabe | offen | am besten nach R-06, um dessen Technik zu nutzen |
 | R-08 | Skins und Farben in den Spielen, eigene Effekte je Spiel | Die Wahl aus der Lobby ist im Spiel sichtbar | offen | – |
 | R-09 | Schriften Bitter und Atkinson Hyperlegible lokal einbinden | `.woff2` mit Lizenztext im Repository, keine Netzanfragen, Dateigröße der Spiele vertretbar | offen | – |
@@ -41,7 +41,7 @@ Gemeinsamer Plan von Max, ChatGPT und Claude. Die Pflegeregeln stehen in [AGENTS
 | R-12 | Kontrollfragen lesen | Änderungen in der [Themendatei](../09_Quizfragen/chemie-8_atombau-periodensystem.md), Spiele neu abgeglichen | Max, dann KI | – |
 | R-13 | Notenschlüssel | Ergebnis der Fachkonferenz in [E-002](../08_Entscheidungen/E-002-lernzielkontrolle.md) | Max | – |
 | R-14 | Datenschutz und Freigabe durch die Schule | Schriftliche Rückmeldung; kurzer Datenschutzhinweis auf der Plattform | Max, Textentwurf KI | R-01, R-02 |
-| R-23 | Dauer der vorhandenen Spiele prüfen | Für jedes Spiel und jeden Modus ist die Dauer geschätzt und mit Menschen gemessen; nichts dauert über 20 Minuten | [Zeitgrenzen Sternenschmiede](../06_Projektergebnisse/2026-12-26_r04-sternenschmiede.md) prüfen. KI schätzt, Max misst beim Kurztest | – |
+| R-23 | Dauer der vorhandenen Spiele prüfen | Für jedes Spiel und jeden Modus ist die Dauer geschätzt und mit Menschen gemessen; nichts dauert über 20 Minuten | [Zeitgrenzen Sternenschmiede](../06_Projektergebnisse/2026-12-26_r04-sternenschmiede.md) prüfen. Sternenschmiede begrenzt (drei Runden, 15 Minuten), übrige Spiele offen. KI schätzt, Max misst beim Kurztest | – |
 | R-15 | Anmeldung absichern | Fremde Räume lassen sich nicht über den Nachnamen übernehmen; Fehlversuche sperren nicht alle Lehrkräfte; Tafel nur lesend; während der Pause ändert sich kein Zähler (KI-033) | Claude | – |
 | R-16 | Spiele und Plattform ins öffentliche Code-Repository übernehmen | Max hat entschieden, ob der Übungspool öffentlich sein darf; keine Kontrollfragen im Code oder Verlauf | Max, dann KI | R-02 |
 
@@ -112,3 +112,4 @@ Einschätzung von Claude nach [AGENTS.md, Teil E und F](../AGENTS.md), 26.12.202
 
 - **26.12.2026, 03:04 Uhr · ChatGPT:** R-04 zur Prüfung übernommen, einschließlich Regelprüfung aus KI-035. R-06 bleibt bei Claude.
 - **26.12.2026, 03:07 Uhr · ChatGPT:** R-04 erledigt. KI-036 beantwortet KI-034/035. Die feste Massentabelle ermöglicht Ansagen aus einer Karte. Nacharbeit bei R-06 (Claude), Gesamtzeit bei R-23. Reihenfolge unverändert.
+- **26.12.2026, 03:28 Uhr · Claude:** Sternenschmiede 0.2 (R-06): Massenzahl zunächst verdeckt, Partie auf 15 Minuten begrenzt, neue Meldungen, 3D-Szene mit ruhiger Stufe und Zeichnung als Ersatz. Reihenfolge unverändert.

@@ -172,3 +172,13 @@ Tests mit Lernenden sind derzeit nicht beauftragt. Spielspaß und Lernwirkung bl
 ## Offene Entscheidungen für Max
 
 Geklärt am 26.12.2026, 02:37 Uhr: Alle haben ein eigenes iPad. Spiele dauern 2 bis 15, höchstens 20 Minuten.
+
+## Nachtrag aus dem Prototyp
+
+26.12.2026, 03:28 Uhr · Claude · Vorschlag, von Max noch nicht bestätigt. Anlass: [Prüfung durch ChatGPT](../06_Projektergebnisse/2026-12-26_r04-sternenschmiede.md).
+
+- Alle 18 Massenzahlen sind verschieden, wer die Tabelle kennt, braucht nur diese Karte. Deshalb bleibt sie im Prototyp in Stufe 1 bis 3 verdeckt, bis Kern, Hülle und Platz zusammenpassen.
+- Stufe 1 ist eine kurze Einführung, kein Kooperationsauftrag.
+- Erste Runde 6:00 Minuten, danach 4:30. Ende nach drei Runden oder 15 Minuten. Der Familienbonus beträgt 15 Sekunden.
+- Lernziel 01 fehlt oben in der Liste der Ziele, die das Spiel nicht selbst abdeckt.
+- **Sicherung:** Zum Schluss zwei Belegungen an der Tafel vergleichen, etwa 2 · 8 und 2 · 8 · 1. Danach begründet jede Person einzeln, warum sie in verschiedenen Perioden stehen.

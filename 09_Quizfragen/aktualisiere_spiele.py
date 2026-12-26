@@ -67,6 +67,12 @@ def build():
     regeln = (APPS / 'gemeinsam' / 'sternenschmiede-regeln.mjs').read_text(encoding='utf-8')
     require(regeln.count(a)==regeln.count(b)==1, 'sternenschmiede-regeln.mjs Markierungen prüfen')
     teile.append((a, b, regeln[regeln.index(a):regeln.index(b)+len(b)]))
+    for datei, a, b in (('schmiede-3d.js','// SZENE-ANFANG','// SZENE-ENDE'), ('drei/drei.min.js','/* DREI-ANFANG */','/* DREI-ENDE */')):
+        text = (APPS / 'gemeinsam' / datei).read_text(encoding='utf-8').strip()
+        if datei.startswith('drei'):
+            text = f'{a}\n{text}\n{b}'
+        require(text.startswith(a) and text.endswith(b) and text.count(a)==text.count(b)==1 and '</script' not in text, f'{datei} prüfen')
+        teile.append((a, b, text))
     for name in SPIELE:
         dest = APPS / name
         old = dest.read_text(encoding='utf-8')
