@@ -71,3 +71,15 @@ Spaß, Verständlichkeit und Dauer mit Menschen, Safari und Schul-iPads, Redemen
 - **Vorhersagekarten** nennen nur noch, was ein Modell vorhersagt, nicht, woran es scheitert.
 - **Saal 3:** Das Kern-Hülle-Modell wird nicht widerlegt, sondern reicht für die Energiesprünge nicht aus.
 - **Offene Entscheidung von Max:** erfundene falsche neue Idee in einem zufälligen Saal, Vorschlag in KI-063.
+
+## Falsche neue Idee · 26.12.2026, 18:27 Uhr · Claude
+
+**Entscheidung von Max (18:24 Uhr):** Ja, in einem zufälligen Saal. Umgesetzt, ersetzt die oben genannte offene Entscheidung und die Schwachstelle „Die Redaktion muss nie ‚Die neue Idee passt nicht‘ wählen“.
+
+| Saal | Altes Modell besteht | Erfundene Idee | Scheitert an |
+|---|---|---|---|
+| 1 | Kugel | Atom insgesamt positiv geladen | Ladungsmesser |
+| 2 | Rosinenkuchen | Atom unteilbar, keine Elektronen | Gasröhre |
+| 3 | Kern-Hülle | positive Ladung im ganzen Atom verteilt | Goldfolie |
+
+Jedes Team trifft genau einmal darauf, der Saal wird je Team ausgelost. Nach dem Widerlegen bleibt das alte Modell stehen, die Idee wird als erfunden benannt, dann läuft der Saal normal weiter. Widerlegen kostet keinen Stern. In Saal 1 stehen dabei nur zwei Versuche zur Wahl, weil das Kugelmodell nur diese besteht. Die Zeit dafür ist geschätzt (1 bis 2 Minuten), nicht gemessen.

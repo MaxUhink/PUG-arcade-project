@@ -3,7 +3,8 @@ import assert from 'node:assert/strict';
 import * as M from '../gemeinsam/modellstudio-regeln.mjs';
 let samen=1;const zufall=()=>(samen=(samen*16807)%2147483647)/2147483647;
 const ids=n=>Array.from({length:n},(_,i)=>'p'+i);
-const neu=(n,modus)=>{const g=M.neu(ids(n),{modus,zufall});M.start(g);return g};
+// falsch: Saal mit der erfundenen Idee, null schaltet sie für Einzelprüfungen ab, 'zufall' lässt sie wie im Spiel
+const neu=(n,modus,falsch=null)=>{const g=M.neu(ids(n),{modus,zufall});if(falsch!=='zufall')for(const c of g.crews)c.falschSaal=falsch;M.start(g);return g};
 const crew=g=>g.crews[0],hat=(g,c,r)=>c.ids.find(id=>g.leute.get(id).da&&M.msRollen(g,c,id).includes(r));
 const zug=(g,id,m)=>M.zug(g,id,{nr:M.msCrewVon(g,id).schritt,...m});
 
@@ -40,7 +41,7 @@ for(const n of[1,2,3,7,30]){const g=neu(n);for(const c of g.crews){for(let i=0;i
  assert(zug(g,hat(g,c,0),{art:'tipp'}));assert.equal(c.weg.length,1);assert(!M.msTrennt(0,c.weg[0]));assert.equal(zug(g,hat(g,c,0),{art:'tipp'}),false);assert(M.geschenk(g));assert.equal(c.tipps,1)
  for(const id of[...c.ids])M.weg(g,id);assert.equal(g.crews.length,0)}
 // Raten: Wer blind tippt, macht viele Fehler
-const blind=(k,modus)=>{let f=0,sterne=0,sofort=0;for(let x=0;x<k;x++){const g=neu(3,modus),c=crew(g);let n=0;while(c.phase!=='fertig'&&n++<5000){const w=a=>a[Math.floor(zufall()*a.length)];
+const blind=(k,modus)=>{let f=0,sterne=0,sofort=0;for(let x=0;x<k;x++){const g=neu(3,modus,'zufall'),c=crew(g);let n=0;while(c.phase!=='fertig'&&n++<5000){const w=a=>a[Math.floor(zufall()*a.length)];
   if(c.phase==='test')zug(g,hat(g,c,0),{art:'test',v:w(c.angebot)});else if(c.phase==='pruefen')zug(g,hat(g,c,2),{art:'urteil',u:w(['alt','neu','keins'])});else if(c.phase==='bauen')zug(g,hat(g,c,1),{art:'bau',plus:w([0,1,2]),el:w([0,1,2,3])});
   else if(c.phase==='besuch'){const m=w([0,1,2,3]),nr=c.schritt;for(const id of c.ids)M.zug(g,id,{art:'wahl',m,nr})}else{const nr=c.schritt;for(const id of c.ids)M.zug(g,id,{art:'weiter',nr})}}
   assert.equal(c.phase,'fertig');sterne+=c.sterne.reduce((a,b)=>a+b,0);sofort+=c.sofort}return[sterne/k,sofort/k].map(x=>x.toFixed(2))};
@@ -64,4 +65,13 @@ console.log('Blindes Tippen, im Mittel: Sterne von 9 und Besucher von 5 beim ers
  bediene(g,a);assert.deepEqual([a.bedient,a.sofort],[5,5]);M.dazu(g,'neu');assert(b.ids.includes('neu'));
  for(let i=0;i<5;i++)bediene(g,b);assert.equal(g.phase,'ende');assert.equal(g.endgrund,'fertig');assert.equal(a.phase,'fertig');assert.equal(M.tafel(g).besucher,10)}
 {const g=neu(6,'besuch'),a=crew(g);for(let i=0;i<5;i++)bediene(g,a);zug(g,a.ids[0],{art:'mehr'});M.takt(g,900000);assert.equal(a.phase,'fertig');assert.equal(g.crews[1].phase,'teilstand')}
+// Falsche neue Idee: genau ein Versuch entscheidet, das alte Modell besteht alle, danach folgt der normale Saal ohne Sternverlust
+M.MS_FALSCH.forEach((f,i)=>{const v=Object.keys(f),t=v.filter(x=>M.msTrennt(i,x,true));assert.equal(t.length,1);for(const x of v)assert.equal(M.msUrteil(i,x,true),x===t[0]?'neu':'keins');
+ const g=neu(3,'ausstellung',i),c=crew(g);for(let k=0;k<i;k++)spieleSaal(g,c);assert(c.falsch);assert.deepEqual([...c.angebot].sort(),v.sort());
+ for(const id of c.ids)assert(!JSON.stringify(M.sicht(g,id)).includes('falsch'),'Spiel verrät die falsche Idee nicht');
+ assert(zug(g,hat(g,c,0),{art:'tipp'}));assert(!M.msTrennt(i,c.weg[0],true));
+ assert(zug(g,hat(g,c,0),{art:'test',v:t[0]}));const red=hat(g,c,2);assert(M.sicht(g,red).vorNeu.some(([x,k])=>x===t[0]&&k===f[x]));
+ assert(zug(g,red,{art:'urteil',u:'neu'}));assert.equal(c.phase,'test');assert.equal(c.saal,i);assert.equal(c.meldung.u,'neu');assert(!c.falsch&&!c.weg.length);
+ spieleSaal(g,c);assert.equal(c.sterne[i],3)});
+{const n=[0,0,0];for(let i=0;i<900;i++)n[crew(neu(3,'ausstellung','zufall')).falschSaal]++;assert(n.every(x=>x>200),'jeder Saal kommt vor')}
 console.log('Regeltest Modellstudio bestanden');

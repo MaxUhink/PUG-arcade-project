@@ -289,10 +289,13 @@ const MS_MODELLE=[{plus:0,el:0},{plus:1,el:1},{plus:2,el:2},{plus:2,el:3}];
 // Was sagt welches Modell voraus? Gleiche Zahl = gleiche Vorhersage. In der Natur kommt immer heraus, was das Schalenmodell sagt.
 const MS_VERSUCHE={wiegen:[0,0,0,0],laden:[0,0,0,0],roehre:[0,1,1,1],folie:[0,1,2,2],trennen:[0,1,1,2]};
 const MS_SAELE=[{alt:0,neu:1,angebot:['roehre','wiegen','laden']},{alt:1,neu:2,angebot:['folie','roehre','laden']},{alt:2,neu:3,angebot:['trennen','folie','wiegen']}];
+// In einem zufälligen Saal kommt zuerst eine erfundene falsche Idee (Max, 26.12.2026). Angeboten werden nur Versuche, die das alte Modell besteht.
+const MS_FALSCH=[{laden:1,wiegen:0},{roehre:0,laden:0,wiegen:0},{folie:1,laden:0,wiegen:0}];
 const MS_LABOR=0,MS_BAU=1,MS_REDAKTION=2,MS_BESUCHE=5,MS_JE_STUFE=5,MS_PARTIE=15*60000,MS_KNAPP=2*60000;
 const msNatur=v=>MS_VERSUCHE[v][3];
-const msTrennt=(saal,v)=>{const s=MS_SAELE[saal],x=MS_VERSUCHE[v];return x[s.alt]!==x[s.neu]};
-const msUrteil=(saal,v)=>{const s=MS_SAELE[saal],x=MS_VERSUCHE[v],n=msNatur(v);return x[s.alt]!==n?'alt':x[s.neu]!==n?'neu':'keins'};
+const msNeueIdee=(saal,v,falsch)=>falsch?MS_FALSCH[saal][v]:MS_VERSUCHE[v][MS_SAELE[saal].neu];
+const msTrennt=(saal,v,falsch)=>MS_VERSUCHE[v][MS_SAELE[saal].alt]!==msNeueIdee(saal,v,falsch);
+const msUrteil=(saal,v,falsch)=>{const n=msNatur(v);return MS_VERSUCHE[v][MS_SAELE[saal].alt]!==n?'alt':msNeueIdee(saal,v,falsch)!==n?'neu':'keins'};
 // Prüft einen Bauplan gegen alles, was bis zu diesem Saal beobachtet wurde. Rückgabe 'ok' oder der Grund.
 function msBauplan(saal,plus,el){
  if(!plus&&!el)return'roehre';
@@ -312,11 +315,11 @@ function msNeu(ids,{modus='ausstellung',zufall=Math.random}={}){
 function msTeilen(g){const ids=msMix(g.leute.keys(),g.zufall),n=ids.length;g.crews=[];g.naechsteNr=1;
  const zweier=n<2?0:n%3===1?2:n%3===2?1:0,gr=[...Array(Math.max(0,(n-2*zweier)/3|0)).fill(3),...Array(zweier).fill(2)];if(n===1)gr.push(1);
  for(const k of gr)msCrew(g,ids.splice(0,k))}
-function msCrew(g,ids){g.crews.push({nr:g.naechsteNr++,ids,schritt:0,saal:0,phase:'warten',versuch:null,weg:[],fehler:0,sterne:[],tipps:1,tipp:null,meldung:null,bereit:new Set(),quiz:new Set(),stehtMs:0,extra:false,besuch:null,besuche:0,bedient:0,sofort:0,protokoll:[],bau:null,reihe:[],alteKarten:[]});return g.crews.at(-1)}
+function msCrew(g,ids){g.crews.push({nr:g.naechsteNr++,ids,schritt:0,saal:0,phase:'warten',versuch:null,weg:[],fehler:0,sterne:[],tipps:1,tipp:null,meldung:null,bereit:new Set(),quiz:new Set(),stehtMs:0,extra:false,falschSaal:Math.floor(g.zufall()*3),falsch:false,besuch:null,besuche:0,bedient:0,sofort:0,protokoll:[],bau:null,reihe:[],alteKarten:[]});return g.crews.at(-1)}
 function msStart(g){if(g.phase!=='sammeln'||!g.leute.size)return false;g.phase='spiel';for(const c of g.crews)msLos(g,c);return true}
 function msLos(g,c){g.modus==='besuch'?msBesuch(g,c):msSaal(g,c,0)}
 function msPhase(c,p){c.phase=p;c.schritt++;c.bereit.clear();c.stehtMs=0;c.tipp=null}
-function msSaal(g,c,i){c.saal=i;c.versuch=null;c.weg=[];c.fehler=0;c.meldung=null;c.protokoll=[];c.quiz.clear();c.angebot=msMix(MS_SAELE[i].angebot,g.zufall);msPhase(c,'test')}
+function msSaal(g,c,i){c.saal=i;c.versuch=null;c.weg=[];c.fehler=0;c.meldung=null;c.protokoll=[];c.quiz.clear();c.falsch=c.falschSaal===i;c.angebot=msMix(c.falsch?Object.keys(MS_FALSCH[i]):MS_SAELE[i].angebot,g.zufall);msPhase(c,'test')}
 // Besuchertag: drei Karten, jede verlangt eine Modellstufe. Gesucht ist das einfachste Modell, das für alle drei reicht.
 function msBesuch(g,c){
  if(!c.reihe.length)c.reihe=msMix([0,1,2,3],g.zufall);
@@ -358,10 +361,12 @@ function msZug(g,id,m){
   c.versuch=m.v;c.meldung=null;msPhase(c,'pruefen');return true}
  if(m.art==='urteil'&&c.phase==='pruefen'){
   if(!rollen.includes(MS_REDAKTION)||!['alt','neu','keins'].includes(m.u))return false;
-  const u=msUrteil(c.saal,c.versuch);
+  const u=msUrteil(c.saal,c.versuch,c.falsch);
   if(m.u!==u){c.fehler++;c.meldung={art:'urteil',ok:false,u:m.u};c.schritt++;return true}
   c.protokoll.push(c.versuch);
   if(u==='keins'){c.fehler++;c.weg.push(c.versuch);c.meldung={art:'urteil',ok:true,u,v:c.versuch};msPhase(c,'test')}
+  // Falsche Idee widerlegt: Das alte Modell bleibt, die nächste Idee kommt. Das kostet keinen Stern.
+  else if(u==='neu'){c.falsch=false;c.weg=[];c.angebot=msMix(MS_SAELE[c.saal].angebot,g.zufall);c.meldung={art:'urteil',ok:true,u,v:c.versuch};msPhase(c,'test')}
   else{c.meldung={art:'urteil',ok:true,u,v:c.versuch};msPhase(c,'bauen')}
   return true}
  if(m.art==='bau'&&c.phase==='bauen'){
@@ -371,7 +376,7 @@ function msZug(g,id,m){
   c.sterne[c.saal]=Math.max(1,3-c.fehler);c.meldung={art:'bau',ok:true};msPhase(c,'schau');return true}
  if(m.art==='tipp'){
   if(!c.tipps||c.tipp!=null)return false;
-  if(c.phase==='test'){const x=c.angebot.find(v=>!c.weg.includes(v)&&!msTrennt(c.saal,v));if(!x||!rollen.includes(MS_LABOR))return false;c.weg.push(x);c.tipp=x}
+  if(c.phase==='test'){const x=c.angebot.find(v=>!c.weg.includes(v)&&!msTrennt(c.saal,v,c.falsch));if(!x||!rollen.includes(MS_LABOR))return false;c.weg.push(x);c.tipp=x}
   else if(c.phase==='bauen'){if(!rollen.includes(MS_BAU))return false;c.tipp=MS_MODELLE[MS_SAELE[c.saal].neu].plus}
   else if(c.phase==='besuch'){const f=[0,1,2,3].filter(x=>x!==c.besuch.ziel);c.tipp=c.besuch.gestrichen=f[Math.floor(g.zufall()*3)];for(const[k,w]of c.besuch.wahl)if(w===c.tipp)c.besuch.wahl.delete(k)}
   else return false;
@@ -414,13 +419,13 @@ function msTafel(g,namen={}){return{studio:true,phase:g.phase,modus:g.modus,endg
 function msSicht(g,id,namen={},farben={}){const c=msCrewVon(g,id);if(!c)return g.phase==='ende'?{studio:true,phase:'ende',spaet:true}:null;const rollen=msRollen(g,c,id),s={studio:true,phase:g.phase,modus:g.modus,crew:c.nr,ich:id,
  leute:c.ids.map(x=>({name:namen[x]||'',farbe:farben[x],da:!!g.leute.get(x)?.da,ich:x===id,rollen:msRollen(g,c,x),bereit:c.bereit.has(x),wahl:c.besuch?.wahl.get(x)??null}))};
  if(g.phase==='sammeln')return s;
- const saal=MS_SAELE[c.saal],voraus=m=>c.angebot.filter(v=>!c.weg.includes(v)).map(v=>[v,MS_VERSUCHE[v][m]]);
+ const saal=MS_SAELE[c.saal],voraus=f=>c.angebot.filter(v=>!c.weg.includes(v)).map(v=>[v,f(v)]);
  Object.assign(s,{nr:c.schritt,schritt:c.phase,saal:c.saal,rollen,tipps:c.tipps,tipp:c.tipp,meldung:c.meldung,sterne:[...c.sterne],bedient:c.bedient,sofort:c.sofort,besuche:c.besuche,stand:msFortschritt(c),endgrund:g.endgrund,knapp:msKnapp(g)&&!msDurch(c),extra:c.extra,gefragt:c.quiz.has(id)});
  if(['test','pruefen','bauen'].includes(c.phase)){
   s.alt=saal.alt;
   if(rollen.includes(MS_LABOR)){if(c.phase==='test'){s.angebot=[...c.angebot];s.weg=[...c.weg]}else s.ergebnis={v:c.versuch,k:msNatur(c.versuch)}}
-  if(rollen.includes(MS_BAU)){if(c.phase!=='bauen')s.vorAlt=voraus(saal.alt);else s.bau=c.bau}
-  if(rollen.includes(MS_REDAKTION)&&c.phase!=='bauen')s.vorNeu=voraus(saal.neu)}
+  if(rollen.includes(MS_BAU)){if(c.phase!=='bauen')s.vorAlt=voraus(v=>MS_VERSUCHE[v][saal.alt]);else s.bau=c.bau}
+  if(rollen.includes(MS_REDAKTION)&&c.phase!=='bauen')s.vorNeu=voraus(v=>msNeueIdee(c.saal,v,c.falsch))}
  if(c.phase==='schau'){s.neu=saal.neu;s.letzterStern=c.sterne[c.saal]}
  if(c.phase==='besuch'){s.karten=c.besuch.karten.map((k,i)=>rollen.includes(i)?k:null);s.gestrichen=c.besuch.gestrichen}
  if(c.phase==='antwort'){s.karten=[...c.besuch.karten];s.neu=c.besuch.ziel}
@@ -436,7 +441,7 @@ const MODELL=[
 // name, was wird gemacht, Vorhersage je Klasse (siehe MS_VERSUCHE), Ergebnis
 const VERSUCH={
  wiegen:{n:'Waage',t:T('Zwei Stoffe reagieren in einem geschlossenen Gefäß. Wir wiegen vorher und nachher.','Zwei Stoffe reagieren in einem geschlossenen Glas. Wir wiegen vorher und nachher.'),v:['Die Masse bleibt gleich.'],e:'Vorher und nachher zeigt die Waage dieselbe Masse.'},
- laden:{n:'Ladungsmesser',t:'Wir prüfen die Gesamtladung eines neutralen Atoms.',v:['Das ganze Atom ist neutral.'],e:'Der Zeiger bleibt auf null. Das ganze Atom ist neutral.'},
+ laden:{n:'Ladungsmesser',t:'Wir prüfen die Gesamtladung eines neutralen Atoms.',v:['Das ganze Atom ist neutral.','Das ganze Atom ist positiv geladen.'],e:'Der Zeiger bleibt auf null. Das ganze Atom ist neutral.'},
  roehre:{n:'Gasröhre',t:T('An einer Glasröhre mit sehr wenig Gas liegt eine hohe Spannung. Oben ist der Pluspol, unten der Minuspol.','In einer Glasröhre ist fast kein Gas. Wir legen eine hohe Spannung an. Oben ist plus, unten ist minus.'),v:[T('Aus einem Atom kommt nichts heraus. Es ist unteilbar.','Aus dem Atom kommt nichts heraus.'),T('Aus Atomen können kleine negative Teilchen herauskommen.','Kleine negative Teilchen kommen aus dem Atom heraus.')],e:T('Ein Strahl entsteht und biegt sich zum Pluspol. Er besteht aus negativen Teilchen, viel leichter als ein Atom.','Ein Strahl entsteht. Er biegt nach oben zu plus. Darin sind sehr leichte negative Teilchen.')},
  folie:{n:'Goldfolie',t:T('Positive Alpha-Teilchen fliegen auf eine hauchdünne Goldfolie.','Kleine positive Teilchen fliegen auf ganz dünnes Gold.'),v:[T('Das Kugelmodell macht keine Vorhersage zur Ablenkung durch innere Ladungen.','Das Kugelmodell sagt nichts über Ladungen im Atom.'),T('Alle Teilchen fliegen fast gerade hindurch. Sie werden höchstens leicht abgelenkt.','Alle fliegen fast gerade durch.'),T('Die meisten fliegen fast gerade durch. Sehr wenige werden stark abgelenkt oder zurückgestreut.','Die meisten fliegen durch. Ganz wenige ändern stark die Richtung oder fliegen zurück.')],e:T('Fast alle Teilchen fliegen gerade durch. Aber ganz wenige kommen zurück!','Fast alle fliegen durch. Aber ganz wenige kommen zurück!')},
  trennen:{n:'Elektronen abtrennen',t:T('Wir lösen von einem Natrium-Atom ein Elektron nach dem anderen ab und messen, wie viel Energie das kostet.','Natrium hat 11 Elektronen. Wir nehmen eins nach dem anderen weg. Wie viel Energie brauchen wir?'),v:['Es lässt sich nichts abtrennen.',T('Das Modell kennt keine Gruppen von Elektronen. Große Sprünge sagt es nicht voraus.','Im Modell gibt es keine Gruppen von Elektronen. Es sagt keine großen Sprünge voraus.'),T('An den Übergängen zur nächsten inneren Schale ist ein großer Anstieg der Abtrennenergie zu erwarten.','Bei der nächsten inneren Schale brauchen wir viel mehr Energie.')],e:T('Das erste Elektron benötigt vergleichsweise wenig Energie. Beim zweiten und beim zehnten Elektron steigt die benötigte Energie sprunghaft.','Erst 1 Elektron. Dann brauchen wir viel mehr Energie für die nächsten 8. Für die letzten 2 steigt die Energie noch einmal stark.')}};
@@ -465,6 +470,11 @@ const KARTE={
  '3-2':[T("Chlor steht in der dritten Periode. Beim neutralen Atom im Grundzustand sind drei Elektronenschalen besetzt.","Chlor steht in Zeile 3 im Periodensystem. Es hat drei besetzte Schalen."),T("Die besetzten Schalen erklären im Modell die Periodennummer.","Drei besetzte Schalen passen zu Zeile 3.")],
  '3-3':[T("Neon ist unter gewöhnlichen Bedingungen sehr reaktionsträge. Im Schalenmodell ist seine äußere Schale voll.","Neon reagiert normalerweise kaum. Seine äußere Schale ist voll."),T("Das Schalenmodell zeigt die volle Außenschale von Neon.","Wir brauchen Schalen. Die äußere Schale von Neon ist voll.")],
  '3-4':[T("Beim neutralen Magnesiumatom im Grundzustand sind die Elektronen auf die Schalen 2 · 8 · 2 verteilt.","Magnesium hat als neutrales Atom drei besetzte Schalen: 2, 8 und 2 Elektronen."),T("Das Modell muss die Verteilung der Elektronen auf drei Schalen zeigen.","Wir brauchen drei Schalen mit 2, 8 und 2 Elektronen.")]};
+// Erfundene falsche Ideen je Saal. Erst nach dem Widerlegen sichtbar und dort als erfunden benannt.
+const FALSCH=[
+ T('Das Atom sei insgesamt positiv geladen. Gemessen habt ihr: Das Atom ist neutral.','Das ganze Atom ist positiv. Aber der Versuch zeigt: Es ist neutral.'),
+ T('Das Atom sei doch unteilbar und enthalte keine Elektronen. In der Gasröhre kamen aber negative Teilchen heraus.','Im Atom sind keine Elektronen. Aber in der Röhre kamen welche heraus.'),
+ T('Die positive Ladung sei doch im ganzen Atom verteilt. Wenige Alpha-Teilchen kamen aber zurück. Das spricht für einen Kern.','Plus ist überall im Atom. Aber ganz wenige Teilchen kamen zurück. Das spricht für einen Kern.')];
 const BAUFEHLER={
  roehre:T('Dieses Modell kennt keine Elektronen. In der Gasröhre kamen aber negative Teilchen heraus.','In deinem Modell sind keine Elektronen. In der Röhre kamen aber welche heraus.'),
  nurminus:T('Nur negative Teilchen: Dann wäre das Atom negativ geladen. Bei einem neutralen Atom müssen sich die Ladungen ausgleichen.','Du hast nur Minus. Ein neutrales Atom braucht auch Plus.'),
@@ -548,7 +558,7 @@ const dran=(r,text)=>`<div class="amt dran"><span class="rolle r${r}">${ROLLE[r]
 const knopfTipp=text=>S.tipps?`<button data-tipp>${text} (${S.tipps} ${S.tipps===1?'Tipp':'Tipps'})</button>`:'';
 const voraus=l=>`<div class="liste">${l.map(([v,k])=>`<div class="info"><b>${VERSUCH[v].n}</b>${VERSUCH[v].v[k]}</div>`).join('')}</div>`;
 function meldung(){const m=S.meldung;if(!m)return'';let ok=m.ok,t='';
- if(m.art==='urteil')t=!ok?T('Vergleicht noch einmal: Was zeigt das Ergebnis, und was hat jedes Modell vorhergesagt?','Das stimmt noch nicht. Was hat jedes Modell gesagt? Was ist passiert?'):m.u==='keins'?T(`„${VERSUCH[m.v].n}“ passt zu beiden Modellen. Damit wisst ihr nicht mehr als vorher. Sucht einen Versuch, bei dem die Vorhersagen verschieden sind.`,`„${VERSUCH[m.v].n}“ passt zu beiden. Das hilft nicht. Nehmt einen anderen Versuch.`):S.saal===2?T('Das Kern-Hülle-Modell allein erklärt den Befund nicht. Ihr braucht eine Erweiterung.','Das alte Modell erklärt die Energiesprünge nicht. Ergänzt es.'):T(`Das ${MODELL[S.alt]?.n||'Modell'} passt nicht mehr zu den Beobachtungen. Ihr braucht ein neues.`,'Das alte Modell passt nicht mehr. Baut ein neues!');
+ if(m.art==='urteil')t=!ok?T('Vergleicht noch einmal: Was zeigt das Ergebnis, und was hat jedes Modell vorhergesagt?','Das stimmt noch nicht. Was hat jedes Modell gesagt? Was ist passiert?'):m.u==='keins'?T(`„${VERSUCH[m.v].n}“ passt zu beiden Modellen. Damit wisst ihr nicht mehr als vorher. Sucht einen Versuch, bei dem die Vorhersagen verschieden sind.`,`„${VERSUCH[m.v].n}“ passt zu beiden. Das hilft nicht. Nehmt einen anderen Versuch.`):m.u==='neu'?T('Die neue Idee ist widerlegt. Wir hatten sie erfunden: ','Die neue Idee ist falsch. Wir haben sie erfunden: ')+FALSCH[S.saal]+T(` Das ${MODELL[S.alt].n} bleibt stehen. Jetzt kommt eine andere Idee.`,` Das ${MODELL[S.alt].n} bleibt. Jetzt kommt eine andere Idee.`):S.saal===2?T('Das Kern-Hülle-Modell allein erklärt den Befund nicht. Ihr braucht eine Erweiterung.','Das alte Modell erklärt die Energiesprünge nicht. Ergänzt es.'):T(`Das ${MODELL[S.alt]?.n||'Modell'} passt nicht mehr zu den Beobachtungen. Ihr braucht ein neues.`,'Das alte Modell passt nicht mehr. Baut ein neues!');
  if(m.art==='bau'){if(ok)return'';t=BAUFEHLER[m.grund]}
  if(m.art==='besuch'){if(ok)return'';t=m.grund==='zuviel'?T(`Mit dem ${MODELL[m.m].n} geht es, aber es ginge einfacher. Gesucht ist das einfachste Modell, das für alle drei Karten reicht.`,`Das ${MODELL[m.m].n} ist zu kompliziert. Ein einfacheres Modell reicht.`):T(`Das ${MODELL[m.m].n} reicht nicht. Die Karte von ${ROLLE[m.karte]} kann es nicht zeigen.`,`Das ${MODELL[m.m].n} reicht nicht. Seht die Karte von ${ROLLE[m.karte]} an.`)}
  return`<p class="rueck ${ok?'gut':'noch'}"><b>${ok?'✓ Richtig ausgewertet.':'↻ Noch nicht.'}</b> ${t}</p>`}
@@ -556,7 +566,7 @@ const STUFEN={
  test:()=>[T('Ein Versuch hilft nur, wenn die beiden Modelle Verschiedenes vorhersagen. Vergleicht Karte für Karte.','Lest eure Karten vor. Bei welchem Versuch sagen beide etwas anderes?'),
   `<svg viewBox="0 0 400 120" role="img" aria-label="Zwei Vorhersagen: gleich hilft nicht, verschieden hilft"><g font-size="17" text-anchor="middle" font-weight="700"><rect x="10" y="14" width="80" height="38" rx="8" fill="#FBE3C4"/><text x="50" y="39">rollt</text><rect x="110" y="14" width="80" height="38" rx="8" fill="#F3D5EA"/><text x="150" y="39">rollt</text><text x="100" y="92" fill="#A83412">hilft nicht</text><rect x="210" y="14" width="80" height="38" rx="8" fill="#FBE3C4"/><text x="250" y="39">rollt</text><rect x="310" y="14" width="80" height="38" rx="8" fill="#F3D5EA"/><text x="350" y="39">rutscht</text><text x="300" y="92" fill="#4B6408">hilft</text></g></svg>`,
   T('Beispiel: In einer Schachtel liegt eine Kugel oder ein Würfel. Wiegen hilft nicht, beide können gleich schwer sein. Kippen hilft: Die Kugel rollt, der Würfel rutscht.','Beispiel: Ist in der Schachtel eine Kugel oder ein Würfel? Kippe sie. Eine Kugel rollt. Ein Würfel rutscht.')],
- pruefen:()=>[T('Das Labor beschreibt, was passiert ist. Lest danach beide Vorhersagen laut vor. Welche passt nicht?','Was ist passiert? Lest dann beide Karten vor. Welche passt nicht?'),
+ pruefen:()=>[T('Das Labor beschreibt, was passiert ist. Lest danach beide Vorhersagen laut vor. Welche passt nicht? Auch eine neue Idee kann falsch sein.','Was ist passiert? Lest dann beide Karten vor. Welche passt nicht? Auch eine neue Idee kann falsch sein.'),
   `<svg viewBox="0 0 400 110" role="img" aria-label="Vorhersage und Ergebnis vergleichen"><g font-size="17" text-anchor="middle" font-weight="700"><rect x="20" y="34" width="110" height="42" rx="8" fill="#FBE3C4"/><text x="75" y="61">Vorhersage</text><text x="200" y="62" font-size="28">≟</text><rect x="270" y="34" width="110" height="42" rx="8" fill="#CDEBF2"/><text x="325" y="61">Ergebnis</text></g></svg>`,
   T('Beispiel: Vorhersage „Es rollt“, Ergebnis „Es rutscht“. Das Modell „Kugel in der Schachtel“ ist widerlegt.','Beispiel: Die Karte sagt „rollt“. Es rutscht aber. Dann ist keine Kugel in der Schachtel.')],
  bauen:()=>[T('Geht alle Beobachtungen durch. Erklärt euer Bauplan jede davon?','Was habt ihr gesehen? Zeigt euer Modell das auch?'),
@@ -583,14 +593,14 @@ const altModell=()=>({art:'modell',...MS_MODELLE[S.alt]});
 function schild(n,k=''){$('schild').firstChild.innerHTML=n+(k?`<small>${k}</small>`:'');cv.setAttribute('aria-label',$('schild').innerText)}
 function amt(){const s=S,r=s.rollen,h=[];
  if(s.schritt==='test'){
-  if(r.includes(0))h.push(dran(0,T('Fragt euch: Bei welchem Versuch sagen die beiden Modelle <b>etwas Verschiedenes</b> voraus? Nur der hilft weiter.','Frag die anderen. Bei welchem Versuch sagen die Modelle <b>etwas anderes</b>? Nimm diesen.'))+`<div class="liste">${s.angebot.map(v=>`<button data-v="${v}" aria-pressed="${wahlV===v}" ${s.weg.includes(v)?'disabled class="zu"':''}><b>${VERSUCH[v].n}</b>${VERSUCH[v].t}</button>`).join('')}</div><div class="row fuss"><button class="big" id="los" ${wahlV?'':'disabled'}>Versuch starten</button>${s.weg.length<2?knopfTipp('Einen Versuch streichen'):''}</div></div>`);
+  if(r.includes(0))h.push(dran(0,T('Fragt euch: Bei welchem Versuch sagen die beiden Modelle <b>etwas Verschiedenes</b> voraus? Nur der hilft weiter.','Frag die anderen. Bei welchem Versuch sagen die Modelle <b>etwas anderes</b>? Nimm diesen.'))+`<div class="liste">${s.angebot.map(v=>`<button data-v="${v}" aria-pressed="${wahlV===v}" ${s.weg.includes(v)?'disabled class="zu"':''}><b>${VERSUCH[v].n}</b>${VERSUCH[v].t}</button>`).join('')}</div><div class="row fuss"><button class="big" id="los" ${wahlV?'':'disabled'}>Versuch starten</button>${s.weg.length<s.angebot.length-1?knopfTipp('Einen Versuch streichen'):''}</div></div>`);
   if(r.includes(1))h.push(hilf(1,T(`Das sagt das ausgestellte <b>${MODELL[s.alt].n}</b> voraus. Lies es dem Labor vor.`,`Das sagt das <b>${MODELL[s.alt].n}</b>. Lies es vor.`))+voraus(s.vorAlt)+'</div>');
   if(r.includes(2))h.push(hilf(2,T('Eine Forschungsgruppe hat eine <b>neue Idee</b>. Das sagt sie voraus. Lies es dem Labor vor.','Es gibt eine <b>neue Idee</b>. Das sagt sie. Lies es vor.'))+voraus(s.vorNeu)+'</div>');
   if(r.includes(0)&&wahlV){zeigSzene({art:'geraet',v:wahlV,lauf:false});schild(VERSUCH[wahlV].n,'noch nicht gestartet')}else if(r.includes(1)||r.length===3||r.includes(0)){zeigSzene(altModell());schild(MODELL[s.alt].n,'steht gerade in der Ausstellung')}else{zeigSzene({art:'geheim'});schild('Die neue Idee','Noch weiß niemand, wie sie aussieht.')}}
  if(s.schritt==='pruefen'){
   if(r.includes(0))h.push(hilf(0,T('Nur du siehst das Ergebnis. Beschreibe es den anderen genau.','Nur du siehst das. Sag den anderen, was passiert.'))+`<div class="info"><b>${VERSUCH[s.ergebnis.v].n}</b>${VERSUCH[s.ergebnis.v].e}</div></div>`);
   if(r.includes(1))h.push(hilf(1,T(`Passt das Ergebnis zum <b>${MODELL[s.alt].n}</b>? Vergleiche mit deinen Vorhersagen.`,`Das sagt das <b>${MODELL[s.alt].n}</b>. Passt es?`))+voraus(s.vorAlt)+'</div>');
-  if(r.includes(2))h.push(dran(2,T('Das sagt die <b>neue Idee</b> voraus. Hört dem Labor zu, vergleicht und entscheide.','Das sagt die <b>neue Idee</b>. Hör zu. Dann entscheide.'))+voraus(s.vorNeu)+`<h2>Was zeigt der Versuch?</h2><div class="liste"><button data-u="alt">${s.saal===2?T('Das Kern-Hülle-Modell allein erklärt den Befund nicht.','Das alte Modell erklärt die Sprünge nicht.'):T(`Das ${MODELL[s.alt].n} passt nicht dazu.`,`Das ${MODELL[s.alt].n} passt nicht.`)}</button><button data-u="neu">Die neue Idee passt nicht${T(' dazu','')}.</button><button data-u="keins">${T('Beide passen. Wir wissen nicht mehr als vorher.','Beide passen. Der Versuch hilft nicht.')}</button></div></div>`);
+  if(r.includes(2))h.push(dran(2,T('Das sagt die <b>neue Idee</b> voraus. Hört dem Labor zu, vergleicht und entscheide.','Das sagt die <b>neue Idee</b>. Hör zu. Dann entscheide.'))+voraus(s.vorNeu)+`<h2>Was zeigt der Versuch?</h2><div class="liste"><button data-u="alt">${s.saal===2?T('Das Kern-Hülle-Modell allein erklärt den Befund nicht.','Das alte Modell erklärt das nicht.'):T(`Das ${MODELL[s.alt].n} passt nicht dazu.`,`Das ${MODELL[s.alt].n} passt nicht.`)}</button><button data-u="neu">Die neue Idee passt nicht${T(' dazu','')}.</button><button data-u="keins">${T('Beide passen. Wir wissen nicht mehr als vorher.','Beide passen. Der Versuch hilft nicht.')}</button></div></div>`);
   if(r.includes(0)){zeigSzene({art:'geraet',v:s.ergebnis.v,lauf:true});schild(VERSUCH[s.ergebnis.v].n,s.ergebnis.v==='folie'?'Rückpraller sind viel häufiger gezeigt als in Wirklichkeit.':s.ergebnis.v==='trennen'?'Energie: Balken verkürzt dargestellt (logarithmisch)':'')}else if(r.includes(1)){zeigSzene(altModell());schild(MODELL[s.alt].n)}else{zeigSzene({art:'geheim'});schild('Die neue Idee')}}
  if(s.schritt==='bauen'){const tipp=s.tipp!=null?s.tipp:null;
   if(r.includes(1)){const P=[[0,'gibt es nicht'],[1,'verteilt im ganzen Atom'],[2,'in einem winzigen Kern']],E=[[0,'gibt es nicht'],[1,'stecken in der positiven Ladung'],[2,'irgendwo in der Hülle'],[3,'in der Hülle, auf Schalen']];if(tipp!=null)bau.plus=tipp;

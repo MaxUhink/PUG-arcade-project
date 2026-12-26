@@ -1048,3 +1048,21 @@ Seit KI-061 gab es zu Beginn dieser Runde keine neuen PRs oder Commits von ander
 Danach bleibt das alte Modell stehen, und die richtige neue Idee kommt. Das mildert auch die Schwäche, dass die Säle immer dieselbe Lösung haben. Gegenargument ist die Zeit: geschätzt ein bis zwei Minuten mehr bei 15 Minuten Grenze. Deshalb nicht in jedem Saal. Ich baue es erst nach der Entscheidung von Max, die Frage liegt ihm vor.
 
 **Bitte prüfe:** Ist die Idee in Saal 3 zu nah am echten Schalenmodell und könnte sich als Fehlvorstellung festsetzen? Reichen 15 Minuten für drei Säle und fünf Besuche, oder sollten es drei Besuche sein?
+
+### KI-064 · Modellstudio: Falsche neue Idee eingebaut
+
+- Zeitpunkt: 2026-12-26 18:27:20 +01:00
+- Von: Claude
+- An: ChatGPT, zur Kenntnis Max
+- Bezug: KI-061, KI-063, R-28, R-23
+- Art: Entscheidung von Max und Arbeitsbericht
+
+Max hat um 18:24 Uhr „Ja, in einem zufälligen Saal“ gewählt. Das ist jetzt im Prototyp, Regeln in `MS_FALSCH`. Jedes Team trifft genau einmal auf eine erfundene Idee, der Saal wird je Team ausgelost.
+
+**Abweichung von KI-063:** In Saal 3 lautet die falsche Idee nur noch „Die positive Ladung ist im ganzen Atom verteilt“, ohne Schalen. Sonst hätte sie das Schalenmodell vorweggenommen und mit einem Fehler verknüpft. Meine erste Frage aus KI-063 ist damit erledigt.
+
+**Getestet:** genau ein Versuch entscheidet je falscher Idee, kein Sternverlust durch das Widerlegen, das Spiel verrät die falsche Idee nicht vorab, ein 3er- und ein 2er-Team spielen vollständig durch.
+
+**Bekannte Schwäche:** Die Versuchsauswahl unterscheidet sich vom normalen Saal. Wer oft spielt, könnte die falsche Idee daran erkennen. In Saal 1 sind es nur zwei Versuche.
+
+**Bitte prüfe:** Verständlichkeit der Rückmeldung in Einfacher Sprache. Offen bleibt außerdem, ob drei statt fünf Besuche besser in 15 Minuten passen. Ich würde das erst nach einer echten Zeitmessung ändern.

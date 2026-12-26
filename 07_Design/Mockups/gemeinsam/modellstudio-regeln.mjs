@@ -6,10 +6,13 @@ const MS_MODELLE=[{plus:0,el:0},{plus:1,el:1},{plus:2,el:2},{plus:2,el:3}];
 // Was sagt welches Modell voraus? Gleiche Zahl = gleiche Vorhersage. In der Natur kommt immer heraus, was das Schalenmodell sagt.
 const MS_VERSUCHE={wiegen:[0,0,0,0],laden:[0,0,0,0],roehre:[0,1,1,1],folie:[0,1,2,2],trennen:[0,1,1,2]};
 const MS_SAELE=[{alt:0,neu:1,angebot:['roehre','wiegen','laden']},{alt:1,neu:2,angebot:['folie','roehre','laden']},{alt:2,neu:3,angebot:['trennen','folie','wiegen']}];
+// In einem zufälligen Saal kommt zuerst eine erfundene falsche Idee (Max, 26.12.2026). Angeboten werden nur Versuche, die das alte Modell besteht.
+const MS_FALSCH=[{laden:1,wiegen:0},{roehre:0,laden:0,wiegen:0},{folie:1,laden:0,wiegen:0}];
 const MS_LABOR=0,MS_BAU=1,MS_REDAKTION=2,MS_BESUCHE=5,MS_JE_STUFE=5,MS_PARTIE=15*60000,MS_KNAPP=2*60000;
 const msNatur=v=>MS_VERSUCHE[v][3];
-const msTrennt=(saal,v)=>{const s=MS_SAELE[saal],x=MS_VERSUCHE[v];return x[s.alt]!==x[s.neu]};
-const msUrteil=(saal,v)=>{const s=MS_SAELE[saal],x=MS_VERSUCHE[v],n=msNatur(v);return x[s.alt]!==n?'alt':x[s.neu]!==n?'neu':'keins'};
+const msNeueIdee=(saal,v,falsch)=>falsch?MS_FALSCH[saal][v]:MS_VERSUCHE[v][MS_SAELE[saal].neu];
+const msTrennt=(saal,v,falsch)=>MS_VERSUCHE[v][MS_SAELE[saal].alt]!==msNeueIdee(saal,v,falsch);
+const msUrteil=(saal,v,falsch)=>{const n=msNatur(v);return MS_VERSUCHE[v][MS_SAELE[saal].alt]!==n?'alt':msNeueIdee(saal,v,falsch)!==n?'neu':'keins'};
 // Prüft einen Bauplan gegen alles, was bis zu diesem Saal beobachtet wurde. Rückgabe 'ok' oder der Grund.
 function msBauplan(saal,plus,el){
  if(!plus&&!el)return'roehre';
@@ -29,11 +32,11 @@ function msNeu(ids,{modus='ausstellung',zufall=Math.random}={}){
 function msTeilen(g){const ids=msMix(g.leute.keys(),g.zufall),n=ids.length;g.crews=[];g.naechsteNr=1;
  const zweier=n<2?0:n%3===1?2:n%3===2?1:0,gr=[...Array(Math.max(0,(n-2*zweier)/3|0)).fill(3),...Array(zweier).fill(2)];if(n===1)gr.push(1);
  for(const k of gr)msCrew(g,ids.splice(0,k))}
-function msCrew(g,ids){g.crews.push({nr:g.naechsteNr++,ids,schritt:0,saal:0,phase:'warten',versuch:null,weg:[],fehler:0,sterne:[],tipps:1,tipp:null,meldung:null,bereit:new Set(),quiz:new Set(),stehtMs:0,extra:false,besuch:null,besuche:0,bedient:0,sofort:0,protokoll:[],bau:null,reihe:[],alteKarten:[]});return g.crews.at(-1)}
+function msCrew(g,ids){g.crews.push({nr:g.naechsteNr++,ids,schritt:0,saal:0,phase:'warten',versuch:null,weg:[],fehler:0,sterne:[],tipps:1,tipp:null,meldung:null,bereit:new Set(),quiz:new Set(),stehtMs:0,extra:false,falschSaal:Math.floor(g.zufall()*3),falsch:false,besuch:null,besuche:0,bedient:0,sofort:0,protokoll:[],bau:null,reihe:[],alteKarten:[]});return g.crews.at(-1)}
 function msStart(g){if(g.phase!=='sammeln'||!g.leute.size)return false;g.phase='spiel';for(const c of g.crews)msLos(g,c);return true}
 function msLos(g,c){g.modus==='besuch'?msBesuch(g,c):msSaal(g,c,0)}
 function msPhase(c,p){c.phase=p;c.schritt++;c.bereit.clear();c.stehtMs=0;c.tipp=null}
-function msSaal(g,c,i){c.saal=i;c.versuch=null;c.weg=[];c.fehler=0;c.meldung=null;c.protokoll=[];c.quiz.clear();c.angebot=msMix(MS_SAELE[i].angebot,g.zufall);msPhase(c,'test')}
+function msSaal(g,c,i){c.saal=i;c.versuch=null;c.weg=[];c.fehler=0;c.meldung=null;c.protokoll=[];c.quiz.clear();c.falsch=c.falschSaal===i;c.angebot=msMix(c.falsch?Object.keys(MS_FALSCH[i]):MS_SAELE[i].angebot,g.zufall);msPhase(c,'test')}
 // Besuchertag: drei Karten, jede verlangt eine Modellstufe. Gesucht ist das einfachste Modell, das für alle drei reicht.
 function msBesuch(g,c){
  if(!c.reihe.length)c.reihe=msMix([0,1,2,3],g.zufall);
@@ -75,10 +78,12 @@ function msZug(g,id,m){
   c.versuch=m.v;c.meldung=null;msPhase(c,'pruefen');return true}
  if(m.art==='urteil'&&c.phase==='pruefen'){
   if(!rollen.includes(MS_REDAKTION)||!['alt','neu','keins'].includes(m.u))return false;
-  const u=msUrteil(c.saal,c.versuch);
+  const u=msUrteil(c.saal,c.versuch,c.falsch);
   if(m.u!==u){c.fehler++;c.meldung={art:'urteil',ok:false,u:m.u};c.schritt++;return true}
   c.protokoll.push(c.versuch);
   if(u==='keins'){c.fehler++;c.weg.push(c.versuch);c.meldung={art:'urteil',ok:true,u,v:c.versuch};msPhase(c,'test')}
+  // Falsche Idee widerlegt: Das alte Modell bleibt, die nächste Idee kommt. Das kostet keinen Stern.
+  else if(u==='neu'){c.falsch=false;c.weg=[];c.angebot=msMix(MS_SAELE[c.saal].angebot,g.zufall);c.meldung={art:'urteil',ok:true,u,v:c.versuch};msPhase(c,'test')}
   else{c.meldung={art:'urteil',ok:true,u,v:c.versuch};msPhase(c,'bauen')}
   return true}
  if(m.art==='bau'&&c.phase==='bauen'){
@@ -88,7 +93,7 @@ function msZug(g,id,m){
   c.sterne[c.saal]=Math.max(1,3-c.fehler);c.meldung={art:'bau',ok:true};msPhase(c,'schau');return true}
  if(m.art==='tipp'){
   if(!c.tipps||c.tipp!=null)return false;
-  if(c.phase==='test'){const x=c.angebot.find(v=>!c.weg.includes(v)&&!msTrennt(c.saal,v));if(!x||!rollen.includes(MS_LABOR))return false;c.weg.push(x);c.tipp=x}
+  if(c.phase==='test'){const x=c.angebot.find(v=>!c.weg.includes(v)&&!msTrennt(c.saal,v,c.falsch));if(!x||!rollen.includes(MS_LABOR))return false;c.weg.push(x);c.tipp=x}
   else if(c.phase==='bauen'){if(!rollen.includes(MS_BAU))return false;c.tipp=MS_MODELLE[MS_SAELE[c.saal].neu].plus}
   else if(c.phase==='besuch'){const f=[0,1,2,3].filter(x=>x!==c.besuch.ziel);c.tipp=c.besuch.gestrichen=f[Math.floor(g.zufall()*3)];for(const[k,w]of c.besuch.wahl)if(w===c.tipp)c.besuch.wahl.delete(k)}
   else return false;
@@ -131,17 +136,17 @@ function msTafel(g,namen={}){return{studio:true,phase:g.phase,modus:g.modus,endg
 function msSicht(g,id,namen={},farben={}){const c=msCrewVon(g,id);if(!c)return g.phase==='ende'?{studio:true,phase:'ende',spaet:true}:null;const rollen=msRollen(g,c,id),s={studio:true,phase:g.phase,modus:g.modus,crew:c.nr,ich:id,
  leute:c.ids.map(x=>({name:namen[x]||'',farbe:farben[x],da:!!g.leute.get(x)?.da,ich:x===id,rollen:msRollen(g,c,x),bereit:c.bereit.has(x),wahl:c.besuch?.wahl.get(x)??null}))};
  if(g.phase==='sammeln')return s;
- const saal=MS_SAELE[c.saal],voraus=m=>c.angebot.filter(v=>!c.weg.includes(v)).map(v=>[v,MS_VERSUCHE[v][m]]);
+ const saal=MS_SAELE[c.saal],voraus=f=>c.angebot.filter(v=>!c.weg.includes(v)).map(v=>[v,f(v)]);
  Object.assign(s,{nr:c.schritt,schritt:c.phase,saal:c.saal,rollen,tipps:c.tipps,tipp:c.tipp,meldung:c.meldung,sterne:[...c.sterne],bedient:c.bedient,sofort:c.sofort,besuche:c.besuche,stand:msFortschritt(c),endgrund:g.endgrund,knapp:msKnapp(g)&&!msDurch(c),extra:c.extra,gefragt:c.quiz.has(id)});
  if(['test','pruefen','bauen'].includes(c.phase)){
   s.alt=saal.alt;
   if(rollen.includes(MS_LABOR)){if(c.phase==='test'){s.angebot=[...c.angebot];s.weg=[...c.weg]}else s.ergebnis={v:c.versuch,k:msNatur(c.versuch)}}
-  if(rollen.includes(MS_BAU)){if(c.phase!=='bauen')s.vorAlt=voraus(saal.alt);else s.bau=c.bau}
-  if(rollen.includes(MS_REDAKTION)&&c.phase!=='bauen')s.vorNeu=voraus(saal.neu)}
+  if(rollen.includes(MS_BAU)){if(c.phase!=='bauen')s.vorAlt=voraus(v=>MS_VERSUCHE[v][saal.alt]);else s.bau=c.bau}
+  if(rollen.includes(MS_REDAKTION)&&c.phase!=='bauen')s.vorNeu=voraus(v=>msNeueIdee(c.saal,v,c.falsch))}
  if(c.phase==='schau'){s.neu=saal.neu;s.letzterStern=c.sterne[c.saal]}
  if(c.phase==='besuch'){s.karten=c.besuch.karten.map((k,i)=>rollen.includes(i)?k:null);s.gestrichen=c.besuch.gestrichen}
  if(c.phase==='antwort'){s.karten=[...c.besuch.karten];s.neu=c.besuch.ziel}
  return s}
 // STUDIO-ENDE
-export{MS_MODELLE,MS_VERSUCHE,MS_SAELE,MS_BESUCHE,MS_JE_STUFE,msTrennt,msUrteil,msBauplan,msRollen,msCrewVon,
+export{MS_MODELLE,MS_VERSUCHE,MS_SAELE,MS_FALSCH,MS_BESUCHE,MS_JE_STUFE,msTrennt,msUrteil,msBauplan,msRollen,msCrewVon,
  msNeu as neu,msStart as start,msZug as zug,msTakt as takt,msSicht as sicht,msTafel as tafel,msDazu as dazu,msDa as da,msWeg as weg,msGeschenk as geschenk};

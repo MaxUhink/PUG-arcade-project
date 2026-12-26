@@ -9,7 +9,7 @@ const b = await chromium.launch({ executablePath: process.env.CHROMIUM || undefi
 const seite = async (w, h) => { const c = await b.newContext({ viewport: { width: w, height: h }, hasTouch: true, reducedMotion: 'reduce' }), p = await c.newPage(); p.setDefaultTimeout(15000); p.on('pageerror', e => fehler.push(e.message)); return p; };
 const shot = (p, n) => bild && p.screenshot({ path: `${bild}/${n}.png` });
 const F = p => p.frames().find(f => f.url().includes('/spiele/'));
-const st = p => F(p).evaluate(() => S && { nr: S.nr, schritt: S.schritt, saal: S.saal, rollen: S.rollen, crew: S.crew, besuche: S.besuche, karten: S.karten, stand: S.stand });
+const st = p => F(p).evaluate(() => S && { nr: S.nr, schritt: S.schritt, saal: S.saal, rollen: S.rollen, crew: S.crew, besuche: S.besuche, karten: S.karten, stand: S.stand, angebot: S.angebot });
 // Nichts ragt heraus, alle sichtbaren Knöpfe sind groß genug
 const passt = async (p, wo) => { const r = await F(p).evaluate(() => ({ breit: document.documentElement.scrollWidth - innerWidth, panel: document.getElementById('panel').scrollWidth - document.getElementById('panel').clientWidth, klein: [...document.querySelectorAll('button,summary')].filter(x => x.offsetParent && (x.offsetHeight < 44 || x.offsetWidth < 44)).map(x => x.innerText) }));
   assert(r.breit <= 0 && r.panel <= 0, `Überlauf ${wo} ${JSON.stringify(r)}`); assert.deepEqual(r.klein, [], 'zu klein ' + wo); };
@@ -33,11 +33,16 @@ try {
   await lk.getByText('Alle zur Tafel', { exact: true }).click(); await leute[0].getByText('Schau nach vorne zur Tafel.').waitFor(); await lk.getByText('Weiterspielen lassen').click(); await leute[0].locator('.decke').waitFor({ state: 'detached' });
   await lk.getByText('Neue Beobachtung: ein Tipp für alle').click(); await F(t[0]).waitForFunction(() => S.tipps === 2);
   const richtig = ['roehre', 'folie', 'trennen'], bau = [[1, 1], [2, 2], [2, 3]];
+  const falschBei = new Map([[t, []], [zwei, []]]), entlarvt = ['laden', 'roehre', 'folie'];
   for (const c of [t, zwei]) for (let i = 0; i < 3; i++) {
+    await F(c[0]).waitForFunction(i => S.saal === i && S.schritt === 'test', i); await bisSchritt(c, 'test');
     const n = c.length === 3 ? 'a' : 'b', labor = await mit(c, 0), bauer = await mit(c, 1), red = await mit(c, 2);
     if (c === t) { for (const p of c) await passt(p, 'Test ' + i); if (!i) for (const [k, p] of [labor, bauer, red].entries()) await shot(p, 'm2-test-rolle' + k); }
     if (c === t && !i) { // unnützer Versuch zuerst
       await tipp(labor, '[data-v="wiegen"]'); await shot(labor, 'm2-gewaehlt'); await tipp(labor, '#los'); await bisSchritt(c, 'pruefen'); await tipp(red, '[data-u="alt"]'); await F(red).getByText('Noch nicht.').filter({ visible: true }).first().waitFor(); await tipp(red, '[data-u="keins"]'); await bisSchritt(c, 'test'); await F(labor).getByText('nicht mehr als vorher').filter({ visible: true }).first().waitFor(); }
+    if (!(await st(labor)).angebot.includes(richtig[i])) { // erfundene falsche Idee: alte Vorstellung bleibt, danach andere Idee
+      falschBei.get(c).push(i); await tipp(labor, `[data-v="${entlarvt[i]}"]`); await tipp(labor, '#los'); await bisSchritt(c, 'pruefen'); await tipp(red, '[data-u="neu"]'); await bisSchritt(c, 'test');
+      for (const p of c) { await F(p).getByText('Wir hatten sie erfunden').filter({ visible: true }).first().waitFor(); await passt(p, 'Falsche Idee ' + i); } await shot(red, 'm3-falsch-' + n); }
     await tipp(labor, `[data-v="${richtig[i]}"]`); await tipp(labor, '#los'); await bisSchritt(c, 'pruefen');
     if (c === t) { await passt(labor, 'Ergebnis ' + i); await passt(red, 'Urteil ' + i); await shot(labor, `m3-ergebnis${i}`); if (!i) await shot(red, 'm3-urteil'); }
     await tipp(red, '[data-u="alt"]'); await bisSchritt(c, 'bauen');
@@ -46,6 +51,7 @@ try {
     if (c === t) { for (const p of c) await passt(p, 'Schau ' + i); await shot(c[i], `m5-schau${i}`); if (i === 1) await shot(tafel, 'm5-tafel'); }
     await weiter(c, true, (await st(c[0])).nr);
   }
+  for (const [, f] of falschBei) assert.equal(f.length, 1, 'je Team genau eine falsche Idee');
   // Kurz weg und wieder da: gleicher Stand
   await t[1].reload(); await t[1].fill('#name', 'Komet zurück'); await t[1].click('#form .big'); await F(t[0]).waitForFunction(() => S.leute.every(l => l.da)); await t[1].frameLocator('iframe').locator('.vier').waitFor();
   for (const c of [t, zwei]) for (let i = 1; i <= 5; i++) {
