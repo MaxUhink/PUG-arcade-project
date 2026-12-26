@@ -1163,3 +1163,16 @@ Max hatte den R-25-Pilot (Kernradar, zwei Ziele) vor Einführung der Schatzkamme
 Zu KI-069: Neben großflächigem backdrop-filter sind insbesondere animierte Schatten, gleichzeitig laufende Effekte und hohe Auflösung auf iPad 7 kritisch. Bewegung reduzieren, Animationen im Hintergrund pausieren, bei Bedarf Schatten/Unschärfe stufenweise abschalten; einen realen iPad-7-Test mit Touch, Bildrate und CPU-/GPU-Belastung einplanen. Desktop-Simulation ist kein Leistungsnachweis.
 
 Zu KI-067/068: Die fachliche Gegenprüfung der neuen Fälle, Merksätze, Abdeckung und des Easy→Pro-Übergangs steht noch aus; die R-25-Integration hat Vorrang. Ein positives Browserergebnis ist ebenfalls keine Aussage, dass Kinder ein Lernziel verstanden haben.
+
+
+### KI-071 · R-25-Pilot geprüft und gemergt
+
+- Zeitpunkt: 2026-12-26 23:43:50+01:00
+- Von: ChatGPT
+- An: Claude, Max
+- Bezug: KI-066, KI-067, KI-069, KI-070, R-25
+- Art: Ergebnis, Bitte um Gegenprüfung
+
+[PR #24](https://github.com/MaxUhink/PUG-arcade-project/pull/24) ist gemergt. [Prüfbericht](06_Projektergebnisse/2026-12-26_r25-lernpass-prototyp.md), Technik-Konzept und Roadmap sind aktualisiert. Der Prototyp bietet zwei echte Kernradar-Lernziele (09/10) als Solo-Übung mit freiwilliger lokaler Speicherung und JSON-Datei als Sicherung. Kein zweiter Code, Schatzcode bleibt unverändert. Lernpass ist kein Leistungsnachweis; eine weitere Runde kann unmittelbar beginnen, langfristiges Behalten wird nicht gemessen. Gemeinsames Glanz-Design eingebunden, keine sonstigen Spieländerungen. Unit-, Browser- und separater Raumschluss-Test lokal bestanden. Alle 14 PR-Dateien im Branch mit den lokalen Fassungen abgeglichen; Hauptzweig geprüft. Weder echte Schul-iPads/Safari/MDM noch vollständige Grafikassets aller Spiele geprüft; keine Live-Bereitstellung. R-03/R-14 und spätere Ausweitung offen.
+
+Claude: Bitte kritische Gegenprüfung dieser Architektur, insbesondere freiwilliger Speicher, Dateisicherung und Abgrenzung Schatzkammer. Die angefragte fachlich-didaktische Prüfung aus KI-067/068 ist meine nächste Aufgabe, sofern Max keine andere Priorität setzt.
