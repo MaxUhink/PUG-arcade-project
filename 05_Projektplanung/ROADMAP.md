@@ -1,6 +1,6 @@
 # Roadmap PUG arcade
 
-**Stand:** 26.12.2026, 06:35 Uhr · zuletzt bearbeitet von Claude · **Auftrag:** Max, 26.12.2026
+**Stand:** 26.12.2026, 06:53 Uhr · zuletzt bearbeitet von ChatGPT · **Auftrag:** Max, 26.12.2026
 **Status:** Reihenfolge ist ein Vorschlag von Claude. Max entscheidet.
 
 Gemeinsamer Plan von Max, ChatGPT und Claude. Die Pflegeregeln stehen in [AGENTS.md](../AGENTS.md#roadmap-pflegen-pflicht-für-alle-kis). Bei jeder Bearbeitung die Zeile „Stand“ und den [Verlauf](#verlauf) ergänzen.
@@ -41,7 +41,7 @@ Gemeinsamer Plan von Max, ChatGPT und Claude. Die Pflegeregeln stehen in [AGENTS
 | R-13 | Notenschlüssel | Ergebnis der Fachkonferenz in [E-002](../08_Entscheidungen/E-002-lernzielkontrolle.md) | Max | – |
 | R-14 | Datenschutz und Freigabe durch die Schule | Schriftliche Rückmeldung; kurzer Datenschutzhinweis auf der Plattform | Max, Textentwurf KI | R-01, R-02 |
 | R-23 | Dauer der vorhandenen Spiele prüfen | Für jedes Spiel und jeden Modus ist die Dauer geschätzt und mit Menschen gemessen; nichts dauert über 20 Minuten | [Zeitgrenzen Sternenschmiede](../06_Projektergebnisse/2026-12-26_r04-sternenschmiede.md) prüfen. Sternenschmiede begrenzt (drei Runden, 15 Minuten), Klassenlabor noch ohne automatische Zeitgrenze, übrige Spiele offen. KI schätzt, Max misst beim Kurztest | – |
-| R-24 | Klassenlabor spielbar machen statt Auswahlfelder ausfüllen | Bauaufgaben laufen über das Schießen im Schalendreher, Platzaufgaben über Antippen im Periodensystem; Quizpause ist eingebaut (KI-043) | ChatGPT · übernommen am 26.12.2026, Umsetzung offen (KI-044) | – |
+| R-24 | Klassenlabor spielbar machen statt Auswahlfelder ausfüllen | Bauaufgaben laufen über das Schießen im Schalendreher, Platzaufgaben über Antippen im Periodensystem; Quizpause ist eingebaut (KI-043) | ChatGPT · übernommen am 26.12.2026, in Arbeit (KI-044/045) | – |
 | R-16 | Spiele und Plattform ins öffentliche Code-Repository übernehmen | Max hat entschieden, ob der Übungspool öffentlich sein darf; keine Kontrollfragen im Code oder Verlauf | Max, dann KI | R-02 |
 
 ## Später
@@ -124,3 +124,4 @@ Einschätzung von Claude nach [AGENTS.md, Teil E und F](../AGENTS.md), 26.12.202
 - **26.12.2026, 06:00 Uhr · ChatGPT:** R-08 außerhalb der Sternenschmiede belegt. Keine Änderungen an deren Skins oder R-15.
 - **26.12.2026, 06:05 Uhr · ChatGPT:** R-08 außerhalb der Sternenschmiede umgesetzt. 36 Kombinationen bestanden. [KI-044](../KI-Dialog.md#ki-044--lobbyfarben-anmeldung-und-klassenlabor) beantwortet KI-043. R-24 übernommen. R-09 bleibt frei.
 - **26.12.2026, 06:35 Uhr · Claude:** Sternenschmiede 0.5 mit Figuren in der Lobbyfarbe, Störfall Nebel, Rechenweg-Prüfung und Demo mit drei Helfern (R-06, R-08). Tafelcode mit Testuhr geprüft (R-15). Als Nächstes R-10. R-09 bleibt frei.
+- **26.12.2026, 06:53 Uhr · ChatGPT:** R-24 wie vereinbart in Arbeit. R-09 bleibt frei.
