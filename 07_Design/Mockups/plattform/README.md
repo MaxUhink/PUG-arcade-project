@@ -55,6 +55,8 @@ LEHRKRAFT_PASSWORT=... npm start     # http://localhost:8090/lehrkraft
 ```
 Für einen Dienst bei Render aus diesem (privaten) Repository, ohne Root Directory: Build `npm install --prefix 07_Design/Mockups/plattform`, Start `node 07_Design/Mockups/plattform/server.mjs`, Region Frankfurt, Variable `LEHRKRAFT_PASSWORT`.
 
+**Nachtrag 26.12.2026, Claude:** Der erste Versuch bei Render scheiterte. Seitdem liegt eine [package.json](../../../package.json) im Hauptordner. Damit funktionieren auch die Standardbefehle von Render (Build `yarn`, Start `yarn start`), die Befehle oben ebenfalls.
+
 **Einstellungen, 26.12.2026, Claude:** Branch `main`, Health Check Path `/healthz`, **Auto-Deploy aus** (sonst startet jeder Push den Server neu und alle offenen Räume sind weg). Zum Testen reicht die Stufe Free: Sie schläft nach 15 Minuten ohne Verbindung ein und braucht dann etwa eine Minute zum Aufwachen ([Überblick](https://actualdatabase.com/render-free-vs-starter-pricing/)). Für den Unterricht Starter (7 US-Dollar im Monat). Render ist ein US-Anbieter mit [Auftragsverarbeitungsvertrag](https://render.com/dpa); die Verarbeitung findet laut Vertrag überwiegend in den USA statt, auch wenn der Dienst in Frankfurt läuft. Das gehört in die Klärung R-14.
 
 ## Test
