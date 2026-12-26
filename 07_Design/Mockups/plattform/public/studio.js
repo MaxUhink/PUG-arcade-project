@@ -6,12 +6,12 @@ function studioBild(g,{start,schenke,halt}){
  const e=(t,x,c)=>{const n=document.createElement(t);if(x!=null)n.textContent=x;if(c)n.className=c;return n},d=e('div',null,'studio');
  if(g.phase==='sammeln')d.append(e('h2','Setzt euch als Team zusammen'));
  else{
-  const n=g.crews.length;d.append(e('h2',g.phase==='ende'?'Die Ausstellung ist eröffnet!':g.modus==='besuch'?'Besuchertag im Museum':'Unsere Ausstellung entsteht'));
+  const n=g.crews.length;d.append(e('h2',g.phase==='ende'?(g.endgrund==='zeit'?'Zeit um · Zwischenstand':'Die Ausstellung ist eröffnet!'):g.modus==='besuch'?'Besuchertag im Museum':'Unsere Ausstellung entsteht'));
   if(g.modus!=='besuch'){const v=e('div',null,'vitrinen');MS_BILD.forEach((m,i)=>{const k=i?g.ausgestellt[i-1]:n,x=e('div',null,'vitrine'+(k?' hell':''));
    const b=e('div');b.innerHTML=k?msMini(i):'<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="26" fill="#4a5578"/><text x="32" y="43" text-anchor="middle" font-size="30" fill="#fff">?</text></svg>';
    x.append(b,e('b',k?m[0]:'Noch unbekannt'),e('span',k?m[1]:''),e('small',i?`${k} von ${n} Teams`:'steht seit Beginn'));v.append(x)});d.append(v)}
   d.append(e('p',`${g.besucher} ${g.besucher===1?'Besuch':'Besuche'} beraten · ${g.minuten} min`,'gross'))}
- const SCHRITT={warten:'bereit',test:'wählt einen Versuch',pruefen:'wertet aus',bauen:'baut ein Modell',schau:'stellt aus',besuch:'berät Besuch',antwort:'berät Besuch',fertig:'fertig ✓'};
+ const SCHRITT={warten:'bereit',test:'wählt einen Versuch',pruefen:'wertet aus',bauen:'baut ein Modell',schau:'stellt aus',besuch:'berät Besuch',antwort:'berät Besuch',fertig:'fertig ✓',teilstand:'Zwischenstand'};
  const c=e('div',null,'crews');for(const x of g.crews){const k=e('div',null,'crew');k.style.borderColor=['#D64317','#84A717','#4F90B0','#00809A','#EA9300','#AA2A8A'][(x.nr-1)%6];k.append(e('b','Team '+x.nr));
   if(g.phase==='sammeln')k.append(e('span',x.leute.join(', ')));
   else{k.append(e('span',(['test','pruefen','bauen','schau'].includes(x.schritt)?`Saal ${x.saal+1}: `:'')+SCHRITT[x.schritt]));if(g.modus!=='besuch')k.append(e('span',`${x.saele} von 3 Sälen · ★ ${x.sterne}`));if(x.besucher)k.append(e('span',`${x.besucher} Besuche, ${x.sofort} sofort gelöst`))}

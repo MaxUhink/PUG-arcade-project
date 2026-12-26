@@ -61,6 +61,12 @@ try {
   await lk.getByRole('button', { name: 'Nur Besuchertag' }).click(); await lk.getByText('Demo auf diesem Gerät').click(); await F2(lk);
   // Schmal, Einfache Sprache
   const s = await seite(390, 800); await s.goto(URL_ + '/spiele/Modellstudio.html'); await s.locator('#dkopf .schalter').tap(); await s.locator('#b0').tap(); await shot(s, 'm9-schmal'); assert.equal(await s.evaluate(() => document.documentElement.scrollWidth - innerWidth), 0);
+  // R-28/ChatGPT: Solospiel, Zusatzrunde und angezeigter Zeit-Zwischenstand.
+  const sol = await seite(1024, 768); await sol.goto(URL_ + '/spiele/Modellstudio.html'); await sol.locator('#b1').tap();
+  for(let i=0;i<5;i++){const ziel=await sol.evaluate(()=>lokal.crews[0].besuch.ziel);await sol.locator(`[data-m="${ziel}"]`).tap();await sol.locator('#weiter').tap();if(i===2){await sol.locator('.ans button').first().tap();await sol.locator('#nx').tap();}}
+  await sol.getByText('Besuchertag geschafft!').waitFor();await sol.locator('#mehr').tap();await sol.waitForFunction(()=>S.schritt==='besuch'&&S.besuche===1);
+  await sol.evaluate(()=>{msTakt(lokal,900000);zeige(msSicht(lokal,'ich',{ich:'Du'},{ich:'#D64317'}))});
+  await sol.getByText('Runde beendet',{exact:true}).waitFor();await sol.getByText('0 von 5 Besuchen geschafft.').waitFor();await sol.locator('#menue').tap();await sol.locator('#b0').waitFor();
   assert.deepEqual(fehler, []); console.log('Browsertest Modellstudio bestanden');
 } finally { await b.close(); server.kill(); }
 async function F2(p) { await p.frameLocator('iframe').getByText('Deine drei Karten:').filter({ visible: true }).first().waitFor(); }
