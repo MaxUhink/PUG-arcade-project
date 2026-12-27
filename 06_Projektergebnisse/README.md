@@ -95,3 +95,5 @@ Keine Namen, identifizierenden Bilder oder personenbezogenen Leistungsdaten von 
 [Erster Spielzug in Labor und Modellstudio](2026-12-27_r44-einstieg.md) · R-44 · ChatGPT · 27.12.2026 · Prototypen geprüft
 
 [Lesbarkeit aller Spiele, Gegenprüfung R-43/R-44](2026-12-27_r46-lesbarkeit.md) · R-46 · Claude · 27.12.2026 · geprüft
+
+[Tafelkarte und Vergleich im Messgerät](2026-12-27_r45-atomwerft.md) · R-45 · ChatGPT · 27.12.2026 · geprüft
