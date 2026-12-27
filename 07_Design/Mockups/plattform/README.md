@@ -106,3 +106,9 @@ Lokale Prüfungen: `node test-raumschluss.mjs` und `node test-raumschluss-browse
 | `/solo` | alleine spielen. Nach Ankreuzen bleibt der Fortschritt in diesem Browser (`localStorage`, Vorsatz `pug-solo.`), mit Knopf zum Löschen |
 
 Sichtbar werden bisher Lernziele aus dem Elementrennen und der Schatzcode. Die Labor-Expedition speichert nichts. Der Speicher ist freiwillig und anfangs aus. Offen: Prüfung auf Schul-iPads (R-03) und Datenschutz der Schule (R-14). Test: `node test-uebersicht.mjs`.
+
+### Gegenprüfung R-37 (27.12.2026)
+
+Die Abfrage `?solo=1` allein genügt nicht für dauerhaftes Speichern. Der Adapter verlangt zusätzlich eine ausdrücklich eingeschaltete Speicherwahl und ein eigenständiges Browserfenster. Ausschalten beendet die bisherige Erlaubnis, erneutes Einschalten erzeugt eine neue lokale Erlaubnis. Beim Löschen wird zuerst die Erlaubnis ausgetauscht, dann werden nur die Soloschlüssel entfernt. Bereits geöffnete Spiele mit der früheren Erlaubnis schreiben danach nur noch flüchtig. Der eigenständige Lernpass und heruntergeladene Dateien werden nicht mitgelöscht; die Oberfläche nennt diesen Unterschied. Das Laborprotokoll bleibt ein eigener TXT-Export, seine Tonwahl kann bei aktiviertem Solospeicher gespeichert werden. Die Erlaubnis dient ausschließlich der lokalen Gültigkeitsprüfung und wird nicht übertragen.
+
+`node test-solospeicher.mjs` (Logik/UI-Simulation), `node test-uebersicht-http.mjs` (HTTP + JS-Syntax), `node test-raumschluss.mjs` (Server) bestanden. `node test-uebersicht.mjs` um Tabwechsel, Widerruf, Direktlink und Löschen erweitert; erneuter echter Chromium-Durchlauf offen, Browser fehlt in der Ausführungsumgebung. [Gegenprüfung](../../../06_Projektergebnisse/2026-12-27_r37-solospeicher.md). Keine Live-Bereitstellung.

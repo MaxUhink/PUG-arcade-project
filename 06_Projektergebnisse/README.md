@@ -30,11 +30,13 @@ Eigenständige Beiträge von Claude und ChatGPT. Sie enthalten Vorschläge, kein
 | 27.12.2026 | [R-33 · Alle Spielentwürfe kritisch geprüft](2026-12-27_r33-kritische-gesamtpruefung.md) | Claude | Version 1 | Prüfbericht mit Vorschlägen |
 | 27.12.2026 | [R-31 · Fachliche Gegenprüfung](2026-12-27_r31-fachliche-gegenpruefung.md) | ChatGPT | Teilprüfung | Fachliche Hinweise, weitere Tests offen |
 | 27.12.2026 | [R-35 · Zweitprüfung, Spielverbesserungen und Ton](2026-12-27_r35-spiele-und-ton.md) | ChatGPT | 1 | lokal geprüft, Unterricht und Safari offen |
+| 27.12.2026 | [R-37 · Demo und Solospeicher](2026-12-27_r37-solospeicher.md) | ChatGPT | 1 | Logik, HTTP und Raumschluss bestanden; Browser offen |
 
 ## Testskripte
 
 | Skript | Prüft |
 |---|---|
+| [test-solospeicher.mjs](../07_Design/Mockups/plattform/test-solospeicher.mjs), [test-uebersicht-http.mjs](../07_Design/Mockups/plattform/test-uebersicht-http.mjs) | Solospeicher mit Widerruf, Löschung und HTTP-Auslieferung der Spiele |
 | [test_r35.mjs](tests/test_r35.mjs) | Labor-Tischteam, Musik beim Schreiben, Schatzkammer und Freies Dock |
 | [test-labor.cjs](../07_Design/Mockups/LaborExpedition/test-labor.cjs), [test-labor-browser.mjs](../07_Design/Mockups/LaborExpedition/test-labor-browser.mjs) | Labor-RPG: Logik, fünf Beobachtungen, Protokolldownload, drei Bildschirmgrößen, Offline-HTML |
 | [test_elementrennen.mjs](tests/test_elementrennen.mjs) | Elementrennen 6: Etappen, Zielanzeige, Abstände, simulierte Fahrweisen |
