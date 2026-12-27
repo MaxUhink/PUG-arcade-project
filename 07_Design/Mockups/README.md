@@ -4,14 +4,14 @@ Eigene UI-Entwürfe und Prototyp-Screenshots; Versionsnummer und Datum im Datein
 
 ## Aktuelle spielbare Entwürfe
 
-Stand 27.12.2026, 14:21 Uhr (Claude). Alle acht Lernspiele, die Schatzkammer und die Lobby haben [Musik und Geräusche](#ton-in-allen-spielen). Die Spiele verwenden das gemeinsame PUG-Design mit den eingebetteten Schriften Bitter und Atkinson Hyperlegible. Bei der Labor-Expedition sind Schatztruhe und Klassenspiel-Anbindung noch offen; Demo und Solo sind angebunden. Die Tabelle nennt die aktuelle Fassung, die Abschnitte darunter dokumentieren den Verlauf. [Zweitprüfung und Änderungen](../../06_Projektergebnisse/2026-12-27_r35-spiele-und-ton.md).
+Stand 27.12.2026, 14:28 Uhr (Claude). Alle acht Lernspiele, die Schatzkammer und die Lobby haben [Musik und Geräusche](#ton-in-allen-spielen). Die Spiele verwenden das gemeinsame PUG-Design mit den eingebetteten Schriften Bitter und Atkinson Hyperlegible. Bei der Labor-Expedition sind Schatztruhe und Klassenspiel-Anbindung noch offen; Demo und Solo sind angebunden. Die Tabelle nennt die aktuelle Fassung, die Abschnitte darunter dokumentieren den Verlauf. [Zweitprüfung und Änderungen](../../06_Projektergebnisse/2026-12-27_r35-spiele-und-ton.md).
 
 | Spiel | Fassung | Beschreibung |
 |---|---|---|
 | [Labor-Expedition](Labor-Expedition.html) | 0.8 | [Labor-RPG, solo oder im Tischteam](#labor-expedition) |
 | [Modellstudio](Modellstudio.html) | 0.2 | [Klassenspiel für 3er-Teams](#modellstudio) |
 | [Sternenschmiede](Sternenschmiede.html) | 0.7 | [Klassenspiel für 4er-Crews](#sternenschmiede) |
-| [Atomwerft](Atomwerft.html) | 4.3 | Freies Dock, [Frachtflug, Dock 18, Funkschatten](#überarbeitung-nach-der-gesamtprüfung) |
+| [Atomwerft](Atomwerft.html) | 4.4 | [Messgerät weg!](#atomwerft-44-messgerät-weg), Freies Dock, [Frachtflug, Dock 18, Funkschatten](#überarbeitung-nach-der-gesamtprüfung) |
 | [Elementrennen](Elementrennen.html) | 7.2 | [Neun Etappen, Teilchenwaage, Rätsel-Rennen](#überarbeitung-nach-der-gesamtprüfung) |
 | [Schalendreher](Schalendreher.html) | 2.3 | [Reise und Aufträge](#schalendreher-version-2) |
 | [Kernradar](Kernradar.html) | 2.2 | [fünf Level](#kernradar) |
@@ -317,3 +317,11 @@ Mission „Die Probe X“: Forschungsfrage, Hypothese, Schutz, Sammeln, Aufbau, 
 **27.12.2026 · 14:21 Uhr · Claude · R-41 · Status: umgesetzt.** 63 passende Hilfen statt 22 allgemeiner in allen Spielen mit Übungsfragen. Der Tipp nennt nie die Antwort. Die Sternenschmiede erklärt am ersten Atom den ersten Handgriff, im Kernradar verdeckt die Blase auf schmalen Bildschirmen nichts mehr. [Prüfbericht](../../06_Projektergebnisse/2026-12-27_r41-gegenpruefung-r40.md).
 
 **Kurzbericht Design und Touch:** PUG-Farben und Schulschriften unverändert. Neues Zahlenfeld und neue Knöpfe mindestens 48 Pixel hoch, Text ab 16 Pixel. Rückmeldungen stehen als Text, nicht nur als Farbe. Keine neue Bewegung. Angesehen in Chromium bei 390, 768 und 1024 Pixeln, nicht auf einem iPad.
+
+## Atomwerft 4.4: Messgerät weg!
+
+**27.12.2026 · 14:28 Uhr · Claude · R-42 · Status: Prototyp.** Neuer Modus „Das verschwundene Messgerät“, allein oder zu zweit auf zwei iPads. [Konzept](../../03_Spielkonzepte/Atomwerft.md#4--das-verschwundene-messgerät). Nebenbei behoben: Die Rakete auf den Startkarten war zu groß und abgeschnitten.
+
+**Kurzbericht Design und Touch:** PUG-Farben und Schulschriften, runde Anzeigen mit Glanz, alle Knöpfe mindestens 44 Pixel. Zustände stehen als Wort da, nicht nur als Farbe. Bei verringerter Bewegung fliegt keine Rakete. Auf dem iPad quer sind Geräte, Frage und Zahlen ohne Scrollen zu sehen. Geprüft in Chromium bei 390, 768 und 1024 Pixeln, nicht auf einem iPad.
+
+**Tests:** [Regeln](../../06_Projektergebnisse/tests/test_messgeraet.mjs) (3900 Spiele, Lösbarkeit gegen vollständiges Durchprobieren) und [Browser](../../06_Projektergebnisse/tests/test_messgeraet-browser.mjs). Reines Raten bringt im Schnitt rund 7 von 27 Strom, immer alles einschalten 16, überlegtes Spiel 27.

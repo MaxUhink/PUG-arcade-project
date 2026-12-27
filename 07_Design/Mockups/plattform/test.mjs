@@ -73,7 +73,7 @@ try {
   assert.equal(await s2.evaluate(() => JSON.stringify({ ...localStorage, ...sessionStorage })).then(x => x.includes(sc)), false);
   await s2.getByRole('button', { name: 'Zum Warteraum' }).click();
   // Alle weiteren Modi laden ohne Fehler
-  for (const [spiel, modus, probe] of [['Atomwerft', 'Frachtflug', 'Fülle die letzte Lücke'], ['Atomwerft', 'Dock 18', null], ['Atomwerft', 'Funkschatten', 'derselben Frequenz'], ['Schalendreher', 'Reise von H bis Ar', null], ['Kernradar', 'Direkt starten', 'Level 1 von 5'], ['Elementrennen', null, null], ['Periodensystem', 'Element-Detektiv', 'Das verschwundene Kästchen'], ['Schatzkammer', null, 'Schatz']]) {
+  for (const [spiel, modus, probe] of [['Atomwerft', 'Frachtflug', 'Fülle die letzte Lücke'], ['Atomwerft', 'Dock 18', null], ['Atomwerft', 'Messgerät weg!', 'Reichen dir die Zahlen'], ['Atomwerft', 'Funkschatten', 'derselben Frequenz'], ['Schalendreher', 'Reise von H bis Ar', null], ['Kernradar', 'Direkt starten', 'Level 1 von 5'], ['Elementrennen', null, null], ['Periodensystem', 'Element-Detektiv', 'Das verschwundene Kästchen'], ['Schatzkammer', null, 'Schatz']]) {
     await lk.click('#zurueck'); await lk.getByRole('button', { name: new RegExp('^' + spiel + '(?! ·)') }).click();
     if (modus) await lk.getByRole('button', { name: modus, exact: true }).click();
     await lk.getByRole('button', { name: 'Spiel starten' }).click(); await s1.locator('iframe').waitFor();

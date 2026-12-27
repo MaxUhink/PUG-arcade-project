@@ -144,6 +144,22 @@ button:disabled{cursor:default}button:not(.lane){touch-action:manipulation}.big{
 @media(max-width:850px){.split,.split.fuellen{grid-template-columns:1fr}.split .atom{max-height:150px}.split.fuellen .atom{max-height:270px}}
 @media(max-width:690px){.quiz .ans{grid-template-columns:1fr}.pairs{gap:6px}.pair{height:100px;flex-direction:column;gap:0}.pair svg{height:60%;max-width:100%}.pair small{font-size:13px}.pair strong{font-size:18px}.cargo{font-size:17px;min-width:58px;padding:5px}.hud{padding:9px}nav{gap:6px}.schalter{white-space:normal}}
 @media(prefers-reduced-motion:reduce){.stage .jet,#steine path{animation:none!important;transition:none!important}}
+/* Das verschwundene Messgerät */
+.schiff img{display:block;width:100%}.messkopf{margin:4px 0 8px}.messkopf~.message{margin:10px 0;min-height:66px}
+.konsole{position:relative;overflow:hidden;border-radius:24px;border:4px solid #17394F;background:#0d203b;padding:10px 12px 12px;isolation:isolate}.konsole .art{object-fit:cover;z-index:-1}
+.funk{display:flex;justify-content:space-between;align-items:center;margin-bottom:9px}.neutral{color:#fff;background:#0b2744d9;border:1px solid #7FC4E6;border-radius:14px;padding:6px 14px}.akku{display:flex;gap:4px;padding:5px;border:2px solid #fff;border-radius:10px;background:#0b2744d9}.akku i{width:24px;height:20px;border-radius:4px;background:#48607a}.akku i.voll{background:linear-gradient(#D9F58A,#84A717)}
+.geraete{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.geraet{display:grid;justify-items:center;align-content:start;gap:7px;padding:10px 6px 8px;border-radius:22px}.geraet strong{display:flex;align-items:center;gap:6px;font-size:18px}.geraet img{width:26px;height:26px}.geraet small{font-size:16px;font-weight:700;display:flex;align-items:center;gap:4px;min-height:22px}
+.glas{display:grid;place-items:center;width:74px;height:74px;border-radius:50%;border:5px solid #9DB3C9;background:radial-gradient(circle at 35% 25%,#53708c,#13283f 62%);box-shadow:inset 0 3px 9px #0009,0 2px 0 #fff;color:#fff}.glas b{font:700 38px/1 var(--titel)}.glas em{font-style:normal;font-size:17px;color:#C8D8E8}
+.geraet:disabled{color:var(--ink);opacity:1}.geraet.an .glas,.geraet.heil .glas{border-color:#00809A;background:radial-gradient(circle at 35% 25%,#fff,#BDEBF5 70%);color:#0B3A4A}.geraet.heil .glas{border-color:var(--gruen);background:radial-gradient(circle at 35% 25%,#fff,#DDF3B0 70%)}
+.geraet.kaputt{background:linear-gradient(#FFF6DF,#FFE3A6)}.geraet.kaputt .glas{border-color:#EA9300;border-style:dashed;background:radial-gradient(circle at 35% 25%,#7a5a2a,#3a2408 65%)}.geraet.kaputt .glas b{font-size:46px;color:#FFE08A}
+.geraet.fern{border:2px dashed #2D6F9D}.geraet.aus{border:2px solid #00677c}.blitz{width:18px;height:18px;background:currentColor;-webkit-mask:var(--i-blitz) center/contain no-repeat;mask:var(--i-blitz) center/contain no-repeat}
+.start-rakete{position:absolute;left:0;top:32%;width:190px;pointer-events:none;animation:abflug 1.5s ease-in both}@keyframes abflug{from{transform:translateX(-210px)}to{transform:translateX(1150px)}}
+.zahlen{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0 0 14px}.zahlen button{font:700 32px/1 var(--titel);min-height:72px}.zahlen .weg{opacity:.45;text-decoration:line-through}
+.beide{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 14px}.beide .vergleich{border:1px solid var(--rand);border-radius:16px;padding:10px 14px;background:#fff}.beide b{font-size:20px}.beide p{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.beide span{padding:4px 9px;border-radius:9px;background:#EEF4FA}.beide .gleich{background:var(--gruenT)}.beide .ziel{background:#FFE3A6;font-weight:700}
+.duo{margin-top:18px}.duo input,.tor input{font:inherit;font-size:22px;width:120px;min-height:48px;text-align:center;border:2px solid #52758a;border-radius:12px;display:block;margin:8px auto}.duo label,.tor label{font-weight:700;display:block}.tor{text-align:center;margin-bottom:14px}.tor b{font-size:26px}.tor input{width:80px}#funkwert{text-align:center;font-size:24px}
+@media(max-width:690px){.geraete{grid-template-columns:1fr 1fr;gap:8px}.geraet{min-height:0;padding:10px 4px}.glas{width:66px;height:66px}.glas b{font-size:30px}.zahlen{gap:8px}.beide{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.start-rakete{display:none}}
 /* GLANZ-ANFANG */
 /* Feinschliff für alle Spiele und die Plattform: weiche Schatten, Lichtkanten, Glas und Symbole.
    Steht in jedem Spiel am Ende des Stils und gewinnt deshalb gegen die Spielregeln darüber. Claude, 26.12.2026 (Auftrag Max, 21:42 Uhr) */
@@ -690,18 +706,18 @@ let rings=shells(count),r=[32,57,82];return svg('190 190',rings.map((n,k)=>'<cir
 let frame=0,mode='home',state={},memory={},saved={},actions=[];
 function button(txt,fn,cls='',attrs=''){let i=actions.push(fn)-1;return '<button class="'+cls+'" data-act="'+i+'" '+attrs+'>'+txt+'</button>'}
 root.addEventListener('click',e=>{let b=e.target.closest('[data-act]');if(b&&!b.disabled)actions[+b.dataset.act]()});
-const running=()=>['flight','dock','pairs','quizPlay','quizQuestion'].includes(mode);
+const running=()=>['flight','dock','pairs','mess','quizPlay','quizQuestion'].includes(mode);
 function startPage(m){
  if(m!==mode)$('dlg').scrollTop=0;
  cancelAnimationFrame(frame);mode=m;actions=[];
  const active=running();
- return '<nav><div>'+ (m==='home'?'':active?ENDE_KNOPF:button('‹ Übersicht',home,'mini'))+'</div><div class="row">'+(m==='home'||m==='end'||m==='hangar'||m==='pairMenu'?button('Übungsfunk',quizMenu,'mini'):'')+'</div></nav>'+(active?ENDE_FRAGE:'');
+ return '<nav><div>'+ (m==='home'?'':active?ENDE_KNOPF:button('‹ Übersicht',home,'mini'))+'</div><div class="row">'+(m==='home'||m==='end'||m==='hangar'||m==='pairMenu'||m==='messMenu'?button('Übungsfunk',quizMenu,'mini'):'')+'</div></nav>'+(active?ENDE_FRAGE:'');
 }
 function render(s){
  root.innerHTML=s;
  if(['home','end'].includes(mode)||root.querySelector('.voll')){if(!root.querySelector('.voll'))root.querySelector('h1,h2')?.classList.add('voll')}
  kopfLogo();sprache();
- const n=mode==='flight'?(state.i+Number(state.done))/6:mode==='dock'?(state.i+Number(state.phase===2))/8:mode==='pairs'?state.paired.length/12:mode==='quizQuestion'?saved.i/Math.max(1,saved.list?.length||1):mode==='quizPlay'?(state.paired?state.paired.length/12:state.seq?state.i/8:state.i/6):mode==='end'||root.querySelector('.voll')&&mode==='quiz'?1:0;
+ const n=mode==='flight'?(state.i+Number(state.done))/6:mode==='dock'?(state.i+Number(state.phase===2))/8:mode==='pairs'?state.paired.length/12:mode==='quizQuestion'?saved.i/Math.max(1,saved.list?.length||1):mode==='mess'?(state.i+Number(state.fertig))/9:mode==='quizPlay'?(state.liste?state.i/9:state.paired?state.paired.length/12:state.seq?state.i/8:state.i/6):mode==='end'||root.querySelector('.voll')&&mode==='quiz'?1:0;
  $('steine').hidden=!running()&&mode!=='end';steine(Math.min(8,Math.floor(8*n)),Math.round(n*100)+' Prozent abgeschlossen');
  if($('mn')&&$('sicher')) {
   const end=()=>{home();$('dlg').scrollTop=0};
@@ -752,10 +768,10 @@ function freiesDock(){
 
 function home(){
  let s=startPage('home');saved={};state={};
- render(startseite({titel:'Atomwerft',satz:T('Pack die richtige Fracht ein und finde den Heimathafen!','Bau Atome und finde ihren Platz!'),los:[['a0','Frachtflug',T('Welche Teilchen fehlen?','Was fehlt?')],['a1','Dock 18',T('Wo landet das Atom?','Wo wohnt das Atom?')],['a2','Funkschatten',T('Finde Geschwister, allein oder zu zweit','Finde Paare')]],
-  karten:[['rakete','Frachtflug',T('Drei Bahnen, drei Pakete. Nur eins füllt die Lücke im Atom.','Drei Pakete. Nur eins passt.')],['elektron','Dock 18',T('Setz das letzte Elektron ein und lande im Periodensystem.','Setz das letzte Elektron ein. Finde das richtige Feld.')],['atomi-denk','Funkschatten',T('Zwei Atome mit gleich vielen Außenelektronen gehören zusammen.','Such zwei Atome mit gleich vielen Elektronen ganz außen.')]],
+ render(startseite({titel:'Atomwerft',satz:T('Pack die richtige Fracht ein und finde den Heimathafen!','Bau Atome und finde ihren Platz!'),los:[['a0','Frachtflug',T('Welche Teilchen fehlen?','Was fehlt?')],['a1','Dock 18',T('Wo landet das Atom?','Wo wohnt das Atom?')],['a2','Funkschatten',T('Finde Geschwister, allein oder zu zweit','Finde Paare')],['a3','Messgerät weg!',T('Kannst du die Zahl schon wissen?','Welche Zahl fehlt?')]],
+  karten:[['rakete','Frachtflug',T('Drei Bahnen, drei Pakete. Nur eins füllt die Lücke im Atom.','Drei Pakete. Nur eins passt.')],['elektron','Dock 18',T('Setz das letzte Elektron ein und lande im Periodensystem.','Setz das letzte Elektron ein. Finde das richtige Feld.')],['atomi-denk','Funkschatten',T('Zwei Atome mit gleich vielen Außenelektronen gehören zusammen.','Such zwei Atome mit gleich vielen Elektronen ganz außen.')],['atomi-oh','Messgerät weg!',T('Ein Gerät ist kaputt. Berechne die Zahl oder schalte ein anderes Gerät ein.','Ein Gerät ist kaputt. Rechne die Zahl aus. Fehlt dir etwas? Schalte ein Gerät ein.')]],
   mehr:'<div class="row">'+button('Freies Dock',freiesDock,'big','id="freies-dock"')+button('Übungsfunk',quizMenu)+button('Sprache zurücksetzen',spracheVergessen)+'</div><details><summary>Was zeigt das Modell?</summary>'+T('Wir betrachten neutrale Atome von Wasserstoff bis Argon. Die Ringe zeigen die Besetzung der Schalen, keine festen Bahnen. Die Abstände sind nicht maßstäblich. Die dritte Schale kann insgesamt mehr als acht Elektronen aufnehmen.','Es geht um neutrale Atome von Wasserstoff bis Argon. Die Ringe zeigen Schalen. Elektronen fliegen nicht auf festen Kreisen.')+'</details>'}));
- [chooseFlight,()=>dockStart(false),pairMenu].forEach((f,i)=>$('a'+i).onclick=f);
+ [chooseFlight,()=>dockStart(false),pairMenu,()=>messMenu()].forEach((f,i)=>$('a'+i).onclick=f);
 }
 function finish(t,score,reason,replay,other=''){Ton.eff('ende');
 render(startPage('end')+'<section class="win"><div style="max-width:300px;margin:auto">'+jet('★')+'</div><div class="caption">'+t+'</div><h2>'+score+'</h2>'+schatzKiste()+'<p>'+reason+'</p><div class="bar">'+button('Noch einmal',replay,'go')+button('Übungsfunk',quizMenu)+button('Übersicht',home)+'</div>'+other+(t==='Frachtflug'?profi('Atome desselben Elements',T('Atome eines Elements haben immer dieselbe Protonenzahl. Die Neutronenzahl kann verschieden sein. Solche Atomsorten heißen Isotope.','Gleiches Element: gleich viele Protonen. Manche Atome haben mehr Neutronen. Diese Sorten heißen Isotope.')):t==='Funkschatten'?profi('Helium als Ausnahme',T('Helium hat zwei Außenelektronen und dennoch eine volle erste Schale. Darum ähnelt es den Edelgasen mit acht Außenelektronen.','Helium hat außen 2. Die Schale ist damit voll. Darum ist Helium ein Edelgas.')):extraWissen())+'</section>')}
@@ -875,6 +891,100 @@ s+=msg(f.note||T('Tippe auf '+(f.picked.length?'eine zweite Karte.':'zwei Karten
 if(f.phase===1)s+='<div class="bar">'+f.options.map(g=>button('Gruppe '+roman[g],()=>tune(g))).join('')+'</div>';
 if(f.phase===2)s+='<div class="bar">'+button(f.paired.length===12?'Auswertung →':f.duo?'Wechseln →':'Weiter →',pairNext,'go')+'</div>';
 render(s+pairHelp())}
+// R-42 · Das verschwundene Messgerät (Idee ChatGPT, R-40; Bau Claude, Ja von Max 27.12.2026)
+// MESSREGELN-ANFANG: ohne Oberfläche, geprüft in 06_Projektergebnisse/tests/test_messgeraet.mjs
+// Vier Größen: p Protonen, n Neutronen, e Elektronen, a Massenzahl. Es gilt immer: neutral (e = p) und a = p + n.
+const GROESSEN='pnea';
+// Wirklich vorkommende Atomsorten von Wasserstoff bis Argon, manche davon radioaktiv.
+// Fluor, Phosphor und Schwefel fehlen, weil die Lernzielkontrolle nach ihren Zahlen fragt.
+const SORTEN=[,[1,2,3],[3,4],[6,7],[7,9,10],[10,11],[12,13,14],[14,15],[16,17,18],[],[20,21,22],[22,23],[24,25,26],[26,27],[28,29,30,32],[],[],[35,36,37],[36,37,38,39,40]].flatMap((l,p)=>(l||[]).map(a=>({p,n:a-p,e:p,a})));
+// Was lässt sich aus den bekannten Größen berechnen? Liefert alle erreichbaren Größen.
+function folgt(bekannt){const m=new Set(bekannt);for(;;){const n=m.size;if(m.has('p')||m.has('e'))m.add('p').add('e');if(['p','n','a'].filter(x=>m.has(x)).length>1)m.add('p').add('n').add('a');if(m.size===n)return m}}
+const reicht=(bekannt,ziel)=>folgt(bekannt).has(ziel);
+// Zwei Atomsorten, die zu allen bekannten Zahlen passen und sich im Ziel unterscheiden. Nur wenn es sie gibt, ist eine Aufgabe wirklich offen.
+function gegenbeispiel(atom,bekannt,ziel){const g=SORTEN.find(s=>[...bekannt].every(k=>s[k]===atom[k])&&s[ziel]!==atom[ziel]);return g?[atom,g].sort((x,y)=>x.a-y.a||x.p-y.p):null}
+const zufall=x=>()=>{x=x+0x6D2B79F5|0;let t=Math.imul(x^x>>>15,1|x);t^=t+Math.imul(t^t>>>7,61|t);return((t^t>>>14)>>>0)/4294967296};
+// Je Runde: lösbare und offene Aufgaben als „bekannt>gesucht“
+const RUNDEN=[
+ {name:'Plus und Minus',sicher:['p>e','e>p'],offen:['p>n','e>n'],zahlOffen:()=>1},
+ {name:'Im Kern',sicher:['pa>n','pn>a','ea>n'],offen:['p>a','e>n','n>a'],zahlOffen:r=>r()<.5?1:2},
+ {name:'Alles gemischt',sicher:['ea>n','na>e','en>a','na>p'],offen:['a>p','n>e','a>n','e>a'],zahlOffen:r=>r()<.5?1:2}];
+function auftraege(samen){const r=zufall(samen),misch=a=>{const b=[...a];for(let i=b.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b},benutzt=new Set(),liste=[];
+ RUNDEN.forEach((R,k)=>{const o=R.zahlOffen(r);let arten=misch([...misch(R.sicher).slice(0,3-o),...misch(R.offen).slice(0,o)]);
+  if(!k)arten=['p>e',...misch(['e>p',misch(R.offen)[0]])];
+  for(const art of arten){const [b,ziel]=art.split('>'),bekannt=[...b],atom=misch(SORTEN).find(s=>s.p>1&&!benutzt.has(s.p)&&(k||s.p<11)&&(reicht(bekannt,ziel)||gegenbeispiel(s,bekannt,ziel)));
+   benutzt.add(atom.p);
+   const falsch=misch([atom.p,atom.n,atom.a,atom.a+atom.p,...SORTEN.filter(s=>bekannt.every(x=>s[x]===atom[x])).map(s=>s[ziel]),atom[ziel]+1,atom[ziel]+2,atom[ziel]+3].filter((x,i,l)=>x>0&&x!==atom[ziel]&&l.indexOf(x)===i));
+   // Bei offenen Aufgaben muss eine zweite mögliche Zahl zur Wahl stehen
+   const g=gegenbeispiel(atom,bekannt,ziel);const zahlen=[atom[ziel],...(g&&!reicht(bekannt,ziel)?g.map(s=>s[ziel]):[]),...falsch].filter((x,i,l)=>l.indexOf(x)===i).slice(0,4);
+   liste.push({runde:k,atom,ziel,bekannt,zahlen:zahlen.sort((x,y)=>x-y)})}});
+ return liste}
+// Zu zweit: Die Anzeigen werden aufgeteilt, erst die leuchtenden, dann die dunklen. Von Auftrag zu Auftrag wechselt, wer beginnt.
+function meineAnzeigen(auftrag,i,rolle){const l=[...auftrag.bekannt,...[...GROESSEN].filter(x=>x!==auftrag.ziel&&!auftrag.bekannt.includes(x))];return l.filter((_,k)=>(k+i)%2===rolle)}
+const funkzahl=(nummer,i,rolle)=>(nummer*7+i*5+rolle*4)%9+1;
+// Eine Messung war nötig, wenn das Ziel vorher offen war und jetzt feststeht.
+function messung(bekannt,neu,ziel){if(folgt(bekannt).has(neu))return'doppelt';if(reicht(bekannt,ziel))return'unnoetig';return reicht([...bekannt,neu],ziel)?'noetig':'nutzlos'}
+// MESSREGELN-ENDE
+const MNAME={p:'Protonen',n:'Neutronen',e:'Elektronen',a:'Massenzahl'},MBILD={p:'proton',n:'neutron',e:'elektron'};
+function messMenu(meldung=''){
+ render(startPage('messMenu')+'<section class="win box"><div class="caption">Das verschwundene Messgerät</div><div style="max-width:220px;margin:auto">'+jet('?')+'</div><h2>'+T('Reichen dir die Zahlen?','Kennst du genug Zahlen?')+'</h2><p>'+T('An deiner Rakete ist ein Messgerät kaputt. Berechne die fehlende Zahl. Geht das nicht? Dann schalte ein anderes Gerät ein.','Ein Gerät ist kaputt. Welche Zahl fehlt? Du kannst andere Geräte einschalten.')+'</p><p class="soft">'+T('Unnötiges Einschalten und Raten kosten Strom. Eine nötige Messung ist frei.','Raten kostet Strom. Eine Messung, die du nicht brauchst, auch.')+'</p><div class="bar">'+button('Alleine',()=>messStart(1+Math.floor(Math.random()*9e5)),'go','id="messSolo"')+'</div>'+
+ '<details class="karte duo"'+(meldung?' open':'')+'><summary>Zu zweit mit zwei iPads</summary><p>'+T('Jede Person sieht andere Messgeräte. Wählt dieselbe Nummer und verschiedene Plätze.','Ihr seht verschiedene Geräte. Wählt die gleiche Nummer. Eine Person nimmt A, eine nimmt B.')+'</p><label for="messNr">Gemeinsame Nummer (100–999)</label><input id="messNr" inputmode="numeric" maxlength="3" autocomplete="off" placeholder="z. B. 427"><div class="bar">'+['A','B'].map((x,i)=>button('Platz '+x,()=>{const n=$('messNr').value.trim();if(!/^[1-9]\d\d$/.test(n)){$('messInfo').textContent='Wählt eine Nummer von 100 bis 999.';return}messStart(+n,i)},'','id="messPlatz'+x+'"')).join('')+'</div><p id="messInfo" role="status">'+meldung+'</p></details></section>')}
+function messStart(nummer,rolle=null){Ton.eff('start');state={nummer,rolle,liste:auftraege(nummer),i:0,strom:0,messungen:0,noetig:0};messNeu()}
+function messNeu(){const f=state;if(f.i===9)return messEnde();const a=f.liste[f.i];
+ Object.assign(f,{akku:3,an:new Set(a.bekannt),da:new Set(f.rolle===null?a.bekannt:meineAnzeigen(a,f.i,f.rolle).filter(x=>a.bekannt.includes(x))),fertig:false,note:'',stil:'',zeige:null,falsch:new Set(),tor:0});messView()}
+const messMein=x=>state.rolle===null||meineAnzeigen(state.liste[state.i],state.i,state.rolle).includes(x);
+// Rechenweg mit den Zahlen dieses Atoms
+function messWeg(a,an){const {p,n,a:A}=a.atom,z=a.ziel,k=x=>an.has(x),neutral='Das Atom ist neutral. ';
+ const ausE=k('p')?'':neutral+p+' Elektronen heißt '+p+' Protonen. ';
+ if(z==='n')return ausE+A+' Kernteilchen, davon '+p+' Protonen. '+A+' − '+p+' = '+n+' Neutronen.';
+ if(z==='a')return ausE+p+' Protonen und '+n+' Neutronen. '+p+' + '+n+' = '+A+'.';
+ if(z==='e')return(k('p')?'':A+' − '+n+' = '+p+' Protonen. ')+neutral+'Zu '+p+' Protonen gehören '+p+' Elektronen.';
+ return k('e')?neutral+'Zu '+p+' Elektronen gehören '+p+' Protonen.':A+' Kernteilchen, davon '+n+' Neutronen. '+A+' − '+n+' = '+p+' Protonen.'}
+function messAnzeige(x){const f=state,a=f.liste[f.i];if(f.fertig||x===a.ziel)return;
+ if(!messMein(x)){messFunk(x);return}
+ if(f.an.has(x))return;messEin(x)}
+function messEin(x){const f=state,a=f.liste[f.i],art=messung([...f.an],x,a.ziel);f.an.add(x);f.da.add(x);f.messungen++;f.zeige=null;Ton.eff('strom');
+ if(art==='noetig'){f.noetig++;f.stil='good';f.note=T('Gute Messung! Ohne diese Zahl ging es nicht. Sie kostet keinen Strom.','Gut! Diese Zahl hast du gebraucht. Sie kostet nichts.')}
+ else{f.akku--;f.stil='bad';f.note=art==='doppelt'?(x==='p'||x==='e'?T('Das wusstest du schon: Im neutralen Atom gibt es gleich viele Protonen und Elektronen.','Das war schon klar. Neutral heißt: gleich viele Protonen und Elektronen.'):T('Diese Zahl hättest du schon berechnen können.','Diese Zahl konntest du schon ausrechnen.')):art==='unnoetig'?T('Die Zahl stimmt, aber du hattest schon genug.','Du hattest schon genug Zahlen.'):T('Eine neue Zahl, aber sie reicht noch nicht.','Das reicht noch nicht.')}
+ if(f.akku<1)return messLeer();messView()}
+// Zu zweit: Die Zahl der anderen Person erfragen und eintragen
+function messFunk(x){const f=state,a=f.liste[f.i];if(f.da.has(x))return;const neu=!f.an.has(x);
+ const d=popup('<h2>'+MNAME[x]+'</h2><p>'+(neu?T('Dieses Gerät steht bei der anderen Person und ist noch aus. Braucht ihr es wirklich? Dann soll sie es einschalten und dir die Zahl sagen.','Das Gerät ist aus. Braucht ihr es? Dann bitte die andere Person: Schalte es ein!'):T('Dieses Gerät steht bei der anderen Person. Frage nach der Zahl.','Frage die andere Person nach der Zahl.'))+'</p><label for="funkwert">Welche Zahl hörst du?</label><input id="funkwert" inputmode="numeric" maxlength="2" autocomplete="off"><p id="funkinfo" role="status"></p><div class="row" style="justify-content:center"><button class="big" id="funkok">Eintragen</button><button data-zu>Zurück</button></div>');
+ const los=()=>{if(+$('funkwert').value!==a.atom[x]){$('funkinfo').textContent='Das passt nicht. Frage noch einmal nach „'+MNAME[x]+'“.';Ton.eff('halt');return}d.remove();if(neu)messEin(x);else{f.da.add(x);f.note='';f.stil='';Ton.eff('gut');messView()}};
+ $('funkok').onclick=los;d.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.tagName==='INPUT')los()});$('funkwert').focus()}
+function messWahl(w){const f=state,a=f.liste[f.i];if(f.fertig||f.falsch.has(w))return;
+ const offen=!reicht([...f.an],a.ziel);
+ if(!offen&&w===a.atom[a.ziel])return messFertig(true);
+ f.akku--;f.stil='bad';f.zeige=null;Ton.eff('falsch');
+ if(offen){f.zeige=gegenbeispiel(a.atom,f.an,a.ziel);
+  f.note=T('Das kannst du noch nicht wissen. Beide Atome passen zu deinen Zahlen. Welche Messung hilft?','Das ist geraten. Beide Atome passen. Schalte ein Gerät ein.')+(['n','a'].includes(a.ziel)?T(' Auch die Atommasse im Periodensystem hilft nicht: Sie ist nur ein Mittelwert.',' Das Periodensystem zeigt nur einen Mittelwert.'):'')}
+ else{f.falsch.add(w);const {p,n,a:A}=a.atom;f.note=w===A+p?T('Zähle jedes Teilchen nur einmal. Die Massenzahl enthält die Protonen schon.','Die Protonen sind in der Massenzahl schon dabei.'):a.ziel==='n'&&w===A?T('Das sind alle Kernteilchen zusammen. Wie viele davon sind Protonen?','Das sind alle Teilchen im Kern. Ziehe die Protonen ab.'):a.ziel==='a'&&(w===p||w===n)?T('Das ist nur ein Teil des Kerns. Was gehört noch dazu?','Das ist nur ein Teil. Was ist noch im Kern?'):'pe'.includes(a.ziel)&&w===n?T('So viele Neutronen gibt es. Sie haben keine Ladung.','Das sind die Neutronen. Sie sind neutral.'):T('Noch nicht. Rechne mit den Zahlen, die leuchten.','Noch nicht. Rechne noch einmal.')}
+ if(f.akku<1)return messLeer();messView()}
+function messLeer(){messFertig(false)}
+function messFertig(ok){const f=state,a=f.liste[f.i];f.fertig=true;f.zeige=null;if(ok)f.strom+=f.gewinn=f.akku;else f.gewinn=0;f.ok=ok;
+ // Für den Rechenweg fehlende Zahl ergänzen, falls der Strom vorher leer war
+ if(!reicht([...f.an],a.ziel))f.an.add([...GROESSEN].find(x=>x!==a.ziel&&reicht([...f.an,x],a.ziel)));
+ f.stil=ok?'good':'bad';f.note='<b>'+(ok?'Repariert! ':T('Der Strom ist leer. So geht der Weg: ','Kein Strom mehr. So geht es: '))+'</b>'+messWeg(a,f.an)+' Es ist '+names[a.atom.p]+'.';Ton.eff(ok?'flug':'halt');messView()}
+function messWeiter(){const f=state;f.i++;if(f.i===3||f.i===6)return stopQuiz('Bordfunk',f.i===3?[14,15]:[16,17],messNeu);messNeu()}
+const messHilfe=a=>hilfeKarte([
+ 'pe'.includes(a.ziel)?T('Neutral heißt: Plus und Minus gleichen sich aus. Welche zwei Zahlen sind deshalb gleich?','Neutral: Plus und Minus sind gleich. Welche Zahlen sind gleich?'):T('Die Massenzahl zählt alle Teilchen im Kern. Welche zwei Sorten sind das?','Im Kern sind zwei Sorten Teilchen. Welche?'),
+ 'pe'.includes(a.ziel)?lernBand([['Protonen','+ + + + +'],['Elektronen','− − − − −'],['Kern','5 Protonen, 6 Neutronen']],'Bor-11: Jedes Plus hat ein Minus. Neutronen haben keine Ladung.',1):lernBand([['5','Protonen'],['+ 6','Neutronen'],['= 11','Massenzahl']],'So passt es bei Bor-11 zusammen. Deck eine Zahl zu. Findest du sie wieder?'),
+ T('Beispiel: Du kennst nur 6 Protonen. Es gibt Kohlenstoff mit 6 und mit 7 Neutronen. Also fehlt dir noch eine Zahl. Mit der Massenzahl 13 weißt du es: 13 − 6 = 7.','Beispiel: 6 Protonen. Wie viele Neutronen? Das weißt du nicht. Massenzahl 13? Dann 13 − 6 = 7.')],false);
+function messView(){const f=state,a=f.liste[f.i],s=[startPage('mess')];
+ const beschr=x=>x===a.ziel?(f.fertig?a.atom[x]:'?'):f.da.has(x)||f.fertig?a.atom[x]:'';
+ s.push('<div class="spread messkopf"><h2>Welche Zahl fehlt?</h2><span class="tag">'+RUNDEN[a.runde].name+' · '+(f.i+1)+' / 9</span></div>');
+ s.push('<div class="konsole'+(f.fertig&&f.ok?' boost':'')+'">'+scene()+'<div class="funk"><b class="neutral">Neutrales Atom</b><span class="akku" role="img" aria-label="Strom '+f.akku+' von 3">'+range(3).map(i=>'<i class="'+(i<f.akku?'voll':'')+'"></i>').join('')+'</span></div><div class="geraete">'+
+  [...GROESSEN].map(x=>{const ziel=x===a.ziel,da=f.da.has(x)||f.fertig,mein=messMein(x),an=f.an.has(x);
+   const unten=ziel?(f.fertig?'repariert':'kaputt'):da?'an':mein?'Einschalten':an?'Frag nach!':'aus, frag nach';
+   return button('<span class="glas">'+(beschr(x)===''?(mein?'<em>aus</em>':'<em>'+(an?'Funk':'aus')+'</em>'):'<b>'+beschr(x)+'</b>')+'</span><strong>'+(MBILD[x]?'<img src="'+BILD[MBILD[x]]+'" alt="">':'')+MNAME[x]+'</strong><small>'+unten+(!ziel&&!da&&mein?' <i class="blitz"></i>':'')+'</small>',()=>messAnzeige(x),'geraet '+(ziel?(f.fertig?'heil':'kaputt'):da?'an':mein?'aus':'fern'),'id="geraet-'+x+'" aria-label="'+MNAME[x]+', '+(da&&!ziel||f.fertig?a.atom[x]:unten)+'" '+(ziel||da||f.fertig?'disabled':''))}).join('')+'</div>'+(f.fertig?'<div class="start-rakete">'+jet(sy[a.atom.p])+'</div>':'')+'</div>');
+ s.push(msg(f.note||(f.i===0?T('Wie viele '+MNAME[a.ziel]+' hat das Atom? Tippe unten auf eine Zahl. Die dunklen Geräte brauchst du vielleicht gar nicht.','Wie viele '+MNAME[a.ziel]+'? Tippe unten auf eine Zahl.'):a.ziel==='a'?T('Welche Massenzahl hat das Atom? Wähle eine Zahl oder schalte ein Gerät ein.','Welche Massenzahl? Tippe auf eine Zahl oder schalte ein Gerät ein.'):T('Wie viele '+MNAME[a.ziel]+' hat das Atom? Wähle eine Zahl oder schalte ein Gerät ein.','Wie viele '+MNAME[a.ziel]+'? Tippe auf eine Zahl oder schalte ein Gerät ein.')),f.stil));
+ if(f.zeige)s.push('<div class="beide">'+f.zeige.map(k=>'<div class="vergleich"><b>'+names[k.p]+'-'+k.a+'</b><p>'+[...GROESSEN].map(x=>'<span class="'+(x===a.ziel?'ziel':f.an.has(x)?'gleich':'')+'">'+MNAME[x]+' '+k[x]+'</span>').join('')+'</p></div>').join('')+'</div>');
+ if(!f.fertig)s.push('<div class="zahlen" role="group" aria-label="Zahl für '+MNAME[a.ziel]+'">'+a.zahlen.map(w=>button(w,()=>messWahl(w),f.falsch.has(w)?'weg':'','data-zahl="'+w+'" '+(f.falsch.has(w)?'disabled':''))).join('')+'</div>',messHilfe(a));
+ else s.push((f.rolle===null?'':'<div class="box tor"><p>Deine Funkzahl: <b>'+funkzahl(f.nummer,f.i,f.rolle)+'</b></p><label for="torzahl">Welche Funkzahl hat die andere Person?</label><input id="torzahl" inputmode="numeric" maxlength="1" autocomplete="off"><p id="torinfo" role="status"></p></div>')+'<div class="bar"><b>Strom gespart: '+f.gewinn+' von 3</b>'+button(f.i===8?'Auswertung →':'Nächster Auftrag →',()=>{
+  if(f.rolle!==null&&+$('torzahl').value!==funkzahl(f.nummer,f.i,1-f.rolle)){Ton.eff('halt');f.tor++;$('torinfo').textContent='Das passt noch nicht. Ist die andere Person auch fertig? Habt ihr Platz A und Platz B?';if(f.tor>1)$('torlos').hidden=false;return}messWeiter()},'go','id="messWeiter"')+(f.rolle===null?'':button('Ohne die andere Person weiter',messWeiter,'','id="torlos" hidden'))+'</div>');
+ render(s.join(''))}
+function messEnde(){const f=state,offen=f.liste.filter(a=>!reicht(a.bekannt,a.ziel)).length;
+ finish('Das verschwundene Messgerät',f.strom+' von 27 Strom gespart',T('Bei '+offen+' von 9 Aufträgen fehlte wirklich eine Zahl. Du hast '+f.messungen+'-mal gemessen, '+f.noetig+'-mal war es nötig. Zwei Regeln reichen immer: Im neutralen Atom gibt es gleich viele Protonen und Elektronen. Die Massenzahl zählt Protonen und Neutronen.','Neutral: gleich viele Protonen und Elektronen. Massenzahl: Protonen und Neutronen zusammen. Du hast '+f.messungen+'-mal gemessen. '+f.noetig+'-mal war es nötig.'),messMenu)}
 // POOL-ANFANG
 const POOL=[
 ["P-01a", "Welche Zahl steigt im vollständigen Periodensystem von Element zu Element um 1?", ["die Ordnungszahl", "die Neutronenzahl", "die Hauptgruppennummer", "die Massenzahl"], 0, "Die Ordnungszahl entspricht der Protonenzahl. In der kurzen Tabelle fehlen die Nebengruppen. Deshalb folgt dort auf 20 direkt 31."],

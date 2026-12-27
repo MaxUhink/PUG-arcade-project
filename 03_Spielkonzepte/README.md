@@ -16,7 +16,7 @@ Stand 26.12.2026, Claude. Für drei Spiele gibt es statt eines eigenen Konzepts 
 
 | Spiel | Grundlage | Beschreibung und Tests |
 |---|---|---|
-| Atomwerft | [Konzept](Atomwerft.md) | [Fassung 3](../07_Design/Mockups/README.md#atomwerft-version-3) |
+| Atomwerft | [Konzept](Atomwerft.md) | [Fassung 3](../07_Design/Mockups/README.md#atomwerft-version-3), neu 4.4 mit [Messgerät](Atomwerft.md#4--das-verschwundene-messgerät) |
 | Elementrennen | [Idee I1-06](../02_Ideensammlung/2026-12-25_sechs-ipad-spiele-atombau.md#i1-06-elementrennen) | [Fassung 5](../07_Design/Mockups/README.md#elementrennen-version-5) |
 | Schalendreher | [Idee I1-07](../02_Ideensammlung/2026-12-25_sechs-ipad-spiele-atombau.md#i1-07-schalendreher) | [Fassung 2.2](../07_Design/Mockups/README.md#schalendreher-version-22) |
 | Kernradar | [Idee I1-08](../02_Ideensammlung/2026-12-25_sechs-ipad-spiele-atombau.md#i1-08-kernradar) | [Fassung 1](../07_Design/Mockups/README.md#kernradar) |

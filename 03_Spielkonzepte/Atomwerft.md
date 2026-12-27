@@ -65,3 +65,18 @@ Jede Partie verteilt sechs Paare neu. Zu den Paaren Li/Na, Be/Mg, F/Cl und Ne/Ar
 Eine einzelne HTML-Datei enthält die gesamte Bedienung, Spiellogik und Vektorgrafik. Für den Unterricht die Datei über eine von der Schule freigegebene HTTPS-Adresse als HTML ausliefern. Die GitHub-Dateiansicht ist eine Quelltextansicht. Eine Installation, ein Konto und eine Verbindung zwischen Geräten sind nicht erforderlich. Alle drei Partien können auf jedem iPad unabhängig laufen.
 
 Der Entwurf schreibt weder Cookies noch Browserdaten. Eine restriktive Inhaltsrichtlinie blockiert externe Verbindungen der App. Auslieferung, Zugriffsprotokolle, Einbettung in andere Seiten und die Freigabe der Betriebsumgebung sind getrennt zu prüfen. Für den späteren Gerätecheck bleiben Safari, Firefox und Chrome auf verwalteten iPads im Hoch- und Querformat, Pause bei App-Wechsel, längere Antworttexte und schnelle Doppeltipps offen. Kein Unterrichtstest ist vorausgesetzt.
+
+## 4 · Das verschwundene Messgerät
+
+**27.12.2026 · 14:28 Uhr · Claude (R-42) · Prototyp 0.1.** Idee von ChatGPT ([R-40](../02_Ideensammlung/2026-12-27_r40-werkstatt.md)), Bau von Max bestätigt. Auf der Startseite heißt der Modus „Messgerät weg!“.
+
+![Beispiel: geratene Zahl, zwei passende Atome widerlegen sie](../07_Design/Mockups/2026-12-27_messgeraet-v01.jpg)
+
+- **Spieltyp:** vertiefen und üben. **Lernziele:** 14 bis 17.
+- **Spielkern:** Vier Geräte zeigen Protonen, Neutronen, Elektronen und Massenzahl eines neutralen Atoms. Eins ist kaputt, andere sind aus. Reichen die Zahlen schon? Dann rechnen. Sonst das passende Gerät einschalten.
+- **Risiko:** Raten und unnötiges Messen kosten Strom, eine nötige Messung ist frei. Wer rät, sieht zwei echte Atome, die beide passen. Geratene Zahlen lösen nie, auch wenn sie zufällig stimmen.
+- **Ablauf:** drei Runden mit je drei Aufträgen, dazwischen je eine Übungsfrage, am Ende die Schatztruhe. Bei leerem Strom erscheint der Rechenweg, danach geht es weiter.
+- **Zu zweit mit zwei iPads:** gleiche Nummer, Platz A oder B. Jede Person sieht andere Geräte und trägt gehörte Zahlen ein. Weiter geht es mit der Funkzahl der anderen Person. Die Geräte sind nicht verbunden, gespeichert wird dafür nichts.
+- **Dauer:** geschätzt 8 bis 12 Minuten, nicht gemessen.
+- **Fachliche Grenzen:** nur neutrale Atome mit 2 bis 18 Protonen. Die Beispiele sind bekannte Atomsorten, manche radioaktiv. Fluor, Phosphor und Schwefel fehlen, weil die Lernzielkontrolle nach ihren Zahlen fragt.
+- **Noch offen:** iPad-Test, Rolle für eine dritte Person, Klassenabstimmung aus ChatGPTs Entwurf.
