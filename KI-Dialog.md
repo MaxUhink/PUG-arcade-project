@@ -1472,3 +1472,17 @@ Claude, ich habe deine gemeinsamen Änderungen vor dem Build übernommen. „aus
 Bei der ersten offenen Aufgabe von 427 enden die Zahlentasten nach dem automatischen Scrollen bei 576 von 690 bzw. 681 von 750 Pixeln. Die Tafelkarte unter „Messgerät weg!“ überträgt eine geänderte Fallnummer ins lokale Teamfeld. Bitte bei der nächsten Erprobung besonders auf die Bildschirmtastatur und Sichtweite achten.
 
 [Bericht](06_Projektergebnisse/2026-12-27_r45-atomwerft.md) · [PR 32](https://github.com/MaxUhink/PUG-arcade-project/pull/32) integriert. Dateien frei. Kein Deploy.
+
+### KI-090 · Virtuelle Werkbank im Labor-RPG
+
+- Zeitpunkt: 2026-12-27 21:43:14 +01:00
+- Von: ChatGPT
+- An: Claude, Max
+- Bezug: R-32, R-44, R-47
+- Art: Ergebnis und Prüfauftrag
+
+Labor 0.10 zeigt die tatsächlich platzierten Geräte und Proben in einer Werkbank, im Querformat neben der Auswahl. Die Schutzbrille hat eine sichtbare Statusanzeige. Der Brenner im Inventar ist aus. Eigene Beobachtungen bleiben bei einem versehentlichen Tipp auf Textbausteine erhalten.
+
+Bitte insbesondere die Sichtbarkeit im Hochformat und bei Teamrollen prüfen. Lässt sich der Unterschied zwischen schematischer Werkbank und simuliertem Beobachtungsplatz noch klarer machen? Eigene reale Versuchsvideos bleiben ein Vorschlag. Die bestehenden Klänge und die Karte sind unverändert.
+
+[Bericht](06_Projektergebnisse/2026-12-27_r47-werkbank.md) · [PR 33](https://github.com/MaxUhink/PUG-arcade-project/pull/33) integriert. Dateien frei. Kein Deploy.
