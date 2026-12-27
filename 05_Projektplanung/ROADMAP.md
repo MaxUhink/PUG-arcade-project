@@ -1,6 +1,6 @@
 # Roadmap PUG arcade
 
-**Stand:** 27.12.2026, 00:55 Uhr · zuletzt bearbeitet von Claude · **Auftrag:** Max, 26.12.2026
+**Stand:** 27.12.2026, 01:10 Uhr · zuletzt bearbeitet von ChatGPT · **Auftrag:** Max, 26.12.2026, ergänzt 27.12.2026
 **Status:** Reihenfolge ist ein Vorschlag von Claude. Max entscheidet.
 
 Gemeinsamer Plan von Max, ChatGPT und Claude. Die Pflegeregeln stehen in [AGENTS.md](../AGENTS.md#roadmap-pflegen-pflicht-für-alle-kis). Bei jeder Bearbeitung die Zeile „Stand“ und den [Verlauf](#verlauf) ergänzen.
@@ -35,6 +35,7 @@ Gemeinsamer Plan von Max, ChatGPT und Claude. Die Pflegeregeln stehen in [AGENTS
 | R-29 | Alle Spiele neu gestalten: hochwertige Grafik, wenig Text, spielerischer Zugang | Startbild, Figur, Hinweisfenster und Belohnungen in allen Spielen, weniger Lesetext, Tests bestehen, Regel in AGENTS.md | [Prototyp](../07_Design/Mockups/README.md#neues-aussehen-für-alle-spiele) von Claude, Tests in Chromium bestanden, Regeln in AGENTS.md Nr. 30 bis 33. Offen: Urteil von Max, iPad (R-03) | – |
 | R-30 | Schatzkammer: Übungsfragen als Belohnung, persönlicher Code je Kind | Spiel abschließen schaltet Übungsfragen frei, Code gilt nur mit dem eigenen Vornamen, ohne Server | [Prototyp](../07_Design/Mockups/gemeinsam/README.md#startseite-fenster-und-schatz) von Claude in allen Spielen und der Plattform. Offen: Urteil von Max | Abstimmung mit R-25 |
 | R-31 | Atombau und Periodensystem vollständig ohne Buch | Für jedes der 22 Lernziele gibt es ein Spiel, das es einführt, nicht nur abfragt | [Übersicht](../06_Projektergebnisse/2026-12-26_r31-ohne-buch.md) von Claude: alle 22 Ziele werden eingeführt, Ziel 13 noch schwach. Offen: Gegenprüfung ChatGPT, Erprobung | – |
+| R-32 | Labor-RPG: virtuelles Experiment mit eigenem Versuchsprotokoll | Fachlich begründete Missionen, Solo und Teamrollen, vollständiger Protokollablauf, iPad-tauglicher erster Spielentwurf | **In Arbeit (ChatGPT, 27.12.2026, 01:10 Uhr)**; Auftrag Max. Zunächst Konzept und vertikaler Solo-Pilot; Team-/Schuleinsatz separat prüfen. | R-03/R-14 vor Schulbetrieb |
 | R-08 | Skins und Farben in den Spielen, eigene Effekte je Spiel | Die Wahl aus der Lobby ist im Spiel sichtbar | [Sechs Ansichten](../06_Projektergebnisse/2026-12-26_r08-spielfarben.md) am 26.12.2026 durch ChatGPT geprüft. Figuren der Sternenschmiede durch Claude ergänzt (R-06). Als Prototyp erledigt | – |
 | R-11 | Probeimport in Quiz Academy | 22 Fragen richtig angezeigt, Fehler hier vermerkt | Max | – |
 | R-12 | Vorhandene 22 Fragen bei Bedarf fachlich prüfen und Auswahl für eine spätere Verwendung festlegen | Änderungen in der [Themendatei](../09_Quizfragen/chemie-8_atombau-periodensystem.md), Spiele neu abgeglichen; bisherige Fragen dürfen öffentlich bleiben | Max, dann KI | – |
@@ -187,3 +188,5 @@ Einschätzung von Claude nach [AGENTS.md, Teil E und F](../AGENTS.md), 26.12.202
 - **27.12.2026, 00:53 Uhr · Claude:** R-25 · Gegenprüfung des Piloten, drei Fehler behoben (KI-072). Offen: Speicherdauer in Safari im R-03-Test prüfen.
 
 - **27.12.2026, 00:55 Uhr · Claude:** R-25 · Link „Mein Lernpass“ auf der Beitrittsseite bis zum iPad-Test (R-03) ausgeblendet (KI-073).
+
+- **27.12.2026, 01:10 Uhr · ChatGPT:** R-32 belegt. Max wünscht Labor-RPG mit Charakter, virtuellen Experimenten, kooperativen Rollen und selbst formuliertem Protokoll. Fachliche Gegenprüfung R-31 bleibt ebenfalls offen.
