@@ -1,6 +1,6 @@
 # Lernspiele in Scobees einbinden
 
-**28.12.2026, 00:40 Uhr · Claude · Version 1 · Status: Prüfung, nichts umgesetzt** · Auftrag von Max · R-50
+**28.12.2026, 00:33 Uhr · Claude · Version 1 · Status: Prüfung, nichts umgesetzt** · Auftrag von Max · R-50
 
 ## Ergebnis
 

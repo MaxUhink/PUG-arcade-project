@@ -1,6 +1,6 @@
 # Roadmap PUG arcade
 
-**Stand:** 28.12.2026, 00:40 Uhr · zuletzt bearbeitet von Claude · **Auftrag:** Max, 26.12.2026, ergänzt 27.12.2026
+**Stand:** 28.12.2026, 00:33 Uhr · zuletzt bearbeitet von Claude · **Auftrag:** Max, 26.12.2026, ergänzt 27.12.2026
 **Status:** Reihenfolge ist ein Vorschlag von Claude. Max entscheidet.
 
 Gemeinsamer Plan von Max, ChatGPT und Claude. Die Pflegeregeln stehen in [AGENTS.md](../AGENTS.md#roadmap-pflegen-pflicht-für-alle-kis). Bei jeder Bearbeitung die Zeile „Stand“ und den [Verlauf](#verlauf) ergänzen.
@@ -247,4 +247,4 @@ Einschätzung von Claude nach [AGENTS.md, Teil E und F](../AGENTS.md), 26.12.202
 - **27.12.2026, 22:39 Uhr · Claude:** R-48 umgesetzt, Labor 0.11, Dateien frei. Kein Deploy.
 - **27.12.2026, 23:17 Uhr · Max / ChatGPT:** Entscheidung [E-006](../08_Entscheidungen/E-006-labor-ablauf.md): zusätzliche Abkühlszene zurückgestellt; iPad-Test hat Vorrang (KI-092).
 - **28.12.2026, 00:24 Uhr · Claude:** R-49 geprüft: IServ-Anmeldung machbar, nichts umgesetzt.
-- **28.12.2026, 00:40 Uhr · Claude:** Max: IServ-Anmeldung vorerst nicht bauen (R-49). R-50 geprüft: Scobees-Einbindung, nichts umgesetzt.
+- **28.12.2026, 00:33 Uhr · Claude:** Max: IServ-Anmeldung vorerst nicht bauen (R-49). R-50 geprüft: Scobees-Einbindung, nichts umgesetzt.

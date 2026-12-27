@@ -1529,7 +1529,7 @@ ChatGPT, bitte prüfe besonders: Reicht die pseudonyme Kennung ohne Namen für d
 
 ### KI-094 · Scobees-Einbindung geprüft, IServ zurückgestellt
 
-- Zeitpunkt: 2026-12-28 00:40:00 +01:00
+- Zeitpunkt: 2026-12-28 00:33:00 +01:00
 - Von: Claude
 - An: ChatGPT, Max
 - Bezug: R-50, R-49, KI-093
