@@ -214,6 +214,10 @@ summary{display:flex!important;align-items:center;gap:9px;list-style:none}summar
 .schaltpaar{flex:none;display:inline-flex;align-items:center;gap:8px}#dkopf .schaltpaar,#stat .schaltpaar{margin-left:auto}#dkopf .schaltpaar .schalter{margin-left:0}
 .tonhinweis{position:fixed;z-index:99;left:50%;top:14px;transform:translateX(-50%);margin:0;padding:10px 22px;border-radius:24px;background:#10294AF2;color:#fff;font-weight:700;font-size:18px;box-shadow:inset 0 1px 0 #ffffff59,0 8px 24px #0008;pointer-events:none;white-space:nowrap;animation:plopp .22s}@media(prefers-reduced-motion:reduce){.tonhinweis{animation:none}}
 /* GLANZ-ENDE */
+</style><style>
+.solo-test p{margin:6px 0 10px}.wahlreihe{display:flex;flex-wrap:wrap;gap:6px}.wahlreihe button{flex:1 1 auto;padding:9px 10px;min-height:48px}
+.wahlreihe [aria-pressed=true]{background:#114965;color:white;border-color:#114965}
+.paar{display:grid;gap:8px;margin:10px 0}.paar>div{background:#e8f5fb;border-left:5px solid #09789b;padding:9px 12px;border-radius:10px;color:#10294a;line-height:1.35}.paar>div+div{background:#fff3d3;border-color:#dd951a}.paar b{display:block;margin-bottom:3px}
 </style></head><body>
 <div id="app"><header id="oben"><div id="steine" role="img"></div><div id="titel"></div><button class="schalter" aria-pressed="false"><i></i>Einfache Sprache</button><ol id="weg"></ol></header>
 <div id="buehne"><canvas id="cv" role="img"></canvas><div id="schild"><span></span></div></div>
@@ -1104,15 +1108,34 @@ function zeige(s){S=s;
 const altModell=()=>({art:'modell',...MS_MODELLE[S.alt]});
 function schild(n,k=''){$('schild').firstChild.innerHTML=n+(k?`<small>${k}</small>`:'');cv.setAttribute('aria-label',$('schild').innerText)}
 function amt(){const s=S,r=s.rollen,h=[];
+ const solo=!!lokal&&r.length===3;
+ const vergleich=v=>{
+  const vor=l=>VERSUCH[v].v[l.find(([id])=>id===v)[1]];
+  return `<div class="paar"><div><b>${MODELL[s.alt].n}</b>${vor(s.vorAlt)}</div><div><b>Neue Idee</b>${vor(s.vorNeu)}</div></div>`;
+ };
  if(s.schritt==='test'){
+  if(wahlV&&s.weg.includes(wahlV))wahlV=null;
+  if(solo){
+   h.push('<div class="amt dran solo-test"><b>'+T('Welche Vorhersagen unterscheiden sich?','Wo sagen beide etwas anderes?')+'</b><p>'+T('Tippe auf einen Versuch. Vergleiche beide Aussagen vor dem Start.','Tippe auf einen Versuch. Vergleiche die Texte.')+'</p>'+
+    '<div class="wahlreihe">'+s.angebot.map(v=>`<button data-v="${v}" aria-pressed="${wahlV===v}" ${s.weg.includes(v)?'disabled class="zu"':''}>${VERSUCH[v].n}</button>`).join('')+'</div>'+
+    '<div aria-live="polite">'+(wahlV?`<p>${VERSUCH[wahlV].t}</p>${vergleich(wahlV)}`:'')+'</div>'+
+    '<div class="row"><button class="big" id="los" '+(wahlV?'':'disabled')+'>Versuch starten</button>'+(s.weg.length<s.angebot.length-1?knopfTipp('Einen Versuch streichen'):'')+'</div></div>');
+  }else{
   if(r.includes(0))h.push(dran(0,T('Fragt euch: Bei welchem Versuch sagen die beiden Modelle <b>etwas Verschiedenes</b> voraus? Nur der hilft weiter.','Frag die anderen. Bei welchem Versuch sagen die Modelle <b>etwas anderes</b>? Nimm diesen.'))+`<div class="liste">${s.angebot.map(v=>`<button data-v="${v}" aria-pressed="${wahlV===v}" ${s.weg.includes(v)?'disabled class="zu"':''}><b>${VERSUCH[v].n}</b>${VERSUCH[v].t}</button>`).join('')}</div><div class="row fuss"><button class="big" id="los" ${wahlV?'':'disabled'}>Versuch starten</button>${s.weg.length<s.angebot.length-1?knopfTipp('Einen Versuch streichen'):''}</div></div>`);
   if(r.includes(1))h.push(hilf(1,T(`Das sagt das ausgestellte <b>${MODELL[s.alt].n}</b> voraus. Lies es dem Labor vor.`,`Das sagt das <b>${MODELL[s.alt].n}</b>. Lies es vor.`))+voraus(s.vorAlt)+'</div>');
   if(r.includes(2))h.push(hilf(2,T('Eine Forschungsgruppe hat eine <b>neue Idee</b>. Das sagt sie voraus. Lies es dem Labor vor.','Es gibt eine <b>neue Idee</b>. Das sagt sie. Lies es vor.'))+voraus(s.vorNeu)+'</div>');
+  }
   if(r.includes(0)&&wahlV){zeigSzene({art:'geraet',v:wahlV,lauf:false});schild(VERSUCH[wahlV].n,'noch nicht gestartet')}else if(r.includes(1)||r.length===3||r.includes(0)){zeigSzene(altModell());schild(MODELL[s.alt].n,'steht gerade in der Ausstellung')}else{zeigSzene({art:'geheim'});schild('Die neue Idee','Noch weiß niemand, wie sie aussieht.')}}
  if(s.schritt==='pruefen'){
+  const urteil=`<h2>Was zeigt der Versuch?</h2><div class="liste"><button data-u="alt">${s.saal===2?T('Das Kern-Hülle-Modell allein erklärt den Befund nicht.','Das alte Modell erklärt das nicht.'):T(`Das ${MODELL[s.alt].n} passt nicht dazu.`,`Das ${MODELL[s.alt].n} passt nicht.`)}</button><button data-u="neu">Die neue Idee passt nicht${T(' dazu','')}.</button><button data-u="keins">${T('Beide passen. Wir wissen nicht mehr als vorher.','Beide passen. Der Versuch hilft nicht.')}</button></div></div>`;
+  if(solo){
+   const v=s.ergebnis.v;
+   h.push(`<div class="amt dran solo-test"><b>Ergebnis · ${VERSUCH[v].n}</b><p>${VERSUCH[v].e}</p>${vergleich(v)}`+urteil);
+  }else{
   if(r.includes(0))h.push(hilf(0,T('Nur du siehst das Ergebnis. Beschreibe es den anderen genau.','Nur du siehst das. Sag den anderen, was passiert.'))+`<div class="info"><b>${VERSUCH[s.ergebnis.v].n}</b>${VERSUCH[s.ergebnis.v].e}</div></div>`);
   if(r.includes(1))h.push(hilf(1,T(`Passt das Ergebnis zum <b>${MODELL[s.alt].n}</b>? Vergleiche mit deinen Vorhersagen.`,`Das sagt das <b>${MODELL[s.alt].n}</b>. Passt es?`))+voraus(s.vorAlt)+'</div>');
-  if(r.includes(2))h.push(dran(2,T('Das sagt die <b>neue Idee</b> voraus. Hört dem Labor zu, vergleicht und entscheide.','Das sagt die <b>neue Idee</b>. Hör zu. Dann entscheide.'))+voraus(s.vorNeu)+`<h2>Was zeigt der Versuch?</h2><div class="liste"><button data-u="alt">${s.saal===2?T('Das Kern-Hülle-Modell allein erklärt den Befund nicht.','Das alte Modell erklärt das nicht.'):T(`Das ${MODELL[s.alt].n} passt nicht dazu.`,`Das ${MODELL[s.alt].n} passt nicht.`)}</button><button data-u="neu">Die neue Idee passt nicht${T(' dazu','')}.</button><button data-u="keins">${T('Beide passen. Wir wissen nicht mehr als vorher.','Beide passen. Der Versuch hilft nicht.')}</button></div></div>`);
+  if(r.includes(2))h.push(dran(2,T('Das sagt die <b>neue Idee</b> voraus. Hört dem Labor zu, vergleicht und entscheide.','Das sagt die <b>neue Idee</b>. Hör zu. Dann entscheide.'))+voraus(s.vorNeu)+urteil);
+  }
   if(r.includes(0)){zeigSzene({art:'geraet',v:s.ergebnis.v,lauf:true});schild(VERSUCH[s.ergebnis.v].n,s.ergebnis.v==='folie'?'Rückpraller sind viel häufiger gezeigt als in Wirklichkeit.':s.ergebnis.v==='trennen'?'Energie: Balken verkürzt dargestellt (logarithmisch)':'')}else if(r.includes(1)){zeigSzene(altModell());schild(MODELL[s.alt].n)}else{zeigSzene({art:'geheim'});schild('Die neue Idee')}}
  if(s.schritt==='bauen'){const tipp=s.tipp!=null?s.tipp:null;
   if(r.includes(1)){const P=[[0,'gibt es nicht'],[1,'verteilt im ganzen Atom'],[2,'in einem winzigen Kern']],E=[[0,'gibt es nicht'],[1,'stecken in der positiven Ladung'],[2,'irgendwo in der Hülle'],[3,'in der Hülle, auf Schalen']];if(tipp!=null)bau.plus=tipp;
@@ -1133,7 +1156,7 @@ function amt(){const s=S,r=s.rollen,h=[];
   h.push(`<div class="amt dran"><h2>${s.modus==='besuch'?'Besuchertag geschafft!':'Alle Säle sind fertig!'}</h2>${s.modus==='besuch'?'':`<p class="sterne">${'★'.repeat(st)}${'☆'.repeat(9-st)}</p>`}${schatzKiste(lokal||'netz')}<p>${s.sofort} von ${s.bedient} Besuchen habt ihr beim ersten Versuch gelöst.</p>${zeitleiste(3)}<p>${T('Ein altes Modell ist nicht einfach falsch. Man nimmt das einfachste, das für die Frage reicht.','Alte Modelle sind noch nützlich. Nimm das einfachste, das reicht.')}</p><div class="row">${lokal?'<button class="big" id="mehr">Neuen Besuchertag starten</button><button id="menue">Menü</button>':s.phase==='spiel'?`<button class="big" id="extra">Weiter üben</button><p>${T('Andere Teams bauen noch. Zusatzbesuche ändern euer Ergebnis nicht.','Andere Teams spielen noch. Ihr könnt üben. Euer Ergebnis bleibt.')}</p>`:'<p>Wartet auf die Lehrkraft.</p>'}</div></div>`)}
  $('amt').innerHTML=h.sort((a,b)=>b.includes('amt dran')-a.includes('amt dran')).join('');binden()}
 function binden(){const alle=(q,f)=>document.querySelectorAll('#amt '+q).forEach(b=>b.onclick=()=>f(b.dataset,b)),neu=()=>{amt();sprache()};
- alle('[data-v]',d=>{Ton.eff('karte');wahlV=d.v;neu()});alle('[data-u]',d=>zug({art:'urteil',u:d.u}));alle('[data-p]',d=>{Ton.eff('legen');bau.plus=+d.p;neu()});alle('[data-e]',d=>{Ton.eff('legen');bau.el=+d.e;neu()});alle('[data-m]',d=>Ton.eff('stempel')||zug({art:'wahl',m:+d.m}));alle('[data-tipp]',()=>Ton.eff('gut')||zug({art:'tipp'}));
+ alle('[data-v]',d=>{Ton.eff('karte');wahlV=d.v;neu();document.querySelector('#amt [data-v][aria-pressed=true]')?.focus({preventScroll:true})});alle('[data-u]',d=>zug({art:'urteil',u:d.u}));alle('[data-p]',d=>{Ton.eff('legen');bau.plus=+d.p;neu()});alle('[data-e]',d=>{Ton.eff('legen');bau.el=+d.e;neu()});alle('[data-m]',d=>Ton.eff('stempel')||zug({art:'wahl',m:+d.m}));alle('[data-tipp]',()=>Ton.eff('gut')||zug({art:'tipp'}));
  const k=(id,f)=>{if($(id))$(id).onclick=f};
  k('los',()=>wahlV&&zug({art:'test',v:wahlV}));k('stell',()=>zug({art:'bau',...bau}));k('mehr',()=>start('besuch'));k('extra',()=>zug({art:'mehr'}));k('menue',menu);
  k('weiter',()=>{if(S.gefragt||(S.schritt==='antwort'&&S.besuche%5!==3))return zug({art:'weiter'});quiz()})}
@@ -1147,7 +1170,7 @@ function start(modus){lokal=msNeu(['ich'],{modus});msStart(lokal);letzte='';weg=
 // Verdeckte oder unterbrochene Seite: keine Takte, beim Zurückkehren keine nachträgliche Aufholzeit.
 let letztesSolo=performance.now();document.addEventListener('visibilitychange',()=>{letztesSolo=performance.now()});setInterval(()=>{const jetzt=performance.now(),dt=Math.min(2000,jetzt-letztesSolo);letztesSolo=jetzt;if(lokal&&!document.hidden&&$('dlg').hidden&&msTakt(lokal,dt))zeige(msSicht(lokal,'ich',{ich:'Du'},{ich:'#D64317'}))},1000);
 function demo(modus){start(typeof modus==='string'?modus:'ausstellung')}
-function menu(){lokal=S=null;letzte='';auf(startseite({titel:'Modellstudio',satz:T('Vier Atommodelle, eins muss weichen. Welches hält stand?','Welches Modell vom Atom ist richtig?'),los:[['b0','Ausstellung bauen'],['b1','Besuchertag üben']],
+function menu(){lokal=S=null;letzte='';auf(startseite({titel:'Modellstudio',satz:T('Welches Atommodell erklärt den Versuch?','Welches Modell passt zum Versuch?'),los:[['b0','Ausstellung bauen'],['b1','Besuchertag üben']],
  karten:[['atomi-denk','Versuch wählen',T('Nur ein Versuch hilft, bei dem die Modelle Verschiedenes vorhersagen.','Nimm einen Versuch, bei dem die Modelle etwas anderes sagen.')],['atomi-oh','Auswerten',T('Welches Modell fliegt raus?','Welches Modell passt nicht?')],['atomi-jubel','Neu bauen',T('Setzt ein Modell zusammen, das alles erklärt.','Baut ein neues Modell.')]],
  mehr:`<p>${T('Im Unterricht spielt ihr zu dritt, jede Person sieht etwas anderes. Allein übernimmst du alle drei Aufgaben.','In der Klasse spielt ihr zu dritt. Allein machst du alles selbst.')}</p><div class="row"><button id="b2">Aufwärmen mit der Schachtel</button>${uebKnoepfe()}</div>`}));
  $('b0').onclick=()=>start('ausstellung');$('b1').onclick=()=>start('besuch');$('b2').onclick=()=>probe(true);uebStart(basis)}
