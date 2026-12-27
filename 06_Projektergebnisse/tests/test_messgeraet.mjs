@@ -16,7 +16,7 @@ for(const nr of nummern){const l=R.auftraege(nr);assert.equal(l.length,9);assert
  for(let k=0;k<3;k++){const o=l.slice(k*3,k*3+3).filter(a=>!R.reicht(a.bekannt,a.ziel)).length;assert(o===1||(k&&o===2))}
  l.forEach((a,i)=>{gesamt++;arten.add(a.bekannt.join('')+a.ziel);
   assert.equal(a.zahlen.length,4);assert.equal(new Set(a.zahlen).size,4);assert(a.zahlen.includes(a.atom[a.ziel]));assert(a.zahlen.every(x=>x>0));
-  if(!R.reicht(a.bekannt,a.ziel)){offen++;const g=R.gegenbeispiel(a.atom,a.bekannt,a.ziel);assert(g&&g.every(s=>a.zahlen.includes(s[a.ziel])));
+  if(!R.reicht(a.bekannt,a.ziel)){offen++;const g=a.paar;assert(g&&g.every(s=>a.zahlen.includes(s[a.ziel])));
    const dunkel=[...R.GROESSEN].filter(x=>x!==a.ziel&&!a.bekannt.includes(x));assert(dunkel.some(x=>R.messung(a.bekannt,x,a.ziel)==='noetig'),'keine Messung hilft')}
   // Zu zweit: zusammen alles, nichts doppelt
   const A=R.meineAnzeigen(a,i,0),B=R.meineAnzeigen(a,i,1);assert.equal(new Set([...A,...B]).size,3);assert.equal(A.length+B.length,3);
