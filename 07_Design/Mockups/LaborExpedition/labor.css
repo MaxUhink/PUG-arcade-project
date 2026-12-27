@@ -15,3 +15,8 @@
 #blindlos{display:block;margin:10px 0}.blind-box{max-width:860px;margin:12px auto;padding:18px}.blind-box .reihe{display:flex;flex-wrap:wrap;gap:10px}.blind-box figcaption small{display:block;font-size:16px}
 .blind-box .actions{display:flex;flex-wrap:wrap;gap:10px}.blind-gruende{display:grid;gap:8px;margin-bottom:12px}.blind-gruende button{text-align:left;font-size:17px;line-height:1.35}
 .blind-box [aria-pressed=true]{outline:4px solid #00677c}
+#b-notiz{display:block;width:100%;margin:6px 0 12px;font:inherit;border:2px solid #52758a;border-radius:12px;padding:10px}.blind-box label{display:block;margin-top:12px;font-weight:700}
+.blind-box .reihe{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,108px),1fr));padding:14px 10px 12px;gap:12px;margin:10px 0}
+.blind-box .mini{align-content:start;text-align:center;padding:8px 2px;background:#153047;border-radius:12px;font-size:16px;line-height:1.25}
+.blind-box .mini small{color:#bcecff;margin-top:3px}
+.blind-box .reihe:empty{display:none}
