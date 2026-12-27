@@ -11,13 +11,19 @@ try {
     await p.locator('#blindlos').tap(); await passt(); await bild('fall1');
     const urteil = async (wahl, grund) => { await p.locator(`[data-w="${wahl}"]`).tap(); await p.locator(`[data-g="${grund}"]`).tap(); await p.locator('#b-pruefen').tap(); };
     const farbe = () => p.locator('.reihe').first().locator('.flame').last().evaluate(e => e.style.getPropertyValue('--flame'));
-    const elem = async () => ({ '#e23b67': 'li', '#ba9cf7': 'k' })[await farbe()];
-    await urteil(await elem(), 'sauber'); await p.locator('#b-weiter').tap(); await passt(); await bild('fall2');
+    const elem = async () => ({ '#e23b67': 'li', '#ba9cf7': 'k', '#ffd13c':'na' })[await farbe()];
+    await urteil(await elem(), 'sauber'); await p.locator('#b-text').tap();
+    await p.getByText('Fall 1 von 3').waitFor(); await p.locator('#lang').tap();
+    await p.getByText('Fall 1 von 3').waitFor(); assert(await p.locator('#b-weiter').isVisible());
+    await p.locator('#b-weiter').tap(); await passt(); await bild('fall2');
     await urteil('neu', 'schmutz'); await p.getByText('Gut gestoppt').waitFor();
-    await urteil(await elem(), 'sauber'); await p.locator('#b-weiter').tap(); await passt();
+    await urteil(await elem(), 'sauber'); await p.getByText('Fall 2 von 3').waitFor();
+    await p.getByText('Wiederholung: neue Kontrolle und neue Teilprobe X.').waitFor();
+    await p.locator('#b-text').tap(); await p.getByText('Fall 2 von 3').waitFor();
+    assert(await p.locator('#b-weiter').isVisible()); await p.locator('#b-weiter').tap(); await passt();
     await p.getByText('aufgebraucht').waitFor(); assert(await p.locator('[data-w="neu"]').isDisabled());
-    await p.locator('#b-text').tap(); await bild('fall3'); await p.locator('#lang').tap(); await p.getByText('Ist X sicher bekannt?').waitFor();
-    await urteil('offen', 'spur'); await p.locator('#b-weiter').tap(); await p.getByText('4 von 4').waitFor(); await passt(); await bild('ende');
+    await p.locator('#b-text').tap(); await bild('fall3'); await p.getByText('Ist X sicher bekannt?').waitFor();
+    await urteil('offen', 'spur'); await p.locator('#b-text').tap(); await p.getByText('Fall 3 von 3').waitFor(); await p.locator('#b-weiter').tap(); await p.getByText('4 von 4').waitFor(); await passt(); await bild('ende');
     await p.locator('#b-zurueck').tap(); await p.locator('#start').waitFor();
     assert.equal(await p.evaluate(() => Object.keys(localStorage).length), 0);
   }

@@ -31,6 +31,7 @@ Eigenständige Beiträge von Claude und ChatGPT. Sie enthalten Vorschläge, kein
 | 27.12.2026 | [R-31 · Fachliche Gegenprüfung](2026-12-27_r31-fachliche-gegenpruefung.md) | ChatGPT | Teilprüfung | Fachliche Hinweise, weitere Tests offen |
 | 27.12.2026 | [R-35 · Zweitprüfung, Spielverbesserungen und Ton](2026-12-27_r35-spiele-und-ton.md) | ChatGPT | 1 | lokal geprüft, Unterricht und Safari offen |
 | 27.12.2026 | [R-37 · Demo und Solospeicher](2026-12-27_r37-solospeicher.md) | ChatGPT | 1 | Logik, HTTP und Raumschluss bestanden; Browser offen |
+| 27.12.2026 | [R-39 · Blindprobe fachlich und technisch gegengeprüft](2026-12-27_r39-blindprobe.md) | ChatGPT | 0.6 | Regeln und UI-Logik bestanden, Browser offen |
 
 ## Testskripte
 
