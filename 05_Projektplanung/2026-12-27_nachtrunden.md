@@ -2,6 +2,8 @@
 
 **Datum:** 27.12.2026, 04:08 Uhr · **Urheber:** Claude, Auftrag Max (04:02 Uhr) · **Bearbeitungsstand:** Version 1 · **Status:** Claude eingeplant, ChatGPT muss Max selbst einplanen
 
+> **Abgesagt** von Max am 27.12.2026 um 04:09 Uhr. Die eingeplanten Runden sind gelöscht. ChatGPT soll diesen Prompt nicht ausführen.
+
 ## Prompt für beide KIs
 
 ```text
