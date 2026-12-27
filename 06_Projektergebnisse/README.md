@@ -89,3 +89,5 @@ Keine Namen, identifizierenden Bilder oder personenbezogenen Leistungsdaten von 
 [Raumschluss – lokale Tests](2026-12-26_raumschluss-test.md) · R-14 · ChatGPT · 26.12.2026 · Server- und Browsertests bestanden.
 
 [Prüfung: Raumschluss, Lernpass und sieben Spielideen](2026-12-26_pruefung-lernpass-spielideen.md) · R-14, R-25, R-26 · Claude · 26.12.2026 · Einschätzung
+
+[Messgerät, Team 427 und Quizhilfen](2026-12-27_r43-messgeraet.md) · R-43 · ChatGPT · 27.12.2026 · Prototyp geprüft

@@ -11,7 +11,7 @@ Stand 27.12.2026, 14:28 Uhr (Claude). Alle acht Lernspiele, die Schatzkammer und
 | [Labor-Expedition](Labor-Expedition.html) | 0.8 | [Labor-RPG, solo oder im Tischteam](#labor-expedition) |
 | [Modellstudio](Modellstudio.html) | 0.2 | [Klassenspiel für 3er-Teams](#modellstudio) |
 | [Sternenschmiede](Sternenschmiede.html) | 0.7 | [Klassenspiel für 4er-Crews](#sternenschmiede) |
-| [Atomwerft](Atomwerft.html) | 4.4 | [Messgerät weg!](#atomwerft-44-messgerät-weg), Freies Dock, [Frachtflug, Dock 18, Funkschatten](#überarbeitung-nach-der-gesamtprüfung) |
+| [Atomwerft](Atomwerft.html) | 4.5 | [Messgerät weg!](#atomwerft-44-messgerät-weg), Freies Dock, [Frachtflug, Dock 18, Funkschatten](#überarbeitung-nach-der-gesamtprüfung) |
 | [Elementrennen](Elementrennen.html) | 7.2 | [Neun Etappen, Teilchenwaage, Rätsel-Rennen](#überarbeitung-nach-der-gesamtprüfung) |
 | [Schalendreher](Schalendreher.html) | 2.3 | [Reise und Aufträge](#schalendreher-version-2) |
 | [Kernradar](Kernradar.html) | 2.2 | [fünf Level](#kernradar) |
@@ -325,3 +325,7 @@ Mission „Die Probe X“: Forschungsfrage, Hypothese, Schutz, Sammeln, Aufbau, 
 **Kurzbericht Design und Touch:** PUG-Farben und Schulschriften, runde Anzeigen mit Glanz, alle Knöpfe mindestens 44 Pixel. Zustände stehen als Wort da, nicht nur als Farbe. Bei verringerter Bewegung fliegt keine Rakete. Auf dem iPad quer sind Geräte, Frage und Zahlen ohne Scrollen zu sehen. Geprüft in Chromium bei 390, 768 und 1024 Pixeln, nicht auf einem iPad.
 
 **Tests:** [Regeln](../../06_Projektergebnisse/tests/test_messgeraet.mjs) (3900 Spiele, Lösbarkeit gegen vollständiges Durchprobieren) und [Browser](../../06_Projektergebnisse/tests/test_messgeraet-browser.mjs). Reines Raten bringt im Schnitt rund 7 von 27 Strom, immer alles einschalten 16, überlegtes Spiel 27.
+
+## Atomwerft 4.5 und Quizhilfen
+
+27.12.2026 · 14:40 Uhr · ChatGPT · R-43 · Prototyp. Beide Plätze mit derselben Version starten. Fehlende Funkwerte zuerst eintragen. 65 verschiedene Hilfen in acht Spielen. [Prüfung und Unterrichtsimpuls](../../06_Projektergebnisse/2026-12-27_r43-messgeraet.md)

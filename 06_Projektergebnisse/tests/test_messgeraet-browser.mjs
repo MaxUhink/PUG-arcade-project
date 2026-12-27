@@ -27,6 +27,17 @@ try{
  for(let i=0;i<9;i++){let s=await Promise.all(d.map(lage));assert.deepEqual(s[0].atom,s[1].atom);
   // Dunkles, nötiges Gerät: wer es hat, schaltet ein. Danach trägt die andere Person den Wert ein.
   const holen=async(q,x,wert)=>{await q.tap('#geraet-'+x);await q.fill('#funkwert','99');await q.tap('#funkok');assert(await q.locator('#funkwert').isVisible());if(bild&&i<1)await q.screenshot({path:`${bild}/duo_funk.png`});await q.fill('#funkwert',''+wert);await q.tap('#funkok')};
+  for(const [r,q] of d.entries()){
+   const t=s[r];
+   for(const x of t.an.filter(k=>!t.da.includes(k))){
+    // Selbst die richtige Zahl darf den Austausch nicht überspringen.
+    await q.tap('[data-zahl="'+t.wert+'"]');
+    assert.equal((await lage(q)).fertig,false);
+    assert.equal((await lage(q)).akku,3);
+    assert.equal(await q.evaluate(()=>document.activeElement.id),'geraet-'+x);
+    await holen(q,x,t.atom[x]);
+   }
+  }
   if(s[0].offen){const x=s[0].hilft,wer=await d[0].evaluate(x=>messMein(x),x)?0:1;await d[wer].tap('#geraet-'+x);await holen(d[1-wer],x,s[0].atom[x])}
   for(const [r,q] of d.entries()){s=await lage(q);for(const x of s.an)if(!s.da.includes(x))await holen(q,x,s.atom[x]);if(bild&&i===3)await q.screenshot({path:`${bild}/duo${r}.png`,fullPage:true});await passt(q,'Duo '+r+' '+i);assert.equal((await lage(q)).akku,3);await q.tap(`[data-zahl="${s.wert}"]`)}
   const z=await Promise.all(d.map(q=>q.locator('.tor p b').innerText()));
