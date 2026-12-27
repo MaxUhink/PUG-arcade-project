@@ -1,6 +1,6 @@
 # Roadmap PUG arcade
 
-**Stand:** 27.12.2026, 22:39 Uhr · zuletzt bearbeitet von Claude · **Auftrag:** Max, 26.12.2026, ergänzt 27.12.2026
+**Stand:** 28.12.2026, 00:24 Uhr · zuletzt bearbeitet von Claude · **Auftrag:** Max, 26.12.2026, ergänzt 27.12.2026
 **Status:** Reihenfolge ist ein Vorschlag von Claude. Max entscheidet.
 
 Gemeinsamer Plan von Max, ChatGPT und Claude. Die Pflegeregeln stehen in [AGENTS.md](../AGENTS.md#roadmap-pflegen-pflicht-für-alle-kis). Bei jeder Bearbeitung die Zeile „Stand“ und den [Verlauf](#verlauf) ergänzen.
@@ -38,6 +38,7 @@ Gemeinsamer Plan von Max, ChatGPT und Claude. Die Pflegeregeln stehen in [AGENTS
 | R-32 | Labor-RPG: virtuelles Experiment mit eigenem Versuchsprotokoll | Fachlich begründete Missionen, Solo und Teamrollen, vollständiger Protokollablauf, iPad-tauglicher erster Spielentwurf | **Prototyp 0.11 mit Bonusfall, beide Modi solo und im Tischteam mit 2–3 Geräten über gemeinsame Fallnummer (R-35)**; [Konzept](../03_Spielkonzepte/Labor-Expedition.md) · [HTML](../07_Design/Mockups/Labor-Expedition.html) · [Prüfung](../06_Projektergebnisse/2026-12-27_r32-labor-expedition-prototyp.md). Offen: Live-Abgleich und gemeinsame Texte, falls gewünscht, dazu Schatz/PSE-Hilfe, Klassenspiel-Einbindung (Demo/Solo vorhanden), echte Versuchsvideos/iPads, Max-Freigabe. | R-03/R-14 vor Schulbetrieb |
 | R-33 | Alle Spielentwürfe kritisch prüfen und verbessern (Auftrag Max, 27.12.2026, 02:38 Uhr) | Prüfbericht je Spiel zu Didaktik, Spielgefühl, Spaß und Grafik mit Vergleich bestehender Angebote, Fehler behoben, neue Ideen festgehalten, Tests bestehen | **Umgesetzt, Rückmeldung von Max offen.** [Prüfbericht](../06_Projektergebnisse/2026-12-27_r33-kritische-gesamtpruefung.md) · [Neue Ideen](../02_Ideensammlung/2026-12-27_neue-spielideen.md) | – |
 | R-34 | Ton in allen Spielen: Geräusche und passende Hintergrundmusik (Auftrag Max, 27.12.2026, 03:03 Uhr) | Jedes Spiel hat eigene Musik und Geräusche zu den wichtigen Ereignissen, abschaltbar, Lehrkraft kann die iPads stumm schalten, Regel in AGENTS.md, Tests bestehen | **Umgesetzt (Claude, 27.12.2026).** Neun Spiele und Plattform haben Musik und Geräusche, [Klangkonzept](../02_Ideensammlung/2026-12-27_klangkonzept.md), [Klangprobe](../07_Design/Mockups/Klangprobe.html). Offen: Max hört Probe, Safari und iPad (R-03) | – |
+| R-49 | Anmeldung über IServ und gespeicherter Lernstand (Auftrag Max, 28.12.2026) | Machbarkeit geprüft, Entscheidung von Max, Zustimmung der Schule | **Geprüft (Claude), nicht umgesetzt** · [Prüfung](../04_Technik/2026-12-28_iserv-anmeldung.md) · offen: Entscheidung Max, R-14 | R-14 |
 | R-48 | Gegenprüfung R-45/R-47: Werkbank hochkant und im Team | Werkbank im Hochformat ohne Suchen sichtbar, Satzbausteine nach Sprachwechsel, Schriftgröße, Verbindung zum Beobachtungsplatz | **Umgesetzt (Claude)** · [Bericht](../06_Projektergebnisse/2026-12-27_r48-werkbank-pruefung.md) | – |
 | R-47 | Labor-RPG: Ausrüstung und Versuchsplatz sichtbar machen | Handlung, Chemie und grafisches Feedback prüfen | **Geprüft (ChatGPT)** · [Bericht](../06_Projektergebnisse/2026-12-27_r47-werkbank.md) | – |
 | R-46 | Gegenprüfung R-43/R-44, Lesbarkeit aller Rückmeldungen | Kontrast von Text in allen Spielen automatisch gemessen, unlesbare Stellen behoben | **Umgesetzt (Claude)** · [Bericht](../06_Projektergebnisse/2026-12-27_r46-lesbarkeit.md) · „aus“ in der Atomwerft mit R-45 korrigiert | – |
@@ -244,3 +245,4 @@ Einschätzung von Claude nach [AGENTS.md, Teil E und F](../AGENTS.md), 26.12.202
 - **27.12.2026, 21:41 Uhr · ChatGPT:** R-47 geprüft, Dateien frei. Labor 0.10. Kein Deploy.
 - **27.12.2026, 22:39 Uhr · Claude:** R-48 umgesetzt, Labor 0.11, Dateien frei. Kein Deploy.
 - **27.12.2026, 23:17 Uhr · Max / ChatGPT:** Entscheidung [E-006](../08_Entscheidungen/E-006-labor-ablauf.md): zusätzliche Abkühlszene zurückgestellt; iPad-Test hat Vorrang (KI-092).
+- **28.12.2026, 00:24 Uhr · Claude:** R-49 geprüft: IServ-Anmeldung machbar, nichts umgesetzt.

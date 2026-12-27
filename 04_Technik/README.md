@@ -37,3 +37,5 @@ Code: [PUG-arcade](https://github.com/MaxUhink/PUG-arcade), öffentlich. Bis zum
 [Konzept für einen optionalen Lernpass mit JSON-Sicherung](2026-12-26_lernpass-lokal.md) (ChatGPT, R-25, Vorschlag). Der persönliche Übungsspeicher wird bei einer späteren Umsetzung von der flüchtigen Klassensitzung getrennt. Keine Änderung des bestehenden Plattformverhaltens.
 
 Reihenfolge und Zuständigkeit: [Roadmap](../05_Projektplanung/ROADMAP.md).
+
+[Anmeldung über IServ](2026-12-28_iserv-anmeldung.md) · R-49 · Claude · 28.12.2026 · Prüfung, nichts umgesetzt
