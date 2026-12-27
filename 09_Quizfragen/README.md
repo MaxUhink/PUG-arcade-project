@@ -73,6 +73,7 @@ Das Programm prüft nur die Form. Ob eine Frage fachlich stimmt, muss ein Mensch
 
 | Spiel | Wann kommt die Frage? | Was bringt die richtige Antwort? | Lernziele |
 |---|---|---|---|
+| [Labor-Expedition 0.1](../07_Design/Mockups/Labor-Expedition.html) (Solo-Entwurf, 27.12.2026, ChatGPT) | zwei Fragen nach Auswertung der Flammenfärbung | Rückmeldung, Fall bleibt abschließbar | 04 (P-04a), 22 (P-22e); PSE-Hilfe/Schatz/Wiederholung noch offen |
 | [Elementrennen v5](../07_Design/Mockups/Elementrennen.html) (**eingebaut**) | Boxenstopp nach jedem zweiten Atom, die Uhr steht | fünf Sekunden Turbo | 01, 02, 04, 12–17, 19–23 |
 | [Schalendreher](../07_Design/Mockups/Schalendreher.html) (eingebaut) | wenn eine Schale voll ist, sonst zwischen zwei Aufträgen | zehn Sekunden Zeitlupe | 01, 15, 19–22 |
 | [Klassenlabor](../07_Design/Mockups/Schalendreher.html) (R-24) | vor Auftrag 1, 3, 5 usw., bei Fehler erneut dasselbe Ziel bevorzugt | zehn Sekunden Zeitlupe oder Tipp bei „Orten“ | Bauen 15, 19 · Orten und Ableiten 02, 20, 21 |
@@ -117,3 +118,6 @@ ChatGPT hat die Logik der neuen Fassungen in Node.js mit simulierter Oberfläche
 **Browserprüfung, Claude, 25.12.2026, 17:31 Uhr:** Elementrennen v4 und Atomwerft liefen in Chromium bei 1180 × 820 und 390 × 800 vollständig durch, mit Quizpausen, Basisrunde und allen 22 Lernzielen. Keine Fehler, keine Netzanfragen. Safari und echte iPads sind ungeprüft.
 
 **Abgleich · 25.12.2026 · 17:34 Uhr · ChatGPT · Entwurf v4.** Die Simulation in Node.js lief für alle 136 Aufgaben mit richtiger und falscher Antwort in der Atomwerft, je 60 Serien ihrer drei Spiele und 40 Rennen samt Quizstopps. Die 22 Basisaufgaben beider Spiele und die vier Importdateien stimmen mit der Quelle überein. Kein Testimport in Quiz Academy und kein Test auf einem Schul-iPad. Die Chromium-Prüfung oben betrifft den Vorgängerstand.
+
+
+**R-32 · 27.12.2026 · ChatGPT:** Zwei vorhandene Poolfragen werden im lokalen Prototyp wörtlich genutzt; noch keine Generator-Anbindung. Die Flammenfärbung dient als Forschungsanlass, keine zusätzliche verbindliche Kontrollfrage. Kein Eingriff in die Themendatei oder Importdateien.

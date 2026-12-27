@@ -1,0 +1,24 @@
+const assert=require('node:assert/strict'),L=require('./labor-regeln.js');
+for(const unknown of ['li','na','k']){
+ const s=L.neuer(unknown),doit=a=>{let r=L.act(s,a);assert(r.ok,r.message);return r},fail=a=>assert.equal(L.act(s,a).ok,false);
+ fail({type:'plan',frage:'',hypothese:'?',variable:'probe'});
+ fail({type:'plan',frage:'Welche Probe?',hypothese:'X zeigt gelb',variable:'alles'});
+ doit({type:'plan',frage:'Welche Probe ist X?',hypothese:'Ich vermute Natrium.',variable:'probe'});
+ fail({type:'take',item:'brenner'});doit({type:'walk',station:'sicherheit'});
+ doit({type:'take',item:'brille'});fail({type:'take',item:'brille'});doit({type:'equip'});
+ doit({type:'walk',station:'material'});for(const item of ['unterlage','brenner','halter','mikroskop'])doit({type:'take',item});
+ doit({type:'walk',station:'proben'});for(const item of L.RUNS)doit({type:'take',item});
+ doit({type:'walk',station:'bank'});fail({type:'ready'});fail({type:'place',item:'mikroskop',slot:'waerme'});fail({type:'place',item:'brenner',slot:'probe'});
+ for(const item of ['unterlage','brenner','halter',...L.RUNS])doit({type:'place',item,slot:L.ITEMS[item].slot});
+ assert(!L.protokoll(s).material.includes('Mikroskop'));
+ doit({type:'ready'});fail({type:'run',sample:'x'});for(const sample of L.RUNS){doit({type:'run',sample});assert.equal(L.wahrnehmung(s).farbe,L.ITEMS[sample==='x'?unknown:sample].farbe);fail({type:'observe',text:''});fail({type:'walk',station:'protokoll'});doit({type:'observe',text:'Eigene Beobachtung '+sample});}
+ assert.equal(s.phase,'auswertung');fail({type:'conclude',result:unknown,grund:'X',hypStatus:'offen'});doit({type:'walk',station:'protokoll'});
+ fail({type:'conclude',result:unknown,grund:'',hypStatus:'offen'});
+ doit({type:'conclude',result:unknown,grund:'Meine Notizen passen.',hypStatus:'offen'});
+ fail({type:'quiz',id:L.QUESTIONS[1].id,answer:0});
+ for(const q of L.QUESTIONS)assert(doit({type:'quiz',id:q.id,answer:q.correct}).correct);
+ assert.equal(s.phase,'fertig');let p=L.protokoll(s);
+ assert.equal(p.beobachtung.length,5);assert(p.beobachtung.every(x=>x.text.startsWith('Eigene Beobachtung')));assert.equal(p.auswertung.zuordnung,L.ITEMS[unknown].element);assert.equal(p.material.length,4);assert.equal(p.chem.length,5);assert(L.alsText(s).includes('FORSCHUNGSFRAGE'));assert(!L.alsText(s).includes('Mikroskop'));
+}
+const s=L.neuer('k');assert.equal(L.protokoll(s).status,'Zwischenstand');
+console.log('Regeltest bestanden: drei Varianten, Aufbausperren, falsche Auswahl, richtige Reihenfolge, Beobachtung, Schlussfolgerung, Quiz, Protokoll.');

@@ -11,3 +11,6 @@ Alle Bilder sind selbst modelliert und mit Blender gerendert. Keine fremden Mode
 | [webp.py](webp.py) | Macht daraus kleine WebP in [gemeinsam/bilder](../../Mockups/gemeinsam/bilder/) |
 
 Danach `python3 09_Quizfragen/aktualisiere_spiele.py` ausführen. Das Skript baut in jedes Spiel nur die Bilder ein, die es braucht. Benötigt Python 3.13 mit `bpy` und `pillow`. Ein Startbild rechnet ohne Grafikkarte rund 30 Sekunden.
+
+
+**R-32 · 27.12.2026 · ChatGPT:** [labor-expedition.py](labor-expedition.py) erzeugt eine eigene Labor-Spielwelt und Forschendenfigur. WebP-Bilder befinden sich separat im [LaborExpedition-Ordner](../../Mockups/LaborExpedition/). Für die portable HTML-Datei: [Build-Skript](../../Mockups/LaborExpedition/build-labor.py). Kein Eingriff in die bisherigen Render- und Poolskripte.

@@ -4,10 +4,11 @@ Eigene UI-Entwürfe und Prototyp-Screenshots; Versionsnummer und Datum im Datein
 
 ## Aktuelle spielbare Entwürfe
 
-Stand 26.12.2026, 20:13 Uhr (Claude). Alle Spiele haben das [neue Aussehen](#neues-aussehen-für-alle-spiele) und enden mit einer Schatztruhe. Alle Spiele enthalten seit R-09 die Schriften Bitter und Atkinson Hyperlegible, ohne Netzanfrage. Diese Tabelle nennt immer die gültige Fassung; die Abschnitte darunter sind der Verlauf.
+Stand 26.12.2026, 20:13 Uhr (Claude). Alle Spiele haben das [neue Aussehen](#neues-aussehen-für-alle-spiele) und enden mit einer Schatztruhe. Alle Spiele enthalten seit R-09 die Schriften Bitter und Atkinson Hyperlegible, ohne Netzanfrage. Diese Tabelle nennt immer die gültige Fassung; die Abschnitte darunter sind der Verlauf. Der neue R-32-Solo-Entwurf (27.12.2026) nutzt das gemeinsame PUG-Design; Schatzkammer und Plattformanbindung sind noch offen.
 
 | Spiel | Fassung | Beschreibung |
 |---|---|---|
+| [Labor-Expedition](Labor-Expedition.html) | 0.1 | [Labor-RPG, erster Solo-Fall](#labor-expedition) |
 | [Modellstudio](Modellstudio.html) | 0.1 | [Klassenspiel für 3er-Teams](#modellstudio) |
 | [Sternenschmiede](Sternenschmiede.html) | 0.5 | [Klassenspiel für 4er-Crews](#sternenschmiede) |
 | [Atomwerft](Atomwerft.html) | 3 | [Frachtflug, Dock 18, Funkschatten](#atomwerft-version-3) |
@@ -274,3 +275,12 @@ R-25: Kernradar im Solo-Modus mit zusätzlicher Übung zu Atommodellen und Streu
 **27.12.2026 · 00:53 Uhr · Claude · R-25 · Status: Prototyp.** Lernpass-Pilot gegengeprüft: Warnungen vor Verlust des Übungsstands, Schrift und Hintergrund angeglichen. [Prüfbericht](../../06_Projektergebnisse/2026-12-26_r25-lernpass-prototyp.md#gegenprüfung-durch-claude).
 
 **Kurzbericht Design und Touch:** PUG-Farben und Schrift wie in den Spielen, neue Knöpfe mit mindestens 48 Pixel Höhe, Warnungen als Text. Angesehen in Chromium, nicht auf einem iPad.
+
+
+## Labor-Expedition
+
+**27.12.2026 · 01:30 Uhr · ChatGPT · Entwurf 0.1, lokal technisch geprüft**
+
+[Eigenständige HTML-Datei](Labor-Expedition.html) · [Quellcode](LaborExpedition/labor.html) · [Fach- und Teamkonzept](../../03_Spielkonzepte/Labor-Expedition.md) · [Prüfbericht](../../06_Projektergebnisse/2026-12-27_r32-labor-expedition-prototyp.md)
+
+Mission „Die Probe X“: Forschungsfrage, Hypothese, Schutz, Sammeln, Aufbau, fünf eigene Beobachtungen, Auswertung und Protokoll als TXT. Originale gerenderte 2,5D-Spielwelt; Tippen zum Laufen, kein WebGL; Flamme eine gekennzeichnete Simulation. Einzeldownload und Öffnen auf einem Computer ohne Netz getestet, nicht die iPad-Dateien-Vorschau. Mehrgeräte-Koop, Schatztruhe/Lernpass, Namens-/Skinwahl, PSE-Hilfe, durchgängige Wiederholung und Freigabe offen. Kein Unterrichtsversuch, kein Live-Deploy.

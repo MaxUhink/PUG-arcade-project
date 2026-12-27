@@ -1,0 +1,1 @@
+globalThis.LaborKarte={"start": [50.0, 74.332], "sicherheit": [18.512, 71.498], "material": [19.896, 38.901], "proben": [80.104, 38.901], "bank": [50.0, 57.325], "protokoll": [81.488, 71.498], "mitte": [50.0, 67.246], "links": [27.509, 67.246], "rechts": [72.491, 67.246], "linksoben": [27.509, 38.901], "rechtsoben": [72.491, 38.901]};
