@@ -2,7 +2,7 @@
 
 Hier werden aus Ideen umsetzbare Spielkonzepte mit Lernziel, Spielmechanik, Ablauf, Bedienung, Anforderungen und Testkriterien.
 
-- **[Labor-Expedition](Labor-Expedition.md)** – Chemie 8, Labor-RPG, virtueller Versuchsfall mit eigenem Protokoll; 27.12.2026, ChatGPT, [Prototyp 0.4](../07_Design/Mockups/Labor-Expedition.html) solo oder zu zweit und dritt am Tisch, [Test und Abgrenzung](../06_Projektergebnisse/2026-12-27_r35-spiele-und-ton.md#unterrichtsbeispiel-labor-expedition-04).
+- **[Labor-Expedition](Labor-Expedition.md)** – Chemie 8, Labor-RPG, virtueller Versuchsfall mit eigenem Protokoll; 27.12.2026, ChatGPT, [Prototyp 0.6](../07_Design/Mockups/Labor-Expedition.html) Hauptfall solo oder zu zweit und dritt am Tisch; Bonusfall gestörte Blindprobe solo, [Test und Abgrenzung](../06_Projektergebnisse/2026-12-27_r35-spiele-und-ton.md#unterrichtsbeispiel-labor-expedition-04).
 - **[Sternenschmiede](Sternenschmiede.md)** – Chemie 8, 3D-Klassenspiel für 4er-Crews. Claude, 26.12.2026, freigegeben, [Prototyp 0.1](../07_Design/Mockups/README.md#sternenschmiede)
 - [Boxenfunk](Boxenfunk.md) – Chemie 10, kooperatives Streckenrätsel für zwei Personen. [Druckset](Boxenfunk-Spielset.pdf) · [65-Minuten-Plan und Lösungen](Boxenfunk-Erprobung.md)
 - [Ustinov-Rennen-3D](Ustinov-Rennen-3D.md) – bestehendes Rennspiel mit Verweisen auf den dokumentierten Stand.
