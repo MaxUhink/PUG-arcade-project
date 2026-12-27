@@ -19,18 +19,19 @@ try{
  await go('bank');await shot('02-aufbau');await sizing();await p.locator('#ready').tap();assert(await p.locator('#ready').count());
  async function place(item,slot){await p.locator('[data-select="'+item+'"]').tap();await p.locator('[data-slot="'+slot+'"]').tap()}
  await place('mikroskop','probe');assert(await p.locator('[data-select="mikroskop"]').count());
- await place('unterlage','platz');await place('brenner','waerme');await place('halter','probe');for(const k of ['li','na','k','leer','x'])await place(k,'referenzen');
+ await place('unterlage','platz');await place('brenner','waerme');await place('halter','probe');await place('x','referenzen');assert.equal(await p.locator('[data-slot="referenzen"] .ding').count(),5);
  await p.locator('#ready').tap();await p.getByRole('heading',{name:'0 / 5 Beobachtungen'}).waitFor();
  let notes={};
- for(const k of ['leer','li','na','k','x']){
+ for(const k of ['leer','x','k','li','na']){
   await p.locator('[data-run="'+k+'"]').tap();
   if(k==='x'){await shot('03-flamme');await p.locator('#perception').tap()}else await p.locator('#perception').tap();
   notes[k]=await p.locator('#perception-text').textContent();
   // Text is intentionally written by player, the field is empty until this edit.
   assert.equal(await p.locator('#observation').inputValue(),'');
+  if(k==='li'){await p.getByRole('button',{name:'kräftig',exact:true}).tap();await p.getByRole('button',{name:'rot',exact:true}).tap();assert.equal(await p.locator('#observation').inputValue(),'Ich sehe eine kräftige rote Flamme.')}
   await p.locator('#observation').fill('Ich sehe '+notes[k]+'.');await p.locator('#record').tap();
  }
- await go('protokoll');await shot('04-auswertung');const id=notes.x===notes.li?'li':notes.x===notes.na?'na':'k';await p.locator('#result').selectOption(id);await p.locator('#grund').fill('X und meine Referenz haben dieselbe Farbe.');await p.locator('#hypstatus').selectOption('offen');await p.locator('#conclude').tap();
+ await go('protokoll');await shot('04-auswertung');const id=notes.x===notes.li?'li':notes.x===notes.na?'na':'k';const falsch=['li','na','k'].find(x=>x!==id);await p.locator('#result').selectOption(falsch);await p.locator('#grund').fill('X und meine Referenz haben dieselbe Farbe.');await p.locator('#hypstatus').selectOption('offen');await p.locator('#conclude').tap();await p.locator('.reihe').waitFor();assert.equal(await p.locator('.reihe .mini').count(),4);await shot('04b-vergleich');await sizing();await p.locator('#result').selectOption(id);await p.locator('#conclude').tap();
  await p.getByRole('button',{name:'Alkalimetalle',exact:true}).tap();await p.locator('#quiz-next').tap();await p.getByRole('button',{name:'Lithium und Natrium haben je ein Außenelektron.',exact:true}).tap();await p.locator('#quiz-next').tap();
  await p.locator('#download').waitFor();let download=p.waitForEvent('download');await p.locator('#download').tap();let d=await download;await d.saveAs(join(tmp,'bericht.txt'));let content=await readFile(join(tmp,'bericht.txt'),'utf8');assert(content.includes('Welche Probe ist X?'));assert(content.includes('X und meine Referenz'));assert(!content.includes('Mikroskop'));assert(content.includes('Zuordnung stimmt'));for(const n of Object.values(notes))assert(content.includes(n));await p.locator('#show-protocol').tap();assert.equal(await p.locator('.lab-protocol').textContent(),content);await shot('05-protokoll');await p.locator('#modalclose').tap();
  await p.setViewportSize({width:768,height:1024});await sizing();await shot('06-hoch');await p.setViewportSize({width:390,height:844});await sizing();

@@ -25,7 +25,7 @@ const trim=(v,max=600)=>typeof v==='string'?v.trim().slice(0,max):'';
 const own=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
 function neuer(unknown='na'){
  if(!['li','na','k'].includes(unknown))throw Error('Unbekannte Probenvariante');
- return {version:1,phase:'planung',station:'start',frage:'',hypothese:'',variable:'',unknown,inventory:[],used:[],setup:{platz:null,waerme:null,probe:null,referenzen:[]},protected:false,observations:{},running:null,steps:[],result:null,grund:'',hypStatus:'',quiz:[],hint:0};
+ return {version:1,phase:'planung',station:'start',frage:'',hypothese:'',variable:'',unknown,inventory:[],used:[],setup:{platz:null,waerme:null,probe:null,referenzen:[]},protected:false,observations:{},running:null,steps:[],result:null,grund:'',hypStatus:'',quiz:[],hint:0,vergleiche:0};
 }
 const fail=m=>({ok:false,message:m}),ok=m=>({ok:true,message:m});
 function log(s,t){s.steps.push(t)}
@@ -59,8 +59,10 @@ function act(s,a){
   if(!s.inventory.includes(a.item)||!own(ITEMS,a.item)||!own(SLOTS,a.slot))return fail('Wähle ein getragenes Objekt und einen Platz.');
   if(ITEMS[a.item].slot!==a.slot)return fail('Das passt hier nicht. Prüfe, welche Aufgabe das Gerät hat.');
   if(a.slot!=='referenzen'&&s.setup[a.slot])return fail('Dieser Platz ist schon belegt.');
-  if(a.slot==='referenzen')s.setup[a.slot].push(a.item);else s.setup[a.slot]=a.item;
-  s.inventory=s.inventory.filter(x=>x!==a.item);s.used.push(a.item);log(s,ITEMS[a.item].name+' auf '+SLOTS[a.slot]+' platziert.');return ok('Platziert: '+ITEMS[a.item].name);
+  // Proben kommen gemeinsam in den Ständer. Fünfmal derselbe Handgriff wäre nur Tipparbeit.
+  const dazu=a.slot==='referenzen'?s.inventory.filter(x=>ITEMS[x].slot==='referenzen'):[a.item];
+  if(a.slot==='referenzen')s.setup[a.slot].push(...dazu);else s.setup[a.slot]=a.item;
+  s.inventory=s.inventory.filter(x=>!dazu.includes(x));s.used.push(...dazu);log(s,dazu.map(x=>ITEMS[x].name).join(', ')+' auf '+SLOTS[a.slot]+' platziert.');return ok('Platziert: '+(dazu.length>1?dazu.length+' Proben':ITEMS[a.item].name));
  }
  case 'ready':
   if(s.phase!=='aufbau'||s.station!=='bank')return fail('Gehe zum Experimentiertisch.');
@@ -69,8 +71,9 @@ function act(s,a){
   s.phase='untersuchung';log(s,'Virtueller Aufbau geprüft. Vergleiche unter gleichen simulierten Bedingungen.');return ok('Aufbau geprüft. Starte die Blindprobe.');
  case 'run':{
   if(s.phase!=='untersuchung'||s.station!=='bank'||s.running)return fail('Schließe zuerst die laufende Beobachtung ab.');
-  const expected=RUNS.find(x=>!own(s.observations,x));
-  if(a.sample!==expected)return fail('Teste zuerst '+ITEMS[expected].name+'.');
+  if(!RUNS.includes(a.sample)||own(s.observations,a.sample))return fail('Diese Probe hast du schon untersucht.');
+  // Nur die Blindprobe liegt fest. Danach plant das Kind die Reihenfolge selbst.
+  if(a.sample!=='leer'&&!own(s.observations,'leer'))return fail('Beginne ohne Metallsalz. Sonst weißt du nicht, wie die Flamme allein aussieht.');
   s.running=a.sample;log(s,'Flammenfärbung simuliert: '+ITEMS[a.sample].name+'.');return ok('Beobachte das Signal und notiere, was du siehst.');
  }
  case 'observe':{
@@ -83,7 +86,10 @@ function act(s,a){
  case 'conclude':
   if(s.phase!=='auswertung'||s.station!=='protokoll')return fail('Gehe zum Protokollplatz.');
   if(!['li','na','k'].includes(a.result)||!trim(a.grund)||!['gestuetzt','nicht-gestuetzt','offen'].includes(a.hypStatus))return fail('Wähle ein Ergebnis, begründe und prüfe deine Hypothese.');
-  s.result=a.result;s.grund=trim(a.grund);s.hypStatus=a.hypStatus;s.phase='quiz';return ok(a.result===s.unknown?'Deine Zuordnung passt zum simulierten Ergebnis.':'Vergleiche deine Ergebnisse noch einmal. Die Zuordnung passt noch nicht.');
+  s.vergleiche++;
+  // Beim ersten Irrtum geht es zurück zu den Beobachtungen, die Lösung bleibt offen.
+  if(a.result!==s.unknown&&s.vergleiche<2){log(s,'Zuordnung geprüft: passt nicht. Flammen noch einmal verglichen.');return {ok:false,nochmal:true,message:'Das passt noch nicht. Vergleiche die Flammen noch einmal nebeneinander.'}}
+  s.result=a.result;s.grund=trim(a.grund);s.hypStatus=a.hypStatus;s.phase='quiz';return ok(a.result===s.unknown?'Deine Zuordnung passt zum simulierten Ergebnis.':'Auch diese Zuordnung passt nicht. Gleich siehst du die Auflösung.');
  case 'quiz':{
   if(s.phase!=='quiz'||s.station!=='protokoll')return fail('Schließe zuerst die Auswertung ab.');
   const q=QUESTIONS[s.quiz.length];
@@ -103,7 +109,7 @@ function protokoll(s){
  return {titel:'Labor-Expedition – Die Probe X',status:s.phase==='fertig'?'abgeschlossen':'Zwischenstand',frage:s.frage,hypothese:s.hypothese,variable:s.variable==='probe'?'Veränderte Variable: Probe; simulierte Bedingungen gleich.':'',material,chem,schritte:[...s.steps],beobachtung:RUNS.filter(x=>own(s.observations,x)).map(x=>({probe:ITEMS[x].name,text:s.observations[x]})),auswertung:s.result?{zuordnung:ITEMS[s.result].element,grund:s.grund,hypothesenpruefung:s.hypStatus,abgleich:s.result===s.unknown?'Zuordnung stimmt mit der Simulation überein.':'Zuordnung weicht von der Simulation ab; erwartet: '+ITEMS[s.unknown].element+'.'}:null};
 }
 function alsText(s){
- const p=protokoll(s);return [p.titel,'Virtueller Versuch · '+p.status,'','FORSCHUNGSFRAGE',p.frage||'–','','HYPOTHESE',p.hypothese||'–',p.variable,'','MATERIAL / SICHERHEIT',p.material.join(', ')||'–','','CHEMIKALIEN',p.chem.join(', ')||'–','','VERSUCHSDURCHFÜHRUNG (aus Spielhandlungen)',...p.schritte.map((x,i)=>(i+1)+'. '+x),'','BEOBACHTUNGEN (selbst erfasst)',...p.beobachtung.map(x=>x.probe+': '+x.text),'','AUSWERTUNG',p.auswertung?('Zuordnung: '+p.auswertung.zuordnung+'\nBegründung: '+p.auswertung.grund+'\nHypothese: '+p.auswertung.hypothesenpruefung+'\nAbgleich: '+p.auswertung.abgleich):'–','','Modellgrenze: Die Farben sind simuliert. In realen Mischproben können Farben einander überdecken; weitere Verfahren können nötig sein. Keine praktische Versuchsanleitung.'].join('\n')
+ const p=protokoll(s);return [p.titel,'Virtueller Versuch · '+p.status,'','FORSCHUNGSFRAGE',p.frage||'–','','HYPOTHESE',p.hypothese||'–',p.variable,'','MATERIAL / SICHERHEIT',p.material.join(', ')||'–','','PROBEN',p.chem.join(', ')||'–','','VERSUCHSDURCHFÜHRUNG (aus Spielhandlungen)',...p.schritte.map((x,i)=>(i+1)+'. '+x),'','BEOBACHTUNGEN (selbst erfasst)',...p.beobachtung.map(x=>x.probe+': '+x.text),'','AUSWERTUNG',p.auswertung?('Zuordnung: '+p.auswertung.zuordnung+'\nBegründung: '+p.auswertung.grund+'\nHypothese: '+p.auswertung.hypothesenpruefung+'\nAbgleich: '+p.auswertung.abgleich):'–','','Modellgrenze: Die Farben sind simuliert. In realen Mischproben können Farben einander überdecken; weitere Verfahren können nötig sein. Keine praktische Versuchsanleitung.'].join('\n')
 }
 const api={ITEMS,SLOTS,REQUIRED,RUNS,QUESTIONS,neuer,act,wahrnehmung,protokoll,alsText};
 root.LaborRegeln=api;if(typeof module==='object'&&module.exports)module.exports=api;

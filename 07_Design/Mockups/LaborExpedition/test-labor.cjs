@@ -9,11 +9,14 @@ for(const unknown of ['li','na','k']){
  doit({type:'walk',station:'material'});for(const item of ['unterlage','brenner','halter','mikroskop'])doit({type:'take',item});
  doit({type:'walk',station:'proben'});for(const item of L.RUNS)doit({type:'take',item});
  doit({type:'walk',station:'bank'});fail({type:'ready'});fail({type:'place',item:'mikroskop',slot:'waerme'});fail({type:'place',item:'brenner',slot:'probe'});
- for(const item of ['unterlage','brenner','halter',...L.RUNS])doit({type:'place',item,slot:L.ITEMS[item].slot});
+ for(const item of ['unterlage','brenner','halter','li'])doit({type:'place',item,slot:L.ITEMS[item].slot});
+ assert.deepEqual([...s.setup.referenzen].sort(),[...L.RUNS].sort());
  assert(!L.protokoll(s).material.includes('Mikroskop'));
- doit({type:'ready'});fail({type:'run',sample:'x'});for(const sample of L.RUNS){doit({type:'run',sample});assert.equal(L.wahrnehmung(s).farbe,L.ITEMS[sample==='x'?unknown:sample].farbe);fail({type:'observe',text:''});fail({type:'walk',station:'protokoll'});doit({type:'observe',text:'Eigene Beobachtung '+sample});}
+ doit({type:'ready'});fail({type:'run',sample:'x'});for(const sample of ['leer','x','k','li','na']){doit({type:'run',sample});assert.equal(L.wahrnehmung(s).farbe,L.ITEMS[sample==='x'?unknown:sample].farbe);fail({type:'observe',text:''});fail({type:'walk',station:'protokoll'});doit({type:'observe',text:'Eigene Beobachtung '+sample});}
  assert.equal(s.phase,'auswertung');fail({type:'conclude',result:unknown,grund:'X',hypStatus:'offen'});doit({type:'walk',station:'protokoll'});
  fail({type:'conclude',result:unknown,grund:'',hypStatus:'offen'});
+ const irrt=JSON.parse(JSON.stringify(s)),falsch=['li','na','k'].find(x=>x!==unknown),zu={type:'conclude',result:falsch,grund:'Irrtum',hypStatus:'offen'};
+ assert.equal(L.act(irrt,zu).nochmal,true);assert.equal(irrt.phase,'auswertung');assert.equal(L.act(irrt,zu).ok,true);assert.equal(irrt.phase,'quiz');assert(L.alsText(irrt).includes('weicht von der Simulation ab'));
  doit({type:'conclude',result:unknown,grund:'Meine Notizen passen.',hypStatus:'offen'});
  fail({type:'quiz',id:L.QUESTIONS[1].id,answer:0});
  for(const q of L.QUESTIONS)assert(doit({type:'quiz',id:q.id,answer:q.correct}).correct);

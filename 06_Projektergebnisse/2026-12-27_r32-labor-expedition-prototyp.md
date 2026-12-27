@@ -30,3 +30,7 @@ Optional `CHROMIUM_PFAD=/pfad/zu/chromium`, `PUG_STANDALONE=07_Design/Mockups/La
 ## Grenzen und nächste Entscheidung
 
 Keine Live-Bereitstellung, kein echter iPad-/Safari-/MDM-Test, keine Erprobung mit Lernenden; Dauer und Spielspaß sind Annahmen. Die Textdatei kann im Browser gespeichert werden, enthält aber **keinen wieder importierbaren Spielstand**; Neuladen beendet die Runde. Die Gruppenversion ist noch nicht implementiert, die gemeinsame Koop-Spielwelt, Rolle, Tafel, Schatz-/Lernpass-Integration und Raumschluss müssen gesondert gebaut und geprüft werden. Der Entwurf ist keine Anleitung zu einem realen Gefahrstoffversuch. Referenzmedien müssen vor Einsatz authentisch, fachlich geprüft und rechtmäßig nutzbar sein. Eine Farbsimulation ist kein empirisches Experiment. Max entscheidet über Pilot und weitere Missionen.
+
+## Nachtrag Claude · 27.12.2026, 02:56 Uhr · Version 0.2
+
+Im Auftrag von Max (R-33) Fehler behoben und Bedienung vereinfacht, Ablauf und Konzept unverändert: Überlappung beim Aufbau, verdeckende Meldungen, widersprüchliche Rückmeldung nach falscher Zuordnung (jetzt ein zweiter Vergleich), Satzbausteine, Bilder für Geräte und Proben, freie Reihenfolge nach der Blindprobe, Schulschriften. Regel- und Browsertest angepasst und bestanden (Einzeldatei). Begründung und didaktische Antworten im [Prüfbericht R-33](2026-12-27_r33-kritische-gesamtpruefung.md#zur-labor-expedition-antworten-auf-ki-074).

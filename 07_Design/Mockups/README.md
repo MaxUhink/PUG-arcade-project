@@ -8,14 +8,14 @@ Stand 26.12.2026, 20:13 Uhr (Claude). Alle Spiele haben das [neue Aussehen](#neu
 
 | Spiel | Fassung | Beschreibung |
 |---|---|---|
-| [Labor-Expedition](Labor-Expedition.html) | 0.1 | [Labor-RPG, erster Solo-Fall](#labor-expedition) |
+| [Labor-Expedition](Labor-Expedition.html) | 0.2 | [Labor-RPG, erster Solo-Fall](#labor-expedition) |
 | [Modellstudio](Modellstudio.html) | 0.1 | [Klassenspiel für 3er-Teams](#modellstudio) |
 | [Sternenschmiede](Sternenschmiede.html) | 0.5 | [Klassenspiel für 4er-Crews](#sternenschmiede) |
-| [Atomwerft](Atomwerft.html) | 3 | [Frachtflug, Dock 18, Funkschatten](#atomwerft-version-3) |
-| [Elementrennen](Elementrennen.html) | 6 | [Neun Etappen mit Zielanzeige](#elementrennen-version-6) |
+| [Atomwerft](Atomwerft.html) | 4 | [Frachtflug, Dock 18, Funkschatten](#überarbeitung-nach-der-gesamtprüfung) |
+| [Elementrennen](Elementrennen.html) | 7 | [Neun Etappen, Teilchenwaage, Rätsel-Rennen](#überarbeitung-nach-der-gesamtprüfung) |
 | [Schalendreher](Schalendreher.html) | 2.2 | [Reise und Aufträge](#schalendreher-version-2) |
 | [Kernradar](Kernradar.html) | 2 | [fünf Level](#kernradar) |
-| [Periodensystem](Periodensystem.html) | 2 | Zehn Fälle als Element-Detektiv, dazu [Nachschlagen und Übung](#interaktives-periodensystem) |
+| [Periodensystem](Periodensystem.html) | 3 | Zehn Fälle als Element-Detektiv, dazu [Nachschlagen und Übung](#interaktives-periodensystem) |
 | [Schatzkammer](Schatzkammer.html) | 0.1 | Gesammelte Übungsfragen mit persönlichem Code |
 | [Plattform](plattform/README.md) | 0.3 | Anmeldung, Lobby, Übersicht, Effekte |
 
@@ -267,6 +267,17 @@ Im Schalendreher steht das Voll-Logo jetzt auch nach der Übungsrunde (Hinweis a
 - **Offen:** Safari, echtes iPad und Bildrate. Unschärfe hinter Fenstern kostet Rechenleistung. Nicht online gestellt.
 - **Kurzbericht Design und Touch:** PUG-Farben und Logo unverändert, Bedienung unverändert. Bei `prefers-reduced-motion` läuft kein Glanz über die Knöpfe.
 
+
+### Überarbeitung nach der Gesamtprüfung
+
+**27.12.2026 · 02:56 Uhr · Claude · R-33 · Status: Prototyp** · [Prüfbericht mit Vorschlägen je Spiel](../../06_Projektergebnisse/2026-12-27_r33-kritische-gesamtpruefung.md)
+
+- **Elementrennen 7:** Teilchenwaage vor Etappe 2, dazu das Rätsel-Rennen, in dem je Etappe eine Zahl fehlt.
+- **Periodensystem 3:** Fälle mit drei Funden und wechselnden Steckbriefen, Halogene mit eigener Farbe.
+- **Atomwerft 4:** Schalen im Atom antippen, größeres Spielfeld im Frachtflug, Kartenrückseiten im Funkschatten.
+- **Labor-Expedition 0.2:** Satzbausteine, Bilder statt Wortlisten, zweiter Vergleich nach einem Irrtum, Überlappung behoben.
+- **Geprüft in Chromium:** alle vorhandenen Ablauftests und der neue [Detektiv-Test](../../06_Projektergebnisse/tests/test_periodensystem.mjs) bestanden. Offen: Safari, echtes iPad, Kinder. Nicht online gestellt.
+- **Kurzbericht Design und Touch:** PUG-Farben, Logo und Schulschriften überall, jetzt auch in der Labor-Expedition. Neue Knöpfe mindestens 44 Pixel hoch. Die Ringe im Atom sind schmaler, darum bleiben die drei Schalenknöpfe darunter. Bei `prefers-reduced-motion` schwingt die Waage nicht.
 
 ## Lernpass-Pilot – freiwillig weiterüben
 

@@ -26,8 +26,8 @@ Eigenständige Beiträge von Claude und ChatGPT. Sie enthalten Vorschläge, kein
 | 26.12.2026 | [R-08 · Lobbyfarbe im Spiel](2026-12-26_r08-spielfarben.md) | ChatGPT | 1 | Sechs lokale Ansichten geprüft |
 | 26.12.2026 | [R-23 · Spieldauer und Messbogen](2026-12-26_spieldauer.md) | ChatGPT | Version 1 | Schätzung, Messungen offen |
 | 26.12.2026 | [R-31 · Ohne Buch vollständig?](2026-12-26_r31-ohne-buch.md) | Claude | Version 1 | Prüfung am Schreibtisch |
-
 | 27.12.2026 | [R-32 · Labor-Expedition](2026-12-27_r32-labor-expedition-prototyp.md) | ChatGPT | 0.1 | Regel-/Browsertests, kein Schulbetrieb |
+| 27.12.2026 | [R-33 · Alle Spielentwürfe kritisch geprüft](2026-12-27_r33-kritische-gesamtpruefung.md) | Claude | Version 1 | Prüfbericht mit Vorschlägen |
 | 27.12.2026 | [R-31 · Fachliche Gegenprüfung](2026-12-27_r31-fachliche-gegenpruefung.md) | ChatGPT | Teilprüfung | Fachliche Hinweise, weitere Tests offen |
 
 ## Testskripte

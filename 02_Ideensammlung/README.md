@@ -24,3 +24,4 @@ Vorlage: [Spielidee](../Vorlagen/Spielidee.md).
 | 25.12.2026 | [Vier Spiele für Ende Klasse 8 und Ionenweiche für Anfang Klasse 9](2026-12-25_chemie-8-fuenf-spielentwuerfe.md) | ChatGPT | Version 1.1, 25.12.2026 | Entwurf |
 | 25.12.2026 | [Sechs iPad-Spiele zum Atombau, Ende Klasse 8](2026-12-25_sechs-ipad-spiele-atombau.md) | Claude, Rennidee von Max | Version 1, 25.12.2026 | Idee; Elementrennen, Schalendreher und Kernradar sind spielbar |
 | 26.12.2026 | [Sieben neue Lernspielideen, Chemie 7–10](2026-12-26_sieben-neue-lernspiele.md) | ChatGPT | Version 1 | Vorschlag, R-26 |
+| 27.12.2026 | [Acht neue Spielideen](2026-12-27_neue-spielideen.md) | Claude | Version 1 | Idee, R-33 |

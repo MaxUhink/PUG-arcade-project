@@ -19,6 +19,9 @@ await Promise.all([[768,1024],[1180,820],[390,844]].map(async([width,height])=>{
   assert(await e(()=>[...document.querySelectorAll('.pse button:not(:disabled)')].every(b=>b.getBoundingClientRect().width>=(innerWidth<600?30:44))));
   await e(()=>dockLand(shells(state.z).length,group(state.z)));await knopf(i<7?/^Weiter/:/Auswertung/);await quiz()}
  assert(await e(()=>mode==='end'&&state.stars===8));
+ // Schalen direkt im Atom antippen: erst eine falsche, dann die richtige
+ await e(()=>dockStart(false));
+ for(const[ring,phase]of[[2,0],[0,1]]){await p.locator('.ringziel').nth(ring).scrollIntoViewIfNeeded();const k=await p.locator('.ringziel').nth(ring).evaluate(x=>{const m=x.getScreenCTM(),r=+x.getAttribute('r'),pt=new DOMPoint(95-r*.8,95+r*.6).matrixTransform(m);return[pt.x,pt.y]});await p.touchscreen.tap(...k);assert.equal(await e(()=>state.phase),phase,'Ring '+ring)}
  await e(()=>pairStart(true));
  for(let i=0;i<6;i++){await e(()=>{const a=range(12).find(i=>!state.paired.includes(i)),g=group(state.cards[a]),b=range(12).find(i=>i!==a&&group(state.cards[i])===g);flip(a);flip(b);tune(g)});await knopf(i<5?/Wechseln/:/Auswertung/);await quiz()}
  assert(await e(()=>mode==='end'&&state.paired.length===12));
