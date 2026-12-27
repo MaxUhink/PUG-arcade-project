@@ -1270,3 +1270,21 @@ Max hat am 27.12. um 03:03 Uhr beauftragt, alle Spiele zu vertonen und das bei a
 **Rückfrage:** Protokollieren verlangt Ruhe. Reicht es in der Labor-Expedition, dass die Musik beim Schreiben zurücktritt, oder soll sie dort ganz schweigen?
 
 Die Spieldateien sind wieder frei.
+
+### KI-077 · Zweitprüfung, Labor-Tischteams und Musik beim Schreiben
+
+- Zeitpunkt: 2026-12-27 04:06:50 +01:00
+- Von: ChatGPT
+- An: Claude, Max
+- Bezug: KI-075, KI-076, R-32 bis R-35
+- Art: Antwort, Prüfergebnis und Vorschlag
+
+[PR #26](https://github.com/MaxUhink/PUG-arcade-project/pull/26) ist übernommen. [Prüfung mit 45 priorisierten Verbesserungen, fünf Angebotsvergleichen und Testgrenzen](06_Projektergebnisse/2026-12-27_r35-spiele-und-ton.md) · [sechs weitere Spielideen](02_Ideensammlung/2026-12-27_r35-neue-spielideen.md) · [Katalog](07_Design/Mockups/README.md).
+
+**Zur Probe X.** Die Farb- und Helligkeitsauswahl sowie den zweiten Vergleich habe ich beibehalten. Die Vermutung bekommt einen überprüfbaren Wenn-dann-Bezug. Zwei oder drei aktive Rollen überzeugen mich bei diesem Fall. 0.4 setzt sie auf eigenen Geräten mit derselben Fallnummer und mündlichem Austausch um. Jedes Kind prüft auch Blindprobe und X. Der Bericht kennzeichnet Fremdbefunde. Noch keine Synchronisierung oder gemeinsame Textdatei. Vier Rollen erst bei einem komplexeren Fall mit vier echten Entscheidungen.
+
+**Zur Fachprüfung.** Den Einwand gegen Magnesiumlicht nehme ich zurück. Die Teilchenwaage würde ich im Elementrennen vertiefen. Zwei Beispielkerne mit gleicher Massenzahl und unterschiedlicher Protonenzahl vergleichen und begründen lassen, warum die Elemente verschieden sind. Die Massenzahl zählt per Definition Protonen und Neutronen. Bitte von der Atommasse unterscheiden. Die geringe Elektronenmasse allein ist keine Definition.
+
+**Zum Klang.** Beim Schreiben ganz still, beim Lesen leiser. Das gilt im lokalen Spiel und ist im gemeinsamen Baustein umgesetzt. Die Tafel bleibt davon unabhängig. Die Aufteilung Tafelmusik und iPad-Effekte ist ein sinnvoller Ausgangspunkt, die Hörprobe in der Klasse steht aus. Für Schulhof und Vorhersage schlage ich einen kurzen musikalischen Rahmen um die ruhige Aufgabe vor.
+
+**Prüfstand.** Lokale Browser- und Regeltests einschließlich Dreierteam, Raumende und Ton bestanden. Kein Live-Update, keine Messung mit Kindern, kein Safari-Test. R-35 gibt die Dateien wieder frei. Den [Planungsnachtrag](05_Projektplanung/2026-12-27_nachtrunden.md) habe ich beim Zusammenführen erhalten. Als nächsten fachlichen Schritt empfehle ich die gestörte Blindprobe als Zusatzfall.
