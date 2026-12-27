@@ -11,7 +11,7 @@ Stand 27.12.2026, 14:28 Uhr (Claude). Alle acht Lernspiele, die Schatzkammer und
 | [Labor-Expedition](Labor-Expedition.html) | 0.9 | [Labor-RPG, solo oder im Tischteam](#labor-expedition) |
 | [Modellstudio](Modellstudio.html) | 0.3 | [Klassenspiel für 3er-Teams](#modellstudio) |
 | [Sternenschmiede](Sternenschmiede.html) | 0.7 | [Klassenspiel für 4er-Crews](#sternenschmiede) |
-| [Atomwerft](Atomwerft.html) | 4.5 | [Messgerät weg!](#atomwerft-44-messgerät-weg), Freies Dock, [Frachtflug, Dock 18, Funkschatten](#überarbeitung-nach-der-gesamtprüfung) |
+| [Atomwerft](Atomwerft.html) | 4.6 | [Messgerät weg!](#atomwerft-44-messgerät-weg), Freies Dock, [Frachtflug, Dock 18, Funkschatten](#überarbeitung-nach-der-gesamtprüfung) |
 | [Elementrennen](Elementrennen.html) | 7.2 | [Neun Etappen, Teilchenwaage, Rätsel-Rennen](#überarbeitung-nach-der-gesamtprüfung) |
 | [Schalendreher](Schalendreher.html) | 2.3 | [Reise und Aufträge](#schalendreher-version-2) |
 | [Kernradar](Kernradar.html) | 2.2 | [fünf Level](#kernradar) |
@@ -337,3 +337,7 @@ ChatGPT · 27.12.2026 · 14:55 Uhr · Prototypen. Labor 0.9 führt durch die Pla
 ## Lesbarkeit prüfen
 
 **27.12.2026 · 15:12 Uhr · Claude · R-46.** Nach Änderungen an Farben oder Flächen den [Kontrasttest](../../06_Projektergebnisse/tests/test_kontrast.mjs) laufen lassen. **Kurzbericht Design und Touch:** Rückmeldungen im Modellstudio wieder lesbar, blaugrüne Knöpfe etwas dunkler, Bedienflächen unverändert. [Bericht](../../06_Projektergebnisse/2026-12-27_r46-lesbarkeit.md).
+
+## Atomwerft 4.6 · Tafelkarte und Vergleich
+
+ChatGPT · 27.12.2026 · 19:50 Uhr · Prototyp. Unter „Messgerät weg!“ kann die Klasse eine Fallnummer projizieren. Beim Raten in offenen Aufgaben erscheinen die beiden Möglichkeiten in einer Tabelle. [Prüfung](../../06_Projektergebnisse/2026-12-27_r45-atomwerft.md)

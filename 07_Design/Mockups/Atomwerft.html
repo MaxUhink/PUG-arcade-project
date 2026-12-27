@@ -150,15 +150,32 @@ button:disabled{cursor:default}button:not(.lane){touch-action:manipulation}.big{
 .funk{display:flex;justify-content:space-between;align-items:center;margin-bottom:9px}.neutral{color:#fff;background:#0b2744d9;border:1px solid #7FC4E6;border-radius:14px;padding:6px 14px}.akku{display:flex;gap:4px;padding:5px;border:2px solid #fff;border-radius:10px;background:#0b2744d9}.akku i{width:24px;height:20px;border-radius:4px;background:#48607a}.akku i.voll{background:linear-gradient(#D9F58A,#84A717)}
 .geraete{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 .geraet{display:grid;justify-items:center;align-content:start;gap:7px;padding:10px 6px 8px;border-radius:22px}.geraet strong{display:flex;align-items:center;gap:6px;font-size:18px}.geraet img{width:26px;height:26px}.geraet small{font-size:16px;font-weight:700;display:flex;align-items:center;gap:4px;min-height:22px}
-.glas{display:grid;place-items:center;width:74px;height:74px;border-radius:50%;border:5px solid #9DB3C9;background:radial-gradient(circle at 35% 25%,#53708c,#13283f 62%);box-shadow:inset 0 3px 9px #0009,0 2px 0 #fff;color:#fff}.glas b{font:700 38px/1 var(--titel)}.glas em{font-style:normal;font-size:17px;color:#C8D8E8}
+.glas{display:grid;place-items:center;width:74px;height:74px;border-radius:50%;border:5px solid #9DB3C9;background:radial-gradient(circle at 35% 25%,#395572,#13283f 62%);box-shadow:inset 0 3px 9px #0009,0 2px 0 #fff;color:#fff}.glas b{font:700 38px/1 var(--titel)}.glas em{font-style:normal;font-size:17px;color:#fff}
 .geraet:disabled{color:var(--ink);opacity:1}.geraet.an .glas,.geraet.heil .glas{border-color:#00809A;background:radial-gradient(circle at 35% 25%,#fff,#BDEBF5 70%);color:#0B3A4A}.geraet.heil .glas{border-color:var(--gruen);background:radial-gradient(circle at 35% 25%,#fff,#DDF3B0 70%)}
 .geraet.kaputt{background:linear-gradient(#FFF6DF,#FFE3A6)}.geraet.kaputt .glas{border-color:#EA9300;border-style:dashed;background:radial-gradient(circle at 35% 25%,#7a5a2a,#3a2408 65%)}.geraet.kaputt .glas b{font-size:46px;color:#FFE08A}
 .geraet.fern{border:2px dashed #2D6F9D}.geraet.aus{border:2px solid #00677c}.blitz{width:18px;height:18px;background:currentColor;-webkit-mask:var(--i-blitz) center/contain no-repeat;mask:var(--i-blitz) center/contain no-repeat}
 .start-rakete{position:absolute;left:0;top:32%;width:190px;pointer-events:none;animation:abflug 1.5s ease-in both}@keyframes abflug{from{transform:translateX(-210px)}to{transform:translateX(1150px)}}
 .zahlen{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0 0 14px}.zahlen button{font:700 32px/1 var(--titel);min-height:72px}.zahlen .weg{opacity:.45;text-decoration:line-through}
-.beide{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 14px}.beide .vergleich{border:1px solid var(--rand);border-radius:16px;padding:10px 14px;background:#fff}.beide b{font-size:20px}.beide p{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.beide span{padding:4px 9px;border-radius:9px;background:#EEF4FA}.beide .gleich{background:var(--gruenT)}.beide .ziel{background:#FFE3A6;font-weight:700}
+
+.messdaten{max-width:760px;margin:0 auto 10px}
+.beide{width:100%;border-spacing:0;border:2px solid #224766;border-radius:16px;overflow:hidden;background:white;color:#112e46;table-layout:fixed;font-size:17px;font-variant-numeric:tabular-nums}
+.beide th,.beide td{padding:5px;text-align:center;line-height:1.2;overflow-wrap:anywhere}
+.beide thead{background:#163855;color:white}
+.beide th:first-child{text-align:left;width:39%;padding-left:12px}
+.beide tbody tr:nth-child(even){background:#eff6fc}
+.beide tbody td{font-weight:700;font-size:21px;border-left:1px solid #cedeeb}
+.beide .ziel th,.beide .ziel td{background:#ffdf91;color:#3b2502}
+.beide .gleich th,.beide .gleich td{background:#cef1ec;color:#064842}
+.beide small{font-size:14px;display:block;font-weight:600}
+.messdaten summary{cursor:pointer;min-height:44px;padding:10px 0;color:#154767;font-weight:700}
+.messdaten details p{margin:0 0 8px}
+@media(max-width:550px){
+ .beide{font-size:15px}.beide th:first-child{padding-left:5px}.beide th,.beide td{padding:5px 2px}
+ .beide thead th{font-size:14px}.beide tbody td{font-size:19px}
+}
+
 .duo{margin-top:18px}.duo input,.tor input{font:inherit;font-size:22px;width:120px;min-height:48px;text-align:center;border:2px solid #52758a;border-radius:12px;display:block;margin:8px auto}.duo label,.tor label{font-weight:700;display:block}.tor{text-align:center;margin-bottom:14px}.tor b{font-size:26px}.tor input{width:80px}#funkwert{text-align:center;font-size:24px}
-@media(max-width:690px){.geraete{grid-template-columns:1fr 1fr;gap:8px}.geraet{min-height:0;padding:10px 4px}.glas{width:66px;height:66px}.glas b{font-size:30px}.zahlen{gap:8px}.beide{grid-template-columns:1fr}}
+@media(max-width:690px){.geraete{grid-template-columns:1fr 1fr;gap:8px}.geraet{min-height:0;padding:10px 4px}.glas{width:66px;height:66px}.glas b{font-size:30px}.zahlen{gap:8px}}
 @media(prefers-reduced-motion:reduce){.start-rakete{display:none}}
 /* GLANZ-ANFANG */
 /* Feinschliff für alle Spiele und die Plattform: weiche Schatten, Lichtkanten, Glas und Symbole.
@@ -261,7 +278,51 @@ summary{display:flex!important;align-items:center;gap:9px;list-style:none}summar
  #dc .frei .vorhersage b{font-size:16px}
 }.frei .bar,.frei .paare{display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;margin:12px auto}.frei .vergleich{flex:1 1 124px;max-width:245px;background:#e6f5f8;border-radius:20px;padding:12px 4px;color:#153047}.frei .vergleich p{margin:2px 0;font-size:16px}.frei .vergleich svg.atom{display:block;width:100%;height:auto;max-height:160px;margin:2px auto}.frei select{min-height:48px;font:inherit;background:white;color:#153047;border:1px solid #52718d;border-radius:10px;padding:6px}.frei .vorhersage{margin-top:16px}.frei .message{margin:10px auto}.frei .bar button{min-width:48px}
 </style>
-</head>
+<style>
+@media(max-width:690px){
+ #dc .konsole .geraet{gap:2px;padding:5px 1px}
+ #dc .konsole .glas{width:45px;height:45px;border-width:3px}
+ #dc .konsole .glas b{font-size:25px}
+ #dc .konsole .glas em{font-size:14px}
+ #dc .konsole .geraet strong{font-size:15px;gap:3px}
+ #dc .konsole .geraet img{width:18px;height:18px}
+ #dc .konsole .geraet small{font-size:14px}
+ #dc .konsole{padding:7px}
+ #dc .messkopf~.message{padding:8px 8px 8px 53px;background-size:42px;background-position:5px 50%;font-size:16px}
+}
+</style><style>
+#messTafel{margin-top:12px}
+.missionskarte .fenster{width:min(1050px,100%);padding:clamp(12px,2.4vw,36px);color:#133451;overflow:auto;max-height:calc(100vh - 36px)}
+.tafelkopf,.flugfeld{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.tafelkopf strong{font-size:clamp(13px,1.65vw,20px);color:#00657c;letter-spacing:.1em}
+.tafelkopf h2{font-size:clamp(23px,3.8vw,48px);margin:4px 0;line-height:1.08}
+.flugfeld{margin:16px 0;isolation:isolate;position:relative;overflow:hidden;padding:18px 6%;border-radius:24px;color:white;background:#102842}
+.flugfeld .art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1;opacity:.65}
+.flugfeld label{font-size:clamp(17px,2.4vw,32px);display:block;font-weight:700;color:white}
+.flugfeld .schiff{width:42%;max-width:320px}
+#tafelNr{font:700 clamp(46px,8.5vw,112px)/1 var(--titel);padding:0 6px;width:3ch;box-sizing:content-box;color:#ffdd66;letter-spacing:.06em;background:transparent;border:0;border-bottom:3px dashed #fff8;border-radius:0;text-align:center}
+#tafelInfo{font-weight:bold;color:#902f19}
+.tafelraum ol{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;counter-reset:auftrag;margin:14px 0}
+.tafelraum li{counter-increment:auftrag;padding:14px;background:#e4f2fb;border-radius:18px;font-size:clamp(18px,2.15vw,28px);font-weight:600;line-height:1.25}
+.tafelraum li:before{content:counter(auftrag);display:grid;place-items:center;width:34px;height:34px;background:#005e75;color:white;border-radius:50%;margin-bottom:8px;font-weight:bold}
+.tafelraum p{margin:8px 0 0;font-size:clamp(19px,2.5vw,32px);font-weight:700}
+@media(max-width:680px){.tafelraum ol{grid-template-columns:1fr;gap:6px}.tafelraum li{padding:10px}.tafelraum li:before{float:left;margin:0 10px 0 0}.tafelkopf{flex-wrap:wrap}.flugfeld{padding:12px}.flugfeld .schiff{width:34%}}
+</style><style>
+.befund{display:grid;align-items:center;gap:10px;margin:10px 0}
+.befund .message,.befund .messdaten{margin:0;width:100%;min-width:0}
+.befund .message{padding:10px 10px 10px 75px;background-size:62px;background-position:5px center}
+@media(min-width:950px){.befund{grid-template-columns: minmax(0, .85fr) minmax(0,1.3fr)}}
+@media(max-width:949px){
+.befund{margin:6px 0;gap:6px}
+.befund .message{font-size:16px;min-height:44px}
+.befund+.zahlen button{min-height:54px}
+}
+@media(max-width:690px){
+#dc .befund .message{padding:7px 7px 7px 52px;background-size:42px}
+.befund .beide th,.befund .beide td{padding-block:3px}
+#dc .befund+.zahlen button{min-height:50px}
+}
+</style></head>
 <body><main id="dlg"><header id="dkopf"><img id="logo" alt=""><div id="steine" role="img" aria-label="Fortschritt"></div><button class="schalter" aria-pressed="false"><i aria-hidden="true"></i>Einfache Sprache</button></header><div id="dc"></div></main>
 <script>
 'use strict';
@@ -933,9 +994,28 @@ const funkzahl=(nummer,i,rolle)=>(nummer*7+i*5+rolle*4)%9+1;
 function messung(bekannt,neu,ziel){if(folgt(bekannt).has(neu))return'doppelt';if(reicht(bekannt,ziel))return'unnoetig';return reicht([...bekannt,neu],ziel)?'noetig':'nutzlos'}
 // MESSREGELN-ENDE
 const MNAME={p:'Protonen',n:'Neutronen',e:'Elektronen',a:'Massenzahl'},MBILD={p:'proton',n:'neutron',e:'elektron'};
+function messTafel(){
+ const input=$('messNr'),valid=n=>/^[1-9]\d{2}$/.test(n);
+ const nr=valid(input.value.trim())?input.value.trim():'427';
+ const d=popup(`<div class="tafelraum">
+ <div class="tafelkopf"><div><strong>ATOMWERFT &nbsp; / &nbsp; TEAMMISSION</strong>
+ <h2 id="tafeltitel">Das verschwundene Messgerät</h2></div>
+ <button data-zu>Schließen</button></div>
+ <div class="flugfeld">${scene()}<div><label for="tafelNr">Eure Fallnummer</label>
+ <input id="tafelNr" value="${nr}" maxlength="3" inputmode="numeric" autocomplete="off" aria-describedby="tafelInfo"></div>${jet('?')}</div>
+ <div id="tafelInfo" role="status"></div>
+ <ol><li>Gebt beide dieselbe Nummer ein.</li><li>Wählt verschiedene Plätze. <b>A</b> und <b>B</b></li><li>Steht da „Funk“? Fragt nach der Zahl.</li></ol>
+ <p>Reichen eure Zahlen schon oder müsst ihr noch messen?</p></div>`);
+ d.classList.add('missionskarte');d.firstChild.setAttribute('aria-labelledby','tafeltitel');
+ const feld=$('tafelNr');
+ feld.onfocus=()=>feld.select();
+ feld.oninput=()=>{const ok=valid(feld.value);feld.setAttribute('aria-invalid',String(!ok));$('tafelInfo').textContent=ok?'':'Wählt eine Zahl von 100 bis 999.';if(ok)input.value=feld.value};
+ d.addEventListener('keydown',e=>{if(e.key==='Escape')$('messTafel').focus();if(e.key==='Enter')feld.blur()});
+ d.addEventListener('click',e=>{if(e.target.closest('[data-zu]'))$('messTafel').focus()});
+}
 function messMenu(meldung=''){
  render(startPage('messMenu')+'<section class="win box"><div class="caption">Das verschwundene Messgerät</div><div style="max-width:220px;margin:auto">'+jet('?')+'</div><h2>'+T('Reichen dir die Zahlen?','Kennst du genug Zahlen?')+'</h2><p>'+T('An deiner Rakete ist ein Messgerät kaputt. Berechne die fehlende Zahl. Geht das nicht? Dann schalte ein anderes Gerät ein.','Ein Gerät ist kaputt. Welche Zahl fehlt? Du kannst andere Geräte einschalten.')+'</p><p class="soft">'+T('Unnötiges Einschalten und Raten kosten Strom. Eine nötige Messung ist frei.','Fehlt eine Zahl? Dann ist Messen kostenlos. Raten und überflüssige Messungen kosten Strom.')+'</p><div class="bar">'+button('Alleine',()=>messStart(1+Math.floor(Math.random()*9e5)),'go','id="messSolo"')+'</div>'+
- '<details class="karte duo"'+(meldung?' open':'')+'><summary>Zu zweit mit zwei iPads</summary><p>'+T('Jede Person sieht andere Messgeräte. Wählt dieselbe Nummer und verschiedene Plätze.','Ihr seht verschiedene Geräte. Wählt die gleiche Nummer. Eine Person nimmt A, eine nimmt B.')+'</p><label for="messNr">Gemeinsame Nummer (100–999)</label><input id="messNr" inputmode="numeric" maxlength="3" autocomplete="off" placeholder="z. B. 427"><div class="bar">'+['A','B'].map((x,i)=>button('Platz '+x,()=>{const n=$('messNr').value.trim();if(!/^[1-9]\d\d$/.test(n)){$('messInfo').textContent='Wählt eine Nummer von 100 bis 999.';return}messStart(+n,i)},'','id="messPlatz'+x+'"')).join('')+'</div><p id="messInfo" role="status">'+meldung+'</p></details></section>')}
+ '<details class="karte duo"'+(meldung?' open':'')+'><summary>Zu zweit mit zwei iPads</summary><p>'+T('Jede Person sieht andere Messgeräte. Wählt dieselbe Nummer und verschiedene Plätze.','Ihr seht verschiedene Geräte. Wählt die gleiche Nummer. Eine Person nimmt A, eine nimmt B.')+'</p><label for="messNr">Gemeinsame Nummer (100–999)</label><input id="messNr" inputmode="numeric" maxlength="3" autocomplete="off" placeholder="z. B. 427"><div class="bar">'+['A','B'].map((x,i)=>button('Platz '+x,()=>{const n=$('messNr').value.trim();if(!/^[1-9]\d\d$/.test(n)){$('messInfo').textContent='Wählt eine Nummer von 100 bis 999.';return}messStart(+n,i)},'','id="messPlatz'+x+'"')).join('')+'</div><p id="messInfo" role="status">'+meldung+'</p></details>'+button('Tafelkarte für die Klasse',messTafel,'','id="messTafel"')+'</section>')}
 function messStart(nummer,rolle=null){Ton.eff('start');state={nummer,rolle,liste:auftraege(nummer),i:0,strom:0,messungen:0,noetig:0};messNeu()}
 function messNeu(){const f=state;if(f.i===9)return messEnde();const a=f.liste[f.i];
  Object.assign(f,{akku:3,an:new Set(a.bekannt),da:new Set(f.rolle===null?a.bekannt:meineAnzeigen(a,f.i,f.rolle).filter(x=>a.bekannt.includes(x))),fertig:false,note:'',stil:'',zeige:null,falsch:new Set(),tor:0});messView()}
@@ -970,7 +1050,7 @@ function messWahl(w){const f=state,a=f.liste[f.i];if(f.fertig||f.falsch.has(w))r
  if(!offen&&w===a.atom[a.ziel])return messFertig(true);
  f.akku--;f.stil='bad';f.zeige=null;Ton.eff('falsch');
  if(offen){f.zeige=a.paar;
-  f.note=T('Das kannst du noch nicht wissen. Beide Atome passen zu deinen Zahlen. Welche Messung hilft?','Das ist geraten. Beide Atome passen. Schalte ein Gerät ein.')+(['n','a'].includes(a.ziel)?T(' Die Atommasse im Periodensystem ist meist ein Durchschnitt für viele Atome. Hier brauchst du die Massenzahl eines einzelnen Atoms.',' Die Atommasse in der Tabelle ist meist ein Durchschnitt. Du brauchst die Zahl der Teilchen in diesem Kern.'):'')}
+  f.note=T('Beide Atome passen. Welche Messung unterscheidet sie?','Beide passen. Wo stehen zwei verschiedene Zahlen?')+' '+T('Schalte oben ein passendes Gerät ein.','Miss oben noch eine Zahl.')}
  else{f.falsch.add(w);const {p,n,a:A}=a.atom;f.note=w===A+p?T('Zähle jedes Teilchen nur einmal. Die Massenzahl enthält die Protonen schon.','Die Protonen sind in der Massenzahl schon dabei.'):a.ziel==='n'&&w===A?T('Das sind alle Kernteilchen zusammen. Wie viele davon sind Protonen?','Das sind alle Teilchen im Kern. Ziehe die Protonen ab.'):a.ziel==='a'&&(w===p||w===n)?T('Das ist nur ein Teil des Kerns. Was gehört noch dazu?','Das ist nur ein Teil. Was ist noch im Kern?'):'pe'.includes(a.ziel)&&w===n?T('So viele Neutronen gibt es. Sie haben keine Ladung.','Das sind die Neutronen. Sie sind neutral.'):T('Noch nicht. Rechne mit den Zahlen, die leuchten.','Noch nicht. Rechne noch einmal.')}
  if(f.akku<1)return messLeer();messView()}
 function messLeer(){messFertig(false)}
@@ -990,12 +1070,19 @@ function messView(){const f=state,a=f.liste[f.i],s=[startPage('mess')];
   [...GROESSEN].map(x=>{const ziel=x===a.ziel,da=f.da.has(x)||f.fertig,mein=messMein(x),an=f.an.has(x);
    const unten=ziel?(f.fertig?'repariert':'kaputt'):da?'an':mein?'Einschalten':an?'Frag nach!':'aus, frag nach';
    return button('<span class="glas">'+(beschr(x)===''?(mein?'<em>aus</em>':'<em>'+(an?'Funk':'aus')+'</em>'):'<b>'+beschr(x)+'</b>')+'</span><strong>'+(MBILD[x]?'<img src="'+BILD[MBILD[x]]+'" alt="">':'')+MNAME[x]+'</strong><small>'+unten+(!ziel&&!da&&mein?' <i class="blitz"></i>':'')+'</small>',()=>messAnzeige(x),'geraet '+(ziel?(f.fertig?'heil':'kaputt'):da?'an':mein?'aus':'fern'),'id="geraet-'+x+'" aria-label="'+MNAME[x]+', '+(da&&!ziel||f.fertig?a.atom[x]:unten)+'" '+(ziel||da||f.fertig?'disabled':''))}).join('')+'</div>'+(f.fertig?'<div class="start-rakete">'+jet(sy[a.atom.p])+'</div>':'')+'</div>');
+ if(f.zeige)s.push('<div class="befund">');
  s.push(msg(f.note||(a.bekannt.some(x=>!f.da.has(x))?'Tippe auf „Funk“. Frag die andere Person nach der Zahl und trage sie ein.':f.i===0?T('Wie viele '+MNAME[a.ziel]+' hat das Atom? Tippe unten auf eine Zahl. Die dunklen Geräte brauchst du vielleicht gar nicht.','Wie viele '+MNAME[a.ziel]+'? Tippe unten auf eine Zahl.'):a.ziel==='a'?T('Welche Massenzahl hat das Atom? Wähle eine Zahl oder schalte ein Gerät ein.','Welche Massenzahl? Tippe auf eine Zahl oder schalte ein Gerät ein.'):T('Wie viele '+MNAME[a.ziel]+' hat das Atom? Wähle eine Zahl oder schalte ein Gerät ein.','Wie viele '+MNAME[a.ziel]+'? Tippe auf eine Zahl oder schalte ein Gerät ein.')),f.stil));
- if(f.zeige)s.push('<div class="beide">'+f.zeige.map(k=>'<div class="vergleich"><b>'+names[k.p]+'-'+k.a+'</b><p>'+[...GROESSEN].map(x=>'<span class="'+(x===a.ziel?'ziel':f.an.has(x)?'gleich':'')+'">'+MNAME[x]+' '+k[x]+'</span>').join('')+'</p></div>').join('')+'</div>');
+ if(f.zeige){
+  const zeile=x=>'<tr class="'+(x===a.ziel?'ziel':f.an.has(x)?'gleich':'')+'"><th scope="row">'+MNAME[x]+(x===a.ziel?'<small>gesucht</small>':f.an.has(x)?'<small>bekannt</small>':'')+'</th>'+f.zeige.map(k=>'<td>'+k[x]+'</td>').join('')+'</tr>';
+  s.push('<div class="messdaten"><table class="beide" aria-label="Zwei mögliche Atome"><thead><tr><th scope="col">Vergleich</th>'+f.zeige.map(k=>'<th scope="col" class="vergleich">'+names[k.p]+'-<wbr>'+k.a+'</th>').join('')+'</tr></thead><tbody>'+[...GROESSEN].map(zeile).join('')+'</tbody></table>'+
+   ('na'.includes(a.ziel)?'<details><summary>Warum hilft die Atommasse nicht?</summary><p>'+T('Im Periodensystem steht meist ein Durchschnitt für viele Atome. Die Massenzahl zählt Protonen und Neutronen in einem einzelnen Kern.','Die Tabelle zeigt meist einen Durchschnitt. Du brauchst die Zahl der Teilchen in diesem einen Kern.')+'</p></details>':'')+'</div></div>');
+ }
+
  if(!f.fertig)s.push('<div class="zahlen" role="group" aria-label="Zahl für '+MNAME[a.ziel]+'">'+a.zahlen.map(w=>button(w,()=>messWahl(w),f.falsch.has(w)?'weg':'','data-zahl="'+w+'" '+(f.falsch.has(w)?'disabled':''))).join('')+'</div>',messHilfe(a));
  else s.push((f.rolle===null?'':'<div class="box tor"><p>Deine Funkzahl: <b>'+funkzahl(f.nummer,f.i,f.rolle)+'</b></p><label for="torzahl">Welche Funkzahl hat die andere Person?</label><input id="torzahl" inputmode="numeric" maxlength="1" autocomplete="off"><p id="torinfo" role="status"></p></div>')+'<div class="bar"><b>Strom gespart: '+f.gewinn+' von 3</b>'+button(f.i===8?'Auswertung →':'Nächster Auftrag →',()=>{
   if(f.rolle!==null&&+$('torzahl').value!==funkzahl(f.nummer,f.i,1-f.rolle)){Ton.eff('halt');f.tor++;$('torinfo').textContent='Das passt noch nicht. Ist die andere Person auch fertig? Habt ihr Platz A und Platz B?';if(f.tor>1)$('torlos').hidden=false;return}messWeiter()},'go','id="messWeiter"')+(f.rolle===null?'':button('Ohne die andere Person weiter',messWeiter,'','id="torlos" hidden'))+'</div>');
- render(s.join(''))}
+ render(s.join(''));
+ if(f.zeige)document.querySelector('.konsole').scrollIntoView({block:'start'})}
 function messEnde(){const f=state,offen=f.liste.filter(a=>!reicht(a.bekannt,a.ziel)).length;
  finish('Das verschwundene Messgerät',f.strom+' von 27 Strom gespart',T('Bei '+offen+' von 9 Aufträgen fehlte wirklich eine Zahl. Du hast '+f.messungen+'-mal gemessen, '+f.noetig+'-mal war es nötig. Zwei Regeln reichen immer: Im neutralen Atom gibt es gleich viele Protonen und Elektronen. Die Massenzahl zählt Protonen und Neutronen.','Neutral: gleich viele Protonen und Elektronen. Massenzahl: Protonen und Neutronen zusammen. Du hast '+f.messungen+'-mal gemessen. '+f.noetig+'-mal war es nötig.'),messMenu)}
 // POOL-ANFANG
