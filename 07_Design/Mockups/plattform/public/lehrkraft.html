@@ -11,6 +11,7 @@
 <label for="pw">Passwort</label><input id="pw" type="password" autocomplete="current-password" required>
 <div id="raumwahl" hidden><p><b>Unter diesem Nachnamen ist schon ein Raum offen.</b> Zurück in deinen Raum kommst du mit der Raum-PIN. Sie steht auf dem Gerät, mit dem du ihn geöffnet hast. Ist es nicht dein Raum, öffne einen neuen.</p><label for="pin">Raum-PIN</label><input id="pin" type="text" inputmode="numeric" autocomplete="off" maxlength="6"></div>
 <div class="row"><button class="big" id="los">Anmelden</button><button type="button" id="neu" hidden>Neuen Raum öffnen</button></div></form>
+<p class="mehr" id="demolink"><a href="/demo" target="_blank" rel="noopener">Alle Spiele ohne Anmeldung ausprobieren</a></p>
 <form id="tform" hidden><label for="tc">Tafel-Code</label><input id="tc" type="text" autocomplete="off" autocapitalize="characters" maxlength="8" required><p>Den Code zeigt das iPad der Lehrkraft unter „Tafel verbinden“.</p><div class="row"><button class="big">Tafel anzeigen</button></div></form></section>
 <section id="uebersicht" hidden><h1 id="hallo"></h1><div class="kacheln" id="kacheln"></div></section>
 <section id="lobby" hidden><button id="zurueck">‹ Spielübersicht</button><h1 id="titel"></h1>
@@ -27,7 +28,7 @@ const el=(tag,text,cls)=>{const e=document.createElement(tag);if(text!=null)e.te
 const TAFEL=location.pathname==='/tafel',SCHLUESSEL=TAFEL?'pug-tafel':'pug-leitung';
 const merk={lies:()=>{try{return sessionStorage.getItem(SCHLUESSEL)}catch{return null}},setz:v=>{try{v?sessionStorage.setItem(SCHLUESSEL,v):sessionStorage.removeItem(SCHLUESSEL)}catch{}}};
 let ws,katalog=[],texte=[],raum=null,station=null,wartet=null,demoFrame=null,demoLeiste=null;
-if(TAFEL){document.body.classList.add('tafel');document.title='PUG arcade · Tafel';document.querySelector('#anmeldung h1').textContent='PUG arcade · Tafel';$('form').hidden=true;$('tform').hidden=false}
+if(TAFEL){document.body.classList.add('tafel');document.title='PUG arcade · Tafel';document.querySelector('#anmeldung h1').textContent='PUG arcade · Tafel';$('form').hidden=true;$('tform').hidden=false;$('demolink').hidden=true}
 // Ton (R-34): Die Musik für alle kommt von der Tafel. Ohne Tafel spielt sie dieses Gerät.
 document.querySelector('header').append(Ton.knopf());
 const tonstart=el('button','Für Ton einmal tippen');tonstart.id='tonstart';tonstart.hidden=true;tonstart.onclick=()=>setTimeout(tonstand,200);document.querySelector('header .tonknopf').before(tonstart);

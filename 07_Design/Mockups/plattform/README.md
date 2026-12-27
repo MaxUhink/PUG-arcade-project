@@ -95,3 +95,14 @@ Lokale Prüfungen: `node test-raumschluss.mjs` und `node test-raumschluss-browse
 - **„Alle zur Tafel“:** Gong an der Tafel, iPads und Musik schweigen.
 - **Browserregel:** Ohne eine Berührung darf eine Seite keinen Ton spielen. Öffnet die Tafel über den Link, erscheint darum „Für Ton einmal tippen“.
 - **Server:** neue Nachricht `ton` mit `stufe` 0, 1 oder 2, nur von der Lehrkraft. Test: `node test-ton.mjs`.
+
+## Demo und Solospiel
+
+**27.12.2026, 04:11 Uhr, Claude (R-36, Auftrag von Max).**
+
+| Adresse | Zweck |
+|---|---|
+| `/demo` | alle neun Spiele ohne Anmeldung ausprobieren, nichts wird gespeichert |
+| `/solo` | alleine spielen. Nach Ankreuzen bleibt der Fortschritt in diesem Browser (`localStorage`, Vorsatz `pug-solo.`), mit Knopf zum Löschen |
+
+Sichtbar werden bisher Lernziele aus dem Elementrennen und der Schatzcode. Die Labor-Expedition speichert nichts. Der Speicher ist freiwillig und anfangs aus. Offen: Prüfung auf Schul-iPads (R-03) und Datenschutz der Schule (R-14). Test: `node test-uebersicht.mjs`.

@@ -21,11 +21,12 @@ const PORT = process.env.PORT || 8090;
 const DATEIEN = new Map([
   ['/', path.join(HIER, 'public/index.html')], ['/lehrkraft', path.join(HIER, 'public/lehrkraft.html')], ['/tafel', path.join(HIER, 'public/lehrkraft.html')],
   ['/lernpass', path.join(HIER, 'public/lernpass.html')], ['/lernpass.css', path.join(HIER, 'public/lernpass.css')], ['/lernpass-kern.js', path.join(HIER, 'public/lernpass-kern.js')], ['/lernpass-ui.js', path.join(HIER, 'public/lernpass-ui.js')],
+  ['/demo', path.join(HIER, 'public/uebersicht.html')], ['/solo', path.join(HIER, 'public/uebersicht.html')], ['/uebersicht.js', path.join(HIER, 'public/uebersicht.js')],
   ['/raumbereinigung.js', path.join(HIER, 'public/raumbereinigung.js')],
   ['/glanz.css', path.join(SPIELE, 'gemeinsam/glanz.css')], ['/plattform.css', path.join(HIER, 'public/plattform.css')], ['/effekte.js', path.join(HIER, 'public/effekte.js')], ['/ton.js', path.join(SPIELE, 'gemeinsam/ton.js')], ['/station.js', path.join(HIER, 'public/station.js')], ['/studio.js', path.join(HIER, 'public/studio.js')], ['/station-3d.js', path.join(SPIELE, 'gemeinsam/station-3d.js')], ['/drei.js', path.join(SPIELE, 'gemeinsam/drei/drei.min.js')], ['/stil.css', path.join(SPIELE, 'gemeinsam/stil.css')],
   ['/schriften/bitter-700.woff2', path.join(SPIELE, 'gemeinsam/schriften/bitter-700.woff2')], ['/schriften/atkinson-400.woff2', path.join(SPIELE, 'gemeinsam/schriften/atkinson-400.woff2')], ['/schriften/atkinson-700.woff2', path.join(SPIELE, 'gemeinsam/schriften/atkinson-700.woff2')],
   ['/logo.svg', path.join(HIER, '../../../assets/branding/PUG_Logo.svg')], ['/kreis.svg', path.join(HIER, '../../../assets/branding/PUG_Farbkreis.svg')],
-  ...['Atomwerft', 'Elementrennen', 'Kernradar', 'Modellstudio', 'Schalendreher', 'Sternenschmiede', 'Periodensystem', 'Schatzkammer'].map(n => [`/spiele/${n}.html`, path.join(SPIELE, n + '.html')]),
+  ...['Atomwerft', 'Elementrennen', 'Kernradar', 'Modellstudio', 'Schalendreher', 'Sternenschmiede', 'Periodensystem', 'Schatzkammer', 'Labor-Expedition'].map(n => [`/spiele/${n}.html`, path.join(SPIELE, n + '.html')]),
   ...fs.readdirSync(path.join(SPIELE, 'gemeinsam/bilder')).filter(n => /^[a-z-]+\.webp$/.test(n)).map(n => [`/bilder/${n}`, path.join(SPIELE, 'gemeinsam/bilder', n)])
 ]);
 const TYP = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.webp': 'image/webp' };
