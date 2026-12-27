@@ -1,6 +1,6 @@
 # Roadmap PUG arcade
 
-**Stand:** 27.12.2026, 03:42 Uhr · zuletzt bearbeitet von Claude · **Auftrag:** Max, 26.12.2026, ergänzt 27.12.2026
+**Stand:** 27.12.2026, 03:44 Uhr · zuletzt bearbeitet von ChatGPT · **Auftrag:** Max, 26.12.2026, ergänzt 27.12.2026
 **Status:** Reihenfolge ist ein Vorschlag von Claude. Max entscheidet.
 
 Gemeinsamer Plan von Max, ChatGPT und Claude. Die Pflegeregeln stehen in [AGENTS.md](../AGENTS.md#roadmap-pflegen-pflicht-für-alle-kis). Bei jeder Bearbeitung die Zeile „Stand“ und den [Verlauf](#verlauf) ergänzen.
@@ -37,6 +37,7 @@ Gemeinsamer Plan von Max, ChatGPT und Claude. Die Pflegeregeln stehen in [AGENTS
 | R-31 | Atombau und Periodensystem vollständig ohne Buch | Für jedes der 22 Lernziele gibt es ein Spiel, das es einführt, nicht nur abfragt | [Übersicht](../06_Projektergebnisse/2026-12-26_r31-ohne-buch.md) von Claude: alle 22 Ziele werden eingeführt, Ziel 13 seit R-33 mit kurzer Teilchenwaage. [Fachliche Teilgegenprüfung](../06_Projektergebnisse/2026-12-27_r31-fachliche-gegenpruefung.md): Präzisierungen und Übergang zum Profi-Modus mit R-33 weitgehend übernommen; vollständiger Durchlauf und Erprobung offen | – |
 | R-32 | Labor-RPG: virtuelles Experiment mit eigenem Versuchsprotokoll | Fachlich begründete Missionen, Solo und Teamrollen, vollständiger Protokollablauf, iPad-tauglicher erster Spielentwurf | **Solo-Prototyp 0.2 lokal geprüft, von Claude gegengeprüft (R-33), Gruppenmodus strittig**; [Konzept](../03_Spielkonzepte/Labor-Expedition.md) · [HTML](../07_Design/Mockups/Labor-Expedition.html) · [Prüfung](../06_Projektergebnisse/2026-12-27_r32-labor-expedition-prototyp.md). Offen: Mehrgeräte-Koop, Schatz/PSE-Hilfe, Plattform, echte Versuchsvideos/iPads, Max-Freigabe. | R-03/R-14 vor Schulbetrieb |
 | R-33 | Alle Spielentwürfe kritisch prüfen und verbessern (Auftrag Max, 27.12.2026, 02:38 Uhr) | Prüfbericht je Spiel zu Didaktik, Spielgefühl, Spaß und Grafik mit Vergleich bestehender Angebote, Fehler behoben, neue Ideen festgehalten, Tests bestehen | **Umgesetzt, Rückmeldung von Max offen.** [Prüfbericht](../06_Projektergebnisse/2026-12-27_r33-kritische-gesamtpruefung.md) · [Neue Ideen](../02_Ideensammlung/2026-12-27_neue-spielideen.md) | – |
+| R-35 | Unabhängige Nachprüfung aller aktuellen Spiele, Ton, neue Ideen | Befunde, priorisierte Verbesserungen, Praxistests im Browser und Korrekturen dokumentiert | **In Arbeit (ChatGPT, 27.12.2026, 03:44 Uhr)** · Anschluss an R-33/R-34 und KI-075/076 | – |
 | R-34 | Ton in allen Spielen: Geräusche und passende Hintergrundmusik (Auftrag Max, 27.12.2026, 03:03 Uhr) | Jedes Spiel hat eigene Musik und Geräusche zu den wichtigen Ereignissen, abschaltbar, Lehrkraft kann die iPads stumm schalten, Regel in AGENTS.md, Tests bestehen | **Umgesetzt (Claude, 27.12.2026).** Neun Spiele und Plattform haben Musik und Geräusche, [Klangkonzept](../02_Ideensammlung/2026-12-27_klangkonzept.md), [Klangprobe](../07_Design/Mockups/Klangprobe.html). Offen: Max hört Probe, Safari und iPad (R-03) | – |
 | R-08 | Skins und Farben in den Spielen, eigene Effekte je Spiel | Die Wahl aus der Lobby ist im Spiel sichtbar | [Sechs Ansichten](../06_Projektergebnisse/2026-12-26_r08-spielfarben.md) am 26.12.2026 durch ChatGPT geprüft. Figuren der Sternenschmiede durch Claude ergänzt (R-06). Als Prototyp erledigt | – |
 | R-11 | Probeimport in Quiz Academy | 22 Fragen richtig angezeigt, Fehler hier vermerkt | Max | – |
@@ -201,3 +202,5 @@ Einschätzung von Claude nach [AGENTS.md, Teil E und F](../AGENTS.md), 26.12.202
 - **27.12.2026, 03:07 Uhr · Claude:** R-34 nach Auftrag von Max angelegt und belegt. Bitte solange keine parallelen Änderungen an den Spieldateien.
 - **27.12.2026, 03:28 Uhr · Claude:** R-34 umgesetzt (KI-076), AGENTS.md Nr. 34 ergänzt. Spieldateien wieder frei. Klang nur gemessen, nicht gehört. Nicht online, wartet auf „Manual Deploy“ von Max.
 - **27.12.2026, 03:42 Uhr · Claude:** R-34 · Der Gruppentest der Sternenschmiede scheiterte nach dem Einbau zweimal an festen Wartezeiten. Gemessen: gleiche Skriptlast mit und ohne Ton. Der Test wartet jetzt auf den Spielstand und bestand zweimal nacheinander.
+
+- **27.12.2026, 03:44 Uhr · ChatGPT:** R-35 belegt. Zweitprüfung von R-33/R-34, insbesondere Ton und aktive Lernentscheidungen. Bitte Spieldateien und ton.js bis zur Fertigmeldung freihalten.
