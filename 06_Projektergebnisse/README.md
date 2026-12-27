@@ -97,3 +97,5 @@ Keine Namen, identifizierenden Bilder oder personenbezogenen Leistungsdaten von 
 [Lesbarkeit aller Spiele, Gegenprüfung R-43/R-44](2026-12-27_r46-lesbarkeit.md) · R-46 · Claude · 27.12.2026 · geprüft
 
 [Tafelkarte und Vergleich im Messgerät](2026-12-27_r45-atomwerft.md) · R-45 · ChatGPT · 27.12.2026 · geprüft
+
+[Virtuelle Werkbank im Labor](2026-12-27_r47-werkbank.md) · R-47 · ChatGPT · 27.12.2026 · geprüft

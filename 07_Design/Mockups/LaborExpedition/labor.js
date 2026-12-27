@@ -12,7 +12,7 @@ const avatar=$('avatar'),logo=$('brand'),fullLogo=logo.getAttribute('src');const
 // Kleine Zeichnungen für Geräte und Proben, damit man Gegenstände statt Wörter antippt
 const flasche=(f,t)=>'<path d="M17 6h14v9l7 7v17a4 4 0 0 1-4 4H14a4 4 0 0 1-4-4V22l7-7z" fill="#EEF7FB" stroke="#44637A" stroke-width="2.5"/><path d="M12 27h24v11a3 3 0 0 1-3 3H15a3 3 0 0 1-3-3z" fill="'+f+'"/><rect x="15" y="3" width="18" height="6" rx="2" fill="#44637A"/><text x="24" y="38" text-anchor="middle" font-size="12" font-weight="700" fill="#14293A">'+t+'</text>';
 const ICON={brille:'<path d="M3 21q0-8 9-8h24q9 0 9 8v4q0 8-9 8h-3q-5 0-7-5-2-3-4 0-2 5-7 5h-3q-9 0-9-8z" fill="#BFE6F5" stroke="#00677C" stroke-width="3"/><path d="M10 20q2-3 7-3" stroke="#fff" stroke-width="3" fill="none"/>',
- brenner:'<path d="M24 3q8 9 0 17-8-8 0-17z" fill="#4F9BE8"/><rect x="20" y="20" width="8" height="19" fill="#9DB2C4" stroke="#44637A" stroke-width="2"/><path d="M10 45q0-7 14-7t14 7z" fill="#44637A"/><circle cx="31" cy="32" r="4" fill="#D64317"/>',
+ brenner:'<ellipse cx="24" cy="19" rx="4" ry="2" fill="#17394F"/><rect x="20" y="20" width="8" height="19" fill="#9DB2C4" stroke="#44637A" stroke-width="2"/><path d="M10 45q0-7 14-7t14 7z" fill="#44637A"/><circle cx="31" cy="32" r="4" fill="#D64317"/>',
  unterlage:'<path d="M4 27 24 16l20 11-20 11z" fill="#F7F9FB" stroke="#44637A" stroke-width="2.5"/><path d="M4 27v5l20 11 20-11v-5L24 38z" fill="#C6D5E0" stroke="#44637A" stroke-width="2.5"/>',
  halter:'<path d="M5 41 32 14" stroke="#8A5300" stroke-width="6" stroke-linecap="round"/><path d="M30 16 40 6" stroke="#7A8FA5" stroke-width="3"/><circle cx="41" cy="6" r="4" fill="none" stroke="#7A8FA5" stroke-width="2.5"/>',
  mikroskop:'<path d="M10 43h28M24 43q14-3 12-17-1-7-8-9" stroke="#44637A" stroke-width="4" fill="none" stroke-linecap="round"/><rect x="17" y="3" width="9" height="23" rx="3" transform="rotate(-20 21 14)" fill="#4F90B0" stroke="#17394F" stroke-width="2"/><path d="M11 33h16" stroke="#17394F" stroke-width="4"/>',
@@ -22,8 +22,8 @@ const icon=k=>'<svg class="ding" viewBox="0 0 48 48" aria-hidden="true">'+ICON[k
 const flamme=(f,t)=>'<figure class="mini"><div class="flame" style="--flame:'+f+'"></div><figcaption>'+t+'</figcaption></figure>';
 // Satzbausteine tippen statt lange schreiben. Der Text bleibt frei änderbar.
 const chips=(gruppe,liste)=>'<div class="chips" role="group" aria-label="'+gruppe+'">'+liste.map(x=>'<button type="button" data-chip="'+gruppe+'" data-wert="'+esc(x)+'">'+esc(x)+'</button>').join('')+'</div>';
-function chipKlick(feld,satz){const w={};$('panel').querySelectorAll('[data-chip]').forEach(b=>b.onclick=()=>{const g=b.dataset.chip;w[g]=b.dataset.wert;$('panel').querySelectorAll('[data-chip="'+g+'"]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));const t=satz(g,w);if(t){const el=$(feld[g]||feld);if(state.phase==='planung'&&el.value.trim()&&el.value!==el.dataset.vorlage){
- toast('Dein Text bleibt stehen. Leere das Feld für einen neuen Satzanfang.');b.setAttribute('aria-pressed','false');el.focus();return}
+function chipKlick(feld,satz){const w={};$('panel').querySelectorAll('[data-chip]').forEach(b=>b.onclick=()=>{const g=b.dataset.chip;w[g]=b.dataset.wert;$('panel').querySelectorAll('[data-chip="'+g+'"]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));const t=satz(g,w);if(t){const el=$(feld[g]||feld);if((state.phase==='planung'||el.id==='observation')&&el.value.trim()&&el.value!==el.dataset.vorlage){
+ toast('Dein Text bleibt stehen. Leere das Feld für einen neuen Satzbaustein.');b.setAttribute('aria-pressed','false');el.focus();return}
  el.value=state.phase==='planung'?t.replace('…',''):t;el.dataset.vorlage=el.value;el.dispatchEvent(new Event('input'));if(state.phase==='planung'){el.focus();el.setSelectionRange(el.value.length,el.value.length)}}})}
 const own=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
 function toast(m){if(!m)return;$('toast').textContent=m;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').textContent='',3800)}
@@ -53,6 +53,7 @@ function markSpots(){
  $('map').setAttribute('aria-label',locked?'Laborkarte. Nach der Planung verfügbar.':'Labor-Karte. Orte antippen oder mit Pfeiltasten bewegen.');
  const suggest=nextSuggested();$('spots').innerHTML=destinations.map(k=>{const [x,y]=coords[k];return '<button class="spot '+(suggest===k?'hot':'')+'" data-go="'+k+'" style="left:'+x+'%;top:'+(y+1.6)+'%" aria-current="'+(state.station===k)+'" aria-label="Zum Ort '+names[k]+'" '+(walking||locked?'disabled':'')+'>'+names[k]+'</button>'}).join('');$('spots').querySelectorAll('button').forEach(b=>b.onclick=()=>go(b.dataset.go))}
 function inventory(){
+ const badge=$('schutzstatus');if(badge){badge.textContent=state.protected?'✓ Schutzbrille angelegt':'Schutzbrille fehlt';badge.classList.toggle('protected',state.protected)}
  $('inventory').innerHTML=state.inventory.length?state.inventory.map(x=>'<span>'+icon(x)+esc(L.ITEMS[x].name)+'</span>').join(''):'<span class="pack-empty">Noch leer</span>';
 }
 function progress(){const labels=['Planen','Aufbauen','Beobachten','Auswerten','Prüfen','Fertig'],phases=['planung','aufbau','untersuchung','auswertung','quiz','fertig'],idx=phases.indexOf(state.phase);$('progress').innerHTML=labels.map((n,i)=>'<div class="lab-step '+(i===idx?'active':i<idx?'done':'')+'"><img src="'+esc(circle)+'" alt="">'+(i<idx?'✓ ': '')+n+'</div>').join('')}
@@ -86,13 +87,26 @@ function atStore(station){
  paint(speaker(desc)+'<h2>'+heading+'</h2><div class="actions regal">'+ids.map(k=>{const have=state.inventory.includes(k)||state.used.includes(k);return '<button data-take="'+k+'" '+(have?'disabled class="done-item"':'')+'>'+ icon(k)+'<span>'+(have?'✓ ':'')+esc(L.ITEMS[k].name)+'</span>'+'</button>'}).join('')+'</div>'+(station==='sicherheit'&&!state.protected&&state.inventory.includes('brille')?'<button id="equip" class="big">Schutzbrille aufsetzen</button>':'')+'<p class="muted">Nächster Ort: tippe auf die Labor-Karte.</p>');
  $('panel').querySelectorAll('[data-take]').forEach(b=>b.onclick=()=>{act({type:'take',item:b.dataset.take});render()});if($('equip'))$('equip').onclick=()=>{act({type:'equip'});render()};
 }
+const wideBench=matchMedia('(min-width:851px)');
+function arrangeBench(){
+ const bench=document.querySelector('.bench');if(!bench||state.station!=='bank'||state.phase!=='aufbau')return;
+ if(wideBench.matches){$('map').before(bench);document.querySelector('.world').classList.add('at-bench')}
+ else{$('ready').before(bench);document.querySelector('.world').classList.remove('at-bench')}
+}
+wideBench.addEventListener('change',arrangeBench);
 function build(){
- const b=state.setup,placed=L.vorgaben(state).filter(x=>state.used.includes(x)).length;
+ const b=state.setup,placed=L.vorgaben(state).filter(x=>state.used.includes(x)).length,total=L.vorgaben(state).length;
  const options=state.inventory.filter(x=>x!=='brille');
- paint(speaker(T('Wähle einen Gegenstand und den passenden Platz.','Tippe auf ein Gerät. Tippe auf seinen Platz.'))+'<h2>Experiment aufbauen</h2><p class="intro-note">'+placed+' von '+L.vorgaben(state).length+' nötigen Objekten bereit</p><div class="pick">'+(options.length?options.map(k=>'<button data-select="'+k+'" class="'+(k===selected?'selected':'')+'" aria-pressed="'+(k===selected)+'">'+icon(k)+esc(L.ITEMS[k].name)+'</button>').join(''):'<p class="muted">Rucksack leer – hole Geräte oder Proben.</p>')+'</div><h3>Arbeitsplätze</h3><div class="build-grid">'+Object.entries(L.SLOTS).map(([k,n])=>{let v=Array.isArray(b[k])?b[k].map(x=>L.ITEMS[x].name).join(', '):b[k]?L.ITEMS[b[k]].name:'';return '<button data-slot="'+k+'" class="'+(v?'filled':'')+'"><span>'+n+'</span><small>'+(k==='referenzen'&&v?b[k].map(icon).join(''):v?icon(b[k])+esc(v):'frei')+'</small></button>'}).join('')+'</div><button id="ready" class="big">Aufbau prüfen</button>');
- $('panel').querySelectorAll('[data-select]').forEach(x=>x.onclick=()=>{selected=x.dataset.select;render()});
- $('panel').querySelectorAll('[data-slot]').forEach(x=>x.onclick=()=>{if(!selected){toast('Wähle erst etwas aus dem Rucksack.');return}const r=act({type:'place',item:selected,slot:x.dataset.slot});if(r.ok)selected=null;render()});
- $('ready').onclick=()=>{if(act({type:'ready'}).ok){hintLevel=0;render()}};
+ const sampleCount=L.RUNS.filter(x=>L.eigenerVersuch(state,x)).length;
+ const h=(k)=>{const a=Array.isArray(b[k])?b[k]:b[k]?[b[k]]:[];
+ const n=L.SLOTS[k],full=k==='referenzen'?a.length===sampleCount:a.length>0;
+ const display=a.length?a.map(x=>'<span class="object" title="'+esc(L.ITEMS[x].name)+'">'+icon(x)+(k==='referenzen'?'<small>'+esc(({li:'LiCl',na:'NaCl',k:'KCl',leer:'Blind',x:'X'})[x])+'</small>':'')+'</span>').join(''):'<span class="socket">+</span>';
+ return '<button data-slot="'+k+'" class="bench-slot '+(full?'filled':'')+'" aria-label="'+esc(n+', '+(a.length?a.map(x=>L.ITEMS[x].name).join(', '):'frei'))+'"><strong>'+n+'</strong><span class="bench-object">'+display+'</span><span class="slot-status">'+(k==='referenzen'?a.length+' / '+sampleCount+' Proben':full?'✓ bereit':'Noch leer')+'</span></button>'};
+ const selectedText=selected?esc(L.ITEMS[selected].name)+' gewählt. Tippe auf den passenden Platz.':placed===total?'Alles Nötige ist bereit. Prüfe den Aufbau.':'Wähle ein Objekt aus deinem Rucksack.';
+ paint(speaker(T('Richte deinen virtuellen Arbeitsplatz ein.','Tippe auf ein Gerät und dann auf seinen Platz.'))+'<h2>Experiment aufbauen</h2><div class="build-count"><progress max="'+total+'" value="'+placed+'" aria-label="Aufbaufortschritt"></progress><b>'+placed+' / '+total+' bereit</b></div><p class="selection-status" role="status">'+selectedText+'</p><div class="pick">'+(options.length?options.map(k=>'<button data-select="'+k+'" class="'+(k===selected?'selected':'')+'" aria-pressed="'+(k===selected)+'">'+icon(k)+esc(L.ITEMS[k].name)+'</button>').join(''):'<p class="muted">Rucksack leer – hole Geräte oder Proben.</p>')+'</div><div class="bench" aria-label="Virtuelle Werkbank"><div class="bench-head"><b>Werkbank</b><span>Simulation · Brenner aus</span></div><div class="build-grid">'+['platz','waerme','probe','referenzen'].map(h).join('')+'</div><div class="bench-edge"></div></div><button id="ready" class="big">Aufbau prüfen</button>');
+ $('panel').querySelectorAll('[data-select]').forEach(x=>x.onclick=()=>{selected=x.dataset.select;render();$('panel').querySelector('[data-select="'+selected+'"]')?.focus({preventScroll:true});if(!wideBench.matches)document.querySelector('.bench')?.scrollIntoView({block:'nearest'})});
+ document.querySelectorAll('.bench [data-slot]').forEach(x=>x.onclick=()=>{if(!selected){toast('Wähle erst etwas aus dem Rucksack.');return}const r=act({type:'place',item:selected,slot:x.dataset.slot});if(r.ok)selected=null;render();document.querySelector('.bench [data-slot="'+x.dataset.slot+'"]')?.focus({preventScroll:true})});
+ $('ready').onclick=()=>{if(act({type:'ready'}).ok){hintLevel=0;render()}};arrangeBench();
 }
 function observe(){
  let current=state.running;
@@ -103,7 +117,7 @@ function observe(){
    $('later').onclick=()=>{state.running=null;obsDraft='';render()};return
   }
   const w=L.wahrnehmung(state);
-  paint(speaker('Beobachte das Signal. Schreibe auf, was du wahrnimmst.')+'<h2>'+esc(L.ITEMS[current].name)+'</h2><div class="observation" aria-label="Simulierte Flammenfärbung"><span class="sim-label">SIMULATION</span><div class="flame" style="--flame:'+w.farbe+'"></div><div class="flame-base"></div></div><button class="perception" id="perception" aria-pressed="'+!!seen[current]+'">Farbe als Text beschreiben</button><p id="perception-text" '+(seen[current]?'':'hidden')+'>'+esc(w.sicht)+'</p><label for="observation">Deine Beobachtung</label>'+chips('stark',['schwach','kräftig'])+chips('farbe',['bläulich','rot','gelb','grün','violett'])+'<textarea id="observation" maxlength="450" placeholder="Ich sehe …"></textarea><button id="record" class="big">Beobachtung notieren</button>');
+  paint(speaker('Beobachte das Signal. Schreibe auf, was du wahrnimmst.')+'<h2>'+esc(L.ITEMS[current].name)+'</h2><div class="observation" aria-label="Simulierte Flammenfärbung"><span class="sim-label">SIMULATION</span><div class="flame" style="--flame:'+w.farbe+'"></div><div class="flame-base"></div><span class="sim-burner-label">Virtueller Brenner</span></div><button class="perception" id="perception" aria-pressed="'+!!seen[current]+'">Farbe als Text beschreiben</button><p id="perception-text" '+(seen[current]?'':'hidden')+'>'+esc(w.sicht)+'</p><label for="observation">Deine Beobachtung</label>'+chips('stark',['schwach','kräftig'])+chips('farbe',['bläulich','rot','gelb','grün','violett'])+'<textarea id="observation" maxlength="450" placeholder="Ich sehe …"></textarea><button id="record" class="big">Beobachtung notieren</button>');
   $('perception').onclick=()=>{seen[current]=!seen[current];$('perception').setAttribute('aria-pressed',String(seen[current]));$('perception-text').hidden=!seen[current]};chipKlick('observation',(g,w)=>w.farbe?'Ich sehe eine '+(w.stark?w.stark+'e ':'')+w.farbe+'e Flamme.':'');draftText('observation',obsDraft,v=>obsDraft=v);$('record').onclick=()=>{if(act({type:'observe',text:obsDraft}).ok){obsDraft='';hintLevel=0;render()}};
  }else{
   let next=own(state.observations,'leer')?'':'leer';
@@ -131,6 +145,7 @@ function finish(){
  $('show-protocol').onclick=showProtocol;$('download').onclick=save;$('again').onclick=()=>{$('modalcontent').innerHTML='<h2>Neuer Fall?</h2><p>Dein Protokoll verschwindet. Sichere es vorher als Datei, wenn du es behalten willst.</p><button id="neu-ja" class="big">Neuen Fall starten</button>';$('neu-ja').onclick=()=>{$('modalclose').click();$('welcome').hidden=false;$('play').hidden=true;$('journal').hidden=$('pause').hidden=true;$('mission').textContent='Die Probe X';$('fallnr').value='';state=L.neuer();};openModal()};
 }
 function render(){
+ document.querySelector('.world .bench')?.remove();document.querySelector('.world').classList.remove('at-bench');
  progress();markSpots();inventory();placeAvatar(state.station);
  if(quizFeedback){quiz();return}
  if(state.phase==='planung'){plan();return}

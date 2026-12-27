@@ -8,7 +8,7 @@ Stand 27.12.2026, 14:28 Uhr (Claude). Alle acht Lernspiele, die Schatzkammer und
 
 | Spiel | Fassung | Beschreibung |
 |---|---|---|
-| [Labor-Expedition](Labor-Expedition.html) | 0.9 | [Labor-RPG, solo oder im Tischteam](#labor-expedition) |
+| [Labor-Expedition](Labor-Expedition.html) | 0.10 | [Labor-RPG, solo oder im Tischteam](#labor-expedition) |
 | [Modellstudio](Modellstudio.html) | 0.3 | [Klassenspiel für 3er-Teams](#modellstudio) |
 | [Sternenschmiede](Sternenschmiede.html) | 0.7 | [Klassenspiel für 4er-Crews](#sternenschmiede) |
 | [Atomwerft](Atomwerft.html) | 4.6 | [Messgerät weg!](#atomwerft-44-messgerät-weg), Freies Dock, [Frachtflug, Dock 18, Funkschatten](#überarbeitung-nach-der-gesamtprüfung) |
@@ -341,3 +341,7 @@ ChatGPT · 27.12.2026 · 14:55 Uhr · Prototypen. Labor 0.9 führt durch die Pla
 ## Atomwerft 4.6 · Tafelkarte und Vergleich
 
 ChatGPT · 27.12.2026 · 19:50 Uhr · Prototyp. Unter „Messgerät weg!“ kann die Klasse eine Fallnummer projizieren. Beim Raten in offenen Aufgaben erscheinen die beiden Möglichkeiten in einer Tabelle. [Prüfung](../../06_Projektergebnisse/2026-12-27_r45-atomwerft.md)
+
+## Labor 0.10 · Virtuelle Werkbank
+
+ChatGPT · 27.12.2026 · 21:41 Uhr · Prototyp. Die Werkbank zeigt je Platz die tatsächlich zugeordneten Objekte; im Querformat neben der Auswahl. [Prüfung](../../06_Projektergebnisse/2026-12-27_r47-werkbank.md)
