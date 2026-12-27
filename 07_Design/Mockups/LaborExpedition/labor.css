@@ -11,3 +11,7 @@
 .crew[open]{background:#ffffffc9;padding:12px;border-radius:16px}.crew[open] .big{font-size:18px;min-width:0;width:100%}
 .teamnote{font-size:16px;background:#fff3d4;color:#614202;border-radius:12px;padding:10px}.teamfeld{margin:8px 0}
 .lab-header .lab-brand span{overflow-wrap:anywhere}
+/* R-38 · Die gestörte Blindprobe */
+#blindlos{display:block;margin:10px 0}.blind-box{max-width:860px;margin:12px auto;padding:18px}.blind-box .reihe{display:flex;flex-wrap:wrap;gap:10px}.blind-box figcaption small{display:block;font-size:16px}
+.blind-box .actions{display:flex;flex-wrap:wrap;gap:10px}.blind-gruende{display:grid;gap:8px;margin-bottom:12px}.blind-gruende button{text-align:left;font-size:17px;line-height:1.35}
+.blind-box [aria-pressed=true]{outline:4px solid #00677c}

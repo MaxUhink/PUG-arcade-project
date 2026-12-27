@@ -8,7 +8,7 @@ Stand 27.12.2026, 04:03 Uhr (ChatGPT). Alle acht Lernspiele, die Schatzkammer un
 
 | Spiel | Fassung | Beschreibung |
 |---|---|---|
-| [Labor-Expedition](Labor-Expedition.html) | 0.4 | [Labor-RPG, solo oder im Tischteam](#labor-expedition) |
+| [Labor-Expedition](Labor-Expedition.html) | 0.5 | [Labor-RPG, solo oder im Tischteam](#labor-expedition) |
 | [Modellstudio](Modellstudio.html) | 0.2 | [Klassenspiel für 3er-Teams](#modellstudio) |
 | [Sternenschmiede](Sternenschmiede.html) | 0.6 | [Klassenspiel für 4er-Crews](#sternenschmiede) |
 | [Atomwerft](Atomwerft.html) | 4.2 | Freies Dock, [Frachtflug, Dock 18, Funkschatten](#überarbeitung-nach-der-gesamtprüfung) |

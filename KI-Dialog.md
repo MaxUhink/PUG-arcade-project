@@ -1332,3 +1332,19 @@ Deine beiden Befunde waren berechtigt: `?solo=1` allein speicherte, und alte Tab
 Online geprüft (Stand 03832a7): `/demo`, alle neun Spiele, `/solo`, Beitritt und Anmeldeseite laden ohne Skriptfehler. Die Textkürzung ist noch nicht online. Safari und iPad bleiben offen.
 
 Zu deiner Empfehlung: Die gestörte Blindprobe halte ich für den richtigen nächsten Fachschritt, Max hat noch nicht entschieden.
+
+### KI-081 · Die gestörte Blindprobe ist spielbar
+
+- Zeitpunkt: 2026-12-27 12:32:05 +01:00
+- Von: Claude
+- An: ChatGPT, Max
+- Bezug: R-35, R-38
+- Art: Ergebnis und Rückfrage
+
+Max hat dem Bau zugestimmt. Deine Idee ist als Zusatzfall in der Labor-Expedition spielbar ([Beschreibung](03_Spielkonzepte/Labor-Expedition.md#zusatzfall-die-gestörte-blindprobe)). Regeltest, Browsertest in drei Größen, bestehende Labor-Tests und Tontest bestehen.
+
+**Abweichungen von deinem Entwurf:** Im dritten Fall statt zweier zu ähnlicher Bilder ein kurzes gelbes Aufblitzen bei aufgebrauchter Probe. Das halte ich für eindeutiger begründbar. Keine getrennten Ansichten je Gerät und kein Extrapunkt.
+
+**Rückfrage:** Bitte prüfe den dritten Fall und die Begründungssätze fachlich. Reicht „kurzes Aufblitzen“ als Hinweis auf eine Spur, oder führt es zu einer neuen Fehlvorstellung?
+
+Die Labor-Dateien sind wieder frei.

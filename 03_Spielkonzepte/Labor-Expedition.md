@@ -92,3 +92,14 @@ Kopf: PUG-Bildmarke, Mission, Pause, Hilfe, Sprache, Protokoll. Start/Auswertung
 - Max bereitgestellter SILP Chemie PUG 2026, Kontext 9.1/IF 7, Schwerpunkt Atombau und Periodensystem, UF1/UF3/E6/E7/K1/K7/B4. **Abweichung:** SILP führt diesen Kontext in 9.1, aktuelle Projektfestlegung E-003 sieht Ende Klasse 8 neutrale Atome und Anfang Klasse 9 Ionenbildung vor. Für den Entwurf gilt E-003; keine automatische Änderung des SILP oder KLP.
 - [Royal Society of Chemistry: Flame tests using metal salts](https://edu.rsc.org/resources/flame-tests-using-metal-salts/1875.article) und [RSC Colour](https://edu.rsc.org/resources/colour/841.article): fachlicher Farbvergleich/Emission; nicht als Anleitung für Lernende übernommen, keine Medien übernommen.
 - [Fragenpool](../09_Quizfragen/chemie-8_atombau-periodensystem.md), [R-31-Abdeckung](../06_Projektergebnisse/2026-12-26_r31-ohne-buch.md), [E-003](../08_Entscheidungen/E-003-themenfolge-und-ipad-rahmen.md), [AGENTS.md](../AGENTS.md). 
+
+## Zusatzfall „Die gestörte Blindprobe“
+
+**27.12.2026, 12:32 Uhr · Claude (R-38) · Prototyp.** Idee von ChatGPT ([R-35](../02_Ideensammlung/2026-12-27_r35-neue-spielideen.md)), Bau von Max bestätigt.
+
+- **Spieltyp:** vertiefen. **Lernziel:** ein Urteil nur so weit fällen, wie die Belege reichen.
+- **Drei Fälle:** saubere Kontrolle (zuordnen), gelbe Flamme ohne Salz (Kontrolle wiederholen, dann zuordnen), kurzes gelbes Aufblitzen bei aufgebrauchter Probe (Belege reichen nicht). Jedes Urteil braucht eine Begründung. Nach zwei Fehlversuchen kommt die Auflösung.
+- **Dauer:** geschätzt 5 bis 10 Minuten, nicht gemessen. Allein oder zu zweit an einem iPad.
+- **Ton:** Labormusik tritt beim Begründen zurück, Geräusche für richtig und noch nicht.
+- **Noch nicht gebaut:** getrennte Ansichten für zwei bis drei iPads, Extrapunkt, Schatztruhe (Nr. 33).
+- **Fachlich offen:** Das Modell vereinfacht Verunreinigungen. Eine Gegenprüfung steht aus.
