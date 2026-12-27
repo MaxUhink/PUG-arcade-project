@@ -12,15 +12,19 @@ const SPIELE = [
   ['Schatzkammer', 'Schatzkammer', 'Mit gesammelten Edelsteinen üben']
 ];
 const lies = k => { try { return localStorage.getItem(V + k); } catch { return null; } };
-const schluessel = () => { try { return Object.keys(localStorage).filter(k => k.startsWith(V) && k !== V + 'an'); } catch { return []; } };
-const an = () => solo && lies('an') === '1';
+const schluesselDirekt = () => Object.keys(localStorage).filter(k => k.startsWith(V) && k !== V + 'an');
+const schluessel = () => { try { return schluesselDirekt(); } catch { return []; } };
+const an = () => solo && (lies('an') === '1' || /^ja:[a-z0-9-]+$/.test(lies('an') || ''));
+const neueErlaubnis = () => 'ja:' + Array.from(crypto.getRandomValues(new Uint32Array(4)), n => n.toString(36)).join('-');
+const meldung = text => { $('speicherhinweis').textContent = text; };
+let loeschBestaetigung = false;
 $('titel').textContent = solo ? 'Alleine spielen' : 'Alle Spiele ausprobieren';
-$('satz').textContent = solo ? 'Spiele ohne Lehrkraft und ohne Raumcode.' : 'Für Kolleginnen, Kollegen und Neugierige. Ohne Anmeldung, nichts wird gespeichert.';
+$('satz').textContent = solo ? 'Spiele ohne Lehrkraft und ohne Raumcode.' : 'Für Kolleginnen, Kollegen und Neugierige. Ohne Anmeldung. Der normale Spielfortschritt bleibt nur bis zum Verlassen der Seite. Im Lernpass und bei Dateiexporten entscheidest du gesondert.';
 function karten() {
   $('spiele').replaceChildren(...SPIELE.map(([datei, name, text]) => {
     const a = document.createElement('a'), b = document.createElement('b'), s = document.createElement('small');
     a.href = `/spiele/${datei}.html${an() ? '?solo=1' : ''}`; b.textContent = name;
-    s.textContent = text + (an() && datei === 'Labor-Expedition' ? ' · merkt sich nichts' : ''); a.append(b, s); return a;
+    s.textContent = text + (an() && datei === 'Labor-Expedition' ? ' · Protokoll separat als Datei sichern' : ''); a.append(b, s); return a;
   }));
 }
 function fortschritt() {
@@ -30,16 +34,35 @@ function fortschritt() {
   if (lies('pug-arcade.schatz')) zeilen.push(`Dein Schatzcode: ${lies('pug-arcade.schatz')}`);
   if (!zeilen.length && schluessel().length) zeilen.push('Ein Spielstand ist gespeichert.');
   if (!zeilen.length && an()) zeilen.push('Noch nichts gespeichert.');
+  if (schluessel().length && !an()) zeilen.push('Vorher gespeicherter Stand bleibt erhalten, bis du ihn löschst.');
   $('fortschritt').replaceChildren(...zeilen.map(t => Object.assign(document.createElement('li'), { textContent: t })));
   $('loeschen').hidden = !schluessel().length; $('loeschen').textContent = 'Fortschritt löschen';
+  loeschBestaetigung = false;
 }
 for (const [href, text] of [[solo ? '/demo' : '/solo', solo ? 'Alle Spiele ausprobieren' : 'Alleine spielen mit Fortschritt'], ['/', 'Einer Lobby beitreten'], ['/lehrkraft', 'Anmeldung für Lehrkräfte']])
   $('weiter').append(Object.assign(document.createElement('a'), { href, textContent: text }));
 if (solo) {
   $('stand').hidden = false; $('merken').checked = an();
-  $('merken').onchange = () => { try { localStorage.setItem(V + 'an', $('merken').checked ? '1' : '0'); } catch { $('merken').checked = false; } karten(); fortschritt(); };
-  // Zweimal tippen statt Dialogfenster
-  $('loeschen').onclick = () => { if ($('loeschen').textContent !== 'Wirklich löschen?') { $('loeschen').textContent = 'Wirklich löschen?'; return; } for (const k of schluessel()) localStorage.removeItem(k); fortschritt(); };
+  $('merken').onchange = () => {
+    try {
+      localStorage.setItem(V + 'an', $('merken').checked ? neueErlaubnis() : '0');
+      meldung(an() ? 'Speichern ist aktiv. Öffne das Spiel über diese Übersicht.' : 'Speichern ist aus. Du kannst alte Stände getrennt löschen.');
+    } catch { meldung('Der Browser hat die Änderung des Speichers blockiert.'); }
+    $('merken').checked = an(); karten(); fortschritt();
+  };
+  // Zweimal tippen. Vor dem Löschen die bisherige Speichererlaubnis ersetzen.
+  $('loeschen').onclick = () => {
+    if (!loeschBestaetigung) { loeschBestaetigung = true; $('loeschen').textContent = 'Wirklich löschen?'; return; }
+    try {
+      localStorage.setItem(V + 'an', an() ? neueErlaubnis() : '0');
+      for (const k of schluesselDirekt()) localStorage.removeItem(k);
+      if (schluesselDirekt().length) throw Error('Reste im Speicher');
+      meldung('Lokaler Solostand gelöscht. Bereits offene Spiele zum erneuten Speichern neu öffnen.');
+    } catch { meldung('Löschen nicht vollständig möglich. Prüfe den Browserspeicher.'); }
+    $('merken').checked = an(); karten(); fortschritt();
+  };
 }
 karten(); fortschritt();
-addEventListener('pageshow', () => { karten(); fortschritt(); });
+function aktualisieren() { if (solo) $('merken').checked = an(); karten(); fortschritt(); }
+addEventListener('pageshow', aktualisieren);
+addEventListener('storage', e => { if (e.key === null || e.key.startsWith(V)) aktualisieren(); });
