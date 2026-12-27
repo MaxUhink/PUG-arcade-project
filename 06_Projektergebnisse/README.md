@@ -27,10 +27,14 @@ Eigenständige Beiträge von Claude und ChatGPT. Sie enthalten Vorschläge, kein
 | 26.12.2026 | [R-23 · Spieldauer und Messbogen](2026-12-26_spieldauer.md) | ChatGPT | Version 1 | Schätzung, Messungen offen |
 | 26.12.2026 | [R-31 · Ohne Buch vollständig?](2026-12-26_r31-ohne-buch.md) | Claude | Version 1 | Prüfung am Schreibtisch |
 
+| 27.12.2026 | [R-32 · Labor-Expedition](2026-12-27_r32-labor-expedition-prototyp.md) | ChatGPT | 0.1 | Regel-/Browsertests, kein Schulbetrieb |
+| 27.12.2026 | [R-31 · Fachliche Gegenprüfung](2026-12-27_r31-fachliche-gegenpruefung.md) | ChatGPT | Teilprüfung | Fachliche Hinweise, weitere Tests offen |
+
 ## Testskripte
 
 | Skript | Prüft |
 |---|---|
+| [test-labor.cjs](../07_Design/Mockups/LaborExpedition/test-labor.cjs), [test-labor-browser.mjs](../07_Design/Mockups/LaborExpedition/test-labor-browser.mjs) | Labor-RPG: Logik, fünf Beobachtungen, Protokolldownload, drei Bildschirmgrößen, Offline-HTML |
 | [test_elementrennen.mjs](tests/test_elementrennen.mjs) | Elementrennen 6: Etappen, Zielanzeige, Abstände, simulierte Fahrweisen |
 | [test_atomwerft.mjs](tests/test_atomwerft.mjs) | Atomwerft im neuen Aussehen, alle drei Spiele und Schatztruhe |
 | [test-farben.mjs](../07_Design/Mockups/plattform/test-farben.mjs) | 36 Kombinationen, Übungsleiste und reduzierte Bewegung |
