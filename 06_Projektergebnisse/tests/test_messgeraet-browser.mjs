@@ -9,7 +9,7 @@ const lage=p=>p.evaluate(()=>{if(mode!=='mess')return mode;const a=state.liste[s
 const quiz=async p=>{if(await p.evaluate(()=>mode)==='mess'||await p.evaluate(()=>mode)==='end')return;await p.locator('.quiz .ans button').first().tap();await p.locator('#fb button, .quiz .go, .quiz .big').last().tap()};
 try{
  await Promise.all([[1024,768],[768,1024],[390,844]].map(async([w,h])=>{
-  const p=await neu(w,h);if(w<500)await p.locator('.schalter').first().tap();await passt(p,'Menü '+w);await p.tap('#messSolo');
+  const p=await neu(w,h);if(w<500)await p.locator('.schalter').first().tap();await passt(p,'Menü '+w);await p.tap('#messSolo');assert(!/[<>]/.test(await p.locator('.konsole').first().innerText()),'Quelltext in den Anzeigen '+w);
   for(let i=0;i<9;i++){let s=await lage(p);assert.equal(s.i,i);if(bild&&i<6)await p.screenshot({path:`${bild}/m${w}_${i}a.png`,fullPage:true});await passt(p,'Auftrag '+w+' '+i);
    if(s.offen){
     if(i%2){await p.tap(`[data-zahl="${s.wert}"]`);const t=await lage(p);assert(!t.fertig,'Raten darf nie lösen');assert.equal(t.akku,2);assert.equal(await p.locator('.beide .vergleich').count(),2);if(bild)await p.screenshot({path:`${bild}/m${w}_raten.png`,fullPage:true});await passt(p,'Raten '+w)}
