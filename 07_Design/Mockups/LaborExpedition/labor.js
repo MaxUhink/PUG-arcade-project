@@ -22,9 +22,11 @@ const icon=k=>'<svg class="ding" viewBox="0 0 48 48" aria-hidden="true">'+ICON[k
 const flamme=(f,t)=>'<figure class="mini"><div class="flame" style="--flame:'+f+'"></div><figcaption>'+t+'</figcaption></figure>';
 // Satzbausteine tippen statt lange schreiben. Der Text bleibt frei änderbar.
 const chips=(gruppe,liste)=>'<div class="chips" role="group" aria-label="'+gruppe+'">'+liste.map(x=>'<button type="button" data-chip="'+gruppe+'" data-wert="'+esc(x)+'">'+esc(x)+'</button>').join('')+'</div>';
-function chipKlick(feld,satz){const w={};$('panel').querySelectorAll('[data-chip]').forEach(b=>b.onclick=()=>{const g=b.dataset.chip;w[g]=b.dataset.wert;$('panel').querySelectorAll('[data-chip="'+g+'"]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));const t=satz(g,w);if(t){const el=$(feld[g]||feld);if((state.phase==='planung'||el.id==='observation')&&el.value.trim()&&el.value!==el.dataset.vorlage){
+// Unveränderte Satzbausteine je Feld. Bleibt beim Neuzeichnen erhalten, etwa beim Sprachwechsel.
+const vorlagen={};
+function chipKlick(feld,satz){const w={};$('panel').querySelectorAll('[data-chip]').forEach(b=>b.onclick=()=>{const g=b.dataset.chip;w[g]=b.dataset.wert;$('panel').querySelectorAll('[data-chip="'+g+'"]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));const t=satz(g,w);if(t){const el=$(feld[g]||feld);if((state.phase==='planung'||el.id==='observation')&&el.value.trim()&&el.value!==vorlagen[el.id]){
  toast('Dein Text bleibt stehen. Leere das Feld für einen neuen Satzbaustein.');b.setAttribute('aria-pressed','false');el.focus();return}
- el.value=state.phase==='planung'?t.replace('…',''):t;el.dataset.vorlage=el.value;el.dispatchEvent(new Event('input'));if(state.phase==='planung'){el.focus();el.setSelectionRange(el.value.length,el.value.length)}}})}
+ el.value=state.phase==='planung'?t.replace('…',''):t;vorlagen[el.id]=el.value;el.dispatchEvent(new Event('input'));if(state.phase==='planung'){el.focus();el.setSelectionRange(el.value.length,el.value.length)}}})}
 const own=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
 function toast(m){if(!m)return;$('toast').textContent=m;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').textContent='',3800)}
 function placeAvatar(k){let [x,y]=coords[k];avatar.style.left=x+'%';avatar.style.top=y+'%';$('place').textContent=names[k]}
@@ -44,6 +46,8 @@ async function go(k){
  walking=true;const steps=path(state.station,k);markSpots();let dur=matchMedia('(prefers-reduced-motion: reduce)').matches?0:280;
  for(const n of steps){placeAvatar(n);Ton.eff('schritte');if(dur)await new Promise(r=>setTimeout(r,dur))}
  const r=L.act(state,{type:'walk',station:k});walking=false;if(!r.ok)toast(r.message);hintLevel=0;selected=null;render();
+ // Hochkant steht die Werkbank unter der Karte. Nach der Ankunft gleich hinrollen.
+ if(document.querySelector('.bench-nah'))$('panel').scrollIntoView({block:'start'});
 }
 function markSpots(){
  const locked=state.phase==='planung';
@@ -92,6 +96,7 @@ function arrangeBench(){
  const bench=document.querySelector('.bench');if(!bench||state.station!=='bank'||state.phase!=='aufbau')return;
  if(wideBench.matches){$('map').before(bench);document.querySelector('.world').classList.add('at-bench')}
  else{$('ready').before(bench);document.querySelector('.world').classList.remove('at-bench')}
+ document.querySelector('.world').classList.toggle('bench-nah',!wideBench.matches);
 }
 wideBench.addEventListener('change',arrangeBench);
 function build(){
@@ -117,7 +122,7 @@ function observe(){
    $('later').onclick=()=>{state.running=null;obsDraft='';render()};return
   }
   const w=L.wahrnehmung(state);
-  paint(speaker('Beobachte das Signal. Schreibe auf, was du wahrnimmst.')+'<h2>'+esc(L.ITEMS[current].name)+'</h2><div class="observation" aria-label="Simulierte Flammenfärbung"><span class="sim-label">SIMULATION</span><div class="flame" style="--flame:'+w.farbe+'"></div><div class="flame-base"></div><span class="sim-burner-label">Virtueller Brenner</span></div><button class="perception" id="perception" aria-pressed="'+!!seen[current]+'">Farbe als Text beschreiben</button><p id="perception-text" '+(seen[current]?'':'hidden')+'>'+esc(w.sicht)+'</p><label for="observation">Deine Beobachtung</label>'+chips('stark',['schwach','kräftig'])+chips('farbe',['bläulich','rot','gelb','grün','violett'])+'<textarea id="observation" maxlength="450" placeholder="Ich sehe …"></textarea><button id="record" class="big">Beobachtung notieren</button>');
+  paint(speaker('Beobachte das Signal. Schreibe auf, was du wahrnimmst.')+'<h2>'+esc(L.ITEMS[current].name)+'</h2><div class="observation" aria-label="Simulierte Flammenfärbung"><span class="sim-label">SIMULATION</span><div class="platz-szene" aria-hidden="true"><div class="flame" style="--flame:'+w.farbe+'"></div>'+icon('brenner')+icon('halter')+'</div><span class="sim-burner-label">Dein Brenner ist an</span></div><button class="perception" id="perception" aria-pressed="'+!!seen[current]+'">Farbe als Text beschreiben</button><p id="perception-text" '+(seen[current]?'':'hidden')+'>'+esc(w.sicht)+'</p><label for="observation">Deine Beobachtung</label>'+chips('stark',['schwach','kräftig'])+chips('farbe',['bläulich','rot','gelb','grün','violett'])+'<textarea id="observation" maxlength="450" placeholder="Ich sehe …"></textarea><button id="record" class="big">Beobachtung notieren</button>');
   $('perception').onclick=()=>{seen[current]=!seen[current];$('perception').setAttribute('aria-pressed',String(seen[current]));$('perception-text').hidden=!seen[current]};chipKlick('observation',(g,w)=>w.farbe?'Ich sehe eine '+(w.stark?w.stark+'e ':'')+w.farbe+'e Flamme.':'');draftText('observation',obsDraft,v=>obsDraft=v);$('record').onclick=()=>{if(act({type:'observe',text:obsDraft}).ok){obsDraft='';hintLevel=0;render()}};
  }else{
   let next=own(state.observations,'leer')?'':'leer';
@@ -145,7 +150,7 @@ function finish(){
  $('show-protocol').onclick=showProtocol;$('download').onclick=save;$('again').onclick=()=>{$('modalcontent').innerHTML='<h2>Neuer Fall?</h2><p>Dein Protokoll verschwindet. Sichere es vorher als Datei, wenn du es behalten willst.</p><button id="neu-ja" class="big">Neuen Fall starten</button>';$('neu-ja').onclick=()=>{$('modalclose').click();$('welcome').hidden=false;$('play').hidden=true;$('journal').hidden=$('pause').hidden=true;$('mission').textContent='Die Probe X';$('fallnr').value='';state=L.neuer();};openModal()};
 }
 function render(){
- document.querySelector('.world .bench')?.remove();document.querySelector('.world').classList.remove('at-bench');
+ document.querySelector('.world .bench')?.remove();document.querySelector('.world').classList.remove('at-bench','bench-nah');
  progress();markSpots();inventory();placeAvatar(state.station);
  if(quizFeedback){quiz();return}
  if(state.phase==='planung'){plan();return}

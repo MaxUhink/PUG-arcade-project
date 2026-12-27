@@ -62,3 +62,19 @@
 .at-bench .bench .object .ding{width:55px;height:55px}
 .at-bench .bench [data-slot=referenzen] .object .ding{width:32px;height:39px}
 }
+
+/* R-48 · Hochformat: Karte klein und Rucksackliste weg, weil dieselben Geräte darunter zur Auswahl stehen */
+.bench-nah .map{max-width:320px;min-height:0;margin-inline:auto}
+.bench-nah #inventory{display:none}
+/* Beobachtungsplatz mit denselben Geräten wie auf der Werkbank */
+.observation{min-height:205px}
+.platz-szene{position:relative;width:200px;height:170px}
+.platz-szene .flame{position:absolute;left:68px;bottom:46px}
+.platz-szene .ding{position:absolute;left:60px;bottom:-4px;width:80px;height:80px}
+.platz-szene .ding+.ding{left:-2px;bottom:46px;width:84px;height:84px}
+.observation .sim-label,.sim-burner-label{font-size:16px!important}.sim-burner-label{top:7px;bottom:auto;right:12px}
+.bench .bench-object{gap:8px}
+/* Lesbare Schriftgrößen: Tablet mindestens 16, schmale Handys mindestens 14 Pixel */
+.world-head small,.place-indicator,.pack-content span,#schutzstatus,.build-count,.bench-head span,.speaker,.perception,.muted,.lab-hilfe button,.hint-pic span,.lab-brand span,.evidence-table,.tagline,.mini,.spot,.lab-step,.bench .bench-slot strong,.bench .slot-status,.bench .socket,.bench .object small{font-size:16px}
+@media(max-width:600px){.world-head small,.place-indicator,.pack-content span,.bench-head span,.spot,.lab-step,.bench .bench-slot strong,.bench .slot-status,.bench .object small{font-size:14px}}
+#panel{scroll-margin-top:96px}

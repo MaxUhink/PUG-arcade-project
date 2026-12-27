@@ -14,6 +14,8 @@ try{
  await go('proben');for(const k of ['li','na','k','leer','x'])await take(k);
  await go('bank');assert.equal(await p.locator('.bench').count(),1);
  assert.equal(await p.locator('.world .bench').count(),width>=851?1:0);
+ // R-48: Hochkant auf dem iPad ist die ganze Werkbank ohne Scrollen und ohne Auswahl zu sehen.
+ if(width===768){const r=await p.locator('.bench').boundingBox();assert(r.y>=0&&r.y+r.height<=height)}
  await p.setViewportSize({width:width>=851?768:1024,height:1024});await p.waitForTimeout(100);
  assert.equal(await p.locator('.world .bench').count(),width>=851?0:1);
  await p.setViewportSize({width,height});await p.waitForTimeout(100);
@@ -27,6 +29,8 @@ try{
  if(process.env.PUG_BILDER)await p.screenshot({path:process.env.PUG_BILDER+'/bank'+width+'.png',fullPage:true});
  await p.tap('#ready');assert.equal(await p.locator('.bench').count(),0);await p.tap('[data-run=leer]');
  const note='Ich sehe eine kleine blaue Flamme.';await p.fill('#observation',note);await p.locator('[data-chip=farbe]').first().tap();assert.equal(await p.inputValue('#observation'),note);
+ // R-48: Ein unveränderter Satzbaustein bleibt auch nach dem Sprachwechsel austauschbar.
+ await p.fill('#observation','');await p.locator('[data-chip=farbe]').nth(1).tap();await p.tap('#lang');await p.locator('[data-chip=farbe]').nth(2).tap();assert.match(await p.inputValue('#observation'),/gelbe/);
  await p.tap('#record');await p.close();console.log(width+' × '+height+' bestanden')
  }
  assert.deepEqual(err,[]);

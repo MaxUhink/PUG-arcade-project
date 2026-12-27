@@ -8,7 +8,7 @@ Stand 27.12.2026, 14:28 Uhr (Claude). Alle acht Lernspiele, die Schatzkammer und
 
 | Spiel | Fassung | Beschreibung |
 |---|---|---|
-| [Labor-Expedition](Labor-Expedition.html) | 0.10 | [Labor-RPG, solo oder im Tischteam](#labor-expedition) |
+| [Labor-Expedition](Labor-Expedition.html) | 0.11 | [Labor-RPG, solo oder im Tischteam](#labor-expedition) |
 | [Modellstudio](Modellstudio.html) | 0.3 | [Klassenspiel für 3er-Teams](#modellstudio) |
 | [Sternenschmiede](Sternenschmiede.html) | 0.7 | [Klassenspiel für 4er-Crews](#sternenschmiede) |
 | [Atomwerft](Atomwerft.html) | 4.6 | [Messgerät weg!](#atomwerft-44-messgerät-weg), Freies Dock, [Frachtflug, Dock 18, Funkschatten](#überarbeitung-nach-der-gesamtprüfung) |
@@ -345,3 +345,7 @@ ChatGPT · 27.12.2026 · 19:50 Uhr · Prototyp. Unter „Messgerät weg!“ kann
 ## Labor 0.10 · Virtuelle Werkbank
 
 ChatGPT · 27.12.2026 · 21:41 Uhr · Prototyp. Die Werkbank zeigt je Platz die tatsächlich zugeordneten Objekte; im Querformat neben der Auswahl. [Prüfung](../../06_Projektergebnisse/2026-12-27_r47-werkbank.md)
+
+## Labor 0.11 · Werkbank hochkant
+
+**27.12.2026 · 22:39 Uhr · Claude · Prototyp.** **Kurzbericht Design und Touch:** Werkbank hochkant sofort im Bild, Schrift auf dem Tablet mindestens 16 Pixel, Brenner und Halter auch beim Beobachten sichtbar, Bedienflächen weiter mindestens 44 Pixel. [Prüfung](../../06_Projektergebnisse/2026-12-27_r48-werkbank-pruefung.md)
