@@ -15,6 +15,7 @@ Etwa zehn Minuten auf einem Schul-iPad, am besten der 7. Generation, zusätzlich
 | Kernradar | am Rand ziehen und loslassen | Schuss löst aus, die Seite wischt nicht zurück |
 | Elementrennen | durch Wischen lenken | Auto folgt sofort |
 | Hilfe | alle drei Stufen, „Einfache Sprache“ | gut lesbar |
+| Tastatur (ergänzt 27.12.2026, Claude) | Labor-Expedition starten, auf „Welches Metall …?“ tippen, weiterschreiben | Textfeld bleibt über der Tastatur sichtbar |
 | Wechsel | andere App öffnen und zurück | Spiel läuft weiter |
 | Ton (ergänzt 27.12.2026, Claude) | Spiel starten, Tonknopf dreimal tippen, andere App öffnen und zurück, einmal mit stumm geschaltetem iPad | Musik, nur Geräusche, aus; nach der Rückkehr geht der Ton weiter; nichts knackt oder stört. Notieren, ob das stumme iPad auch das Spiel stumm schaltet |
 

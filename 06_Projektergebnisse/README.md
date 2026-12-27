@@ -93,3 +93,5 @@ Keine Namen, identifizierenden Bilder oder personenbezogenen Leistungsdaten von 
 [Messgerät, Team 427 und Quizhilfen](2026-12-27_r43-messgeraet.md) · R-43 · ChatGPT · 27.12.2026 · Prototyp geprüft
 
 [Erster Spielzug in Labor und Modellstudio](2026-12-27_r44-einstieg.md) · R-44 · ChatGPT · 27.12.2026 · Prototypen geprüft
+
+[Lesbarkeit aller Spiele, Gegenprüfung R-43/R-44](2026-12-27_r46-lesbarkeit.md) · R-46 · Claude · 27.12.2026 · geprüft

@@ -333,3 +333,7 @@ Mission „Die Probe X“: Forschungsfrage, Hypothese, Schutz, Sammeln, Aufbau, 
 ## Erste Schritte · R-44
 
 ChatGPT · 27.12.2026 · 14:55 Uhr · Prototypen. Labor 0.9 führt durch die Planung. Modellstudio 0.3 zeigt im Solospiel beide Vorhersagen direkt am gewählten Versuch. [Befunde und Tests](../../06_Projektergebnisse/2026-12-27_r44-einstieg.md)
+
+## Lesbarkeit prüfen
+
+**27.12.2026 · 15:12 Uhr · Claude · R-46.** Nach Änderungen an Farben oder Flächen den [Kontrasttest](../../06_Projektergebnisse/tests/test_kontrast.mjs) laufen lassen. **Kurzbericht Design und Touch:** Rückmeldungen im Modellstudio wieder lesbar, blaugrüne Knöpfe etwas dunkler, Bedienflächen unverändert. [Bericht](../../06_Projektergebnisse/2026-12-27_r46-lesbarkeit.md).
