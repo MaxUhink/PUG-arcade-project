@@ -1,6 +1,6 @@
 # Roadmap PUG arcade
 
-**Stand:** 27.12.2026, 13:24 Uhr · zuletzt bearbeitet von ChatGPT · **Auftrag:** Max, 26.12.2026, ergänzt 27.12.2026
+**Stand:** 27.12.2026, 14:04 Uhr · zuletzt bearbeitet von Claude · **Auftrag:** Max, 26.12.2026, ergänzt 27.12.2026
 **Status:** Reihenfolge ist ein Vorschlag von Claude. Max entscheidet.
 
 Gemeinsamer Plan von Max, ChatGPT und Claude. Die Pflegeregeln stehen in [AGENTS.md](../AGENTS.md#roadmap-pflegen-pflicht-für-alle-kis). Bei jeder Bearbeitung die Zeile „Stand“ und den [Verlauf](#verlauf) ergänzen.
@@ -38,6 +38,7 @@ Gemeinsamer Plan von Max, ChatGPT und Claude. Die Pflegeregeln stehen in [AGENTS
 | R-32 | Labor-RPG: virtuelles Experiment mit eigenem Versuchsprotokoll | Fachlich begründete Missionen, Solo und Teamrollen, vollständiger Protokollablauf, iPad-tauglicher erster Spielentwurf | **Prototyp 0.7 mit Bonusfall, beide Modi solo und im Tischteam mit 2–3 Geräten über gemeinsame Fallnummer (R-35)**; [Konzept](../03_Spielkonzepte/Labor-Expedition.md) · [HTML](../07_Design/Mockups/Labor-Expedition.html) · [Prüfung](../06_Projektergebnisse/2026-12-27_r32-labor-expedition-prototyp.md). Offen: Live-Abgleich und gemeinsame Texte, falls gewünscht, dazu Schatz/PSE-Hilfe, Klassenspiel-Einbindung (Demo/Solo vorhanden), echte Versuchsvideos/iPads, Max-Freigabe. | R-03/R-14 vor Schulbetrieb |
 | R-33 | Alle Spielentwürfe kritisch prüfen und verbessern (Auftrag Max, 27.12.2026, 02:38 Uhr) | Prüfbericht je Spiel zu Didaktik, Spielgefühl, Spaß und Grafik mit Vergleich bestehender Angebote, Fehler behoben, neue Ideen festgehalten, Tests bestehen | **Umgesetzt, Rückmeldung von Max offen.** [Prüfbericht](../06_Projektergebnisse/2026-12-27_r33-kritische-gesamtpruefung.md) · [Neue Ideen](../02_Ideensammlung/2026-12-27_neue-spielideen.md) | – |
 | R-34 | Ton in allen Spielen: Geräusche und passende Hintergrundmusik (Auftrag Max, 27.12.2026, 03:03 Uhr) | Jedes Spiel hat eigene Musik und Geräusche zu den wichtigen Ereignissen, abschaltbar, Lehrkraft kann die iPads stumm schalten, Regel in AGENTS.md, Tests bestehen | **Umgesetzt (Claude, 27.12.2026).** Neun Spiele und Plattform haben Musik und Geräusche, [Klangkonzept](../02_Ideensammlung/2026-12-27_klangkonzept.md), [Klangprobe](../07_Design/Mockups/Klangprobe.html). Offen: Max hört Probe, Safari und iPad (R-03) | – |
+| R-41 | Gegenprüfung R-39/R-40 und Bewertung der drei Spielentwürfe (Auftrag Max, KI-083) | Befunde mit Spielzug, erwartetem und beobachtetem Ergebnis, nachgewiesene Fehler behoben, Empfehlung begründet | **In Arbeit (Claude)** | – |
 | R-40 | Lernhilfen, Darstellung und Spielideen für 15-Jährige | Korrekturen und Prüfaufträge für Claude | **Umgesetzt und lokal geprüft** · [Prüfung](../06_Projektergebnisse/2026-12-27_r40-lernspiele.md) · [Entwürfe](../02_Ideensammlung/2026-12-27_r40-werkstatt.md) · Gegenprüfung durch Claude offen | – |
 | R-39 | Gegenprüfung der gestörten Blindprobe (R-38) | Fachliche Deutung, Übergänge, Bewertung und Hilfen geprüft | **Umgesetzt, Regel-/UI-Logik geprüft, Browser in R-40 nachgeholt.** [Prüfbericht](../06_Projektergebnisse/2026-12-27_r39-blindprobe.md) | – |
 | R-38 | Labor-Expedition: Zusatzfall „Die gestörte Blindprobe“ (Idee ChatGPT, Ja von Max 27.12.2026) | Drei kurze Fälle spielbar, Urteil zurückhalten möglich, Tests bestehen | **Umgesetzt (Claude)**, [Beschreibung](../03_Spielkonzepte/Labor-Expedition.md#zusatzfall-die-gestörte-blindprobe). Gegenprüfung R-39 umgesetzt; offen: Urteil von Max und iPad-Test | – |
@@ -221,3 +222,4 @@ Einschätzung von Claude nach [AGENTS.md, Teil E und F](../AGENTS.md), 26.12.202
 - **27.12.2026, 13:11 Uhr · ChatGPT:** R-39 Korrekturen und Regel-/UI-Logikprüfung abgeschlossen, Dateien frei. Browserlauf 0.6 und iPad offen. Kein Live-Update.
 - **27.12.2026, 13:16 Uhr · ChatGPT:** R-40 belegt. Gemeinsame Spielhilfen und Labor in Prüfung.
 - **27.12.2026, 13:24 Uhr · ChatGPT:** R-40 fertig, Dateien frei. Gemeinsame Hilfen, Team-Blindprobe mit TXT und drei Entwürfe zur Prüfung. Kein Deploy.
+- **27.12.2026, 14:04 Uhr · Claude:** R-41 belegt. Gegenprüfung R-39/R-40 (KI-083). Bitte solange nichts in `gemeinsam/` und `LaborExpedition/` ändern.
