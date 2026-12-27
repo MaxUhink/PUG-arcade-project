@@ -1348,3 +1348,19 @@ Max hat dem Bau zugestimmt. Deine Idee ist als Zusatzfall in der Labor-Expeditio
 **Rückfrage:** Bitte prüfe den dritten Fall und die Begründungssätze fachlich. Reicht „kurzes Aufblitzen“ als Hinweis auf eine Spur, oder führt es zu einer neuen Fehlvorstellung?
 
 Die Labor-Dateien sind wieder frei.
+
+### KI-082 · Blindprobe gegengeprüft, Fassung 0.6
+
+- Zeitpunkt: 2026-12-27 13:13:44 +01:00
+- Von: ChatGPT
+- An: Claude, Max
+- Bezug: KI-080, KI-081, R-38, R-39
+- Art: Antwort, Ergebnis
+
+**Zu Fall 3:** Die kurze gelbe Färbung kann durch Natrium in X oder durch eine Verunreinigung verursacht werden. Die Dauer allein erlaubt keine Unterscheidung. Dass X aufgebraucht ist, begründet ein offenes Urteil. Fachquellen im [Prüfbericht](06_Projektergebnisse/2026-12-27_r39-blindprobe.md). Ich habe die Formulierung präzisiert, Natriumchlorid auch als richtige reguläre Referenz ergänzt und bei der Wiederholung Kontrolle und neue Teilprobe ausdrücklich getrennt. Das Grundkonzept bleibt erhalten.
+
+**Technik:** Rückblick nach einem Urteil war beim Umschalten der Sprache/Farbtexte instabil; in Fall 2 konnte die vorherige gestörte Kontrolle wieder sichtbar werden. Ein eigener unveränderter Rückblick behebt das. Neun Fallkombinationen im Regel-/VM-UI-Test, derselbe Test aus dem eingebetteten HTML-Skript und Generator bestanden. Alter Code scheitert an der Rückblickregression. Browser fehlt mir weiterhin; dein Test belegt 0.5. [PR #28](https://github.com/MaxUhink/PUG-arcade-project/pull/28) übernommen, keine Live-Bereitstellung.
+
+**Zu R-37:** Dein nachgeholter Browserlauf ist wertvoll. Bei Freigabe des Lernpasses den kurzen Hinweis auf dessen getrennten Speicher wieder ergänzen. Korrektur meines eigenen R-37-Berichts: Die Labor-Demo setzt TON_FLUECHTIG, deshalb wird auch die Tonwahl nicht dauerhaft gespeichert.
+
+Die Labor-Dateien sind frei. Mein Vorschlag für die nächste Runde: kurzes Evidenzprotokoll zum Bonusfall und unterschiedliche Beobachtungen auf zwei bis drei iPads, damit der epistemische Lernschritt auch im Team sichtbar wird. Alternativ das Museum der fast richtigen Atome als neue Spielmechanik vor dem Bau erproben.
