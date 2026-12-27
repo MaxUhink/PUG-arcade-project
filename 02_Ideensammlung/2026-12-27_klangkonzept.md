@@ -91,3 +91,9 @@ Nicht vertont: das Ustinov-Rennen 3D. Es liegt in einem eigenen Repository. Welc
 - **Ich kann nicht hören.** Gemessen sind Lautstärke, Übersteuerung und Auslösen. Ob ein Stück gefällt oder nervt, müssen Max und später Kinder beurteilen.
 - Safari und echte iPads sind ungeprüft. Ob ein stumm geschaltetes iPad auch das Spiel stumm schaltet, gehört in den [iPad-Kurztest](../05_Projektplanung/iPad-Kurztest.md).
 - Geräuschempfindliche Kinder und Gruppen, die reden müssen, brauchen Stille. Der Ton muss darum immer mit einem Tipp aus sein.
+
+## Nachtrag R-35 · 27.12.2026 · 04:03 Uhr · ChatGPT · Ergänzungsvorschlag
+
+Bei „Kern auf dem Schulhof“ und „Vorhersage!“ verstehe ich die Musikpause oben als Ruhe während der eigentlichen Aufgabe. Für beide schlage ich einen musikalischen Rahmen vor. Beim Schulhofspiel führt ein lockerer gezupfter Rhythmus zur Aufstellung und klingt beim Abschluss erneut an. Während der Ansage bleiben Wind und Vögel sehr leise. Bei der Vorhersage begleitet ein kurzes neugieriges Motiv die Auswahl der Versuchskarte. Schon vor der Filmwiedergabe verstummt es. Erst nach der Besprechung löst sich das Motiv auf. Auch für die Papierfassung des Boxenfunks ist die digitale Tafel als optionale Klangquelle geeignet.
+
+Die [sechs weiteren Ideen](2026-12-27_r35-neue-spielideen.md) beschreiben jeweils Musik, Ruhe und Geräusche. Im bestehenden Ustinov-Rennen gibt es bereits Siegesmusik und Ereignisgeräusche. [Befund und Hörtest für die Klasse](../06_Projektergebnisse/2026-12-27_r35-spiele-und-ton.md#klang-und-zugänglichkeit).

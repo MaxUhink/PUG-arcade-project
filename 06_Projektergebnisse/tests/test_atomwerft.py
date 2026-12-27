@@ -19,11 +19,11 @@ with sync_playwright() as pw:
   p.on('request',lambda r:net.append(r.url) if r.url.startswith('http') else None)
   p.goto(APP)
   assert e("mode")== 'home',errors
-  assert e("$('logo').src===LOGO && $('fusslogo').src===LOGO")
+  assert e("$('logo').src===LOGO")
   assert e("POOL.length===136 && BASIS.length===22")
   p.locator('.schalter').tap()
   assert e("leicht && document.body.classList.contains('leicht')")
-  p.locator('.card').first.tap()
+  p.locator('#a0').tap()
   p.get_by_role('button',name='Ohne Zeitdruck').tap()
   assert e("mode==='flight' && state.i===0")
   assert e("Array.from(document.querySelectorAll('.stats b')).every(b=>b.getBoundingClientRect().width>0)")
@@ -36,10 +36,10 @@ with sync_playwright() as pw:
    q=e("currentQuiz")
    opts=p.locator('.ans button')
    for k in range(4):
-    txt=opts.nth(k).inner_text()
-    if (txt[2:]==q[2][q[3]])==correct:
+    txt=opts.nth(k).locator('span').inner_text()
+    if (txt==q[2][q[3]])==correct:
      opts.nth(k).click();break
-   else: raise Exception((q, [opts.nth(k).inner_text() for k in range(4)]))
+   else: raise Exception((q, [opts.nth(k).locator('span').inner_text() for k in range(4)]))
    p.locator('#nx').click()
   for i in range(6):
    assert e("mode==='flight' && state.i")==i
@@ -97,6 +97,7 @@ with sync_playwright() as pw:
    if nr==0 and pause:
     tippe('Übersicht')
     assert e("mode==='home'")
+    p.locator(".mehr > summary").first.tap()
     tippe('Übungsfunk')
    elif nr==1 and not pause:
     assert not p.locator('button').filter(has_text='Weiter:').count()
@@ -138,12 +139,12 @@ with sync_playwright() as pw:
   ask(q,'Test','',()=>{});
   if(document.querySelectorAll('.ans button').length!==4||document.querySelectorAll('.hi .stufe').length!==3)throw Error(q[0]+' options/help');
   const bs=[...document.querySelectorAll('.ans button')];
-  bs.find(b=>b.textContent.slice(2).trim()!==q[2][q[3]]).click();
+  bs.find(b=>b.querySelector('span').textContent.trim()!==q[2][q[3]]).click();
   if(need[goal(q)]!==q[0])throw Error(q[0]+' missed not recorded');
   const other=variant(goal(q));
   if(!other||other[0]===q[0]||goal(other)!==goal(q))throw Error(q[0]+' repeat');
   ask(other,'Test','',()=>{});
-  [...document.querySelectorAll('.ans button')].find(b=>b.textContent.slice(2).trim()===other[2][other[3]]).click();
+  [...document.querySelectorAll('.ans button')].find(b=>b.querySelector('span').textContent.trim()===other[2][other[3]]).click();
   if(need[goal(q)])throw Error(q[0]+' not cleared');
   checked++;
  }

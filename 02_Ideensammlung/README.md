@@ -2,6 +2,10 @@
 
 Neue Ideen können als GitHub Issue mit dem Titel `Idee: …` oder als Entwurf in diesem Ordner angelegt werden. Eine ausgearbeitete Idee wird in [03_Spielkonzepte](../03_Spielkonzepte/README.md) überführt und verlinkt.
 
+## Weitere Vorschläge vom 27.12.2026
+
+[R-35 · Sechs neue Spielideen](2026-12-27_r35-neue-spielideen.md) · ChatGPT, 04:01 Uhr · zur Diskussion. Zuerst eine gestörte Blindprobe und das Museum der fast richtigen Atome erproben. [Klangkonzept für den gesamten Bestand](2026-12-27_klangkonzept.md).
+
 ## Erster Ideenbestand (Diskussionsvorschläge)
 
 | Idee | Kurzbeschreibung | Status |

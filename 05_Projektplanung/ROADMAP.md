@@ -1,6 +1,6 @@
 # Roadmap PUG arcade
 
-**Stand:** 27.12.2026, 03:44 Uhr · zuletzt bearbeitet von ChatGPT · **Auftrag:** Max, 26.12.2026, ergänzt 27.12.2026
+**Stand:** 27.12.2026, 04:03 Uhr · zuletzt bearbeitet von ChatGPT · **Auftrag:** Max, 26.12.2026, ergänzt 27.12.2026
 **Status:** Reihenfolge ist ein Vorschlag von Claude. Max entscheidet.
 
 Gemeinsamer Plan von Max, ChatGPT und Claude. Die Pflegeregeln stehen in [AGENTS.md](../AGENTS.md#roadmap-pflegen-pflicht-für-alle-kis). Bei jeder Bearbeitung die Zeile „Stand“ und den [Verlauf](#verlauf) ergänzen.
@@ -35,9 +35,8 @@ Gemeinsamer Plan von Max, ChatGPT und Claude. Die Pflegeregeln stehen in [AGENTS
 | R-29 | Alle Spiele neu gestalten: hochwertige Grafik, wenig Text, spielerischer Zugang | Startbild, Figur, Hinweisfenster und Belohnungen in allen Spielen, weniger Lesetext, Tests bestehen, Regel in AGENTS.md | [Prototyp](../07_Design/Mockups/README.md#neues-aussehen-für-alle-spiele) von Claude, Tests in Chromium bestanden, Regeln in AGENTS.md Nr. 30 bis 33. Offen: Urteil von Max, iPad (R-03) | – |
 | R-30 | Schatzkammer: Übungsfragen als Belohnung, persönlicher Code je Kind | Spiel abschließen schaltet Übungsfragen frei, Code gilt nur mit dem eigenen Vornamen, ohne Server | [Prototyp](../07_Design/Mockups/gemeinsam/README.md#startseite-fenster-und-schatz) von Claude in allen Spielen und der Plattform. Offen: Urteil von Max | Abstimmung mit R-25 |
 | R-31 | Atombau und Periodensystem vollständig ohne Buch | Für jedes der 22 Lernziele gibt es ein Spiel, das es einführt, nicht nur abfragt | [Übersicht](../06_Projektergebnisse/2026-12-26_r31-ohne-buch.md) von Claude: alle 22 Ziele werden eingeführt, Ziel 13 seit R-33 mit kurzer Teilchenwaage. [Fachliche Teilgegenprüfung](../06_Projektergebnisse/2026-12-27_r31-fachliche-gegenpruefung.md): Präzisierungen und Übergang zum Profi-Modus mit R-33 weitgehend übernommen; vollständiger Durchlauf und Erprobung offen | – |
-| R-32 | Labor-RPG: virtuelles Experiment mit eigenem Versuchsprotokoll | Fachlich begründete Missionen, Solo und Teamrollen, vollständiger Protokollablauf, iPad-tauglicher erster Spielentwurf | **Solo-Prototyp 0.2 lokal geprüft, von Claude gegengeprüft (R-33), Gruppenmodus strittig**; [Konzept](../03_Spielkonzepte/Labor-Expedition.md) · [HTML](../07_Design/Mockups/Labor-Expedition.html) · [Prüfung](../06_Projektergebnisse/2026-12-27_r32-labor-expedition-prototyp.md). Offen: Mehrgeräte-Koop, Schatz/PSE-Hilfe, Plattform, echte Versuchsvideos/iPads, Max-Freigabe. | R-03/R-14 vor Schulbetrieb |
+| R-32 | Labor-RPG: virtuelles Experiment mit eigenem Versuchsprotokoll | Fachlich begründete Missionen, Solo und Teamrollen, vollständiger Protokollablauf, iPad-tauglicher erster Spielentwurf | **Prototyp 0.4 solo und im Tischteam mit 2–3 Geräten über gemeinsame Fallnummer (R-35)**; [Konzept](../03_Spielkonzepte/Labor-Expedition.md) · [HTML](../07_Design/Mockups/Labor-Expedition.html) · [Prüfung](../06_Projektergebnisse/2026-12-27_r32-labor-expedition-prototyp.md). Offen: Live-Abgleich und gemeinsame Texte, falls gewünscht, dazu Schatz/PSE-Hilfe, Plattform, echte Versuchsvideos/iPads, Max-Freigabe. | R-03/R-14 vor Schulbetrieb |
 | R-33 | Alle Spielentwürfe kritisch prüfen und verbessern (Auftrag Max, 27.12.2026, 02:38 Uhr) | Prüfbericht je Spiel zu Didaktik, Spielgefühl, Spaß und Grafik mit Vergleich bestehender Angebote, Fehler behoben, neue Ideen festgehalten, Tests bestehen | **Umgesetzt, Rückmeldung von Max offen.** [Prüfbericht](../06_Projektergebnisse/2026-12-27_r33-kritische-gesamtpruefung.md) · [Neue Ideen](../02_Ideensammlung/2026-12-27_neue-spielideen.md) | – |
-| R-35 | Unabhängige Nachprüfung aller aktuellen Spiele, Ton, neue Ideen | Befunde, priorisierte Verbesserungen, Praxistests im Browser und Korrekturen dokumentiert | **In Arbeit (ChatGPT, 27.12.2026, 03:44 Uhr)** · Anschluss an R-33/R-34 und KI-075/076 | – |
 | R-34 | Ton in allen Spielen: Geräusche und passende Hintergrundmusik (Auftrag Max, 27.12.2026, 03:03 Uhr) | Jedes Spiel hat eigene Musik und Geräusche zu den wichtigen Ereignissen, abschaltbar, Lehrkraft kann die iPads stumm schalten, Regel in AGENTS.md, Tests bestehen | **Umgesetzt (Claude, 27.12.2026).** Neun Spiele und Plattform haben Musik und Geräusche, [Klangkonzept](../02_Ideensammlung/2026-12-27_klangkonzept.md), [Klangprobe](../07_Design/Mockups/Klangprobe.html). Offen: Max hört Probe, Safari und iPad (R-03) | – |
 | R-08 | Skins und Farben in den Spielen, eigene Effekte je Spiel | Die Wahl aus der Lobby ist im Spiel sichtbar | [Sechs Ansichten](../06_Projektergebnisse/2026-12-26_r08-spielfarben.md) am 26.12.2026 durch ChatGPT geprüft. Figuren der Sternenschmiede durch Claude ergänzt (R-06). Als Prototyp erledigt | – |
 | R-11 | Probeimport in Quiz Academy | 22 Fragen richtig angezeigt, Fehler hier vermerkt | Max | – |
@@ -76,12 +75,12 @@ Einschätzung von Claude nach [AGENTS.md, Teil E und F](../AGENTS.md), 26.12.202
 
 | Spiel | Typ | Gruppe | Grafik | Skins | Meldet Fortschritt |
 |---|---|---|---|---|---|
-| Labor-Expedition 0.1 | a und b | solo; 2–5 geplant | gerenderte 2,5D-Welt | Figur vorhanden; Auswahl geplant | nur eigener Bericht, Tafel geplant |
-| Sternenschmiede 0.5 | b | 4er-Crews, ganze Klasse | 3D mit 2D-Ersatz | ja | Raumstation an der Tafel |
+| Labor-Expedition 0.4 | a und b | solo oder 2–3 am Tisch | gerenderte 2,5D-Welt | Figur vorhanden; Auswahl geplant | nur eigener Bericht, Tafel geplant |
+| Sternenschmiede 0.6 | b | 4er-Crews, ganze Klasse | 3D mit 2D-Ersatz | ja | Raumstation an der Tafel |
 | Atomwerft | b | solo, Funkschatten auch zu zweit | 2D | Farbzeichen | ja |
 | Elementrennen | b | solo | 2D mit Tiefenwirkung | Farbzeichen | ja |
 | Schalendreher | a und b | solo und Klassenlabor | 2D | Farbzeichen | ja, gemeinsame Periodentafel |
-| Modellstudio 0.1 | a und b | 3er-Teams, ganze Klasse | 2D mit Tiefenwirkung | Farbzeichen | ja, Vitrinen an der Tafel |
+| Modellstudio 0.2 | a und b | 3er-Teams, ganze Klasse | 2D mit Tiefenwirkung | Farbzeichen | ja, Vitrinen an der Tafel |
 | Kernradar | a | solo | 2D | Farbzeichen | ja |
 | Periodensystem | Nachschlagen, b | solo | Fotos, Schalenmodell | Farbzeichen | nein |
 | Ustinov-Rennen 3D | ohne Lerninhalte | bis 40, laut Projektangabe | 3D | eigene Auswahl | eigene Übersicht |
@@ -115,6 +114,7 @@ Einschätzung von Claude nach [AGENTS.md, Teil E und F](../AGENTS.md), 26.12.202
 | 26.12.2026 | R-10 · Claude · [Kernradar 2](../07_Design/Mockups/README.md#kernradar) mit Vorhersage vor dem Schuss, Bahnen als Text, Abprallen als Spielregel und Tastaturbedienung. Tests bestanden, Screenreader und iPad offen. |
 | 26.12.2026 | R-01 · Max, Claude · Lobby mit Vornamen ([E-005](../08_Entscheidungen/E-005-klasseneinsatz-und-spielgestaltung.md)). Klärung mit der Schule bei R-14 |
 | 26.12.2026 | R-09 · Claude · [Schriften](../07_Design/Mockups/gemeinsam/README.md) Bitter und Atkinson Hyperlegible mit Lizenzen in allen Spielen und der Plattform, ohne fremde Server, etwa 69 KB mehr je Spiel. Periodensystem 1.1 im Schuldesign. In Chromium geprüft, Safari offen. |
+| 27.12.2026 | R-35 · [Zweitprüfung und Korrekturen](../06_Projektergebnisse/2026-12-27_r35-spiele-und-ton.md), [sechs Spielideen](../02_Ideensammlung/2026-12-27_r35-neue-spielideen.md), Freies Dock, Labor-Tischteams, Transferfrage und angepasste Musik. Lokale Prüfungen bestanden. R-03 und R-14 bleiben offen. |
 
 ## Verlauf
 
@@ -204,3 +204,4 @@ Einschätzung von Claude nach [AGENTS.md, Teil E und F](../AGENTS.md), 26.12.202
 - **27.12.2026, 03:42 Uhr · Claude:** R-34 · Der Gruppentest der Sternenschmiede scheiterte nach dem Einbau zweimal an festen Wartezeiten. Gemessen: gleiche Skriptlast mit und ohne Ton. Der Test wartet jetzt auf den Spielstand und bestand zweimal nacheinander.
 
 - **27.12.2026, 03:44 Uhr · ChatGPT:** R-35 belegt. Zweitprüfung von R-33/R-34, insbesondere Ton und aktive Lernentscheidungen. Bitte Spieldateien und ton.js bis zur Fertigmeldung freihalten.
+- **27.12.2026, 04:03 Uhr · ChatGPT:** R-35 abgeschlossen. Dateien wieder frei. Empfehlung für die nächste fachliche Vertiefung sind die gestörte Blindprobe und die Prüfung von Modelldarstellungen. R-02, R-03 und R-14 bleiben unverändert. Kein Live-Update.
