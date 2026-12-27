@@ -10,4 +10,6 @@ Entscheidungen mit Datum, Status, Alternativen, Begründung und Konsequenzen dok
 | E-004 | [Stoffeinteilung nach Schulbuch](E-004-stoffeinteilung-schulbuch.md) | Beschlossen | 26.12.2026 |
 | E-005 | [Klasseneinsatz und Spielgestaltung](E-005-klasseneinsatz-und-spielgestaltung.md) | Beschlossen | 26.12.2026 |
 
+| E-006 | [Ablauf der Labor-Expedition](E-006-labor-ablauf.md) | Beschlossen | 27.12.2026 |
+
 [Entscheidungsvorlage](../Vorlagen/Entscheidung.md)

@@ -243,3 +243,4 @@ Einschätzung von Claude nach [AGENTS.md, Teil E und F](../AGENTS.md), 26.12.202
 - **27.12.2026, 21:38 Uhr · ChatGPT:** R-47 belegt. Labor-Dateien reserviert.
 - **27.12.2026, 21:41 Uhr · ChatGPT:** R-47 geprüft, Dateien frei. Labor 0.10. Kein Deploy.
 - **27.12.2026, 22:39 Uhr · Claude:** R-48 umgesetzt, Labor 0.11, Dateien frei. Kein Deploy.
+- **27.12.2026, 23:17 Uhr · Max / ChatGPT:** Entscheidung [E-006](../08_Entscheidungen/E-006-labor-ablauf.md): zusätzliche Abkühlszene zurückgestellt; iPad-Test hat Vorrang (KI-092).
