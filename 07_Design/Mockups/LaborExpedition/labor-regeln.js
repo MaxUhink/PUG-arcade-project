@@ -44,7 +44,7 @@ function act(s,a){
  case 'plan':{
   if(s.phase!=='planung')return fail('Die Planung ist bereits festgehalten.');
   const f=trim(a.frage),h=trim(a.hypothese);
-  if(!f||!h||f.includes('…')||h.includes('…')||/^(Welche Flammenfarbe|Welches Metall)\s*\??$/i.test(f)||/\b(weil|wenn|dann|wie)\s*[.,]?$/i.test(h))return fail('Ergänze die Satzanfänge. Welche Beobachtung erwartest du?');
+  if(!f||!h||f.includes('…')||h.includes('…')||/^(Welche Flammenfarbe|Welches Metall)\s*\??$/i.test(f)||/\b(weil|wenn|dann|wie|bei)\s*[.,]?$/i.test(h))return fail('Ergänze die Satzanfänge. Welche Beobachtung erwartest du?');
   if(a.variable!=='probe')return fail('Für einen fairen Vergleich änderst du nur die Probe. Die simulierten Bedingungen bleiben gleich.');
   Object.assign(s,{phase:'aufbau',frage:f,hypothese:h,variable:a.variable});
   log(s,'Forschungsfrage und Hypothese festgehalten; nur die Probe wird verändert.');return ok('Auftrag angenommen. Sammle Ausrüstung und Proben.');

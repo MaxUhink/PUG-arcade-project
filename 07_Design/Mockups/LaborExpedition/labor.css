@@ -24,3 +24,9 @@
 #b-summe{font:inherit;font-size:22px;width:96px;min-height:48px;margin-top:6px;text-align:center;border:2px solid #52758a;border-radius:12px}
 .blind-box.finish{display:grid;gap:12px;justify-items:center}.blind-box.finish>*{margin:0}
 #b-allein{margin:0 0 0 10px}@media(max-width:540px){#b-allein{margin:12px 0 0}}
+
+/* R-44 · Planung vor der Karte, wenn nur eine Spalte passt */
+.planning .spot:disabled{opacity:.68}
+.planning #panel h2{margin:10px 0}
+.planning #panel label{display:block;margin-top:12px}
+@media(max-width:850px){.planning #panel{grid-row:1}.planning .world{grid-row:2}}

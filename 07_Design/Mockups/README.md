@@ -8,8 +8,8 @@ Stand 27.12.2026, 14:28 Uhr (Claude). Alle acht Lernspiele, die Schatzkammer und
 
 | Spiel | Fassung | Beschreibung |
 |---|---|---|
-| [Labor-Expedition](Labor-Expedition.html) | 0.8 | [Labor-RPG, solo oder im Tischteam](#labor-expedition) |
-| [Modellstudio](Modellstudio.html) | 0.2 | [Klassenspiel für 3er-Teams](#modellstudio) |
+| [Labor-Expedition](Labor-Expedition.html) | 0.9 | [Labor-RPG, solo oder im Tischteam](#labor-expedition) |
+| [Modellstudio](Modellstudio.html) | 0.3 | [Klassenspiel für 3er-Teams](#modellstudio) |
 | [Sternenschmiede](Sternenschmiede.html) | 0.7 | [Klassenspiel für 4er-Crews](#sternenschmiede) |
 | [Atomwerft](Atomwerft.html) | 4.5 | [Messgerät weg!](#atomwerft-44-messgerät-weg), Freies Dock, [Frachtflug, Dock 18, Funkschatten](#überarbeitung-nach-der-gesamtprüfung) |
 | [Elementrennen](Elementrennen.html) | 7.2 | [Neun Etappen, Teilchenwaage, Rätsel-Rennen](#überarbeitung-nach-der-gesamtprüfung) |
@@ -329,3 +329,7 @@ Mission „Die Probe X“: Forschungsfrage, Hypothese, Schutz, Sammeln, Aufbau, 
 ## Atomwerft 4.5 und Quizhilfen
 
 27.12.2026 · 14:40 Uhr · ChatGPT · R-43 · Prototyp. Beide Plätze mit derselben Version starten. Fehlende Funkwerte zuerst eintragen. 65 verschiedene Hilfen in acht Spielen. [Prüfung und Unterrichtsimpuls](../../06_Projektergebnisse/2026-12-27_r43-messgeraet.md)
+
+## Erste Schritte · R-44
+
+ChatGPT · 27.12.2026 · 14:55 Uhr · Prototypen. Labor 0.9 führt durch die Planung. Modellstudio 0.3 zeigt im Solospiel beide Vorhersagen direkt am gewählten Versuch. [Befunde und Tests](../../06_Projektergebnisse/2026-12-27_r44-einstieg.md)
