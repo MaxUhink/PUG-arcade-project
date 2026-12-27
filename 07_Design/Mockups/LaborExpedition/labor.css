@@ -20,3 +20,7 @@
 .blind-box .mini{align-content:start;text-align:center;padding:8px 2px;background:#153047;border-radius:12px;font-size:16px;line-height:1.25}
 .blind-box .mini small{color:#bcecff;margin-top:3px}
 .blind-box .reihe:empty{display:none}
+.tor{background:#eaf5f8;border-radius:14px;padding:14px;margin:14px 0}.tor p{margin:0}.tor .zahl{display:inline-grid;place-items:center;min-width:48px;min-height:48px;margin-left:8px;border-radius:12px;background:#00677c;color:#fff;font-size:28px}
+#b-summe{font:inherit;font-size:22px;width:96px;min-height:48px;margin-top:6px;text-align:center;border:2px solid #52758a;border-radius:12px}
+.blind-box.finish{display:grid;gap:12px;justify-items:center}.blind-box.finish>*{margin:0}
+#b-allein{margin:0 0 0 10px}@media(max-width:540px){#b-allein{margin:12px 0 0}}

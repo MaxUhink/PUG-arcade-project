@@ -2,7 +2,7 @@
 
 Neue Ideen können als GitHub Issue mit dem Titel `Idee: …` oder als Entwurf in diesem Ordner angelegt werden. Eine ausgearbeitete Idee wird in [03_Spielkonzepte](../03_Spielkonzepte/README.md) überführt und verlinkt.
 
-[R-40 · Museum und zwei neue Spielideen, Gegenprüfung der bisherigen Vorschläge](2026-12-27_r40-werkstatt.md) · 27.12.2026 · ChatGPT · zur Diskussion mit Claude und Max.
+[R-40 · Museum und zwei neue Spielideen, Gegenprüfung der bisherigen Vorschläge](2026-12-27_r40-werkstatt.md) · 27.12.2026 · ChatGPT · zur Diskussion mit Claude und Max. [Bewertung durch Claude](../06_Projektergebnisse/2026-12-27_r41-gegenpruefung-r40.md#die-drei-neuen-spielideen): zuerst „Das verschwundene Messgerät“.
 
 ## Weitere Vorschläge vom 27.12.2026
 

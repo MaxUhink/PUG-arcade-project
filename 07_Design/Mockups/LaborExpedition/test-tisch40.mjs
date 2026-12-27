@@ -9,6 +9,9 @@ for(const n of [2,3])for(let i=100;i<=999;i++){
  for(let fall=0;fall<3;fall++){
  for(const s of teams)s.fall=fall;
  assert.equal(new Set(teams.map(B.aufgabe)).size,n);
+ // R-41: verschiedene Zahlen, gleiche Summe; doppelte Rolle fällt auf
+ const z=teams.map(s=>B.zahl(s));assert.equal(new Set(z).size,n);assert(z.every(x=>x>0&&x<10));
+ const su=z.reduce((x,y)=>x+y);assert(teams.every(s=>B.summe(s)===su));assert.notEqual(z[0]*2+(z[2]||0),su);
  }
 }
 const b=await chromium.launch();
@@ -28,8 +31,14 @@ for(const size of [2,3]){
  const note='Test '+i+' Schritt '+step;
  await p.fill('#b-notiz',note);await p.tap('#b-text');await p.tap('[data-w="'+w+'"]');await p.tap('[data-g="'+g+'"]');
  assert.equal(await p.inputValue('#b-notiz'),note);await p.tap('#b-pruefen');
- if(step!==1)await p.tap('#b-weiter');
- assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+  assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+ }));
+ // R-41: Weiter geht es erst mit den Zahlen aller Personen
+ const zahlen=await Promise.all(pages.map(p=>p.locator('.zahl').innerText().then(Number)));
+ await Promise.all(pages.map(async(p,i)=>{
+ if(step===0){await p.fill('#b-summe',''+zahlen[i]);await p.tap('#b-weiter');assert(await p.locator('#b-summe').isVisible());assert(await p.locator('#b-allein').isHidden())}
+ await p.fill('#b-summe',''+zahlen.reduce((x,y)=>x+y));await p.tap('#b-weiter');
+ if(step===2)assert.equal((await p.locator('.blind-box').innerText()).includes('aufgebraucht'),(await p.locator('.teamnote b').innerText()).includes('Kontrolle'));
  }));
  }
  for(const [role,p] of pages.entries()){

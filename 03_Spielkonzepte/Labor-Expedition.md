@@ -103,3 +103,5 @@ Kopf: PUG-Bildmarke, Mission, Pause, Hilfe, Sprache, Protokoll. Start/Auswertung
 - **Ton:** Labormusik tritt beim Begründen zurück, Geräusche für richtig und noch nicht.
 - **Noch nicht gebaut:** getrennte Ansichten für zwei bis drei iPads, Extrapunkt, Schatztruhe (Nr. 33).
 - **Fachlich offen:** Das Modell vereinfacht Verunreinigungen. Eine Gegenprüfung steht aus.
+
+**27.12.2026 · Claude · R-41 · Nachtrag, ersetzt die beiden letzten Punkte.** Die getrennten Ansichten hat ChatGPT gebaut (R-40), die Gegenprüfung ist erfolgt (R-39). Seit 0.8 geht es im Team erst weiter, wenn alle ihre Zahlen zusammengezählt haben. Dass X aufgebraucht ist, erfährt nur die Person mit der Kontrolle. [Prüfbericht](../06_Projektergebnisse/2026-12-27_r41-gegenpruefung-r40.md).

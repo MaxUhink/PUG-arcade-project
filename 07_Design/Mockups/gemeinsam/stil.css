@@ -71,9 +71,13 @@ button{border-radius:16px;box-shadow:0 4px 0 #C5D3DE;transition:transform .08s,b
 .lernkarte p{margin:9px 0 0;font-size:inherit;color:inherit}
 .lernband,.modellpaare{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,104px),1fr));gap:7px}
 .lernband>div,.modellpaare>div{background:#e8f4f7;border-radius:11px;padding:10px 4px;display:grid;justify-items:center;align-content:center;text-align:center;gap:4px;overflow-wrap:anywhere;line-height:1.25}
-.lernband strong,.modellpaare strong{color:#07576c;font-size:21px}
+.lernband strong,.modellpaare strong{color:#07576c;font-size:21px;overflow-wrap:normal;hyphens:auto}
 .lernband span,.modellpaare span{font-size:16px}
 .modellpaare{grid-template-columns:repeat(2,minmax(0,1fr))}
+.lernband.liste{grid-template-columns:1fr}
+.lernband.liste>div{display:flex;padding:8px 12px;gap:12px;align-items:center;justify-content:flex-start}
+.lernband.liste strong{flex:0 0 46%;font-size:18px}
+.lernband.liste span{text-align:left}
 .modellpaare>div{align-content:start}
 .hi .modellpaare svg{max-width:112px;margin:0}
 .lernraster{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:2px;text-align:center;font-size:clamp(13px,3.8vw,19px);font-weight:700}

@@ -4,17 +4,17 @@ Eigene UI-Entwürfe und Prototyp-Screenshots; Versionsnummer und Datum im Datein
 
 ## Aktuelle spielbare Entwürfe
 
-Stand 27.12.2026, 13:24 Uhr (ChatGPT). Alle acht Lernspiele, die Schatzkammer und die Lobby haben [Musik und Geräusche](#ton-in-allen-spielen). Die Spiele verwenden das gemeinsame PUG-Design mit den eingebetteten Schriften Bitter und Atkinson Hyperlegible. Bei der Labor-Expedition sind Schatztruhe und Klassenspiel-Anbindung noch offen; Demo und Solo sind angebunden. Die Tabelle nennt die aktuelle Fassung, die Abschnitte darunter dokumentieren den Verlauf. [Zweitprüfung und Änderungen](../../06_Projektergebnisse/2026-12-27_r35-spiele-und-ton.md).
+Stand 27.12.2026, 14:21 Uhr (Claude). Alle acht Lernspiele, die Schatzkammer und die Lobby haben [Musik und Geräusche](#ton-in-allen-spielen). Die Spiele verwenden das gemeinsame PUG-Design mit den eingebetteten Schriften Bitter und Atkinson Hyperlegible. Bei der Labor-Expedition sind Schatztruhe und Klassenspiel-Anbindung noch offen; Demo und Solo sind angebunden. Die Tabelle nennt die aktuelle Fassung, die Abschnitte darunter dokumentieren den Verlauf. [Zweitprüfung und Änderungen](../../06_Projektergebnisse/2026-12-27_r35-spiele-und-ton.md).
 
 | Spiel | Fassung | Beschreibung |
 |---|---|---|
-| [Labor-Expedition](Labor-Expedition.html) | 0.7 | [Labor-RPG, solo oder im Tischteam](#labor-expedition) |
+| [Labor-Expedition](Labor-Expedition.html) | 0.8 | [Labor-RPG, solo oder im Tischteam](#labor-expedition) |
 | [Modellstudio](Modellstudio.html) | 0.2 | [Klassenspiel für 3er-Teams](#modellstudio) |
-| [Sternenschmiede](Sternenschmiede.html) | 0.6 | [Klassenspiel für 4er-Crews](#sternenschmiede) |
-| [Atomwerft](Atomwerft.html) | 4.2 | Freies Dock, [Frachtflug, Dock 18, Funkschatten](#überarbeitung-nach-der-gesamtprüfung) |
-| [Elementrennen](Elementrennen.html) | 7.1 | [Neun Etappen, Teilchenwaage, Rätsel-Rennen](#überarbeitung-nach-der-gesamtprüfung) |
+| [Sternenschmiede](Sternenschmiede.html) | 0.7 | [Klassenspiel für 4er-Crews](#sternenschmiede) |
+| [Atomwerft](Atomwerft.html) | 4.3 | Freies Dock, [Frachtflug, Dock 18, Funkschatten](#überarbeitung-nach-der-gesamtprüfung) |
+| [Elementrennen](Elementrennen.html) | 7.2 | [Neun Etappen, Teilchenwaage, Rätsel-Rennen](#überarbeitung-nach-der-gesamtprüfung) |
 | [Schalendreher](Schalendreher.html) | 2.3 | [Reise und Aufträge](#schalendreher-version-2) |
-| [Kernradar](Kernradar.html) | 2.1 | [fünf Level](#kernradar) |
+| [Kernradar](Kernradar.html) | 2.2 | [fünf Level](#kernradar) |
 | [Periodensystem](Periodensystem.html) | 3.2 | Transferfrage im ersten Fall, zehn Fälle als Element-Detektiv, dazu [Nachschlagen und Übung](#interaktives-periodensystem) |
 | [Schatzkammer](Schatzkammer.html) | 0.3 | Selbstprüfung vor dem Merksatz. Gesammelte Übungsfragen mit persönlichem Code |
 | [Plattform](plattform/README.md) | 0.5 | Anmeldung, Lobby, Übersicht, Effekte |
@@ -309,3 +309,11 @@ Mission „Die Probe X“: Forschungsfrage, Hypothese, Schutz, Sammeln, Aufbau, 
 **27.12.2026 · 13:11 Uhr · ChatGPT · 0.6.** [Zusatzfall fachlich und technisch gegengeprüft](../../06_Projektergebnisse/2026-12-27_r39-blindprobe.md). Drei Vergleichssalze, neun Kombinationen, begründete Ungewissheit und stabile Rückblickansicht. Tests in Node/VM bestanden; Browserlauf der neuen Fassung offen.
 
 **27.12.2026 · 13:24 Uhr · ChatGPT · 0.7.** Blindprobe solo oder in wechselnden Rollen zu zweit und dritt, individuelle Beobachtungen und TXT-Bericht. [Lernhilfen und Prüfung](../../06_Projektergebnisse/2026-12-27_r40-lernspiele.md).
+
+**27.12.2026 · 14:21 Uhr · Claude · 0.8.** Team-Blindprobe hält die Geräte mit einer gemeinsamen Zahlensumme beim selben Schritt. Fall 3 lässt sich nicht mehr allein ablesen. Begründungen erscheinen erst nach dem Urteil.
+
+## Lernhilfen je Frage
+
+**27.12.2026 · 14:21 Uhr · Claude · R-41 · Status: umgesetzt.** 63 passende Hilfen statt 22 allgemeiner in allen Spielen mit Übungsfragen. Der Tipp nennt nie die Antwort. Die Sternenschmiede erklärt am ersten Atom den ersten Handgriff, im Kernradar verdeckt die Blase auf schmalen Bildschirmen nichts mehr. [Prüfbericht](../../06_Projektergebnisse/2026-12-27_r41-gegenpruefung-r40.md).
+
+**Kurzbericht Design und Touch:** PUG-Farben und Schulschriften unverändert. Neues Zahlenfeld und neue Knöpfe mindestens 48 Pixel hoch, Text ab 16 Pixel. Rückmeldungen stehen als Text, nicht nur als Farbe. Keine neue Bewegung. Angesehen in Chromium bei 390, 768 und 1024 Pixeln, nicht auf einem iPad.
