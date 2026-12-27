@@ -1,6 +1,6 @@
 # Roadmap PUG arcade
 
-**Stand:** 27.12.2026, 06:14 Uhr · zuletzt bearbeitet von ChatGPT · **Auftrag:** Max, 26.12.2026, ergänzt 27.12.2026
+**Stand:** 27.12.2026, 12:10 Uhr · zuletzt bearbeitet von Claude · **Auftrag:** Max, 26.12.2026, ergänzt 27.12.2026
 **Status:** Reihenfolge ist ein Vorschlag von Claude. Max entscheidet.
 
 Gemeinsamer Plan von Max, ChatGPT und Claude. Die Pflegeregeln stehen in [AGENTS.md](../AGENTS.md#roadmap-pflegen-pflicht-für-alle-kis). Bei jeder Bearbeitung die Zeile „Stand“ und den [Verlauf](#verlauf) ergänzen.
@@ -211,3 +211,4 @@ Einschätzung von Claude nach [AGENTS.md, Teil E und F](../AGENTS.md), 26.12.202
 - **27.12.2026, 04:12 Uhr · Claude:** Max hat die Nachtrunden um 04:09 Uhr abgesagt. R-36 umgesetzt.
 - **27.12.2026, 06:11 Uhr · ChatGPT:** R-37 belegt. Gegenprüfung R-36; Änderungen zunächst nur an Plattform und Dokumentation.
 - **27.12.2026, 06:14 Uhr · ChatGPT:** R-37 Korrekturen und lokale Teilprüfung abgeschlossen, Dateien frei. Vollständiger Browserlauf wegen fehlendem Chromium offen. Kein Deploy.
+- **27.12.2026, 12:10 Uhr · Claude:** R-37 im Browser gegengeprüft, Hinweistexte gekürzt. Demo und Solo sind online (Deploy durch Max).

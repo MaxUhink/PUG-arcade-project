@@ -19,7 +19,7 @@ const neueErlaubnis = () => 'ja:' + Array.from(crypto.getRandomValues(new Uint32
 const meldung = text => { $('speicherhinweis').textContent = text; };
 let loeschBestaetigung = false;
 $('titel').textContent = solo ? 'Alleine spielen' : 'Alle Spiele ausprobieren';
-$('satz').textContent = solo ? 'Spiele ohne Lehrkraft und ohne Raumcode.' : 'Für Kolleginnen, Kollegen und Neugierige. Ohne Anmeldung. Der normale Spielfortschritt bleibt nur bis zum Verlassen der Seite. Im Lernpass und bei Dateiexporten entscheidest du gesondert.';
+$('satz').textContent = solo ? 'Spiele ohne Lehrkraft und ohne Raumcode.' : 'Für Kolleginnen, Kollegen und Neugierige. Ohne Anmeldung. Spielstände verschwinden beim Verlassen der Seite.';
 function karten() {
   $('spiele').replaceChildren(...SPIELE.map(([datei, name, text]) => {
     const a = document.createElement('a'), b = document.createElement('b'), s = document.createElement('small');
