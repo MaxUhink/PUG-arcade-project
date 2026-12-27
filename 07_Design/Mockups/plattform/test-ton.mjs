@@ -9,7 +9,7 @@ try{
  await new Promise(r=>setTimeout(r,700));
  const lk=await seite({viewport:{width:1024,height:768}}),st=p=>()=>p.evaluate(()=>Ton.stufe),stueck=p=>()=>p.evaluate(()=>Ton.stueck||'');
  await lk.goto(url+'/lehrkraft');await lk.fill('#nn','Probe');await lk.fill('#pw',PW);await lk.click('#form button');await wird(stueck(lk),'Lobby','Musik in der Übersicht');
- await lk.getByRole('button',{name:/^Elementrennen/}).click();const link=await lk.textContent('#adresse');
+ await lk.getByRole('button',{name:/^Elementrennen/}).click();await lk.waitForFunction(()=>document.getElementById('adresse').textContent.startsWith(location.origin+'/?r='));const link=await lk.textContent('#adresse');
  const p=await seite({viewport:{width:768,height:1024},hasTouch:true});await p.goto(link);await p.fill('#name','Ada');await p.tap('#form .big');await p.locator('#warten').waitFor();
  await wird(st(p),1,'iPads beginnen mit Geräuschen ohne Musik');await lk.screenshot({path:'/tmp/ton-lk.png',fullPage:true});await p.screenshot({path:'/tmp/ton-warten.png'});
  // Tafel übernimmt den Ton

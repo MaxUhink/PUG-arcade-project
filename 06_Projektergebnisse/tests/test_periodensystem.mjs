@@ -18,6 +18,10 @@ await Promise.all([[1180,820,false],[820,1106,false],[390,800,true]].map(async([
    if(!f.serie&&k<f.n-1){await feld(f.ok[k]);assert.equal(await p.evaluate(()=>fall.k),k+1,'doppelter Tipp zählt nicht')}
    if(k===0&&f.n>1){assert.match(await p.locator('#fallfb').innerText(),f.serie?/Nächster Steckbrief/:/Noch 2/);await foto('fall'+(i+1))}}
   await p.locator('#fw').click();
+  if(i===0){
+   const q=await p.evaluate(()=>POOL.find(q=>q[1]===document.querySelector('#dc h2').textContent));
+   assert(['P-01d','P-01e'].includes(q[0]));assert.equal(await p.locator('.ans button').count(),4);
+  }
   if(await p.locator('.ans button').first().isVisible()){await p.locator('.ans button').first().click();await p.locator('#nx').click()}
  }
  assert.match(await p.locator('#dc').innerText(),/9 von 10 Fällen ohne Fehltipp/);assert.equal(await p.locator('.truhe').count(),1);await foto('ende');

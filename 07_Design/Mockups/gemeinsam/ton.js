@@ -170,7 +170,7 @@ const stufeVon=S=>n=>{const l=LEITER[S.moll?1:0],o=Math.floor(n/5);return (S.ton
 // ---------- Betrieb ----------
 // 2 = Musik und Geräusche, 1 = nur Geräusche, 0 = aus. grenze setzt in der Plattform die Lehrkraft.
 // Seiten mit TON_FLUECHTIG (Plattform, Labor) merken sich die Wahl nur, solange sie offen sind.
-const fluechtig=!!globalThis.TON_FLUECHTIG;let stufe=2,grenze=2,sperre='Deine Lehrkraft hat den Ton ausgeschaltet.',beiWahl=null,k=null,w=null,S=null,takt=0,i=0,naechster=0,uhr=0,leise=false,zaehl=0;const zuletzt={};
+const fluechtig=!!globalThis.TON_FLUECHTIG||globalThis.parent!==globalThis.window;let stufe=2,grenze=2,sperre='Deine Lehrkraft hat den Ton ausgeschaltet.',beiWahl=null,k=null,w=null,S=null,takt=0,i=0,naechster=0,uhr=0,leise=false,schreiben=false,zaehl=0;const zuletzt={};
 if(!fluechtig)try{const v=localStorage.getItem('pug-arcade.ton');if(v==='0'||v==='1'||v==='2')stufe=+v}catch{}
 const jetzt=()=>Math.min(stufe,grenze),knoepfe=new Set();
 const TEXT=['Ton ist aus','Nur Geräusche','Musik und Geräusche'];
@@ -182,29 +182,44 @@ function wecken(){if(!jetzt()||document.hidden)return;if(!k){const A=globalThis.
   try{if(navigator.audioSession)navigator.audioSession.type='ambient'}catch{}
   try{k=new A({latencyHint:'interactive'});w=werk(k)}catch{k=null;return}pegeln()}
  if(k.state!=='running'){geweckt=performance.now();k.resume?.().catch(()=>{})}if(!uhr)uhr=setInterval(ticken,120)}
-function pegeln(sofort){if(!k)return;const an=jetzt()===2&&S,t=k.currentTime,z=an?S.laut*.5*(leise?.38:1):0;w.pegel.gain.cancelScheduledValues(t);w.pegel.gain.setTargetAtTime(z,t,sofort?.02:.35);w.filter.frequency.setTargetAtTime(leise?750:16000,t,.3);if(S)w.raum.gain.setTargetAtTime(S.hall,t,.2)}
+function pegeln(sofort){if(!k)return;const an=jetzt()===2&&S&&!schreiben,t=k.currentTime,z=an?S.laut*.5*(leise?.38:1):0;w.pegel.gain.cancelScheduledValues(t);w.pegel.gain.setTargetAtTime(z,t,sofort||schreiben?.02:.35);w.filter.frequency.setTargetAtTime(leise?750:16000,t,.3);if(S)w.raum.gain.setTargetAtTime(S.hall,t,.2)}
 // Beim Lesen und Nachdenken tritt die Musik zurück
-const LESEN='.quiz,.popup,dialog[open],textarea:focus,[data-leise]';
-function ticken(){if(!k||k.state!=='running')return;if(++zaehl%3===0){const l=!!document.querySelector(LESEN);if(l!==leise){leise=l;pegeln()}}
- if(!S||jetzt()<2)return;if(naechster<k.currentTime-.3)naechster=k.currentTime+.08;
+const LESEN='.quiz,.popup,dialog[open],[data-leise],details.ps[open],details.lab-hilfe[open]';
+// Freitext braucht Ruhe. Die Wirkung von Geräuschen bleibt unabhängig von der Musik.
+function fokus(){
+ const aktiv=document.activeElement;
+ const ruhig=!!aktiv?.matches('textarea,[contenteditable="true"],input:not([type]),input[type=text],input[type=search]');
+ const lesen=[...document.querySelectorAll(LESEN)].some(e=>e.getClientRects().length>0);
+ if(ruhig!==schreiben||lesen!==leise){schreiben=ruhig;leise=lesen;pegeln()}
+}
+function ticken(){if(!k||k.state!=='running')return;if(++zaehl%3===0)fokus()
+ if(!S||jetzt()<2||schreiben)return;if(naechster<k.currentTime-.3)naechster=k.currentTime+.08;
  while(naechster<k.currentTime+.35){w.schritt(S,takt,i,naechster);naechster+=60/S.bpm/S.st;if(++i>=S.st*S.beat){i=0;takt++}}}
 function musik(name){const n=STUECK[name]||null;if(n===S)return;S=n;takt=i=0;naechster=0;if(k){wecken();pegeln()}}
 // Allgemeine Geräusche schweigen, wenn im selben Augenblick schon ein eigenes Geräusch des Spiels erklingt
 const NACHRANG=['tipp','auf','gut','halt','jubel'];let geweckt=0,letzter=-1;
 function eff(name,wert){if(!jetzt()||!k||document.hidden||(k.state!=='running'&&performance.now()-geweckt>400))return;const t=k.currentTime;if(t-(zuletzt[name]??-1)<.045||NACHRANG.includes(name)&&t-letzter<.09)return;zuletzt[name]=t;if(name!=='tipp'&&name!=='wisch'&&name!=='klick')letzter=t;laut++;w.spiele(name,t+.005,stufeVon(S||STUECK.Lobby),wert)}
 let laut=0;
-function setze(n){const vor=jetzt();stufe=n;if(!fluechtig)try{localStorage.setItem('pug-arcade.ton',String(n))}catch{}if(vor!==jetzt())anwenden()}
-function anwenden(){malen();if(!jetzt()){if(k?.state==='running')k.suspend?.();return}wecken();if(naechster&&k)naechster=0;pegeln(true)}
+function setze(n){if(![0,1,2].includes(n))return;const vor=jetzt();stufe=n;if(!fluechtig)try{localStorage.setItem('pug-arcade.ton',String(n))}catch{}if(vor!==jetzt())anwenden()}
+function anwenden(){
+ malen();
+ if(!jetzt()){if(k){pegeln(true);k.suspend?.().catch(()=>{})}clearInterval(uhr);uhr=0;return}
+ // Ein Empfang vom Elternfenster allein startet noch keine Wiedergabe.
+ if(k)wecken();
+ if(naechster&&k)naechster=0;pegeln(true)
+}
 // Ein Tipp auf den Knopf wechselt: Musik und Geräusche, nur Geräusche, aus
-function knopf(){const b=document.createElement('button');b.type='button';b.className='tonknopf';b.addEventListener('click',e=>{e.stopPropagation();if(!grenze){sagen(sperre);return}const n=jetzt()?jetzt()-1:grenze;setze(n);beiWahl?.(n);sagen(TEXT[jetzt()]);eff('gut')});knoepfe.add(b);malen();return b}
+function knopf(){const b=document.createElement('button');b.type='button';b.className='tonknopf';b.addEventListener('click',e=>{e.stopPropagation();if(!grenze){sagen(sperre);return}const n=jetzt()?jetzt()-1:grenze;setze(n);wecken();beiWahl?.(n);sagen(TEXT[jetzt()]);eff('gut')});knoepfe.add(b);malen();return b}
 function begrenzen(n,text){if(text)sperre=text;const v=Math.max(0,Math.min(2,Math.floor(+n)||0));if(v===grenze)return;grenze=v;anwenden()}
 if(typeof document!=='undefined'){
+ document.addEventListener('focusin',fokus);
+ document.addEventListener('focusout',()=>queueMicrotask(fokus));
  for(const e of['pointerdown','pointerup','touchend','click','keydown'])document.addEventListener(e,wecken,{capture:true,passive:true});
  // Knöpfe ohne eigenes Geräusch klicken leise
  document.addEventListener('click',e=>{if(!e.target.closest?.('button,summary,select'))return;const vorher=laut;setTimeout(()=>{if(laut===vorher)eff('tipp')},25)},true);
- document.addEventListener('visibilitychange',()=>{if(document.hidden)k?.suspend?.();else if(k)wecken()})}
+ document.addEventListener('visibilitychange',()=>{if(document.hidden){clearInterval(uhr);uhr=0;k?.suspend?.().catch(()=>{})}else if(k){fokus();wecken()}})}
 return{set beiWahl(f){beiWahl=f},musik,eff,knopf,begrenzen,setze,wecken,STUECK,
- get stufe(){return jetzt()},get stueck(){return S&&Object.keys(STUECK).find(x=>STUECK[x]===S)},get gespielt(){return laut},get zustand(){return k?.state||'noch keiner'},
+ get musikmodus(){return jetzt()!==2||!S||schreiben?'still':leise?'leise':'normal'},get stufe(){return jetzt()},get stueck(){return S&&Object.keys(STUECK).find(x=>STUECK[x]===S)},get gespielt(){return laut},get zustand(){return k?.state||'noch keiner'},
  // Zum Messen und für die Klangprobe: Stück oder Geräusch ohne Lautsprecher berechnen
  async rechnen(name,sek,geraeusch,wert,ab=0){const c=new OfflineAudioContext(2,Math.ceil(44100*sek),44100),x=werk(c),St=STUECK[name];x.raum.gain.value=St.hall;x.pegel.gain.value=geraeusch?0:St.laut*.5;
   if(geraeusch)x.spiele(geraeusch,.02,stufeVon(St),wert);else{// Wie im Spiel nur kurz vorausplanen, sonst rechnen tausende wartende Klänge mit

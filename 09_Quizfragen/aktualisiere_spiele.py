@@ -111,6 +111,22 @@ def build():
         require(not re.search(r'K-\d{2}\b',new) and not any(stem in new for stem in stems), f'{name} enthält Kontrolltext')
         if new!=old:
             updates[dest]=new
+    # Auch das Labor nutzt ton.js. --check darf keine Projektdaten überschreiben.
+    labor = APPS / 'Labor-Expedition.html'
+    with tempfile.TemporaryDirectory() as temp:
+        output = Path(temp) / labor.name
+        subprocess.run([sys.executable, str(APPS / 'LaborExpedition/build-labor.py'), str(output)], check=True, stdout=subprocess.PIPE)
+        seite = output.read_text(encoding='utf-8')
+    require(not any(stem in seite for stem in stems), 'Kontrolltext im Labor')
+    for key in ('P-04a', 'P-22e'):
+        frage = next(q for q in questions if q[0] == key)
+        # Wortlaut, Reihenfolge und Lösungsindex gemeinsam prüfen.
+        zeile = ('{id:' + repr(key) + ',q:' + repr(frage[1]) + ',a:[' +
+                 ','.join(map(repr, frage[2])) + '],correct:' + str(frage[3]) +
+                 ',feedback:' + repr(frage[4]) + '}')
+        require(zeile in seite, f'Laborfrage {key} in labor-regeln.js abgleichen')
+    if not labor.exists() or labor.read_text(encoding='utf-8') != seite:
+        updates[labor] = seite
     return updates
 
 if __name__ == '__main__':
@@ -121,4 +137,4 @@ if __name__ == '__main__':
     else:
         for path, content in pending.items():
             path.write_text(content, encoding='utf-8')
-    print(f'Alle {len(SPIELE)} Seiten sind mit dem Übungsteil synchron, dazu die Klangprobe.')
+    print(f'{len(SPIELE)} Seiten mit Übungspool, Labor-Build mit zwei Fragen und Klangprobe abgeglichen.')

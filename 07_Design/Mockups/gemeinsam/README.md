@@ -75,3 +75,9 @@ Alles entsteht im Gerät mit der Web Audio API: 10 Stücke, 41 Geräusche, 24 KB
 **Neues Spiel:** In `STUECK` ein Stück anlegen: Tempo, Takt, acht Akkorde, Melodie, `los` für die Begleitung. `teile` legt fest, welche Lagen je Durchgang spielen. Danach [test_ton.mjs](../../../06_Projektergebnisse/tests/test_ton.mjs) ergänzen. Er misst Übersteuerung und gleiche Lautstärke und prüft die Ereignisse.
 
 **Gespeichert** wird nur die Stufe am Tonknopf auf dem Gerät. Plattform und Labor-Expedition setzen `TON_FLUECHTIG` und speichern nichts.
+
+## Ergänzung zum Ton · R-35 · ChatGPT · 27.12.2026, 04:03 Uhr
+
+Musik pausiert beim Schreiben in Textfeldern. Sichtbare Quizkarten, Dialoge sowie mit `data-leise` markierte Lesebereiche dämpfen sie. Die Markierung nur auf den tatsächlich ein- und ausgeblendeten Bereich setzen. Geräusche behalten ihre eigene Stufe. Die Tonwahl im eingebetteten Spiel überschreibt nicht die lokale Wahl für spätere Solorunden. Die Tafel läuft unabhängig.
+
+Nach Änderungen `python3 09_Quizfragen/aktualisiere_spiele.py` aus dem Repository-Stamm ausführen. Die Labor-Datei wird über ihren eigenen Build mitgeprüft und bei Bedarf neu gebaut. Anschließend mit `--check` prüfen. [Zusatztest](../../../06_Projektergebnisse/tests/test_r35.mjs).

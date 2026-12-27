@@ -4,19 +4,19 @@ Eigene UI-Entwürfe und Prototyp-Screenshots; Versionsnummer und Datum im Datein
 
 ## Aktuelle spielbare Entwürfe
 
-Stand 27.12.2026, 03:28 Uhr (Claude). Alle Spiele haben [Musik und Geräusche](#ton-in-allen-spielen), das [neue Aussehen](#neues-aussehen-für-alle-spiele) und enden mit einer Schatztruhe. Alle Spiele enthalten seit R-09 die Schriften Bitter und Atkinson Hyperlegible, ohne Netzanfrage. Diese Tabelle nennt immer die gültige Fassung; die Abschnitte darunter sind der Verlauf. Der neue R-32-Solo-Entwurf (27.12.2026) nutzt das gemeinsame PUG-Design; Schatzkammer und Plattformanbindung sind noch offen.
+Stand 27.12.2026, 04:03 Uhr (ChatGPT). Alle acht Lernspiele, die Schatzkammer und die Lobby haben [Musik und Geräusche](#ton-in-allen-spielen). Die Spiele verwenden das gemeinsame PUG-Design mit den eingebetteten Schriften Bitter und Atkinson Hyperlegible. Bei der Labor-Expedition sind Schatztruhe und Plattformanbindung noch offen. Die Tabelle nennt die aktuelle Fassung, die Abschnitte darunter dokumentieren den Verlauf. [Zweitprüfung und Änderungen](../../06_Projektergebnisse/2026-12-27_r35-spiele-und-ton.md).
 
 | Spiel | Fassung | Beschreibung |
 |---|---|---|
-| [Labor-Expedition](Labor-Expedition.html) | 0.3 | [Labor-RPG, erster Solo-Fall](#labor-expedition) |
+| [Labor-Expedition](Labor-Expedition.html) | 0.4 | [Labor-RPG, solo oder im Tischteam](#labor-expedition) |
 | [Modellstudio](Modellstudio.html) | 0.2 | [Klassenspiel für 3er-Teams](#modellstudio) |
 | [Sternenschmiede](Sternenschmiede.html) | 0.6 | [Klassenspiel für 4er-Crews](#sternenschmiede) |
-| [Atomwerft](Atomwerft.html) | 4.1 | [Frachtflug, Dock 18, Funkschatten](#überarbeitung-nach-der-gesamtprüfung) |
+| [Atomwerft](Atomwerft.html) | 4.2 | Freies Dock, [Frachtflug, Dock 18, Funkschatten](#überarbeitung-nach-der-gesamtprüfung) |
 | [Elementrennen](Elementrennen.html) | 7.1 | [Neun Etappen, Teilchenwaage, Rätsel-Rennen](#überarbeitung-nach-der-gesamtprüfung) |
 | [Schalendreher](Schalendreher.html) | 2.3 | [Reise und Aufträge](#schalendreher-version-2) |
 | [Kernradar](Kernradar.html) | 2.1 | [fünf Level](#kernradar) |
-| [Periodensystem](Periodensystem.html) | 3.1 | Zehn Fälle als Element-Detektiv, dazu [Nachschlagen und Übung](#interaktives-periodensystem) |
-| [Schatzkammer](Schatzkammer.html) | 0.2 | Gesammelte Übungsfragen mit persönlichem Code |
+| [Periodensystem](Periodensystem.html) | 3.2 | Transferfrage im ersten Fall, zehn Fälle als Element-Detektiv, dazu [Nachschlagen und Übung](#interaktives-periodensystem) |
+| [Schatzkammer](Schatzkammer.html) | 0.3 | Selbstprüfung vor dem Merksatz. Gesammelte Übungsfragen mit persönlichem Code |
 | [Plattform](plattform/README.md) | 0.5 | Anmeldung, Lobby, Übersicht, Effekte |
 | [Klangprobe](Klangprobe.html) | 1 | Alle Stücke und Geräusche zum Anhören, kein Spiel |
 
@@ -303,3 +303,5 @@ R-25: Kernradar im Solo-Modus mit zusätzlicher Übung zu Atommodellen und Streu
 [Eigenständige HTML-Datei](Labor-Expedition.html) · [Quellcode](LaborExpedition/labor.html) · [Fach- und Teamkonzept](../../03_Spielkonzepte/Labor-Expedition.md) · [Prüfbericht](../../06_Projektergebnisse/2026-12-27_r32-labor-expedition-prototyp.md)
 
 Mission „Die Probe X“: Forschungsfrage, Hypothese, Schutz, Sammeln, Aufbau, fünf eigene Beobachtungen, Auswertung und Protokoll als TXT. Originale gerenderte 2,5D-Spielwelt; Tippen zum Laufen, kein WebGL; Flamme eine gekennzeichnete Simulation. Einzeldownload und Öffnen auf einem Computer ohne Netz getestet, nicht die iPad-Dateien-Vorschau. Mehrgeräte-Koop, Schatztruhe/Lernpass, Namens-/Skinwahl, PSE-Hilfe, durchgängige Wiederholung und Freigabe offen. Kein Unterrichtsversuch, kein Live-Deploy.
+
+**27.12.2026 · 04:03 Uhr · ChatGPT · Fassung 0.4.** Solo oder zu zweit bzw. dritt mit eigener Rolle an je einem Gerät. Alle wählen dieselbe Fallnummer. Jede Person prüft selbst Blindprobe und X, die Referenzen werden verteilt. Fremde Beobachtungen mündlich austauschen und als solche eintragen. Das Protokoll bleibt individuell. Kein automatischer Geräteabgleich. [Ablauf und Grenzen](../../06_Projektergebnisse/2026-12-27_r35-spiele-und-ton.md#unterrichtsbeispiel-labor-expedition-04).

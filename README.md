@@ -2,7 +2,9 @@
 
 Zentrale Wissensbasis für Planung, Ideen, Konzepte, Design und dokumentierte Projektergebnisse. Der produktive Spielcode gehört nicht in dieses Repository.
 
-**Stand:** 26.12.2026 · Sieben Lernspiele, eine Schatzkammer und die Plattform als Prototypen, noch nicht im Unterricht · [Was als Nächstes ansteht](05_Projektplanung/ROADMAP.md)
+**Stand:** 27.12.2026 · Acht Lernspiele, eine Schatzkammer und die Plattform als Prototypen, noch nicht im Unterricht · [Was als Nächstes ansteht](05_Projektplanung/ROADMAP.md)
+
+[Spielbare Entwürfe](07_Design/Mockups/README.md) · [Klangprobe](07_Design/Mockups/Klangprobe.html) · [Spielprüfung](06_Projektergebnisse/2026-12-27_r35-spiele-und-ton.md) · [Sechs neue Ideen](02_Ideensammlung/2026-12-27_r35-neue-spielideen.md)
 
 ## Einstieg
 

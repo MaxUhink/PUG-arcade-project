@@ -73,7 +73,7 @@ Das Programm prüft nur die Form. Ob eine Frage fachlich stimmt, muss ein Mensch
 
 | Spiel | Wann kommt die Frage? | Was bringt die richtige Antwort? | Lernziele |
 |---|---|---|---|
-| [Labor-Expedition 0.1](../07_Design/Mockups/Labor-Expedition.html) (Solo-Entwurf, 27.12.2026, ChatGPT) | zwei Fragen nach Auswertung der Flammenfärbung | Rückmeldung, Fall bleibt abschließbar | 04 (P-04a), 22 (P-22e); PSE-Hilfe/Schatz/Wiederholung noch offen |
+| [Labor-Expedition 0.4](../07_Design/Mockups/Labor-Expedition.html) (Solo und Tischteam, 27.12.2026, ChatGPT) | zwei Fragen nach Auswertung der Flammenfärbung | Rückmeldung, Fall bleibt abschließbar | 04 (P-04a), 22 (P-22e); PSE-Hilfe/Schatz/Wiederholung noch offen |
 | [Elementrennen v5](../07_Design/Mockups/Elementrennen.html) (**eingebaut**) | Boxenstopp nach jedem zweiten Atom, die Uhr steht | fünf Sekunden Turbo | 01, 02, 04, 12–17, 19–23 |
 | [Schalendreher](../07_Design/Mockups/Schalendreher.html) (eingebaut) | wenn eine Schale voll ist, sonst zwischen zwei Aufträgen | zehn Sekunden Zeitlupe | 01, 15, 19–22 |
 | [Klassenlabor](../07_Design/Mockups/Schalendreher.html) (R-24) | vor Auftrag 1, 3, 5 usw., bei Fehler erneut dasselbe Ziel bevorzugt | zehn Sekunden Zeitlupe oder Tipp bei „Orten“ | Bauen 15, 19 · Orten und Ableiten 02, 20, 21 |
@@ -121,3 +121,5 @@ ChatGPT hat die Logik der neuen Fassungen in Node.js mit simulierter Oberfläche
 
 
 **R-32 · 27.12.2026 · ChatGPT:** Zwei vorhandene Poolfragen werden im lokalen Prototyp wörtlich genutzt; noch keine Generator-Anbindung. Die Flammenfärbung dient als Forschungsanlass, keine zusätzliche verbindliche Kontrollfrage. Kein Eingriff in die Themendatei oder Importdateien.
+
+**R-35 · 27.12.2026, 04:03 Uhr · ChatGPT.** Der Generator prüft jetzt auch den Labor-Build und gleicht die beiden im Regelmodul hinterlegten Fragen einschließlich Antworten und Lösung mit dem Pool ab. Im Element-Detektiv folgt auf Fall 1 eine Transferfrage aus P-01d/e. Das Freie Dock ergänzt die vorhandenen Übungen zu 01, 14–17 und 19–21 durch einen Modellvergleich ohne weitere Wertung. Keine Änderungen an Kontrollfragen oder Importdateien.
