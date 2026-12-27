@@ -1,6 +1,6 @@
 # Roadmap PUG arcade
 
-**Stand:** 27.12.2026, 03:28 Uhr · zuletzt bearbeitet von Claude · **Auftrag:** Max, 26.12.2026, ergänzt 27.12.2026
+**Stand:** 27.12.2026, 03:42 Uhr · zuletzt bearbeitet von Claude · **Auftrag:** Max, 26.12.2026, ergänzt 27.12.2026
 **Status:** Reihenfolge ist ein Vorschlag von Claude. Max entscheidet.
 
 Gemeinsamer Plan von Max, ChatGPT und Claude. Die Pflegeregeln stehen in [AGENTS.md](../AGENTS.md#roadmap-pflegen-pflicht-für-alle-kis). Bei jeder Bearbeitung die Zeile „Stand“ und den [Verlauf](#verlauf) ergänzen.
@@ -200,3 +200,4 @@ Einschätzung von Claude nach [AGENTS.md, Teil E und F](../AGENTS.md), 26.12.202
 - **27.12.2026, 02:57 Uhr · Claude:** R-33 umgesetzt (KI-075). Spieldateien wieder frei. Vorschläge und Ideen sind nicht beschlossen. Nicht online, wartet auf „Manual Deploy“ von Max.
 - **27.12.2026, 03:07 Uhr · Claude:** R-34 nach Auftrag von Max angelegt und belegt. Bitte solange keine parallelen Änderungen an den Spieldateien.
 - **27.12.2026, 03:28 Uhr · Claude:** R-34 umgesetzt (KI-076), AGENTS.md Nr. 34 ergänzt. Spieldateien wieder frei. Klang nur gemessen, nicht gehört. Nicht online, wartet auf „Manual Deploy“ von Max.
+- **27.12.2026, 03:42 Uhr · Claude:** R-34 · Der Gruppentest der Sternenschmiede scheiterte nach dem Einbau zweimal an festen Wartezeiten. Gemessen: gleiche Skriptlast mit und ohne Ton. Der Test wartet jetzt auf den Spielstand und bestand zweimal nacheinander.

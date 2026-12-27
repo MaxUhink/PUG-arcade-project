@@ -33,6 +33,7 @@ try {
   const wer = async (crew, pult) => { for (const p of crew) if ((await S(p)).pulte.includes(pult)) return p; };
   const bereit = async p => { for (let i = 0; i < 60; i++) { const x = await S(p); if (!x.gesperrt && !x.atom.p) return; await p.waitForTimeout(200); } throw Error('Kein neuer Auftrag'); };
   async function baue(crew, foto) {
+    for (const p of crew) await bereit(p); // alle Geräte der Crew kennen den neuen Auftrag
     const lies = async () => (await Promise.all(crew.map(p => F(p).locator('.zettel:not(.leer):not(.zu) b').allTextContents()))).flat(), karten = await lies(); assert.equal(karten.length, 2, karten.join());
     const per = +karten.find(k => /Periode/.test(k))[0], hg = ROM.indexOf(karten.find(k => /Hauptgruppe/.test(k)).split(' ')[1]);
     const z = Array.from({ length: 18 }, (_, i) => i + 1).find(z => ort(z)[0] === per && ort(z)[1] === hg);
@@ -42,8 +43,9 @@ try {
     for (let i = 0; i < r.length; i++) { if (i) await sk.locator('.neu').click(); for (let j = 0; j < r[i]; j++) await sk.locator('[data-d="1"]').click(); }
     await F(await wer(crew, 'lotse')).locator(`[data-z="${z}"]`).click(); await crew[0].waitForTimeout(200);
     const mp = await wer(crew, 'masse'), grund = await F(mp).locator('.pruef b').textContent(); if (foto) await shot(mp, foto + '-pruefung');
-    await F(mp).locator('.pruef button', { hasText: /Periode/.test(grund) ? /Schalen? besetzt/ : /Hauptgruppe/.test(grund) ? /ganz außen|voll/ : /Protonen und Elektronen/ }).click(); await crew[0].waitForTimeout(200);
-    const A = +(await lies()).find(k => /Massenzahl/.test(k)).match(/\d+/)[0]; assert.equal(MASSEN[z], A); await stelle('masse', A - z); await crew[0].waitForTimeout(150);
+    await F(mp).locator('.pruef button', { hasText: /Periode/.test(grund) ? /Schalen? besetzt/ : /Hauptgruppe/.test(grund) ? /ganz außen|voll/ : /Protonen und Elektronen/ }).click();
+    let masse; for (let i = 0; i < 50 && !(masse = (await lies()).find(k => /Massenzahl \d/.test(k))); i++) await crew[0].waitForTimeout(100);
+    const A = +masse.match(/\d+/)[0]; assert.equal(MASSEN[z], A); await stelle('masse', A - z); await crew[0].waitForTimeout(150);
     if (foto) for (const [i, p] of crew.entries()) await shot(p, `${foto}-${i}`);
     const zuend = async an => { for (const p of crew) { const k = await F(p).locator('#zuend').boundingBox(); await p.mouse.move(k.x + 20, k.y + 20); an ? await p.mouse.down() : await p.mouse.up(); } };
     await zuend(true); for (const p of crew) await F(p).getByText('ist fertig').waitFor().catch(async e => { console.log(karten, z, JSON.stringify(await Promise.all(crew.map(async q => { const { atom, meldung, leute } = await S(q); return { atom, meldung, h: leute.map(l => l.haelt) }; })))); throw e; }); if (foto) await shot(crew[0], foto + '-fertig'); await zuend(false);
