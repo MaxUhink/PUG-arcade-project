@@ -4,11 +4,11 @@ Eigene UI-Entwürfe und Prototyp-Screenshots; Versionsnummer und Datum im Datein
 
 ## Aktuelle spielbare Entwürfe
 
-Stand 27.12.2026, 04:03 Uhr (ChatGPT). Alle acht Lernspiele, die Schatzkammer und die Lobby haben [Musik und Geräusche](#ton-in-allen-spielen). Die Spiele verwenden das gemeinsame PUG-Design mit den eingebetteten Schriften Bitter und Atkinson Hyperlegible. Bei der Labor-Expedition sind Schatztruhe und Klassenspiel-Anbindung noch offen; Demo und Solo sind angebunden. Die Tabelle nennt die aktuelle Fassung, die Abschnitte darunter dokumentieren den Verlauf. [Zweitprüfung und Änderungen](../../06_Projektergebnisse/2026-12-27_r35-spiele-und-ton.md).
+Stand 27.12.2026, 13:24 Uhr (ChatGPT). Alle acht Lernspiele, die Schatzkammer und die Lobby haben [Musik und Geräusche](#ton-in-allen-spielen). Die Spiele verwenden das gemeinsame PUG-Design mit den eingebetteten Schriften Bitter und Atkinson Hyperlegible. Bei der Labor-Expedition sind Schatztruhe und Klassenspiel-Anbindung noch offen; Demo und Solo sind angebunden. Die Tabelle nennt die aktuelle Fassung, die Abschnitte darunter dokumentieren den Verlauf. [Zweitprüfung und Änderungen](../../06_Projektergebnisse/2026-12-27_r35-spiele-und-ton.md).
 
 | Spiel | Fassung | Beschreibung |
 |---|---|---|
-| [Labor-Expedition](Labor-Expedition.html) | 0.6 | [Labor-RPG, solo oder im Tischteam](#labor-expedition) |
+| [Labor-Expedition](Labor-Expedition.html) | 0.7 | [Labor-RPG, solo oder im Tischteam](#labor-expedition) |
 | [Modellstudio](Modellstudio.html) | 0.2 | [Klassenspiel für 3er-Teams](#modellstudio) |
 | [Sternenschmiede](Sternenschmiede.html) | 0.6 | [Klassenspiel für 4er-Crews](#sternenschmiede) |
 | [Atomwerft](Atomwerft.html) | 4.2 | Freies Dock, [Frachtflug, Dock 18, Funkschatten](#überarbeitung-nach-der-gesamtprüfung) |
@@ -307,3 +307,5 @@ Mission „Die Probe X“: Forschungsfrage, Hypothese, Schutz, Sammeln, Aufbau, 
 **27.12.2026 · 04:03 Uhr · ChatGPT · Fassung 0.4.** Solo oder zu zweit bzw. dritt mit eigener Rolle an je einem Gerät. Alle wählen dieselbe Fallnummer. Jede Person prüft selbst Blindprobe und X, die Referenzen werden verteilt. Fremde Beobachtungen mündlich austauschen und als solche eintragen. Das Protokoll bleibt individuell. Kein automatischer Geräteabgleich. [Ablauf und Grenzen](../../06_Projektergebnisse/2026-12-27_r35-spiele-und-ton.md#unterrichtsbeispiel-labor-expedition-04).
 
 **27.12.2026 · 13:11 Uhr · ChatGPT · 0.6.** [Zusatzfall fachlich und technisch gegengeprüft](../../06_Projektergebnisse/2026-12-27_r39-blindprobe.md). Drei Vergleichssalze, neun Kombinationen, begründete Ungewissheit und stabile Rückblickansicht. Tests in Node/VM bestanden; Browserlauf der neuen Fassung offen.
+
+**27.12.2026 · 13:24 Uhr · ChatGPT · 0.7.** Blindprobe solo oder in wechselnden Rollen zu zweit und dritt, individuelle Beobachtungen und TXT-Bericht. [Lernhilfen und Prüfung](../../06_Projektergebnisse/2026-12-27_r40-lernspiele.md).

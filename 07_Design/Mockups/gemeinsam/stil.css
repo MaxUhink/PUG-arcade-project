@@ -65,4 +65,27 @@ button{border-radius:16px;box-shadow:0 4px 0 #C5D3DE;transition:transform .08s,b
 .merk{display:flex;gap:14px;align-items:center;background:var(--gelbT);border:3px solid var(--gelb);border-radius:20px;padding:10px 16px;margin:12px 0;font-size:20px;line-height:1.35}.merk img{height:64px}
 [hidden]{display:none!important}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.halten.an:before{transition:transform 1s linear!important}}
+
+/* R-40: beschriftete Lernhilfen, auch in schmalen Quizfenstern */
+.lernkarte{color:#143654;background:#fff;border:1px solid #d5e0eb;border-radius:16px;padding:12px;text-align:left;line-height:1.35;font-size:17px}
+.lernkarte p{margin:9px 0 0;font-size:inherit;color:inherit}
+.lernband,.modellpaare{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,104px),1fr));gap:7px}
+.lernband>div,.modellpaare>div{background:#e8f4f7;border-radius:11px;padding:10px 4px;display:grid;justify-items:center;align-content:center;text-align:center;gap:4px;overflow-wrap:anywhere;line-height:1.25}
+.lernband strong,.modellpaare strong{color:#07576c;font-size:21px}
+.lernband span,.modellpaare span{font-size:16px}
+.modellpaare{grid-template-columns:repeat(2,minmax(0,1fr))}
+.modellpaare>div{align-content:start}
+.hi .modellpaare svg{max-width:112px;margin:0}
+.lernraster{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:2px;text-align:center;font-size:clamp(13px,3.8vw,19px);font-weight:700}
+.lernraster span{display:grid;place-items:center;min-height:32px;border-radius:5px}
+.lernraster .lernfeld{background:#eef2f6}
+.lernraster .quer{background:#c9ebf2;color:#05485a}
+.lernraster .vert{background:#fbe2a9;color:#623909}
+.lernraster .quer.vert{background:#07576c;color:white;box-shadow:inset 0 0 0 2px #143654}
+.hi .bild p{min-width:0;overflow-wrap:anywhere}
+.hi .bild svg{min-width:0}
+@media(max-width:540px){.hi .bild{flex-direction:column;gap:0}.hi .bild svg{flex:auto;width:150px}.hi .bild p{margin:0}.lernkarte{padding:7px}.lernraster{font-size:13px;gap:1px}.modellpaare strong{font-size:16px}}
+.lernband>div:last-child:nth-child(3){grid-column:auto}
+@media(max-width:540px){.lernband{grid-template-columns:1fr}.lernband>div{display:flex;padding:7px;gap:12px;align-items:center;justify-content:flex-start}.lernband strong{min-width:34%;font-size:18px}.lernband span{text-align:left}.lernraster span{letter-spacing:0}}
+.ps .ps-legende{font-size:16px;line-height:1.35;color:var(--ink);text-align:left}
 /* STIL-ENDE */

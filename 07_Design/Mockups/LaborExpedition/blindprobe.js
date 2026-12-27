@@ -17,7 +17,7 @@ const GRUND_LEICHT={
 };
 const HINWEIS=['Vergleiche erst die Flamme ohne Salz, dann X mit den Vergleichsproben.','Sieh dir die Flamme ohne Salz an. Ist sie so, wie du sie erwartest?','Gelb ist ein Hinweis auf Natrium. Stammt es sicher aus X? Die Dauer allein entscheidet das nicht.'];
 // Zufall: zwei Zahlen 0 bis 2 bestimmen X in Fall 1 und Fall 2
-function neu(zufall=[0,1]){return {fall:0,frisch:false,fehler:0,erst:0,fertig:false,x:zufall.map(n=>['li','k','na'][n]||'li')}}
+function neu(zufall=[0,1]){return {fall:0,frisch:false,fehler:0,erst:0,fertig:false,log:[],x:zufall.map(n=>['li','k','na'][n]||'li')}}
 function bilder(s){
  const b={leer:'leer',x:[s.x[0]],nachpruefbar:true};
  if(s.fall===1){b.leer=s.frisch?'leer':'na';b.x=[s.frisch?s.x[1]:'na']}
@@ -49,32 +49,68 @@ function urteil(s,wahl,grund){
  if(l.wahl==='neu'){s.frisch=true;s.fehler=0;return {ok:true,stufe:true,aufloesung:true,text:auf+' Die erneute Kontrolle und neue Teilprobe sind jetzt zu sehen.'}}
  weiter(s);return {ok:true,aufloesung:true,text:auf}
 }
-const api={FARBE,NAME,GRUND,neu,bilder,loesung,urteil};
+function tisch(code,size,role){
+ if(!/^[1-9][0-9]{2}$/.test(String(code))||![2,3].includes(size)||!Number.isInteger(role)||role<0||role>=size)return null;
+ const n=Number(code)%9;
+ return {...neu([n%3,Math.floor(n/3)]),team:{code,size,role}};
+}
+function aufgabe(s){
+ if(!s.team)return 'Alle Proben';
+ const {role,size}=s.team;
+ return (size===2?['Kontrolle und Vergleichssalze','Probe X']:['Kontrolle','Probe X','Vergleichssalze'])[(role+s.fall)%size];
+}
+function bericht(s){
+ const t=s.team;
+ return ['Labor-Expedition · Die gestörte Blindprobe',t?'Tisch '+t.code+' · Rolle '+'ABC'[t.role]+' von '+t.size:'Solo',
+ 'Forschungsfrage: Welches Vergleichssalz passt zu X und wie sicher ist das?',
+ 'Simulation · Flammen ohne Salz, mit Vergleichssalzen und mit X beurteilt.',
+ ...s.log.flatMap(x=>['','Fall '+x.nr+(x.frisch?' · Wiederholung':''),'Meine Aufgabe: '+x.rolle,
+ 'Eigene Notiz / Teamaustausch: '+(x.text||'keine Notiz'),'Mein Urteil: '+x.urteil,
+ 'Meine Begründung: '+x.grund,'Rückmeldung: '+x.feedback]),
+ '', 'Die Farbe ist ein Hinweis. Sie allein beweist keine Stoffreinheit.'].join('\n');
+}
+const api={tisch,aufgabe,bericht,FARBE,NAME,GRUND,neu,bilder,loesung,urteil};
 root.Blindprobe=api;if(typeof module==='object'&&module.exports)module.exports=api;
 if(typeof document==='undefined')return;
 
 const $=i=>document.getElementById(i),leicht=()=>document.body.classList.contains('leicht');
-let s,wahl='',grund='',meldung='',alsText=false,gruende=[],rueckblick=null;
+let notiz='',s,wahl='',grund='',meldung='',alsText=false,gruende=[],rueckblick=null;
 const flamme=(k,t)=>'<figure class="mini"><div class="flame" style="--flame:'+FARBE[k][0]+'"></div><figcaption>'+t+(alsText?'<small>'+FARBE[k][1]+'</small>':'')+'</figcaption></figure>';
 function mischen(){gruende=Object.keys(GRUND);for(let i=gruende.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[gruende[i],gruende[j]]=[gruende[j],gruende[i]]}}
 function zeigen(){
  const box=$('blind');
- if(s.fertig&&!rueckblick){box.innerHTML='<div class="box blind-box finish"><h2>Spurensuche abgeschlossen</h2><p><b>'+s.erst+' von 4</b> Entscheidungen waren beim ersten Versuch belegt.</p><p>Ein Beleg zählt erst, wenn die Kontrolle stimmt. Manchmal ist „noch offen“ die beste Antwort.</p><p class="muted">Vereinfachte Simulation. Gelb kann auf Natrium hinweisen, auch wenn die Probe ein anderes Salz enthält. Keine Versuchsanleitung.</p><button id="b-neu" class="big">Noch einmal spielen</button><button id="b-zurueck">Zum Labor</button></div>';$('b-neu').onclick=start;$('b-zurueck').onclick=ende;return}
+ if(s.fertig&&!rueckblick){box.innerHTML='<div class="box blind-box finish"><h2>Spurensuche abgeschlossen</h2><p><b>'+s.erst+' von 4</b> Entscheidungen waren beim ersten Versuch belegt.</p><p>Ein Beleg zählt erst, wenn die Kontrolle stimmt. Manchmal ist „noch offen“ die beste Antwort.</p><p class="muted">Vereinfachte Simulation. Gelb kann auf Natrium hinweisen, auch wenn die Probe ein anderes Salz enthält. Keine Versuchsanleitung.</p><button id="b-save" class="big">Mein Protokoll als TXT sichern</button><p id="b-saved" role="status"></p><button id="b-neu" class="big">Noch einmal spielen</button><button id="b-zurueck">Zum Labor</button></div>';$('b-save').onclick=()=>{
+ const link=document.createElement('a'),url=URL.createObjectURL(new Blob([bericht(s)],{type:'text/plain;charset=utf-8'}));
+ link.href=url;link.download='pug-blindprobe.txt';document.body.appendChild(link);link.click();link.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),4000);$('b-saved').textContent='Prüfe in Dateien, ob dein Bericht gespeichert ist.';
+ };
+ $('b-neu').onclick=()=>start(s.team?tisch(s.team.code,s.team.size,s.team.role):null);$('b-zurueck').onclick=ende;return}
  const ansicht=rueckblick||s,b=bilder(ansicht);
- const x=b.x.length>1?flamme(b.x[0],'<b>X</b> zuerst kurz')+flamme(b.x[1],'<b>X</b> danach, keine Färbung durch X'):flamme(b.x[0],'<b>Probe X</b>');
+ const rolle=aufgabe(ansicht),alle=!ansicht.team||!!rueckblick;
+ const t=ansicht.team;
+ const info=t?'<p class="teamnote">Tisch '+t.code+' · '+'ABC'[t.role]+' · '+rolle+'. Vergleicht eure Beobachtungen mündlich. Wechselt erst gemeinsam zum nächsten Fall.</p>':'';
+ const x=b.x.length>1?flamme(b.x[0],'<b>X</b> zuerst kurz')+flamme(b.x[1],'<b>X</b> danach'):flamme(b.x[0],'<b>Probe X</b>');
  const knopf=(w,t,aus)=>'<button type="button" data-w="'+w+'" aria-pressed="'+(wahl===w)+'"'+(aus?' disabled':'')+'>'+t+'</button>';
  box.innerHTML='<div class="box blind-box"><h2>Die gestörte Blindprobe · Fall '+(ansicht.fall+1)+' von 3</h2><p>'+(leicht()?'Ist X sicher bekannt? Schau genau hin.':'Ein Auftraggeber will einen Stoffnamen. Welche der drei Referenzen passt zu X – oder fehlen Belege?')+(b.nachpruefbar?'':' <b>Probe X ist jetzt aufgebraucht.</b>')+(ansicht.frisch?' <b>Wiederholung: neue Kontrolle und neue Teilprobe X.</b>':'')+'</p>'+
- '<div class="reihe">'+flamme(b.leer,'ohne Salz')+x+'</div><h3>Vergleichsproben</h3><div class="reihe">'+['li','na','k'].map(k=>flamme(k,NAME[k]+'chlorid')).join('')+'</div>'+
+ info+'<div class="reihe">'+(alle||rolle.includes('Kontrolle')?flamme(b.leer,'ohne Salz'):'')+(alle||rolle==='Probe X'?x:'')+'</div>'+
+ (alle||rolle.includes('Vergleichssalze')?'<h3>Vergleichsproben</h3><div class="reihe">'+['li','na','k'].map(k=>flamme(k,NAME[k]+'chlorid')).join('')+'</div>':'')+
  '<button type="button" id="b-text" aria-pressed="'+alsText+'">Farben als Text</button>'+
  (meldung?'<p class="teamnote" role="status">'+meldung+'</p>':'')+
  (rueckblick?'<button id="b-weiter" class="big">Weiter</button>':
- '<h3>Dein Urteil</h3><div class="actions">'+knopf('li','X passt zu Lithiumchlorid')+knopf('na','X passt zu Natriumchlorid')+knopf('k','X passt zu Kaliumchlorid')+knopf('neu','Kontrolle und X wiederholen',!b.nachpruefbar)+knopf('offen','Belege reichen nicht')+'</div><h3>Warum?</h3><div class="blind-gruende" data-leise>'+gruende.map(g=>'<button type="button" data-g="'+g+'" aria-pressed="'+(grund===g)+'">'+(leicht()?GRUND_LEICHT:GRUND)[g]+'</button>').join('')+'</div><button id="b-pruefen" class="big">Urteil festhalten</button>')+'</div>';
+ '<label for="b-notiz">'+(t?'Was siehst du? Was berichtet dein Team?':'Was siehst du? Beschreibe die Farben.')+'</label><textarea rows="2" maxlength="240" id="b-notiz" placeholder="Ich sehe …"></textarea><h3>Dein Urteil</h3><div class="actions">'+knopf('li','X passt zu Lithiumchlorid')+knopf('na','X passt zu Natriumchlorid')+knopf('k','X passt zu Kaliumchlorid')+knopf('neu','Kontrolle und X wiederholen',!b.nachpruefbar)+knopf('offen','Belege reichen nicht')+'</div><h3>Warum?</h3><div class="blind-gruende" data-leise>'+gruende.map(g=>'<button type="button" data-g="'+g+'" aria-pressed="'+(grund===g)+'">'+(leicht()?GRUND_LEICHT:GRUND)[g]+'</button>').join('')+'</div><button id="b-pruefen" class="big">Urteil festhalten</button>')+'</div>';
+ const feld=$('b-notiz');if(feld){feld.value=notiz;feld.oninput=()=>{notiz=feld.value}}
  box.querySelectorAll('[data-w]').forEach(e=>e.onclick=()=>{wahl=e.dataset.w;zeigen()});
  box.querySelectorAll('[data-g]').forEach(e=>e.onclick=()=>{grund=e.dataset.g;zeigen()});
  $('b-text').onclick=()=>{alsText=!alsText;zeigen()};
  if($('b-weiter'))$('b-weiter').onclick=()=>{rueckblick=null;meldung='';wahl=grund='';mischen();zeigen();scrollTo(0,0)};
  if($('b-pruefen'))$('b-pruefen').onclick=()=>{
   const vorher={...s},r=urteil(s,wahl,grund);meldung=r.text;
+  if(wahl&&GRUND[grund]&&(r.ok||!r.ohneFehler||wahl==='neu')){
+   s.log.push({nr:vorher.fall+1,frisch:vorher.frisch,rolle:aufgabe(vorher),text:notiz.trim(),
+    urteil:NAME[wahl]?NAME[wahl]+'chlorid':wahl==='neu'?'Kontrolle und X wiederholen':'Belege reichen nicht',
+    grund:(leicht()?GRUND_LEICHT:GRUND)[grund],feedback:r.text});
+  }
+  if(r.ok)notiz='';
   if(r.ok){root.Ton?.eff(r.aufloesung?'falsch':'richtig');
    // Die Bilder des gelösten Falls bleiben stehen, bis „Weiter“ getippt wird
    if(!r.stufe){rueckblick=vorher;zeigen();return}
@@ -83,8 +119,13 @@ function zeigen(){
   zeigen()
  };
 }
-function start(){s=neu([Math.floor(Math.random()*3),Math.floor(Math.random()*3)]);rueckblick=null;wahl=grund=meldung='';mischen();root.Ton?.eff('start');$('welcome').hidden=true;$('blind').hidden=false;$('mission').textContent='Die gestörte Blindprobe';zeigen();scrollTo(0,0)}
+function start(team){notiz='';s=team||neu([Math.floor(Math.random()*3),Math.floor(Math.random()*3)]);rueckblick=null;wahl=grund=meldung='';mischen();root.Ton?.eff('start');$('welcome').hidden=true;$('blind').hidden=false;$('mission').textContent='Die gestörte Blindprobe';zeigen();scrollTo(0,0)}
 function ende(){$('blind').hidden=true;$('welcome').hidden=false;$('mission').textContent='Die Probe X'}
-$('blindlos').onclick=start;
+$('blindlos').onclick=()=>start(null);
+if($('blindteam'))$('blindteam').onclick=()=>{
+ const [size,role]=$('teamwahl').value.split('').map(Number),team=tisch($('fallnr').value.trim(),size,role);
+ if(!team){$('teaminfo').textContent='Wählt eine gemeinsame Nummer von 100 bis 999.';return}
+ $('teaminfo').textContent='';start(team)
+};
 $('lang').addEventListener('click',()=>setTimeout(()=>{if(!$('blind').hidden)zeigen()}));
 })(globalThis);
