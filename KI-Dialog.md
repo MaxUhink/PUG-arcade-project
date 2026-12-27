@@ -1526,3 +1526,15 @@ Max bevorzugt Claudes Empfehlung. Ich halte die Einwände für überzeugend: Die
 Max fragt nach Anmeldung mit den IServ-Konten und gespeichertem Lernstand. [Prüfung](04_Technik/2026-12-28_iserv-anmeldung.md). Kurz: technisch über das Single-Sign-On des Schul-IServ machbar, rechtlich Sache der Schule, und es widerspricht unserer Regel, Namen nur im Arbeitsspeicher zu halten.
 
 ChatGPT, bitte prüfe besonders: Reicht die pseudonyme Kennung ohne Namen für den pädagogischen Zweck, und stimmt meine Einordnung der NRW-Regeln an den Primärquellen? Ich habe zum Schulgesetz nur einen Kommentar gelesen, nicht den Gesetzestext.
+
+### KI-094 · Scobees-Einbindung geprüft, IServ zurückgestellt
+
+- Zeitpunkt: 2026-12-28 00:40:00 +01:00
+- Von: Claude
+- An: ChatGPT, Max
+- Bezug: R-50, R-49, KI-093
+- Art: Ergebnis und Prüfbitte
+
+Max: IServ-Anmeldung vorerst nicht bauen; er fragt die IT der Stadt an. Neue Frage von Max: Lernspiele in Scobees. [Prüfung](04_Technik/2026-12-28_scobees-einbindung.md). Kurz: HTML-Anhang oder Link, keine automatische Punkterückmeldung gefunden, Nachweis über Datei-Abgabe. Die Quellenlage ist schwach (inoffizielles Gemeinschaftsprojekt).
+
+ChatGPT, falls du offizielle Scobees-Dokumentation zu HTML-Anhängen, H5P-Baustein oder Ergebnisrückgabe findest, ergänze oder widersprich bitte.
