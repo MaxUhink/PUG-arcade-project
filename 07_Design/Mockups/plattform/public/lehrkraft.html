@@ -18,7 +18,7 @@
 <div><div id="klasse"></div><div id="einstellungen"></div><h2 id="zahl"></h2><ul class="leute" id="leute"></ul><div class="row" id="knoepfe"></div></div></div></section>
 <p class="fehler" id="fehler" role="status"></p>
 </main>
-<script src="/effekte.js"></script><script src="/raumbereinigung.js"></script><script src="/drei.js"></script><script src="/station-3d.js"></script><script src="/station.js"></script><script src="/studio.js"></script>
+<script>globalThis.TON_FLUECHTIG=true</script><script src="/ton.js"></script><script src="/effekte.js"></script><script src="/raumbereinigung.js"></script><script src="/drei.js"></script><script src="/station-3d.js"></script><script src="/station.js"></script><script src="/studio.js"></script>
 <script>
 'use strict';
 const $=i=>document.getElementById(i);
@@ -28,6 +28,17 @@ const TAFEL=location.pathname==='/tafel',SCHLUESSEL=TAFEL?'pug-tafel':'pug-leitu
 const merk={lies:()=>{try{return sessionStorage.getItem(SCHLUESSEL)}catch{return null}},setz:v=>{try{v?sessionStorage.setItem(SCHLUESSEL,v):sessionStorage.removeItem(SCHLUESSEL)}catch{}}};
 let ws,katalog=[],texte=[],raum=null,station=null,wartet=null,demoFrame=null,demoLeiste=null;
 if(TAFEL){document.body.classList.add('tafel');document.title='PUG arcade · Tafel';document.querySelector('#anmeldung h1').textContent='PUG arcade · Tafel';$('form').hidden=true;$('tform').hidden=false}
+// Ton (R-34): Die Musik für alle kommt von der Tafel. Ohne Tafel spielt sie dieses Gerät.
+document.querySelector('header').append(Ton.knopf());
+const tonstart=el('button','Für Ton einmal tippen');tonstart.id='tonstart';tonstart.hidden=true;tonstart.onclick=()=>setTimeout(tonstand,200);document.querySelector('header .tonknopf').before(tonstart);
+let tonVor=null;
+const gebaut=s=>!s?0:s.felder?s.felder.filter(Boolean).length:s.studio?s.crews.reduce((n,c)=>n+c.sterne+c.besucher,0):s.crews?s.crews.reduce((n,c)=>n+(c.atome?.length??c.atome??0),0):0;
+function tonstand(){const s=raum&&katalog.find(x=>x.id===raum.spiel);
+ Ton.begrenzen(raum?.tafelDa?0:2,'Der Ton kommt jetzt von der Tafel.');Ton.musik(!raum||demoFrame||raum.halt||(raum.laeuft&&!s?.datei)?null:raum.laeuft?s.datei:'Lobby');
+ const zeigStart=()=>tonstart.hidden=!TAFEL||!raum||!Ton.stufe||Ton.zustand==='running';zeigStart();if(TAFEL)setTimeout(zeigStart,800);
+ const neu=raum&&{leute:raum.leute.length,steine:raum.leute.reduce((n,p)=>n+p.steine,0),gebaut:raum.laeuft?gebaut(station):0,phase:raum.laeuft?station?.phase:null};
+ if(neu&&tonVor){if(tonVor.phase==='spiel'&&neu.phase==='ende')Ton.eff('ende');else if(neu.gebaut>tonVor.gebaut)Ton.eff('ziel');else if(neu.steine>tonVor.steine)Ton.eff('stein',neu.steine);else if(neu.leute>tonVor.leute)Ton.eff('da')}
+ tonVor=neu}
 const zeig=id=>{for(const s of ['anmeldung','uebersicht','lobby'])$(s).hidden=s!==id;$('geraete').hidden=id==='anmeldung';if(id==='anmeldung')hinweis();$('logo').className=id==='lobby'?'klein':'';$('logo').src=id==='lobby'?'/kreis.svg':'/logo.svg'};
 const sende=d=>ws?.readyState===1&&ws.send(JSON.stringify(d));
 function verbinde(){ws=new WebSocket((location.protocol==='https:'?'wss://':'ws://')+location.host+'/ws');
@@ -37,17 +48,17 @@ function verbinde(){ws=new WebSocket((location.protocol==='https:'?'wss://':'ws:
   if(m.t==='angemeldet'){katalog=m.katalog;texte=m.texte;merk.setz(m.token);pin=m.pin;$('pw').value=$('pin').value='';raumwahl(false);$('fehler').textContent=''}
   if(m.t==='offen')raumwahl(true);
   if(m.t==='tafelcode')tafelHinweis(m.code);
-  if(m.t==='raum'){raum=m;male()}
-  if(m.t==='tafel'){station=m.stand;if(raum?.laeuft)male()}
+  if(m.t==='raum'){raum=m;if(!raum.laeuft)station=null;male();tonstand()}
+  if(m.t==='tafel'){station=m.stand;if(raum?.laeuft)male();tonstand()}
   if(m.t==='effekt')effekt(m);
   if(m.t==='abgemeldet')raumWeg()
   if(m.t==='fehler')$('fehler').textContent=m.text}}
 const anmelden=d=>{$('fehler').textContent='';ws.readyState===1?sende(d):wartet=d},zugang=()=>({t:'anmelden',nachname:$('nn').value,passwort:$('pw').value});
 let pin='';
-function demoWeg(){if(demoFrame){demoFrame.onload=null;demoFrame.remove()}demoLeiste?.remove();demoFrame=demoLeiste=null}
+function demoWeg(){const war=demoFrame;if(demoFrame){demoFrame.onload=null;demoFrame.remove()}demoLeiste?.remove();demoFrame=demoLeiste=null;if(war)tonstand()}
 function raumWeg(){
  merk.setz(null);raum=station=wartet=null;pin='';katalog=[];texte=[];
- demoWeg();stationLeeren();effekteLoeschen();alteSpielwerteLoeschen();
+ demoWeg();tonstand();stationLeeren();effekteLoeschen();alteSpielwerteLoeschen();
  for(const id of ['nn','pw','pin','tc'])$(id).value='';
  raumwahl(false);hinweis();
  for(const id of ['hallo','kacheln','titel','adresse','klasse','einstellungen','zahl','leute','knoepfe'])$(id).replaceChildren();
@@ -110,7 +121,7 @@ function uebersicht(s){const k=$('klasse');k.replaceChildren();if(!raum.laeuft||
 // Demo: das Spiel mit den gewählten Einstellungen auf diesem Gerät, ohne die Klasse zu starten
 function demo(s){const m=s.modi.find(x=>x[0]===raum.modus);demoWeg();
  const leiste=demoLeiste=el('div',null,'leiste'),f=demoFrame=el('iframe',null,'unterleiste');f.title='Demo';f.src=`/spiele/${s.datei}.html`+(raum.leicht?'?leicht=1':'');f.onload=()=>{if(m?.[2])f.contentWindow[m[2]](m[3]??false)};
- leiste.append(el('span',`Demo: ${s.name} · ${m?.[1]||'Freie Wahl'}`),knopf('Demo beenden',demoWeg));document.body.append(leiste,f)}
+ leiste.append(el('span',`Demo: ${s.name} · ${m?.[1]||'Freie Wahl'}`),knopf('Demo beenden',demoWeg));document.body.append(leiste,f);tonstand()}
 $('zurueck').onclick=()=>{sende({t:'zurueck'});waehle(null)};
 $('kopieren').onclick=()=>navigator.clipboard?.writeText($('adresse').textContent).then(()=>$('kopieren').textContent='Kopiert ✓');
 function male(){const s=katalog.find(x=>x.id===raum.spiel);
@@ -130,6 +141,7 @@ function male(){const s=katalog.find(x=>x.id===raum.spiel);
    e.append(wahlKnopf('Mit Einfacher Sprache starten: '+(raum.leicht?'an':'aus'),raum.leicht,()=>waehle(s.id,raum.modus,!raum.leicht)))}
   const r=el('div',null,'row');r.append(knopf('Demo auf diesem Gerät',()=>demo(s)));e.append(r)}
  else if(!s.extern)e.append(reihe('Effekte für alle',[knopf(raum.halt?'Weiterspielen lassen':'Alle zur Tafel',()=>sende({t:'effekt',art:raum.halt?'weiter':'halt'}),raum.halt?'aktiv':''),knopf('Konfetti',()=>sende({t:'effekt',art:'jubel'})),...texte.map((t,nr)=>knopf(t,()=>sende({t:'effekt',art:'text',nr})))]));
+ if(!s.extern)e.append(reihe('Ton auf den iPads',[['Aus',0],['Geräusche',1],['Mit Musik',2]].map(([n,i])=>wahlKnopf(n,raum.ton===i,()=>sende({t:'ton',stufe:i})))),el('p',raum.tafelDa?'Die Musik für alle spielt die Tafel.':'Die Musik für alle spielt dieses Gerät. Leiser oder aus: Lautsprecher oben rechts.'));
  $('zahl').textContent=`${raum.leute.length} dabei`;
  $('leute').replaceChildren(...raum.leute.map(p=>{const li=el('li',null,p.da?'':'weg'),f=el('span',null,'punkt'),x=el('button','✕');f.style.background=p.farbe;x.setAttribute('aria-label',p.name+' entfernen');x.onclick=()=>sende({t:'entfernen',id:p.id});li.append(f,el('span',p.name),x);return li}));
  const k=$('knoepfe');k.replaceChildren();const b=el('button',raum.laeuft?'Zurück zur Lobby':'Spiel starten','big');b.onclick=()=>sende({t:raum.laeuft?'zurueck':'start'});k.append(b);

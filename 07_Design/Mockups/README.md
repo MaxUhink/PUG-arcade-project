@@ -4,30 +4,38 @@ Eigene UI-Entwürfe und Prototyp-Screenshots; Versionsnummer und Datum im Datein
 
 ## Aktuelle spielbare Entwürfe
 
-Stand 26.12.2026, 20:13 Uhr (Claude). Alle Spiele haben das [neue Aussehen](#neues-aussehen-für-alle-spiele) und enden mit einer Schatztruhe. Alle Spiele enthalten seit R-09 die Schriften Bitter und Atkinson Hyperlegible, ohne Netzanfrage. Diese Tabelle nennt immer die gültige Fassung; die Abschnitte darunter sind der Verlauf. Der neue R-32-Solo-Entwurf (27.12.2026) nutzt das gemeinsame PUG-Design; Schatzkammer und Plattformanbindung sind noch offen.
+Stand 27.12.2026, 03:28 Uhr (Claude). Alle Spiele haben [Musik und Geräusche](#ton-in-allen-spielen), das [neue Aussehen](#neues-aussehen-für-alle-spiele) und enden mit einer Schatztruhe. Alle Spiele enthalten seit R-09 die Schriften Bitter und Atkinson Hyperlegible, ohne Netzanfrage. Diese Tabelle nennt immer die gültige Fassung; die Abschnitte darunter sind der Verlauf. Der neue R-32-Solo-Entwurf (27.12.2026) nutzt das gemeinsame PUG-Design; Schatzkammer und Plattformanbindung sind noch offen.
 
 | Spiel | Fassung | Beschreibung |
 |---|---|---|
-| [Labor-Expedition](Labor-Expedition.html) | 0.2 | [Labor-RPG, erster Solo-Fall](#labor-expedition) |
-| [Modellstudio](Modellstudio.html) | 0.1 | [Klassenspiel für 3er-Teams](#modellstudio) |
-| [Sternenschmiede](Sternenschmiede.html) | 0.5 | [Klassenspiel für 4er-Crews](#sternenschmiede) |
-| [Atomwerft](Atomwerft.html) | 4 | [Frachtflug, Dock 18, Funkschatten](#überarbeitung-nach-der-gesamtprüfung) |
-| [Elementrennen](Elementrennen.html) | 7 | [Neun Etappen, Teilchenwaage, Rätsel-Rennen](#überarbeitung-nach-der-gesamtprüfung) |
-| [Schalendreher](Schalendreher.html) | 2.2 | [Reise und Aufträge](#schalendreher-version-2) |
-| [Kernradar](Kernradar.html) | 2 | [fünf Level](#kernradar) |
-| [Periodensystem](Periodensystem.html) | 3 | Zehn Fälle als Element-Detektiv, dazu [Nachschlagen und Übung](#interaktives-periodensystem) |
-| [Schatzkammer](Schatzkammer.html) | 0.1 | Gesammelte Übungsfragen mit persönlichem Code |
-| [Plattform](plattform/README.md) | 0.3 | Anmeldung, Lobby, Übersicht, Effekte |
+| [Labor-Expedition](Labor-Expedition.html) | 0.3 | [Labor-RPG, erster Solo-Fall](#labor-expedition) |
+| [Modellstudio](Modellstudio.html) | 0.2 | [Klassenspiel für 3er-Teams](#modellstudio) |
+| [Sternenschmiede](Sternenschmiede.html) | 0.6 | [Klassenspiel für 4er-Crews](#sternenschmiede) |
+| [Atomwerft](Atomwerft.html) | 4.1 | [Frachtflug, Dock 18, Funkschatten](#überarbeitung-nach-der-gesamtprüfung) |
+| [Elementrennen](Elementrennen.html) | 7.1 | [Neun Etappen, Teilchenwaage, Rätsel-Rennen](#überarbeitung-nach-der-gesamtprüfung) |
+| [Schalendreher](Schalendreher.html) | 2.3 | [Reise und Aufträge](#schalendreher-version-2) |
+| [Kernradar](Kernradar.html) | 2.1 | [fünf Level](#kernradar) |
+| [Periodensystem](Periodensystem.html) | 3.1 | Zehn Fälle als Element-Detektiv, dazu [Nachschlagen und Übung](#interaktives-periodensystem) |
+| [Schatzkammer](Schatzkammer.html) | 0.2 | Gesammelte Übungsfragen mit persönlichem Code |
+| [Plattform](plattform/README.md) | 0.5 | Anmeldung, Lobby, Übersicht, Effekte |
+| [Klangprobe](Klangprobe.html) | 1 | Alle Stücke und Geräusche zum Anhören, kein Spiel |
 
 **Übung in zwei Teilen, 26.12.2026, 08:36 Uhr, Claude (R-23):** „Periodensystem üben“ (Ziele 1–8 und 21–23) und „Atombau üben“ (Ziele 9–17, 19 und 20) ersetzen in allen fünf Spielen die Runde mit 22 Fragen. Jedes Ziel kommt genau einmal vor, gemischt wird nur innerhalb eines Teils. Nach dem ersten Teil kann man aufhören oder weitermachen. [Test](../../06_Projektergebnisse/tests/test_uebungshaelften.mjs) in Chromium bei 390 und 1024 px bestanden.
 - **Design:** Knöpfe und Abschlussseite wie bisher, Voll-Logo im Ergebnis.
 - **Touch:** nur Tippen, keine neuen Gesten.
 
+## Ton in allen Spielen
+
+**27.12.2026, 03:28 Uhr, Claude (R-34, Auftrag von Max).** Jedes Spiel hat ein eigenes Musikstück und Geräusche zu seinen Ereignissen. [Klangkonzept](../../02_Ideensammlung/2026-12-27_klangkonzept.md), [Technik](gemeinsam/README.md#ton).
+
+- **Design:** Runder Lautsprecherknopf links neben „Einfache Sprache“, in der Sternenschmiede neben „Hilfe“. Petrol für an, rot durchgestrichen für aus. Eine kurze Blase nennt den neuen Zustand.
+- **Touch:** 46 × 46 px, ein Tipp wechselt zwischen Musik und Geräuschen, nur Geräuschen und aus. Geprüft bei 1024 × 768, 768 × 1024 und 390 × 844 im Chromium-Browser, nicht auf einem iPad.
+
 ## Plattformansichten
 
 | Ansicht | Datei | Status | Kommentar |
 |---|---|---|---|
-| Anmeldung, Spielauswahl, Lobby, Übersicht, Tafelansicht | [plattform](plattform/README.md) | Entwurf 0.4 | 26.12.2026, Claude |
+| Anmeldung, Spielauswahl, Lobby, Übersicht, Tafelansicht | [plattform](plattform/README.md) | Entwurf 0.5 | 27.12.2026, Claude |
 | Öffentliche Startseite | Offen | Geplant | Bisher gibt es nur Beitritt und Anmeldung |
 
 ## Ideenskizzen zu Lernspielen

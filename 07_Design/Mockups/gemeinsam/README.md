@@ -9,6 +9,7 @@ Damit Hilfen, Farben und Einfache Sprache in allen Spielen gleich bleiben, stehe
 | [stil.css](stil.css) | PUG-Farben, Schriften, Knöpfe, Schalter, Reiter, Hilfe- und Quizkarten |
 | [schriften/](schriften/) | Bitter 700, Atkinson Hyperlegible 400 und 700 als `.woff2`, nur lateinische Zeichen, aus `@fontsource` 6.0.0 von npm. Beide unter SIL OFL 1.1, Lizenztexte liegen daneben. Zusammen 51 KB, eingebettet etwa 69 KB je Spiel. Markierungen `/* SCHRIFT-ANFANG */` und `/* SCHRIFT-ENDE */` am Anfang des ersten `<style>`. Die CSP braucht `font-src data:`. Die Plattform lädt die Dateien unter `/schriften/` vom eigenen Server |
 | [bausteine.js](bausteine.js) | Logos, Schalter „Einfache Sprache“, dreistufige Hilfe zu allen 22 Lernzielen, Zeichnungen, Quizfrage, Fortschritt mit PUG-Steinen, Halten zum Beenden |
+| [ton.js](ton.js) | Musik, Geräusche und Tonknopf, Markierungen `// TON-ANFANG` und `// TON-ENDE` vor `// GEMEINSAM-ANFANG` |
 | [sternenschmiede-regeln.mjs](sternenschmiede-regeln.mjs) | Spielregeln der Sternenschmiede für Server und Browser |
 | [modellstudio-regeln.mjs](modellstudio-regeln.mjs) | Spielregeln des Modellstudios für Server und Browser, Markierungen `// STUDIO-ANFANG` und `// STUDIO-ENDE` |
 | [schmiede-3d.js](schmiede-3d.js) | 3D-Szene der Sternenschmiede, Markierungen `// SZENE-ANFANG` und `// SZENE-ENDE` |
@@ -54,3 +55,23 @@ Damit Hilfen, Farben und Einfache Sprache in allen Spielen gleich bleiben, stehe
 - [glanz.css](glanz.css) enthält Rundungen, Schatten, Glanz und Symbole für Knöpfe, Karten, Fenster, Schalter und Seitenleisten. Neue Spiele übernehmen sie, statt eigene Knöpfe zu gestalten.
 - Einbau: `/* GLANZ-ANFANG */` und `/* GLANZ-ENDE */` ans Ende des `<style>` setzen und [aktualisiere_spiele.py](../../../09_Quizfragen/aktualisiere_spiele.py) ausführen. Änderungen nur in `glanz.css`, sonst überschreibt sie der nächste Abgleich.
 - Die Plattform lädt dieselbe Datei unter `/glanz.css`. Ihre Sicherheitsregel (CSP) erlaubt dafür zusätzlich eingebettete Bilder (`img-src 'self' data:`). Skripte und Verbindungen bleiben wie bisher beschränkt.
+
+## Ton
+
+**27.12.2026 · 03:28 Uhr · Claude (R-34, Auftrag von Max)**
+
+Alles entsteht im Gerät mit der Web Audio API: 10 Stücke, 41 Geräusche, 24 KB, keine Tondateien, keine Netzanfrage. Anhören: [Klangprobe](../Klangprobe.html).
+
+| Aufruf | Zweck |
+|---|---|
+| `Ton.musik('Name')`, `Ton.musik(null)` | Stück wechseln oder beenden. In den Spielseiten startet das Stück mit dem Namen des Spiels von selbst |
+| `Ton.eff('richtig')`, `Ton.eff('treffer', 3)` | Geräusch, bei manchen mit Tonstufe |
+| `Ton.knopf()` | Knopf: Musik und Geräusche, nur Geräusche, aus. Steht automatisch neben jedem `.schalter` |
+| `Ton.begrenzen(0, 1 oder 2)` | Obergrenze der Lehrkraft |
+| `data-leise` | Solange ein Element damit im Dokument steht, tritt die Musik zurück. Bei `.quiz`, `.popup`, offenen Dialogen und Schreibfeldern geschieht das von selbst |
+
+**Schon eingebaut, ohne eigenen Aufruf:** Tippen, Fenster, richtig und noch nicht, Jubel, Truhe, Edelstein.
+
+**Neues Spiel:** In `STUECK` ein Stück anlegen: Tempo, Takt, acht Akkorde, Melodie, `los` für die Begleitung. `teile` legt fest, welche Lagen je Durchgang spielen. Danach [test_ton.mjs](../../../06_Projektergebnisse/tests/test_ton.mjs) ergänzen. Er misst Übersteuerung und gleiche Lautstärke und prüft die Ereignisse.
+
+**Gespeichert** wird nur die Stufe am Tonknopf auf dem Gerät. Plattform und Labor-Expedition setzen `TON_FLUECHTIG` und speichern nichts.

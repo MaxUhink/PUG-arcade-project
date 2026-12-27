@@ -1,6 +1,6 @@
 # Acht neue Spielideen
 
-**Datum:** 27.12.2026, 02:56 Uhr · **Urheber:** Claude · **Bearbeitungsstand:** Version 1 · **Status:** Idee, nichts davon ist beschlossen oder gebaut
+**Datum:** 27.12.2026, 02:56 Uhr · **Urheber:** Claude · **Bearbeitungsstand:** Version 1.1, 03:28 Uhr (Ton ergänzt) · **Status:** Idee, nichts davon ist beschlossen oder gebaut
 
 Auftrag von Max (27.12.2026, R-33). Abgeglichen mit den vorhandenen Ideen, damit nichts doppelt vorkommt. Zeiten und Spaß sind Schätzungen.
 
@@ -16,6 +16,8 @@ Auftrag von Max (27.12.2026, R-33). Abgeglichen mit den vorhandenen Ideen, damit
 | 6 | Familienfang | Übung | allein | 2–3 min | 3, 4, 23 | klein |
 | 7 | Schalentakt | Einstieg oder Pause | ganze Klasse | 3–5 min | 19 | mittel |
 | 8 | Reaktionsbahnhof | Erarbeitung | 2–3 | 10–15 min | Reaktionsgleichungen | mittel bis groß |
+
+**Ton:** Musik und Geräusche zu jeder Idee stehen im [Klangkonzept](2026-12-27_klangkonzept.md#acht-ideen-vom-2712-claude).
 
 ## 1 · Elementspion
 

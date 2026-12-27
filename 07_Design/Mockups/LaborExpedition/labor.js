@@ -40,7 +40,7 @@ async function go(k){
  if(state.running){toast('Notiere zuerst deine Beobachtung.');return}
  if(state.station===k){render();return}
  walking=true;const steps=path(state.station,k);markSpots();let dur=matchMedia('(prefers-reduced-motion: reduce)').matches?0:280;
- for(const n of steps){placeAvatar(n);if(dur)await new Promise(r=>setTimeout(r,dur))}
+ for(const n of steps){placeAvatar(n);Ton.eff('schritte');if(dur)await new Promise(r=>setTimeout(r,dur))}
  const r=L.act(state,{type:'walk',station:k});walking=false;if(!r.ok)toast(r.message);hintLevel=0;selected=null;render();
 }
 function markSpots(){const suggest=nextSuggested();$('spots').innerHTML=destinations.map(k=>{const [x,y]=coords[k];return '<button class="spot '+(suggest===k?'hot':'')+'" data-go="'+k+'" style="left:'+x+'%;top:'+(y+1.6)+'%" aria-current="'+(state.station===k)+'" aria-label="Zum Ort '+names[k]+'" '+(walking?'disabled':'')+'>'+names[k]+'</button>'}).join('');$('spots').querySelectorAll('button').forEach(b=>b.onclick=()=>go(b.dataset.go))}
@@ -61,7 +61,9 @@ function hintContent(){
 }
 function hints(){return '<details class="lab-hilfe" '+(hintLevel?'open':'')+'><summary>Hilfe</summary><div><div class="actions">'+[1,2,3].map((n,i)=>'<button data-hint="'+n+'" aria-pressed="'+(hintLevel===n)+'">'+['Tipp','Bild','Beispiel'][i]+'</button>').join('')+'</div><div id="hinttext">'+(hintLevel?hintContent()[hintLevel-1]:'Wähle einen Hinweis.')+'</div></div></details>'}
 function paint(content,help=true){$('panel').innerHTML=content+(help?hints():'');$('panel').querySelectorAll('[data-hint]').forEach(b=>b.onclick=()=>{hintLevel=+b.dataset.hint;$('hinttext').innerHTML=hintContent()[hintLevel-1];$('panel').querySelectorAll('[data-hint]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)))})}
-function act(a){const r=L.act(state,a);toast(r.message);return r}
+// Jede gelungene Handlung hat ihr eigenes Geräusch
+const KLANG={take:'legen',equip:'bereit',place:'legen',ready:'paar',run:'flamme',observe:'stempel',conclude:'richtig'};
+function act(a){const r=L.act(state,a);toast(r.message);if(a.type==='quiz')Ton.eff(r.correct?'richtig':'falsch');else Ton.eff(r.ok?(a.type==='take'&&L.ITEMS[a.item]?.station==='proben'?'blubb':KLANG[a.type]||'gut'):'halt');return r}
 function draftText(id,value,fn){const el=$(id);if(!el)return;el.value=value;el.oninput=()=>fn(el.value)}
 function plan(){
  paint(speaker(T('Finde heraus, welches Metallsalz in Probe X steckt.','Welche Probe ist X?'))+'<h2>Forschungsauftrag</h2><p class="intro-note">'+T('Dir stehen drei bekannte Referenzproben und eine unbekannte reine Probe zur Verfügung.','Drei Proben sind bekannt. Eine Probe ist unbekannt.')+'</p><label for="frage">Deine Forscherfrage</label>'+chips('frage',['Welches Metall …?','Welche Flammenfarbe …?'])+'<textarea id="frage" maxlength="600" placeholder="Welche …?"></textarea><label for="hypothese">Deine Hypothese</label><p class="muted">Raten ist erlaubt. Der Versuch zeigt, ob es stimmt.</p>'+chips('metall',['Lithium','Natrium','Kalium'])+chips('weil',['das Salz im Alltag oft vorkommt','ich noch keine Beobachtung habe und rate'])+'<textarea id="hypothese" maxlength="600" placeholder="Ich vermute, dass …, weil …"></textarea><label for="variable">Was veränderst du beim Vergleich?</label><select id="variable"><option value="">Wähle</option><option value="probe">Die Probe</option><option value="brenner">Die Wärmequelle</option><option value="alles">Probe und Bedingungen gleichzeitig</option></select><p class="muted">Keine Namen in die Texte schreiben.</p><button id="plan-save" class="big">Auftrag annehmen</button>');
@@ -110,7 +112,7 @@ function quiz(){
  $('panel').querySelectorAll('[data-ans]').forEach(b=>b.onclick=()=>{const r=act({type:'quiz',id:q.id,answer:+b.dataset.ans});if(r.ok){quizFeedback=r;hintLevel=0;render()}});
 }
 function finish(){
- const p=L.protokoll(state);logo.src=fullLogo;document.querySelector('.lab-header').classList.remove('live');
+ const p=L.protokoll(state);Ton.eff('ende');logo.src=fullLogo;document.querySelector('.lab-header').classList.remove('live');
  paint('<div class="finish"><img src="'+esc(circle)+'" alt=""><h2>Labor-Fall abgeschlossen</h2><p>Fünf Beobachtungen, ein eigener Forschungsbericht.</p><p>'+esc(p.auswertung?.abgleich||'')+'</p><button id="show-protocol" class="big">Mein Versuchsprotokoll</button><button id="download" class="big">Protokoll als Datei sichern</button><p class="muted">Die Datei enthält nur deinen Bericht. Kein Leistungsnachweis.</p><button id="again">Neuer Fall</button></div>',false);
  $('show-protocol').onclick=showProtocol;$('download').onclick=save;$('again').onclick=()=>{$('modalcontent').innerHTML='<h2>Neuer Fall?</h2><p>Dein Protokoll verschwindet. Sichere es vorher als Datei, wenn du es behalten willst.</p><button id="neu-ja" class="big">Neuen Fall starten</button>';$('neu-ja').onclick=()=>{$('modalclose').click();reset()};openModal()};
 }
@@ -138,8 +140,9 @@ function openModal(){const m=$('modal');if(!m.open){if(typeof m.showModal==='fun
 $('modalclose').onclick=()=>{if(typeof $('modal').close==='function')$('modal').close();else $('modal').removeAttribute('open')};
 $('journal').onclick=showProtocol;
 $('pause').onclick=()=>{$('modalcontent').innerHTML='<h2>Pause</h2><p>Deine Handlungen bleiben auf dieser Seite. Du kannst einen Zwischenstand sichern.</p><button id="pause-save" class="big">Zwischenstand sichern</button>'; $('pause-save').onclick=save;openModal()};
+$('lang').before(Ton.knopf());Ton.musik('Labor');
 $('lang').onclick=()=>{light=!light;$('lang').setAttribute('aria-pressed',String(light));document.body.classList.toggle('leicht',light);if(!$('play').hidden)render()};
 $('map').onkeydown=e=>{const dir={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(!dir)return;e.preventDefault();const p=coords[state.station],best=(graph[state.station]||[]).map(k=>{let q=coords[k],x=q[0]-p[0],y=q[1]-p[1];return {k,score:(x*dir[0]+y*dir[1])/Math.hypot(x,y)}}).filter(k=>k.score>.25).sort((a,b)=>b.score-a.score)[0];if(best)go(best.k)};
 function reset(){nochmal=false;state=L.neuer(['li','na','k'][Math.floor(Math.random()*3)]);L.QUESTIONS.forEach(q=>delete q.order);selected=null;quizFeedback=null;seen={};planDraft={frage:'',hypothese:'',variable:''};outDraft={result:'',grund:'',hypStatus:''};obsDraft='';hintLevel=0;logo.src=circle;document.querySelector('.lab-header').classList.add('live');render()}
-$('start').onclick=()=>{$('welcome').hidden=true;$('play').hidden=false;$('journal').hidden=$('pause').hidden=false;reset()};
+$('start').onclick=()=>{Ton.eff('start');$('welcome').hidden=true;$('play').hidden=false;$('journal').hidden=$('pause').hidden=false;reset()};
 })();

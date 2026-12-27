@@ -9,6 +9,7 @@
 - Rundenlänge und Gesamtdauer (2 bis 15, höchstens 20 Minuten):
 - Unterhaltungswert: Was macht Spaß, warum noch eine Runde?
 - Grafik (2D/3D), sparsame Stufe, Quellen und Lizenzen:
+- Ton: Welche Musik, welche Geräusche zu welchen Ereignissen, wo bleibt es still? ([AGENTS.md Nr. 34](../AGENTS.md))
 - Klasseneinsatz (AGENTS.md Teil E): Warteraum, Demo, Übersicht, Effekte, Skins:
 
 ## Unterricht und Überprüfung

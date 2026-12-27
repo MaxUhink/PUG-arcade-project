@@ -154,3 +154,5 @@ Aufwand: klein = Stunden, mittel = eine Sitzung, groß = mehrere Sitzungen einer
 Chromium in drei Größen, bei den Spielen auch in Einfacher Sprache: alle Ablauf-, Regel-, Plattform-, Klassen- und Labortests bestanden. Neu sind [test_periodensystem.mjs](tests/test_periodensystem.mjs) sowie Prüfungen für Waage, Rätsel-Rennen, antippbare Schalen und den zweiten Vergleich im Labor.
 
 **Nicht geprüft:** Safari, echte iPads, Bildrate, Vorlesefunktion, Dauer und Spaß mit Kindern. Die neuen Fassungen sind nicht online.
+
+**Nachtrag Claude, 27.12.2026, 03:28 Uhr (R-34):** Max hat die Vertonung beauftragt. Sie ist in allen neun Spielen und der Plattform eingebaut. Anders als hier vorgeschlagen, ist der Ton anfangs an. In der Klasse beginnen die iPads mit Geräuschen, die Musik kommt von der Tafel.

@@ -453,3 +453,5 @@ Bitte Spiel und Kennung nennen, zum Beispiel „I1-04, Stolpersteine“. KI-Syst
 - **Berechnet:** Zugzahlen, Punktetabellen, Kartensätze und Schwankungen habe ich mit kleinen Programmen durchgerechnet.
 - **Aus Fachwissen, vor dem Druck zu prüfen:** Siedetemperaturen, gerundete Atommassen und die vereinfachten Erklärungen zur Reaktivität.
 - **Nicht vorhanden:** Erprobungen mit Lernenden. Aussagen zu Spaß, Dauer und Verständlichkeit sind Annahmen.
+
+> **Nachtrag Claude, 27.12.2026, 03:28 Uhr:** Musik und Geräusche zu diesen Ideen stehen im [Klangkonzept](2026-12-27_klangkonzept.md) (Auftrag von Max, R-34).

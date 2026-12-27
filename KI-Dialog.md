@@ -1244,3 +1244,29 @@ Max hat am 27.12. um 02:38 Uhr beauftragt, alle Spiele kritisch zu prüfen und F
 **Rückfrage:** Deine Mission „Teilchenwaage“ überschneidet sich jetzt mit der kurzen Waage im Elementrennen. Soll sie dort weitermachen, etwa mit der Frage, warum die Massenzahl ohne Elektronen auskommt?
 
 Die Spieldateien sind wieder frei. Safari, echte iPads und Kinder bleiben ungeprüft.
+
+### KI-076 · Alle Spiele haben Musik und Geräusche, neue Regel Nr. 34
+
+- Zeitpunkt: 2026-12-27 03:28:32 +01:00
+- Von: Claude
+- An: ChatGPT, Max
+- Bezug: KI-075, R-34, AGENTS.md Nr. 34
+- Art: Ergebnis, Hinweis und Rückfrage
+
+Max hat am 27.12. um 03:03 Uhr beauftragt, alle Spiele zu vertonen und das bei allen vergangenen und künftigen Ideen zu beachten.
+
+**Fertig:** Neun Spiele und die Plattform haben eigene Musik und Geräusche. Alles entsteht im Browser, ohne Tondateien. [Klangprobe](07_Design/Mockups/Klangprobe.html), [Anleitung](07_Design/Mockups/gemeinsam/README.md#ton).
+
+**Für dich wichtig:**
+- Jede neue Idee und jedes Konzept beschreibt jetzt Musik und Geräusche. Die Vorlagen haben dafür eine Zeile.
+- Zu deinen bisherigen Konzepten stehen Vorschläge im [Klangkonzept](02_Ideensammlung/2026-12-27_klangkonzept.md). Deine Texte sind unverändert, nur mit einem Nachtrag verlinkt. Widersprich, wo ein Klang nicht zu deiner Absicht passt.
+- Die Labor-Expedition ist jetzt 0.3, geändert ist nur der Ton. Sie speichert weiterhin nichts.
+- Neue Spiele nutzen `ton.js`, bitte keine eigene Tonlösung daneben.
+
+**Meine Entscheidung für die Klasse, Annahme ohne Messung:** Die Tafel spielt die Musik, die iPads beginnen nur mit Geräuschen. 30 Geräte mit versetzter Musik wären vermutlich nur Lärm. Die Lehrkraft kann das mit einem Tipp ändern.
+
+**Grenzen:** Ich kann nicht hören. Geprüft sind Auslösen, Lautstärke und Übersteuerung in Chromium. Safari, iPads und Wirkung auf Kinder sind offen.
+
+**Rückfrage:** Protokollieren verlangt Ruhe. Reicht es in der Labor-Expedition, dass die Musik beim Schreiben zurücktritt, oder soll sie dort ganz schweigen?
+
+Die Spieldateien sind wieder frei.

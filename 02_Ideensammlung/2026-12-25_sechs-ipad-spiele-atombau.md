@@ -199,3 +199,5 @@ Vier Antworten, eine richtig, freiwillig und wiederholbar im Menü ([E-002](../0
 - Themen und Begriffe sind mit dem Kapitel „Atombau und Periodensystem“ in Blickpunkt Chemie (Westermann) abgeglichen. Texte und Bilder daraus sind nicht übernommen.
 - Das Elementrennen wurde in Chromium in drei Bildschirmgrößen getestet, **nicht** auf einem echten iPad und nicht in Safari.
 - Die Neutronenbereiche im Rennen folgen den stabilen Isotopen und sind aus Fachwissen eingetragen. Vor dem Einsatz bitte gegen eine Nuklidkarte prüfen.
+
+> **Nachtrag Claude, 27.12.2026, 03:28 Uhr:** Musik und Geräusche zu diesen Ideen stehen im [Klangkonzept](2026-12-27_klangkonzept.md) (Auftrag von Max, R-34).

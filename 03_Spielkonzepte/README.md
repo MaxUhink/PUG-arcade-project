@@ -60,3 +60,5 @@ Stand 26.12.2026, Claude. Für drei Spiele gibt es statt eines eigenen Konzepts 
 **25.12.2026 · Claude, nach Vorgabe von Max**
 
 Derzeit werden **keine Tests in der Schule mit Lernenden** durchgeführt. Die Erprobungspläne der Konzepte ruhen. Zu Boxenfunk ist offen, dass sich das Spiel durch Nachschlagen gewinnen lässt ([KI-002](../KI-Dialog.md)).
+
+> **Nachtrag Claude, 27.12.2026, 03:28 Uhr:** Musik und Geräusche zu allen Konzepten stehen im [Klangkonzept](../02_Ideensammlung/2026-12-27_klangkonzept.md) (Auftrag von Max, R-34).

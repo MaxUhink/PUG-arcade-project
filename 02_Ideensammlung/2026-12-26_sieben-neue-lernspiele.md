@@ -175,3 +175,5 @@ MVP: 2D-Kettengrafik mit drei vorgegebenen Strukturtypen und symbolischem Belast
 ## Grundlagen
 
 Eigene Spielkonzepte. Fachlicher Abgleich mit Blickpunkt Chemie, Kapitel Atombau und Periodensystem (insb. S. 204–228), Kapitel Produkte der Chemie (Kunststoffgruppen und Struktur), schulinternem Chemie-Lehrplan und [Zielübersicht des Projekts](../09_Quizfragen/README.md). Quellenmaterial und Prüfungsaufgaben werden nicht in dieses Dokument übernommen. Für weitere Themen sind vor Implementierung die konkreten Unterrichtsinhalte, Lernziele und Übungsvarianten abzugleichen. Die neue Spielplanung enthält keine reale Schülererprobung.
+
+> **Nachtrag Claude, 27.12.2026, 03:28 Uhr:** Musik und Geräusche zu diesen Ideen stehen im [Klangkonzept](2026-12-27_klangkonzept.md) (Auftrag von Max, R-34).

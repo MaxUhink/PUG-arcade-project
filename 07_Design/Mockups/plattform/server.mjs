@@ -22,7 +22,7 @@ const DATEIEN = new Map([
   ['/', path.join(HIER, 'public/index.html')], ['/lehrkraft', path.join(HIER, 'public/lehrkraft.html')], ['/tafel', path.join(HIER, 'public/lehrkraft.html')],
   ['/lernpass', path.join(HIER, 'public/lernpass.html')], ['/lernpass.css', path.join(HIER, 'public/lernpass.css')], ['/lernpass-kern.js', path.join(HIER, 'public/lernpass-kern.js')], ['/lernpass-ui.js', path.join(HIER, 'public/lernpass-ui.js')],
   ['/raumbereinigung.js', path.join(HIER, 'public/raumbereinigung.js')],
-  ['/glanz.css', path.join(SPIELE, 'gemeinsam/glanz.css')], ['/plattform.css', path.join(HIER, 'public/plattform.css')], ['/effekte.js', path.join(HIER, 'public/effekte.js')], ['/station.js', path.join(HIER, 'public/station.js')], ['/studio.js', path.join(HIER, 'public/studio.js')], ['/station-3d.js', path.join(SPIELE, 'gemeinsam/station-3d.js')], ['/drei.js', path.join(SPIELE, 'gemeinsam/drei/drei.min.js')], ['/stil.css', path.join(SPIELE, 'gemeinsam/stil.css')],
+  ['/glanz.css', path.join(SPIELE, 'gemeinsam/glanz.css')], ['/plattform.css', path.join(HIER, 'public/plattform.css')], ['/effekte.js', path.join(HIER, 'public/effekte.js')], ['/ton.js', path.join(SPIELE, 'gemeinsam/ton.js')], ['/station.js', path.join(HIER, 'public/station.js')], ['/studio.js', path.join(HIER, 'public/studio.js')], ['/station-3d.js', path.join(SPIELE, 'gemeinsam/station-3d.js')], ['/drei.js', path.join(SPIELE, 'gemeinsam/drei/drei.min.js')], ['/stil.css', path.join(SPIELE, 'gemeinsam/stil.css')],
   ['/schriften/bitter-700.woff2', path.join(SPIELE, 'gemeinsam/schriften/bitter-700.woff2')], ['/schriften/atkinson-400.woff2', path.join(SPIELE, 'gemeinsam/schriften/atkinson-400.woff2')], ['/schriften/atkinson-700.woff2', path.join(SPIELE, 'gemeinsam/schriften/atkinson-700.woff2')],
   ['/logo.svg', path.join(HIER, '../../../assets/branding/PUG_Logo.svg')], ['/kreis.svg', path.join(HIER, '../../../assets/branding/PUG_Farbkreis.svg')],
   ...['Atomwerft', 'Elementrennen', 'Kernradar', 'Modellstudio', 'Schalendreher', 'Sternenschmiede', 'Periodensystem', 'Schatzkammer'].map(n => [`/spiele/${n}.html`, path.join(SPIELE, n + '.html')]),
@@ -63,14 +63,15 @@ const anLeitung = (r, d) => { for (const ws of r.lehrkraefte) sende(ws, d); for 
 function stand(r) {
   const leute = [...r.leute.values()].map(p => ({ id: p.id, name: p.name, farbe: p.farbe, da: !!p.ws, steine: p.steine, richtig: p.richtig, fragen: p.fragen }));
   const richtig = leute.reduce((n, p) => n + p.richtig, 0), fragen = leute.reduce((n, p) => n + p.fragen, 0);
-  const d = { t: 'raum', code: r.code, nachname: r.nachname, richtig, fragen, leute, spiel: r.spiel, modus: r.modus, form: r.form, ohneZeit: !!r.ohneZeit, stoerfaelle: r.stoerfaelle !== false, leicht: r.leicht, laeuft: r.laeuft, halt: r.halt };
-  for (const ws of r.lehrkraefte) sende(ws, d);
+  const d = { t: 'raum', code: r.code, nachname: r.nachname, richtig, fragen, leute, spiel: r.spiel, modus: r.modus, form: r.form, ohneZeit: !!r.ohneZeit, stoerfaelle: r.stoerfaelle !== false, leicht: r.leicht, laeuft: r.laeuft, halt: r.halt, ton: r.ton };
+  // Ist eine Tafel verbunden, spielt sie die Musik und das Gerät der Lehrkraft schweigt (R-34)
+  for (const ws of r.lehrkraefte) sende(ws, { ...d, tafelDa: r.tafeln.size > 0 });
   // Die Tafel sieht die ganze Klasse: keine Antworten einzelner Personen, keine Kennungen
   const offen = { ...d, leute: leute.map(({ name, farbe, da, steine }) => ({ name, farbe, da, steine })) };
   for (const ws of r.tafeln) sende(ws, offen);
   const s = r.spiel && spiel(r.spiel);
   const ueben = s?.ueben && (s.extern ? { extern: s.ueben } : { url: `/spiele/${s.datei}.html`, funktion: s.ueben[0], wert: s.ueben[1], leicht: r.leicht });
-  for (const p of r.leute.values()) sende(p.ws, { t: 'lobby', ich: { name: p.name, farbe: p.farbe }, anzahl: leute.length, spiel: s?.name, ueben });
+  for (const p of r.leute.values()) sende(p.ws, { t: 'lobby', ich: { name: p.name, farbe: p.farbe }, anzahl: leute.length, spiel: s?.name, ueben, ton: r.ton });
 }
 // Klassenspiele: Der Server führt die Partie. Jedes Regelmodul liefert neu, start, zug, takt, sicht, tafel, dazu, da und weg (KI-039).
 import * as Klassenlabor from '../gemeinsam/schalendreher-klasse.mjs';
@@ -201,7 +202,7 @@ wss.on('connection', ws => {
       if (!r) {
         if (raeume.size >= 30) return sende(ws, { t: 'fehler', text: 'Zu viele offene Räume.' });
         let code; do code = zufall(5); while (raeume.has(code));
-        r = { code, nachname, pin: zufall(6, '0123456789'), pinFehler: 0, pinZu: 0, tafelCode: null, leute: new Map(), lehrkraefte: new Set(), tafeln: new Set(), bindungen: new Set(), spiel: null, modus: 'frei', form: 'klasse', halt: false, leicht: false, laeuft: false, seit: Date.now() };
+        r = { code, nachname, pin: zufall(6, '0123456789'), pinFehler: 0, pinZu: 0, tafelCode: null, leute: new Map(), lehrkraefte: new Set(), tafeln: new Set(), bindungen: new Set(), spiel: null, modus: 'frei', form: 'klasse', ton: 1, halt: false, leicht: false, laeuft: false, seit: Date.now() };
         raeume.set(code, r);
       }
       return einlassen(r, 'leitung');
@@ -269,6 +270,10 @@ wss.on('connection', ws => {
       r.form = FORMEN.includes(m.form) ? m.form : 'klasse';
       r.ohneZeit = !!m.ohneZeit;
       if (typeof m.stoerfaelle === 'boolean') r.stoerfaelle = m.stoerfaelle;
+    } else if (m.t === 'ton') {
+      // Ton auf den iPads: 0 aus, 1 Geräusche, 2 auch Musik. Gilt sofort, auch im laufenden Spiel.
+      if (![0, 1, 2].includes(m.stufe)) return;
+      r.ton = m.stufe;
     } else if (m.t === 'start' && r.spiel) {
       r.laeuft = true; r.halt = false;
       for (const p of r.leute.values()) p.steine = p.richtig = p.fragen = 0;
@@ -309,10 +314,11 @@ wss.on('connection', ws => {
     stand(r);
   });
   ws.on('close', () => {
-    const r = raum, person = ich, warLeitung = leitung, warPerson = person?.ws === ws;
+    const r = raum, person = ich, warLeitung = leitung, warTafel = tafel, warPerson = person?.ws === ws;
     ws.loese();
     if (!r || raeume.get(r.code) !== r) return;
     if (warLeitung) r.seit = Date.now();
+    else if (warTafel) stand(r);
     else if (warPerson) { if (r.partie) { R(r).da(r.partie, person.id, false); crewStand(r); } stand(r); }
   });
 });

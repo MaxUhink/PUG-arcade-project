@@ -20,7 +20,7 @@
 <section id="warten" hidden><h1 id="ich"></h1><p id="info"></p><img class="atomi" src="/bilder/atomi-jubel.webp" alt=""><p>Gleich geht es los! Deine Lehrkraft startet das Spiel.</p><div class="row"><button class="big" id="ueben" hidden>Schon mal ausprobieren</button><button id="schatz">Schatzkammer</button></div><button id="aendern">Name oder Farbe ändern</button></section>
 <p class="fehler" id="fehler" role="status"></p>
 </main>
-<script src="/effekte.js"></script><script src="/raumbereinigung.js"></script>
+<script>globalThis.TON_FLUECHTIG=true</script><script src="/ton.js"></script><script src="/effekte.js"></script><script src="/raumbereinigung.js"></script>
 <script>
 'use strict';
 const $=i=>document.getElementById(i),FARBEN=['#D64317','#84A717','#4F90B0','#00809A','#EA9300','#AA2A8A'],NAMEN=['Rot','Grün','Blau','Petrol','Orange','Beere'];
@@ -65,8 +65,13 @@ function spielJubel(){
 }
 $('farbname').textContent=NAMEN[FARBEN.indexOf(farbe)];
 $('farben').append(...FARBEN.map((f,i)=>{const b=document.createElement('button');b.type='button';b.innerHTML=marke(i);b.title=NAMEN[i];b.setAttribute('aria-label',NAMEN[i]);b.setAttribute('aria-pressed',f===farbe);b.onclick=()=>{farbe=f;$('farbname').textContent=NAMEN[i];[...$('farben').children].forEach(x=>x.setAttribute('aria-pressed',x===b))};return b}));
+// Ton (R-34): Die Lehrkraft legt fest, was auf den iPads klingt. Die eigene Wahl gilt in allen Spielen, solange der Tab offen ist.
+let tonGrenze=1;Ton.begrenzen(1);document.querySelector('header').append(Ton.knopf());
+const tonSenden=()=>rahmen?.contentWindow?.postMessage({pug:'ton',stufe:decke?0:tonGrenze,wahl:tonWahl},location.origin);let tonWahl=2;
+Ton.beiWahl=n=>tonWahl=n;
+function tonNeu(n){if(![0,1,2].includes(n)||n===tonGrenze)return;tonGrenze=n;Ton.begrenzen(n);tonSenden()}
 const zeig=id=>{$('eintritt').hidden=id!=='eintritt';$('warten').hidden=id!=='warten'};
-const spielWeg=()=>{if(kennungLeiste){clearTimeout(kennungLeiste.ende);kennungLeiste.remove()}kennungLeiste=null;if(rahmen){rahmen.onload=null;rahmen.remove()}leiste?.remove();decke?.remove();rahmen=leiste=decke=crew=null;imSpiel=false;effekteLoeschen()};
+const spielWeg=()=>{if(kennungLeiste){clearTimeout(kennungLeiste.ende);kennungLeiste.remove()}kennungLeiste=null;if(rahmen){rahmen.onload=null;rahmen.remove()}leiste?.remove();decke?.remove();rahmen=leiste=decke=crew=null;imSpiel=false;Ton.setze(tonWahl);Ton.musik(drin?'Lobby':null);effekteLoeschen()};
 function raumWeg(text){
  drin=probe=kennung=null;spielWeg();alteSpielwerteLoeschen();
  try{sessionStorage.removeItem('pug-kennung')}catch{}
@@ -80,17 +85,17 @@ function raumWeg(text){
 const endText=t=>t==='entfernt'?'Du wurdest aus dem Raum entfernt.':t==='ersetzt'?'Du spielst auf einem anderen Tab weiter.':'Die Runde ist beendet.';
 const sende=d=>ws?.readyState===1&&ws.send(JSON.stringify(d));
 function lade(m){
- rahmen=document.createElement('iframe');rahmen.title='Spiel';rahmen.src=m.url+(m.leicht?'?leicht=1':'');
+ Ton.musik(null);rahmen=document.createElement('iframe');rahmen.title='Spiel';rahmen.src=m.url+(m.leicht?'?leicht=1':'');
  rahmen.onload=()=>{if(m.funktion)try{rahmen.contentWindow[m.funktion](m.wert??false)}catch{}if(decke)rahmen.contentWindow.postMessage({pug:'halt'},location.origin)};
  document.body.append(rahmen);spielFarbe(m)}
 // Alle zur Tafel: Spiel anhalten und abdecken
-function halt(an){decke?.remove();decke=null;if(!an)return;decke=document.createElement('div');decke.className='decke';decke.setAttribute('role','alert');decke.textContent='Schau nach vorne zur Tafel.';document.body.append(decke);rahmen?.contentWindow.postMessage({pug:'halt'},location.origin)}
+function halt(an){decke?.remove();decke=null;if(!an){tonSenden();return}decke=document.createElement('div');decke.className='decke';decke.setAttribute('role','alert');decke.textContent='Schau nach vorne zur Tafel.';document.body.append(decke);rahmen?.contentWindow.postMessage({pug:'halt'},location.origin);tonSenden()}
 // Gruppenspiel: eigene Ansicht vom Server ins Spiel geben
 const crewWeiter=()=>{if(imSpiel&&crew)rahmen?.contentWindow.postMessage({pug:'crew',sicht:crew},location.origin)};
 // Fortschritt nur aus dem echten Spiel weitergeben, nicht aus dem Warteraum
 // Schatzcode (R-30): bleibt nur im Arbeitsspeicher dieses Tabs und geht nie zum Server
 let schatzCode='';
-addEventListener('message',e=>{if(e.origin!==location.origin||e.source!==rahmen?.contentWindow)return;if(e.data?.pug==='schatz')schatzCode=String(e.data.code||'').replace(/[^A-Z0-9]/g,'').slice(0,8);if(e.data?.pug==='schatz?')rahmen.contentWindow.postMessage({pug:'schatz',name:drin?.name||'',code:schatzCode},location.origin)});
+addEventListener('message',e=>{if(e.origin!==location.origin||e.source!==rahmen?.contentWindow)return;if(e.data?.pug==='schatz')schatzCode=String(e.data.code||'').replace(/[^A-Z0-9]/g,'').slice(0,8);if(e.data?.pug==='ton?')tonSenden();if(e.data?.pug==='tonwahl'&&[0,1,2].includes(e.data.stufe))tonWahl=e.data.stufe;if(e.data?.pug==='schatz?')rahmen.contentWindow.postMessage({pug:'schatz',name:drin?.name||'',code:schatzCode},location.origin)});
 addEventListener('message',e=>{if(!imSpiel||e.origin!==location.origin||e.source!==rahmen?.contentWindow)return;if(e.data?.pug==='stand')sende({t:'stand',steine:e.data.steine});if(e.data?.pug==='bereit')crewWeiter();if(e.data?.pug==='zug'&&e.data.zug&&typeof e.data.zug==='object')sende({...e.data.zug,t:'zug'});if(e.data?.pug==='antwort')sende({t:'antwort',ok:e.data.ok})});
 const ansehen=(was,text='Ausprobieren. Das zählt noch nicht.')=>{lade(was);rahmen.classList.add('unterleiste');leiste=document.createElement('div');leiste.className='leiste';const t=document.createElement('span'),b=document.createElement('button');t.textContent=text;b.textContent='Zum Warteraum';b.onclick=()=>{spielWeg();zeig('warten')};leiste.append(t,b);document.body.append(leiste)};
 $('ueben').onclick=()=>{if(!probe)return;if(probe.extern){open(probe.extern,'_blank','noopener');return}ansehen(probe)};
@@ -99,8 +104,8 @@ function verbinde(){ws=new WebSocket((location.protocol==='https:'?'wss://':'ws:
  ws.onopen=()=>{if(drin){$('fehler').textContent='';ws.send(JSON.stringify(drin))}};
  ws.onclose=e=>{if(e.code===4000){if(drin)raumWeg(endText(e.reason))}else if(drin)$('fehler').textContent='Verbindung unterbrochen. Neuer Versuch …';setTimeout(verbinde,1500)};
  ws.onmessage=e=>{const m=JSON.parse(e.data);
-  if(m.t==='drin'&&drin){drin.wieder=true;$('codefeld').hidden=true;if(!rahmen)zeig('warten')}
-  if(m.t==='lobby'){probe=m.ueben;if(FARBEN.includes(m.ich.farbe))bestaetigt=m.ich.farbe;$('ueben').hidden=!probe;$('ich').textContent=`Du bist dabei, ${m.ich.name}!`;$('ich').style.color='var(--ink)';$('ich').style.borderBottom='8px solid '+m.ich.farbe;$('info').textContent=`${m.anzahl} im Raum${m.spiel?' · Gleich: '+m.spiel:''}`}
+  if(m.t==='drin'&&drin){drin.wieder=true;$('codefeld').hidden=true;if(!rahmen){zeig('warten');Ton.eff('bereit');Ton.musik('Lobby')}}
+  if(m.t==='lobby'){tonNeu(m.ton);probe=m.ueben;if(FARBEN.includes(m.ich.farbe))bestaetigt=m.ich.farbe;$('ueben').hidden=!probe;$('ich').textContent=`Du bist dabei, ${m.ich.name}!`;$('ich').style.color='var(--ink)';$('ich').style.borderBottom='8px solid '+m.ich.farbe;$('info').textContent=`${m.anzahl} im Raum${m.spiel?' · Gleich: '+m.spiel:''}`}
   if(m.t==='start')starte(m);
   if(m.t==='crew'){crew=m.sicht;crewWeiter()}
   if(m.t==='effekt'){if(m.art==='halt')halt(true);else if(m.art==='weiter')halt(false);else {if(m.art==='jubel'){spielJubel();rahmen?.contentWindow.postMessage({pug:'jubel'},location.origin)}effekt(m)}}

@@ -46,7 +46,8 @@ try {
   for (const p of [lk, tafel]) await p.getByText('3 von 16 PUG-Steinen').waitFor();
   await spiel1.evaluate(() => { frage(POOL[0], 'Test', () => 'Weiter', () => {}); const q = POOL[0]; [...document.querySelectorAll('.ans button')].find(x => x.querySelector('span').textContent === q[2][q[3]]).click(); });
   for (const p of [lk, tafel]) await p.getByText('Fragen: 1 von 1 richtig').waitFor();
-  assert.equal(await tafel.locator('button:visible').count(), 0);
+  // Die Tafel hat keine Bedienknöpfe, nur den eigenen Ton (R-34)
+  assert.equal(await tafel.locator('button:visible:not(.tonknopf,#tonstart)').count(), 0);
   await shot(lk, '7-ipad'); await shot(tafel, '8-tafel');
   await spiel1.evaluate(() => { document.querySelector('#dlg').hidden = true; mode = 'run'; });
   await lk.getByRole('button', { name: 'Alle zur Tafel' }).click();

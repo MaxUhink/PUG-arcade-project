@@ -81,7 +81,7 @@ def build():
     schrift = schriftblock()
     # Gemeinsame Bausteine werden nur in Spiele übernommen, die die Markierungen schon enthalten
     teile = [(SCHRIFT_AUF, SCHRIFT_ZU, schrift)]
-    for datei, a, b in (('stil.css','/* STIL-ANFANG */','/* STIL-ENDE */'), ('glanz.css','/* GLANZ-ANFANG */','/* GLANZ-ENDE */'), ('bausteine.js','// GEMEINSAM-ANFANG','// GEMEINSAM-ENDE')):
+    for datei, a, b in (('stil.css','/* STIL-ANFANG */','/* STIL-ENDE */'), ('glanz.css','/* GLANZ-ANFANG */','/* GLANZ-ENDE */'), ('ton.js','// TON-ANFANG','// TON-ENDE'), ('bausteine.js','// GEMEINSAM-ANFANG','// GEMEINSAM-ENDE')):
         text = (APPS / 'gemeinsam' / datei).read_text(encoding='utf-8').strip()
         require(text.startswith(a) and text.endswith(b), f'{datei} Markierungen prüfen')
         teile.append((a, b, text))
@@ -96,12 +96,14 @@ def build():
             text = f'{a}\n{text}\n{b}'
         require(text.startswith(a) and text.endswith(b) and text.count(a)==text.count(b)==1 and '</script' not in text, f'{datei} prüfen')
         teile.append((a, b, text))
-    for name in SPIELE:
+    for name in (*SPIELE, 'Klangprobe.html'):  # die Klangprobe hat keine Quizfragen
         dest = APPS / name
         old = dest.read_text(encoding='utf-8')
-        require(old.count(BEGIN)==old.count(END)==1 and old.index(BEGIN)<old.index(END), f'{name} Markierungen prüfen')
-        new = old.split(BEGIN)[0]+block+old.split(END)[1]
-        bilder = ('// BILDER-ANFANG', '// BILDER-ENDE', bildblock(name[:-5]))
+        new = old
+        if name in SPIELE:
+            require(old.count(BEGIN)==old.count(END)==1 and old.index(BEGIN)<old.index(END), f'{name} Markierungen prüfen')
+            new = old.split(BEGIN)[0]+block+old.split(END)[1]
+        bilder = ('// BILDER-ANFANG', '// BILDER-ENDE', bildblock(name[:-5]) if name in SPIELE else '')
         for a, b, text in [*teile, bilder]:
             require(new.count(a)==new.count(b)<=1, f'{name} Baustein-Markierungen prüfen')
             if a in new:
@@ -119,4 +121,4 @@ if __name__ == '__main__':
     else:
         for path, content in pending.items():
             path.write_text(content, encoding='utf-8')
-    print(f'Alle {len(SPIELE)} Seiten sind mit dem Übungsteil synchron.')
+    print(f'Alle {len(SPIELE)} Seiten sind mit dem Übungsteil synchron, dazu die Klangprobe.')

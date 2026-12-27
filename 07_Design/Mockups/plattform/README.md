@@ -86,3 +86,12 @@ Lokale Prüfungen: `node test-raumschluss.mjs` und `node test-raumschluss-browse
 ## Persönlicher Lernpass (R-25, Pilot)
 
 `/lernpass` ohne Klassenraum öffnen oder im Kernradar-Solomenü „Lernpass-Übung“ wählen. Zwei Ziele, freiwillige lokale Speicherung, Datei-Export/Import ohne Namen oder Konto. Der Schatzcode bleibt unverändert. Die Klassenraum-Frames bekommen keinen Lernpass-Zugang; beim Raumschluss bleibt ein zuvor bewusst gespeicherter persönlicher Übungsstand erhalten. Kein Live-Deploy, kein Schul-iPad-Test. Tests: `node test-lernpass.mjs`, `node test-lernpass-browser.mjs` (Playwright/Chromium, optional CHROMIUM_PFAD). [Prüfbericht](../../../06_Projektergebnisse/2026-12-26_r25-lernpass-prototyp.md).
+
+## Ton
+
+**27.12.2026, 03:28 Uhr, Claude (R-34, Auftrag von Max).** Die Tafel spielt die Musik: im Warteraum ein eigenes Stück, im Spiel das Stück des Spiels. Dazu ein Klang, wenn jemand beitritt oder die Klasse einen Stein sammelt. Ohne verbundene Tafel übernimmt das Gerät der Lehrkraft.
+
+- **iPads:** Die Lehrkraft wählt „Aus“, „Geräusche“ oder „Mit Musik“, vor und während des Spiels. Anfangs gilt „Geräusche“, damit nicht 30 Geräte versetzt dieselbe Musik spielen. Wer mag, stellt das eigene iPad leiser, aber nie lauter als erlaubt.
+- **„Alle zur Tafel“:** Gong an der Tafel, iPads und Musik schweigen.
+- **Browserregel:** Ohne eine Berührung darf eine Seite keinen Ton spielen. Öffnet die Tafel über den Link, erscheint darum „Für Ton einmal tippen“.
+- **Server:** neue Nachricht `ton` mit `stufe` 0, 1 oder 2, nur von der Lehrkraft. Test: `node test-ton.mjs`.

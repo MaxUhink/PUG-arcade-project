@@ -11,6 +11,7 @@
 - Dauer (2 bis 15, höchstens 20 Minuten):
 - Unterhaltungswert: Was macht Spaß, warum noch eine Runde?
 - Grafik (2D/3D):
+- Ton: Welche Musik, welche Geräusche zu welchen Ereignissen, wo bleibt es still? ([AGENTS.md Nr. 34](../AGENTS.md))
 - Klasseneinsatz (Warteraum, Übersicht an der Tafel, Effekte):
 - Nutzen:
 - Aufwand/Risiken:
