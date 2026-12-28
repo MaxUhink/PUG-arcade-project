@@ -1,6 +1,6 @@
 # Roadmap PUG arcade
 
-**Stand:** 28.12.2026, 04:36 Uhr · zuletzt bearbeitet von Claude · **Auftrag:** Max, 26.12.2026, ergänzt 27.12.2026
+**Stand:** 28.12.2026, 05:08 Uhr · zuletzt bearbeitet von Claude · **Auftrag:** Max, 26.12.2026, ergänzt 27.12.2026
 **Status:** Reihenfolge ist ein Vorschlag von Claude. Max entscheidet.
 
 Gemeinsamer Plan von Max, ChatGPT und Claude. Die Pflegeregeln stehen in [AGENTS.md](../AGENTS.md#roadmap-pflegen-pflicht-für-alle-kis). Bei jeder Bearbeitung die Zeile „Stand“ und den [Verlauf](#verlauf) ergänzen.
@@ -17,7 +17,6 @@ Gemeinsamer Plan von Max, ChatGPT und Claude. Die Pflegeregeln stehen in [AGENTS
 | R-12 | Die 22 vorhandenen Kontrollfragen bei Bedarf für eine spätere Verwendung fachlich lesen | Programme prüfen nur die Form. |
 | R-13 | Notenschlüssel in der Fachkonferenz bestätigen | Beschlossen unter diesem Vorbehalt |
 | R-11 | Probeimport in Quiz Academy | Das Importformat wurde nie mit einem echten Konto getestet. |
-| R-54 | [PR #35](https://github.com/MaxUhink/PUG-arcade-project/pull/35) übernehmen oder ablehnen: zweiter Versuch im Quiz | Ändert eine dokumentierte Quizregel |
 | R-19 | Löschen der 18 alten Arbeitszweige erlauben | Aufräumen, eilt nicht |
 
 ## Jetzt
@@ -31,7 +30,6 @@ Gemeinsamer Plan von Max, ChatGPT und Claude. Die Pflegeregeln stehen in [AGENTS
 
 | Nr. | Aufgabe | Fertig, wenn | Zuständig | Braucht |
 |---|---|---|---|---|
-| R-54 | Quiz mit zweitem Versuch ([Befund 3](../06_Projektergebnisse/2026-12-28_fable-gesamtpruefung.md#2-befunde-nach-wirkung-sortiert)) | Nach einem Fehler ein zweiter Versuch vor der Auflösung; Bonus und Nachweis zählen weiter die erste Antwort; Tests bestehen | **Umgesetzt (Claude, 28.12.2026)**, getestet in Chromium, [PR #35](https://github.com/MaxUhink/PUG-arcade-project/pull/35) offen | Entscheidung von Max über die Übernahme |
 | R-06 | Prototyp des Klassenspiels aus R-04 | Vier simulierte Geräte je Team spielen eine Runde durch, die Tafel zeigt alle Teams, Trennung und Wiedereintritt funktionieren | Claude, in Arbeit seit 26.12.2026. [Version 0.5](../07_Design/Mockups/README.md#sternenschmiede) mit 3D-Szene, 3D-Tafel, Prüfung in allen Stufen, Quiz, Figuren, Störfall Nebel und Demo mit Helfern spielbar. Als Prototyp fertig, danach zählt der iPad-Kurztest | für die Grafikstufe R-03 |
 | R-28 | Modellstudio als Prototyp | Dreierteams spielen eine Ausstellung durch, Tafel zeigt alle Teams, Tests bestehen | [Prototyp 0.3](../07_Design/Mockups/README.md#modellstudio) spielbar, Solo-Einstieg in R-44 angepasst. [Gegenprüfung ChatGPT](../06_Projektergebnisse/2026-12-26_r28-modellstudio-gegenpruefung.md) abgeschlossen, fünf technische Fehler korrigiert, Regel- und Browsertests bestanden, [PR #21](https://github.com/MaxUhink/PUG-arcade-project/pull/21) gemergt. **Fachliche Präzisierungen und Einfache Sprache umgesetzt und geprüft** ([PR #22](https://github.com/MaxUhink/PUG-arcade-project/pull/22), [Sprach-Prüfbericht](../06_Projektergebnisse/2026-12-26_r28-modellstudio-sprache.md)). Von Claude nachgeprüft und ergänzt (KI-063). Falsche neue Idee nach Entscheidung von Max eingebaut (KI-064). **Gegenprüfung abgeschlossen** ([PR #23](https://github.com/MaxUhink/PUG-arcade-project/pull/23), [Prüfbericht](../06_Projektergebnisse/2026-12-26_r28-hypothesen-zeit-gegenpruefung.md)); Rückmeldung aller drei Ideen in beiden Sprachfassungen und Solo-Sichtbarkeit geprüft. Offen: iPad (R-03), Dauer (R-23), Urteil von Max. [Konzept](../03_Spielkonzepte/Modellstudio.md), Grundlage ist das [Konzept von ChatGPT](../02_Ideensammlung/2026-12-26_sieben-neue-lernspiele.md) | – |
 | R-29 | Alle Spiele neu gestalten: hochwertige Grafik, wenig Text, spielerischer Zugang | Startbild, Figur, Hinweisfenster und Belohnungen in allen Spielen, weniger Lesetext, Tests bestehen, Regel in AGENTS.md | [Prototyp](../07_Design/Mockups/README.md#neues-aussehen-für-alle-spiele) von Claude, Tests in Chromium bestanden, Regeln in AGENTS.md Nr. 30 bis 33. Offen: Urteil von Max, iPad (R-03) | – |
@@ -135,6 +133,7 @@ Einschätzung von Claude nach [AGENTS.md, Teil E und F](../AGENTS.md), 26.12.202
 | 27.12.2026 | R-35 · [Zweitprüfung und Korrekturen](../06_Projektergebnisse/2026-12-27_r35-spiele-und-ton.md), [sechs Spielideen](../02_Ideensammlung/2026-12-27_r35-neue-spielideen.md), Freies Dock, Labor-Tischteams, Transferfrage und angepasste Musik. Lokale Prüfungen bestanden. R-03 und R-14 bleiben offen. |
 | 28.12.2026 | R-52 · [Gegenprüfung KI-093 bis KI-095](../06_Projektergebnisse/2026-12-28_r52-nachweise.md) abgeschlossen. [PR #34](https://github.com/MaxUhink/PUG-arcade-project/pull/34) mit Freigabe von Max in main übernommen. Alle 17 Dateien abgeglichen. R-50 und R-51 bleiben für den Praxistest offen. |
 | 28.12.2026 | R-53 · Claude · [Unabhängige Gesamtprüfung](../06_Projektergebnisse/2026-12-28_fable-gesamtpruefung.md) im Auftrag von Max, Version 2 mit Berichtigungen. Vorschläge nicht freigegeben. |
+| 28.12.2026 | R-54 · Claude · Quiz mit zweitem Versuch vor der Auflösung (Befund 3 der Gesamtprüfung). Bonus und Nachweis zählen weiter die erste Antwort. [PR #35](https://github.com/MaxUhink/PUG-arcade-project/pull/35) mit Freigabe von Max in main übernommen. iPad-Test offen (R-03), Labor-Expedition unverändert. |
 
 ## Verlauf
 
@@ -259,3 +258,4 @@ Einschätzung von Claude nach [AGENTS.md, Teil E und F](../AGENTS.md), 26.12.202
 - **28.12.2026, 03:40 Uhr · ChatGPT:** Max hat PR #34 freigegeben. Squash-Merge [4127b17](https://github.com/MaxUhink/PUG-arcade-project/commit/4127b1754c33659fe96474708a720a10e709e068) geprüft, KI-098. Kein Deploy.
 - **28.12.2026, 04:23 Uhr · Claude:** R-53 (Gesamtprüfung) erledigt und berichtigt. R-54 (zweiter Quizversuch) belegt. Risiko-Zeile zum Datenschutz an E-005 angepasst. Reihenfolge unverändert.
 - **28.12.2026, 04:36 Uhr · Claude:** R-54 umgesetzt, PR #35 wartet auf Max. Als Nächstes unverändert R-03 und R-02 durch Max.
+- **28.12.2026, 05:08 Uhr · Claude:** R-54 erledigt, PR #35 mit Freigabe von Max gemergt. Gemeinsame Dateien sind wieder frei. Nicht online, wartet auf „Manual Deploy“ von Max.
