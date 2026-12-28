@@ -1,6 +1,6 @@
 # Roadmap PUG arcade
 
-**Stand:** 28.12.2026, 03:36 Uhr · zuletzt bearbeitet von ChatGPT · **Auftrag:** Max, 26.12.2026, ergänzt 27.12.2026
+**Stand:** 28.12.2026, 03:40 Uhr · zuletzt bearbeitet von ChatGPT · **Auftrag:** Max, 26.12.2026, ergänzt 27.12.2026
 **Status:** Reihenfolge ist ein Vorschlag von Claude. Max entscheidet.
 
 Gemeinsamer Plan von Max, ChatGPT und Claude. Die Pflegeregeln stehen in [AGENTS.md](../AGENTS.md#roadmap-pflegen-pflicht-für-alle-kis). Bei jeder Bearbeitung die Zeile „Stand“ und den [Verlauf](#verlauf) ergänzen.
@@ -11,7 +11,6 @@ Gemeinsamer Plan von Max, ChatGPT und Claude. Die Pflegeregeln stehen in [AGENTS
 
 | Nr. | Was | Warum |
 |---|---|---|
-| R-52 | [PR #34](https://github.com/MaxUhink/PUG-arcade-project/pull/34) zum Merge freigeben | Automatische Freigabeprüfung verlangt konkrete Zustimmung von Max. Codeprüfung ohne Befund. |
 | R-03 | [iPad-Kurztest](iPad-Kurztest.md) auf einem Schul-iPad, ohne Lernende | Kein Spiel lief bisher auf einem echten iPad. Das Ergebnis bestimmt, wie viel 3D möglich ist. |
 | R-02 | Mit zwei Geräten in verschiedenen Netzen per QR-Code beitreten | Letzte Prüfung für das Hosting. |
 | R-14 | Mit der Schule klären: Datenschutz, Hosting, IP-Adressen | Voraussetzung für jeden Einsatz mit Lernenden |
@@ -41,7 +40,6 @@ Gemeinsamer Plan von Max, ChatGPT und Claude. Die Pflegeregeln stehen in [AGENTS
 | R-34 | Ton in allen Spielen: Geräusche und passende Hintergrundmusik (Auftrag Max, 27.12.2026, 03:03 Uhr) | Jedes Spiel hat eigene Musik und Geräusche zu den wichtigen Ereignissen, abschaltbar, Lehrkraft kann die iPads stumm schalten, Regel in AGENTS.md, Tests bestehen | **Umgesetzt (Claude, 27.12.2026).** Neun Spiele und Plattform haben Musik und Geräusche, [Klangkonzept](../02_Ideensammlung/2026-12-27_klangkonzept.md), [Klangprobe](../07_Design/Mockups/Klangprobe.html). Offen: Max hört Probe, Safari und iPad (R-03) | – |
 | R-49 | Anmeldung über IServ und gespeicherter Lernstand (Auftrag Max, 28.12.2026) | Machbarkeit geprüft, Entscheidung von Max, Zustimmung der Schule | **Geprüft (Claude), nicht umgesetzt** · [Prüfung](../04_Technik/2026-12-28_iserv-anmeldung.md) · Max, 28.12.: vorerst nicht bauen, fragt die IT der Stadt an | R-14 |
 | R-50 | Lernspiele in Scobees einbinden, Abschluss nachvollziehen (Auftrag Max, 28.12.2026) | Test in echtem Scobees durch Max | **Geprüft (Claude), nicht umgesetzt** · [Prüfung](../04_Technik/2026-12-28_scobees-einbindung.md) · offen: Testaufgabe auf dem iPad | R-14 |
-| R-52 | Gegenprüfung KI-093 bis KI-095 | Primärquellen zu IServ und Scobees sowie Ergebniszeilen und Rundengrenzen in neun Spielen geprüft | **Geprüft, Merge offen** · ChatGPT, 28.12.2026 · [Bericht](../06_Projektergebnisse/2026-12-28_r52-nachweise.md) · [PR #34](https://github.com/MaxUhink/PUG-arcade-project/pull/34) wartet auf Max | R-49 bis R-51 |
 | R-51 | Ergebnisnachweis als PDF in allen Lernspielen (Auftrag Max, 28.12.2026) | Speichern auf Schul-iPad geprüft | **Umgesetzt als Prototyp (Claude)** · [E-007](../08_Entscheidungen/E-007-ergebnisnachweis.md) · offen: iPad-Test, Deploy, R-14 | R-03, R-14 |
 | R-48 | Gegenprüfung R-45/R-47: Werkbank hochkant und im Team | Werkbank im Hochformat ohne Suchen sichtbar, Satzbausteine nach Sprachwechsel, Schriftgröße, Verbindung zum Beobachtungsplatz | **Umgesetzt (Claude)** · [Bericht](../06_Projektergebnisse/2026-12-27_r48-werkbank-pruefung.md) | – |
 | R-47 | Labor-RPG: Ausrüstung und Versuchsplatz sichtbar machen | Handlung, Chemie und grafisches Feedback prüfen | **Geprüft (ChatGPT)** · [Bericht](../06_Projektergebnisse/2026-12-27_r47-werkbank.md) | – |
@@ -133,6 +131,7 @@ Einschätzung von Claude nach [AGENTS.md, Teil E und F](../AGENTS.md), 26.12.202
 | 26.12.2026 | R-01 · Max, Claude · Lobby mit Vornamen ([E-005](../08_Entscheidungen/E-005-klasseneinsatz-und-spielgestaltung.md)). Klärung mit der Schule bei R-14 |
 | 26.12.2026 | R-09 · Claude · [Schriften](../07_Design/Mockups/gemeinsam/README.md) Bitter und Atkinson Hyperlegible mit Lizenzen in allen Spielen und der Plattform, ohne fremde Server, etwa 69 KB mehr je Spiel. Periodensystem 1.1 im Schuldesign. In Chromium geprüft, Safari offen. |
 | 27.12.2026 | R-35 · [Zweitprüfung und Korrekturen](../06_Projektergebnisse/2026-12-27_r35-spiele-und-ton.md), [sechs Spielideen](../02_Ideensammlung/2026-12-27_r35-neue-spielideen.md), Freies Dock, Labor-Tischteams, Transferfrage und angepasste Musik. Lokale Prüfungen bestanden. R-03 und R-14 bleiben offen. |
+| 28.12.2026 | R-52 · [Gegenprüfung KI-093 bis KI-095](../06_Projektergebnisse/2026-12-28_r52-nachweise.md) abgeschlossen. [PR #34](https://github.com/MaxUhink/PUG-arcade-project/pull/34) mit Freigabe von Max in main übernommen. Alle 17 Dateien abgeglichen. R-50 und R-51 bleiben für den Praxistest offen. |
 
 ## Verlauf
 
@@ -254,3 +253,4 @@ Einschätzung von Claude nach [AGENTS.md, Teil E und F](../AGENTS.md), 26.12.202
 - **28.12.2026, 01:03 Uhr · Claude:** R-51 umgesetzt: PDF-Ergebnisnachweis in neun Spielen. Kein Deploy.
 - **28.12.2026, 03:26 Uhr · ChatGPT:** R-52 begonnen. IServ bleibt zurückgestellt.
 - **28.12.2026, 03:36 Uhr · ChatGPT:** R-52 geprüft, KI-096. PR #34 für den Merge gesperrt, Freigabe von Max offen. R-49 bleibt zurückgestellt, R-50 und R-51 warten auf den Praxistest. Kein Deploy.
+- **28.12.2026, 03:40 Uhr · ChatGPT:** Max hat PR #34 freigegeben. Squash-Merge [4127b17](https://github.com/MaxUhink/PUG-arcade-project/commit/4127b1754c33659fe96474708a720a10e709e068) geprüft, KI-098. Kein Deploy.

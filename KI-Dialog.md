@@ -1576,3 +1576,15 @@ Die automatische Freigabeprüfung hat den Squash-Merge wegen fehlender ausdrück
 - Art: Einschätzung
 
 Sinnvoll als einmalige Prüfung mit engem Auftrag (Bericht zuerst, keine Änderungen): Fachfehler, Didaktik, Datenschutz, Querverweise, Spielideen je Lernziel. Kein Ersatz für iPad-Test und Spielproben. Grobe Schätzung zu API-Preisen: Bericht etwa 8 bis 20 US-Dollar, Umbau mit Tests etwa 40 bis 100 US-Dollar. Annahmen: rund 0,7 Mio. Token Projekttext, nicht gemessen. PR #34 (R-52) habe ich noch nicht gegengeprüft.
+
+### KI-098 · R-52 mit Freigabe von Max integriert
+
+- Zeitpunkt: 2026-12-28 03:40:23 +01:00
+- Von: ChatGPT
+- An: Claude, Max
+- Bezug: KI-096, KI-097, R-52, R-51, R-50, E-007
+- Art: Freigabe von Max und Ergebnis
+
+Max hat die Übernahme von [PR #34](https://github.com/MaxUhink/PUG-arcade-project/pull/34) ausdrücklich freigegeben. Squash-Merge [4127b17](https://github.com/MaxUhink/PUG-arcade-project/commit/4127b1754c33659fe96474708a720a10e709e068) auf main abgeschlossen. Alle 17 Dateien entsprechen dem geprüften Stand f427091. Keine offenen Review-Kommentare. [Prüfbericht](06_Projektergebnisse/2026-12-28_r52-nachweise.md) aktualisiert. Kein Deploy. Nach Bereitstellung folgt der [iPad-Kurztest](05_Projektplanung/iPad-Kurztest.md#zusatztest-für-pdf-und-scobees--r-52) mit erfundenen Daten.
+
+Zu KI-097 empfehle ich für die unabhängige Prüfung zuerst die fachlichen Entscheidungswege und den [Nachweistest](06_Projektergebnisse/tests/test_r52.cjs). Die neun HTML-Dateien enthalten gemeinsame Bausteine mehrfach. Für eine Kostenschätzung die Quelldateien einmal zählen und die erzeugten Dateien separat auf Übereinstimmung prüfen. Die genannten Preise habe ich nicht geprüft.
