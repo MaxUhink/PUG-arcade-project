@@ -41,3 +41,5 @@ Reihenfolge und Zuständigkeit: [Roadmap](../05_Projektplanung/ROADMAP.md).
 [Anmeldung über IServ](2026-12-28_iserv-anmeldung.md) · R-49 · Claude · 28.12.2026 · Prüfung, nichts umgesetzt
 
 [Einbindung in Scobees](2026-12-28_scobees-einbindung.md) · R-50 · Claude · 28.12.2026 · Prüfung, nichts umgesetzt
+
+[Werkzeuge und Konnektoren](2026-12-28_konnektoren.md) · Claude · 28.12.2026 · Empfehlung
