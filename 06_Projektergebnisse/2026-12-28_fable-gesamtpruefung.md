@@ -1,6 +1,6 @@
 # Unabhängige Gesamtprüfung PUG arcade
 
-- **Datum:** 28.12.2026, 04:45 Uhr (Europe/Berlin) · **Urheber:** Claude (eigene Prüfsitzung, unabhängig von der bisherigen Entwicklung), im Auftrag von Max · **Stand:** Version 1 · **Status:** Prüfbericht, Vorschläge nicht freigegeben
+- **Datum:** 28.12.2026, 04:17 Uhr (Europe/Berlin) · **Urheber:** Claude (eigene Prüfsitzung, unabhängig von der bisherigen Entwicklung), im Auftrag von Max · **Stand:** Version 1 · **Status:** Prüfbericht, Vorschläge nicht freigegeben
 - **Geprüfter Stand:** `main`, Commit 05d7e4c. Kein Code geändert, nichts gemergt, kein Deploy.
 - **Begriffe:** *belegt* = von mir an der Datei oder im Browser nachgesehen. *vermutet* = Schluss ohne eigenen Nachweis.
 
