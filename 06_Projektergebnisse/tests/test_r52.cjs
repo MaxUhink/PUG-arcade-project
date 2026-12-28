@@ -38,7 +38,7 @@ const ort=resolve(__dirname,'../../07_Design/Mockups');
    const fragen=await p.evaluate(teil=>{
     if(!teil){basis(['P-01a']);document.querySelector('.ans button').click()}
     const ids=uebIds(teil);basis(ids);
-    for(const id of ids){document.querySelector('.ans button').click();document.querySelector('#nx').click()}
+    for(const id of ids){document.querySelector('.ans button').click();document.querySelector('.ans button:enabled')?.click();document.querySelector('#nx').click()}
     return ids.map(id=>POOL.find(q=>q[0]===id)[1]);
    },teil);
    const t=await pdf();
@@ -52,9 +52,9 @@ const ort=resolve(__dirname,'../../07_Design/Mockups');
   // Ein Edelstein über einem fertigen Spiel darf dessen PDF nicht verändern.
   await lade('Atomwerft');
   await p.evaluate(()=>{
-   quizBegin([POOL[0]]);document.querySelector('.ans button').click();document.querySelector('#nx').click();
+   quizBegin([POOL[0]]);document.querySelector('.ans button').click();document.querySelector('.ans button:enabled')?.click();document.querySelector('#nx').click();
    steinFrage(2,[POOL.find(q=>q[0]==='P-02a')]);
-   document.querySelector('.popup .ans button').click();document.querySelector('.popup .fb button').click();
+   document.querySelector('.popup .ans button').click();document.querySelector('.popup .ans button:enabled')?.click();document.querySelector('.popup .fb button').click();
   });
   assert.match(await pdf('.popup [data-nachweis]'),/Edelstein-Übung/);
   await p.locator('.popup [data-zu]').last().tap();
@@ -89,7 +89,7 @@ const ort=resolve(__dirname,'../../07_Design/Mockups');
   });
   await p.goto('https://test.invalid/spiele/Kernradar.html#lernpass');
   await p.locator('#lpstart').tap();
-  for(let i=0;i<2;i++){await p.locator('.ans button').first().tap();await p.locator('#nx').tap()}
+  for(let i=0;i<2;i++){await p.locator('.ans button').first().tap();if(!await p.locator('#nx').count())await p.locator('.ans button:enabled').first().tap();await p.locator('#nx').tap()}
   const lp=await pdf();assert.match(lp,/Lernpass/);assert.equal((lp.match(/Gewählt ·/g)||[]).length,2);
   assert.deepEqual(fehler,[]);assert.deepEqual(netz,[]);
   console.log('OK Lernpass mit Originalmodul, keine externen HTTP-Anfragen');

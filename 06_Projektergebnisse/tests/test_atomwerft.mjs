@@ -8,7 +8,7 @@ await Promise.all([[768,1024],[1180,820],[390,844]].map(async([width,height])=>{
  p.on('pageerror',x=>fehler.push(x.message));p.on('request',r=>/^http/.test(r.url())&&fehler.push(r.url()));
  await p.goto(app);assert.equal(await e(()=>POOL.length),136);
  const knopf=t=>p.getByRole('button',{name:t}).filter({visible:true}).first().click();
- const quiz=async()=>{if(await e(()=>mode)!=='quizPlay')return;await e(()=>{const q=currentQuiz;[...document.querySelectorAll('.ans button')].find(b=>b.textContent.endsWith(q[2][q[3]])).click()});await p.locator('#nx').click()};
+ const quiz=async()=>{if(await e(()=>mode)!=='quizPlay')return;await e(()=>{const q=currentQuiz;[...document.querySelectorAll('.ans button')].find(b=>b.querySelector('span').textContent===q[2][q[3]]).click()});await p.locator('#nx').click()};
  await p.locator('#a0').tap();await knopf('Ohne Zeitdruck');
  await e(()=>steer(state.options.findIndex(x=>x[0]!==state.missing||x[1]!==state.qty)));assert(await e(()=>state.wrong&&!state.done));
  for(let i=0;i<6;i++){assert.equal(await e(()=>state.i),i);await e(()=>steer(state.options.findIndex(x=>x[0]===state.missing&&x[1]===state.qty)));await knopf(i<5?/Nächster Flug/:/Auswertung/);await quiz()}

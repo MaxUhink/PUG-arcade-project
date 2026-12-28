@@ -25,7 +25,7 @@ button:focus-visible,summary:focus-visible{outline:4px solid var(--amber);outlin
 .gleit{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--ruhig);border-radius:12px;padding:4px;max-width:440px}.gleit:before{content:"";position:absolute;top:4px;bottom:4px;left:4px;width:calc((100% - 8px)/3);border-radius:9px;background:var(--petrol);transform:translateX(calc(var(--i)*100%));transition:transform .2s}.gleit button{position:relative;background:none;border:0;padding:8px 4px;min-height:44px}.gleit [aria-pressed=true]{color:#fff}
 summary{cursor:pointer;font-weight:700;padding:10px 0;min-height:44px}.ps{margin:8px 0}.ps div{display:grid;grid-template-columns:18px repeat(8,minmax(0,1fr));gap:3px;max-width:520px;margin:auto;text-align:center;align-items:center}.ps span{background:#fff;border:1px solid var(--ink2);border-radius:5px;font-weight:700;line-height:1.15;padding:3px 0}.ps small{display:block;font-size:12px;font-weight:400}
 .karte{border-radius:12px;padding:2px 14px;margin:12px 0}.hi{background:var(--gelbT);border:1.5px solid var(--amber)}.hi summary{color:var(--gelbX)}.hi .gleit{background:#fff}.hi>.gleit:first-child{margin-top:12px}.hi svg{display:block;width:100%;max-width:420px;margin:10px auto}.bild{display:flex;align-items:center;gap:14px}.bild svg{flex:0 0 44%;max-width:210px;margin:6px 0}.hi .teil{min-height:70px;padding:4px 0 8px}.profi{background:var(--beereT);border:1.5px solid var(--beere)}.profi summary{color:var(--beere)}
-.ans{display:grid;gap:8px}.ans button{text-align:left;font-weight:400}.ans button:disabled{color:var(--ink);cursor:default}.ans button.ok{background:var(--gruenT);border-color:var(--gruen);font-weight:700}.ans button.no{background:var(--rotT);border-color:var(--rot)}
+.ans{display:grid;gap:8px;outline:0}.ans button{text-align:left;font-weight:400}.ans button:disabled{color:var(--ink);cursor:default}.ans button.ok{background:var(--gruenT);border-color:var(--gruen);font-weight:700}.ans button.no{background:var(--rotT);border-color:var(--rot)}
 .rueck{border-radius:12px;padding:8px 14px;margin:12px 0}.rueck.gut{background:var(--gruenT)}.rueck.gut b:first-child{color:var(--gruenX)}.rueck.noch{background:var(--rotT)}.rueck.noch b:first-child{color:var(--rotX)}
 .halten{position:relative;overflow:hidden}.halten:before{content:"";position:absolute;inset:0;background:var(--gelb);transform:scaleX(0);transform-origin:left}.halten.an:before{transform:scaleX(1);transition:transform 1s linear}.halten span{position:relative}
 /* ---------- Spielgefühl: plastische Knöpfe, Startbild, Hinweisfenster, Quizshow, Schatz (R-29, R-30) ---------- */
@@ -566,6 +566,7 @@ const Nachweis=(()=>{
   if(quiz.length){
    ueberschrift('Meine Antworten in dieser Runde');
    const summe=`${quiz.filter(q=>q.ok).length} von ${quiz.length} richtig`;
+   absatz('Gezählt wird jeweils die erste Antwort.',sans(26),'#475569',38);
    if(!daten.zeilen.some(([,wert])=>String(wert).endsWith(summe)))absatz(summe,sans(34,700),'#1E293B',46);
    quiz.forEach(({ziel,ok,frage,wahl},i)=>{
     const text=klartext(frage),antworttext=wahl?'Gewählt · '+klartext(wahl):'';

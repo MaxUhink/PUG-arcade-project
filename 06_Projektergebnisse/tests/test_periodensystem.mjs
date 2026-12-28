@@ -22,7 +22,7 @@ await Promise.all([[1180,820,false],[820,1106,false],[390,800,true]].map(async([
    const q=await p.evaluate(()=>POOL.find(q=>q[1]===document.querySelector('#dc h2').textContent));
    assert(['P-01d','P-01e'].includes(q[0]));assert.equal(await p.locator('.ans button').count(),4);
   }
-  if(await p.locator('.ans button').first().isVisible()){await p.locator('.ans button').first().click();await p.locator('#nx').click()}
+  if(await p.locator('.ans button').first().isVisible()){await p.locator('.ans button').first().click();if(!await p.locator('#nx').count())await p.locator('.ans button:enabled').first().click();await p.locator('#nx').click()}
  }
  assert.match(await p.locator('#dc').innerText(),/9 von 10 Fällen ohne Fehltipp/);assert.equal(await p.locator('.truhe').count(),1);await foto('ende');
  assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));assert.deepEqual(fehler,[])}));

@@ -40,6 +40,7 @@ with sync_playwright() as pw:
     if (txt==q[2][q[3]])==correct:
      opts.nth(k).click();break
    else: raise Exception((q, [opts.nth(k).locator('span').inner_text() for k in range(4)]))
+   if not correct: p.locator('.ans button:enabled').first.click()  # zweiter Versuch (R-54)
    p.locator('#nx').click()
   for i in range(6):
    assert e("mode==='flight' && state.i")==i

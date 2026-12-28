@@ -54,6 +54,7 @@ try {
   for(let n=0;n<9;n++){
    if(n%2===0){
     await f.locator('.ans button').first().tap();
+    if(!await f.locator('#nx').count())await f.locator('.ans button:enabled').first().tap();
     await f.locator('#nx').tap();
    }
    await f.locator('#fertig').waitFor();

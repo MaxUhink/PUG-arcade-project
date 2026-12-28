@@ -18,7 +18,7 @@ const ENDE={
   let weg;
   if(await p.locator('[data-ueb]').count()){// echte Übungsrunde durchklicken: zählt Quizfragen und endet mit dem Knopf
    await p.evaluate(()=>document.querySelector('[data-ueb]').click());
-   for(let i=0;i<30&&!await p.locator('[data-nachweis]').count();i++){await p.locator('.ans button').first().click();await p.locator('#nx').click()}
+   for(let i=0;i<30&&!await p.locator('[data-nachweis]').count();i++){await p.locator('.ans button').first().click();if(!await p.locator('#nx').count())await p.locator('.ans button:enabled').first().click();await p.locator('#nx').click()}
    weg='Übungsrunde';
   }else if(spiel==='Atomwerft'){await p.evaluate(ENDE.Atomwerft);weg='Spielende'}
   else{await p.evaluate(()=>{Nachweis.antwort('Familien',true);document.body.insertAdjacentHTML('beforeend','<div style="position:fixed;top:0;left:0;z-index:9999">'+Nachweis.knopf({zeilen:[['Probe','Knopf im Test eingesetzt']]})+'</div>')});weg='Knopf eingesetzt'}

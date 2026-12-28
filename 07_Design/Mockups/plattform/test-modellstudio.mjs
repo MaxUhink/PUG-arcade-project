@@ -17,7 +17,7 @@ const team = async (leute, k) => { const alle = []; for (const p of leute) { con
 const mit = async (t, r) => { for (const p of t) if ((await st(p)).rollen.includes(r)) return p; };
 const tipp = (p, q) => F(p).locator(q).first().tap();
 const bisSchritt = (t, s) => Promise.all(t.map(p => F(p).waitForFunction(x => S?.schritt === x, s)));
-const weiter = async (t, quiz, nachher) => { for (const p of t) { await tipp(p, '#weiter'); if (quiz) { await tipp(p, '.ans button'); await tipp(p, '#nx'); } } await Promise.all(t.map(p => F(p).waitForFunction(n => S.nr > n, nachher))); };
+const weiter = async (t, quiz, nachher) => { for (const p of t) { await tipp(p, '#weiter'); if (quiz) { await tipp(p, '.ans button'); if (!await F(p).locator('#nx').count()) await tipp(p, '.ans button:enabled'); await tipp(p, '#nx'); } } await Promise.all(t.map(p => F(p).waitForFunction(n => S.nr > n, nachher))); };
 try {
   await new Promise(r => setTimeout(r, 700));
   const lk = await seite(1180, 820); await lk.goto(URL_ + '/lehrkraft'); await lk.fill('#nn', 'Beispiel'); await lk.fill('#pw', PW); await lk.click('#form button');
@@ -70,7 +70,7 @@ try {
   const s = await seite(390, 800); await s.goto(URL_ + '/spiele/Modellstudio.html'); await s.locator('#dkopf .schalter').tap(); await s.locator('#b0').tap(); await shot(s, 'm9-schmal'); assert.equal(await s.evaluate(() => document.documentElement.scrollWidth - innerWidth), 0);
   // R-28/ChatGPT: Solospiel, Zusatzrunde und angezeigter Zeit-Zwischenstand.
   const sol = await seite(1024, 768); await sol.goto(URL_ + '/spiele/Modellstudio.html'); await sol.locator('#b1').tap();
-  for(let i=0;i<5;i++){const ziel=await sol.evaluate(()=>lokal.crews[0].besuch.ziel);await sol.locator(`[data-m="${ziel}"]`).tap();await sol.locator('#weiter').tap();if(i===2){await sol.locator('.ans button').first().tap();await sol.locator('#nx').tap();}}
+  for(let i=0;i<5;i++){const ziel=await sol.evaluate(()=>lokal.crews[0].besuch.ziel);await sol.locator(`[data-m="${ziel}"]`).tap();await sol.locator('#weiter').tap();if(i===2){await sol.locator('.ans button').first().tap();if(!await sol.locator('#nx').count())await sol.locator('.ans button:enabled').first().tap();await sol.locator('#nx').tap();}}
   await sol.getByText('Besuchertag geschafft!').waitFor();await sol.locator('#mehr').tap();await sol.waitForFunction(()=>S.schritt==='besuch'&&S.besuche===1);
   await sol.evaluate(()=>{msTakt(lokal,800000);zeige(msSicht(lokal,'ich',{ich:'Du'},{ich:'#D64317'}))});await sol.getByText('Die letzten zwei Minuten laufen.').waitFor();
   await sol.evaluate(()=>{msTakt(lokal,900000);zeige(msSicht(lokal,'ich',{ich:'Du'},{ich:'#D64317'}))});
