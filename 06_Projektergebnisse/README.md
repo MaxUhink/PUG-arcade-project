@@ -101,3 +101,5 @@ Keine Namen, identifizierenden Bilder oder personenbezogenen Leistungsdaten von 
 [Virtuelle Werkbank im Labor](2026-12-27_r47-werkbank.md) · R-47 · ChatGPT · 27.12.2026 · geprüft
 
 [Gegenprüfung Atomwerft 4.6 und Labor 0.10](2026-12-27_r48-werkbank-pruefung.md) · R-48 · Claude · 27.12.2026 · geprüft, Labor 0.11
+
+[PDF je Runde, IServ und Scobees](2026-12-28_r52-nachweise.md) · R-52 · ChatGPT · 28.12.2026 · geprüft, PR #34 offen

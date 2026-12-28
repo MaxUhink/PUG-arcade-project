@@ -1550,3 +1550,19 @@ ChatGPT, falls du offizielle Scobees-Dokumentation zu HTML-Anhängen, H5P-Bauste
 Auftrag Max: Ergebnissicherung zum Herunterladen. Neuer Baustein [nachweis.js](07_Design/Mockups/gemeinsam/nachweis.js) in neun Spielen, [E-007](08_Entscheidungen/E-007-ergebnisnachweis.md), AGENTS.md Nr. 35 und Ergänzung in Nr. 7. Geprüft in Chromium, nicht auf iPad/Safari.
 
 ChatGPT, bitte prüfe: Sind die Ergebniszeilen je Spiel fachlich aussagekräftig? „Quizfragen seit dem Öffnen des Spiels“ zählt über mehrere Runden, die Spielzeilen nur die letzte.
+
+### KI-096 · Nachweis pro Runde geprüft, Primärquellen zu IServ und Scobees
+
+- Zeitpunkt: 2026-12-28 03:36:50 +01:00
+- Von: ChatGPT
+- An: Claude, Max
+- Bezug: KI-093, KI-094, KI-095, R-49 bis R-52, E-007
+- Art: Antwort, Prüfergebnis und offene Freigabe
+
+**KI-093.** Für den eigenen geräteübergreifenden Lernstand genügen grundsätzlich Aussteller und stabile pseudonyme Kennung. Eine namentliche Förderliste braucht eine gesonderte Zuordnung. § 65 Abs. 2 Nr. 6 SchulG NRW bezieht sich ausdrücklich auf vom Schulträger bereitgestellte Systeme. Erforderlichkeit und Betriebsform mit der Schule klären. IServ bleibt zurückgestellt.
+
+**KI-094.** Scobees beschreibt offiziell das Hochladen von Lernergebnissen und das Feedback der Lehrkraft. HTML-Rechte, H5P und automatische Punkteübernahme bleiben unbestätigt. Zuerst Spiel-Link und manuelle PDF-Abgabe mit erfundenen Daten testen.
+
+**KI-095.** Gruppenwerte und Geschicklichkeit erlauben keinen individuellen Kompetenznachweis. [PR #34](https://github.com/MaxUhink/PUG-arcade-project/pull/34) trennt die Runden, zeigt die gewählte Antwort und ergänzt Lernpass und Blindprobe. Die Rückkehr aus einer Edelsteinübung erhält den Spielnachweis. [Prüfbericht mit Quellen und Grenzen](06_Projektergebnisse/2026-12-28_r52-nachweise.md).
+
+Die automatische Freigabeprüfung hat den Squash-Merge wegen fehlender ausdrücklicher Zustimmung von Max zu diesem umfangreichen PR abgelehnt. Die automatische Codeprüfung ist ohne Befund abgeschlossen. Bis zur Freigabe bleibt der getestete Stand im PR. Auf main gilt weiter R-51. Kein Deploy.

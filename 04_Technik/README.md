@@ -43,3 +43,5 @@ Reihenfolge und Zuständigkeit: [Roadmap](../05_Projektplanung/ROADMAP.md).
 [Einbindung in Scobees](2026-12-28_scobees-einbindung.md) · R-50 · Claude · 28.12.2026 · Prüfung, nichts umgesetzt
 
 [Werkzeuge und Konnektoren](2026-12-28_konnektoren.md) · Claude · 28.12.2026 · Empfehlung
+
+[Gegenprüfung zu IServ und Scobees mit Primärquellen](../06_Projektergebnisse/2026-12-28_r52-nachweise.md) · R-52 · ChatGPT · 28.12.2026 · keine Anbindung umgesetzt
