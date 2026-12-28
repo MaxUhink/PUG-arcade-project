@@ -27,7 +27,9 @@ try {
   // Figur wählen: alle in der Crew sehen Figur und Lobbyfarbe
   await F(leute[1]).locator('[data-f="3"]').tap(); await leute[1].waitForTimeout(400); { const l = (await S(leute[1])).leute, ich = l.find(x => x.du); assert.equal(ich.figur, 3); assert(l.every(x => /^#[0-9A-F]{6}$/.test(x.farbe))); assert.equal(await F(leute[1]).locator('[data-f="3"]').getAttribute('aria-pressed'), 'true'); } await shot(leute[1], 'c4-sammeln');
   const tafel = await lk.context().newPage(); await lk.getByRole('button', { name: 'Tafel verbinden' }).click(); await tafel.goto(URL_ + '/tafel#' + await lk.textContent('#hinweis .code')); await tafel.setViewportSize({ width: 1600, height: 900 });
-  await lk.getByRole('button', { name: 'Runde 1 starten' }).click(); for (const p of leute) await F(p).locator('#zuend').waitFor();
+  await lk.getByRole('button', { name: 'Runde 1 starten' }).click();
+  // Sieben WebGL-Kontexte entstehen gleichzeitig. Gemeinsames Zeitfenster für den Aufbau.
+  await Promise.all(leute.map(p=>F(p).locator('#zuend').waitFor({timeout:60000})));
   // Nur echte Nachrichten des eigenen Elternfensters dürfen die Crew-Ansicht ändern.
   await leute[0].frames().at(-1).evaluate(()=>{
     const vorher=s;

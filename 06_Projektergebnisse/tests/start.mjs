@@ -18,7 +18,9 @@ let anzahl=0;
 function pruefe(datei,cwd){
   console.log('\n→ '+datei);anzahl++;
   const cmd=datei.endsWith('.py')?'python':process.execPath;
-  const r=spawnSync(cmd,[resolve(root,datei)],{cwd,env,stdio:'inherit',timeout:240000});
+  // Der Crewtest spielt mit neun Ansichten eine Runde samt Verbindungsabbruch.
+  const timeout=datei.endsWith('/test-crew.mjs') ? 420000 : 240000;
+  const r=spawnSync(cmd,[resolve(root,datei)],{cwd,env,stdio:'inherit',timeout});
   if(r.status!==0){fehler.push(datei);console.error('Fehler in',datei,r.error?.message||r.signal||r.status)}
 }
 pruefe('09_Quizfragen/pruefe_stand.py',root);
