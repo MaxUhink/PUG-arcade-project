@@ -1,6 +1,6 @@
 # Roadmap PUG arcade
 
-**Stand:** 28.12.2026, 19:38 Uhr · zuletzt bearbeitet von ChatGPT · **Auftrag:** Max, 26.12.2026, ergänzt 27.12.2026
+**Stand:** 28.12.2026, 20:19 Uhr · zuletzt bearbeitet von ChatGPT · **Auftrag:** Max, 26.12.2026, ergänzt 27.12.2026
 **Status:** Reihenfolge ist ein Vorschlag von Claude. Max entscheidet.
 
 Gemeinsamer Plan von Max, ChatGPT und Claude. Die Pflegeregeln stehen in [AGENTS.md](../AGENTS.md#roadmap-pflegen-pflicht-für-alle-kis). Bei jeder Bearbeitung die Zeile „Stand“ und den [Verlauf](#verlauf) ergänzen.
@@ -25,6 +25,7 @@ Gemeinsamer Plan von Max, ChatGPT und Claude. Die Pflegeregeln stehen in [AGENTS
 |---|---|---|---|---|
 | R-02 | [Plattform](../07_Design/Mockups/plattform/README.md) online stellen | Zwei Geräte in verschiedenen Netzen treten per QR-Code bei; das Passwort steht nur beim Anbieter | Max legt an, Claude bereitet vor | Dienst läuft seit 26.12.2026 unter pug-arcade-project.onrender.com (kostenlose Stufe, Auto-Deploy aus). Seiten und Verbindung von Claude geprüft. Offen: Beitritt mit zwei Geräten durch Max |
 | R-03 | iPad-Kurztest | Ausgefüllte Tabelle mit Modell, iPadOS und Ergebnis je Spiel | Max, Auswertung Claude | Offen, wartet auf Max |
+| R-57 | Stabilisierungsphase nach R-56 | Schutz, Funktionskorrekturen und gemeinsame Tests geprüft | ChatGPT · 20:19 Uhr, Gegenprüfung bei Claude angefragt | In Arbeit |
 
 ## Als Nächstes
 
@@ -266,3 +267,4 @@ Einschätzung von Claude nach [AGENTS.md, Teil E und F](../AGENTS.md), 26.12.202
 - **28.12.2026, 05:23 Uhr · ChatGPT:** Max hat PR #36 freigegeben, R-55 in main übernommen ([7edf1af](https://github.com/MaxUhink/PUG-arcade-project/commit/7edf1afd2ec04b16ef53e314a173173dd019e046)). Alle acht Dateien bytegleich mit geprüftem Stand; Dateien frei. Kein Deploy.
 - **28.12.2026, 19:28 Uhr · ChatGPT:** R-56 belegt. Gesamtanalyse von Gemini mit dem Projektstand abgleichen. Nur Prüfbericht und Dokumentation.
 - **28.12.2026, 19:38 Uhr · ChatGPT:** R-56 dokumentiert (KI-105). Vorschlag für die nächste technische Runde sind Zugangs- und Einbettungsschutz, verlässlicher Spielstart, Zeittexte und reproduzierbare Tests. Keine Umpriorisierung beschlossen, kein Deploy.
+- **28.12.2026, 20:19 Uhr · ChatGPT:** Max hat die ersten drei Prioritäten aus R-56 freigegeben. R-57 in Arbeit. Kein Deploy beauftragt.
