@@ -41,7 +41,8 @@ try{
  assert.equal(await p.locator('.abruf').getAttribute('open'),null);
  await p.evaluate(()=>{const q=POOL.find(q=>q[1]===document.querySelector('.quiz h2').textContent);[...document.querySelectorAll('.quiz .ans button')].find(x=>x.querySelector('span').textContent!==q[2][q[3]]).click()});
  assert.equal(await p.locator('.abruf').getAttribute('open'),'');
- assert.match(await p.locator('.ans .ok').textContent(),/✓/);assert.match(await p.locator('.ans .no').textContent(),/✗/);
+ assert.equal(await p.locator('.ans .ok').count(),0);await p.locator('.ans button:enabled').first().click();
+ assert.match(await p.locator('.ans .ok').textContent(),/✓/);assert.match(await p.locator('.ans .no').first().textContent(),/✗/);
  await p.close();
  const pages=await Promise.all([1024,768,1024].map(w=>load('Labor-Expedition',w)));
  const befunde={};const tap=(p,s)=>p.locator(s).first().tap();

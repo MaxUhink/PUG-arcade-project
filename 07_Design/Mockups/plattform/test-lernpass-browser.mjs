@@ -22,7 +22,7 @@ async function antwort(p,richtig=true,hilfe=0){
  const q=await p.evaluate(()=>{const h=document.querySelector('#dc h2').textContent,q=POOL.find(q=>q[1]===h);return {id:q[0],option:q[2][q[3]]}});
  if(hilfe){await p.locator('#dc .hi summary').tap();await p.locator('#dc .stufe[data-i="'+(hilfe-1)+'"]').tap()}
  const btns=p.locator('#dc .ans button');const i=await btns.evaluateAll((bs,option)=>bs.findIndex(x=>x.querySelector('span').textContent.trim()===option),q.option);assert(i>=0);
- await btns.nth(richtig?i:(i+1)%4).tap();await p.locator('#nx').tap();return q.id;
+ await btns.nth(richtig?i:(i+1)%4).tap();if(!richtig)await btns.nth(i).tap();await p.locator('#nx').tap();return q.id;
 }
 async function uebung(p,hilfe=0,richtig2=true){await p.locator('#lpstart').tap();const a=await antwort(p,true,hilfe),d=await antwort(p,richtig2);await p.locator('#lp-export').waitFor();return [a,d]}
 try{

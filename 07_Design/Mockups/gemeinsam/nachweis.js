@@ -46,6 +46,7 @@ const Nachweis=(()=>{
   if(quiz.length){
    ueberschrift('Meine Antworten in dieser Runde');
    const summe=`${quiz.filter(q=>q.ok).length} von ${quiz.length} richtig`;
+   absatz('Gezählt wird jeweils die erste Antwort.',sans(26),'#475569',38);
    if(!daten.zeilen.some(([,wert])=>String(wert).endsWith(summe)))absatz(summe,sans(34,700),'#1E293B',46);
    quiz.forEach(({ziel,ok,frage,wahl},i)=>{
     const text=klartext(frage),antworttext=wahl?'Gewählt · '+klartext(wahl):'';
