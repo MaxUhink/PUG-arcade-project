@@ -100,7 +100,7 @@ function uebersicht(s){const k=$('klasse');k.replaceChildren();if(!raum.laeuft||
  if(raum.fragen)k.append(el('p',`Fragen: ${raum.richtig} von ${raum.fragen} richtig`,'gross'))}
 // Demo: das Spiel mit den gewählten Einstellungen auf diesem Gerät, ohne die Klasse zu starten
 function demo(s){const m=s.modi.find(x=>x[0]===raum.modus);demoWeg();
- const leiste=demoLeiste=el('div',null,'leiste'),f=demoFrame=el('iframe',null,'unterleiste');f.title='Demo';f.src=`/spiele/${s.datei}.html`+(raum.leicht?'?leicht=1':'');f.onload=()=>{if(m?.[2])f.contentWindow[m[2]](m[3]??false)};
+ const leiste=demoLeiste=el('div',null,'leiste'),f=demoFrame=el('iframe',null,'unterleiste');f.title='Demo';f.src=`/spiele/${s.datei}.html`+(raum.leicht?'?leicht=1':'');f.onload=()=>{if(m?.[2])f.contentWindow[m[2]](m[3]??false,m[4])};
  leiste.append(el('span',`Demo: ${s.name} · ${m?.[1]||'Freie Wahl'}`),knopf('Demo beenden',demoWeg));document.body.append(leiste,f);tonstand()}
 $('zurueck').onclick=()=>{sende({t:'zurueck'});waehle(null)};
 $('kopieren').onclick=()=>navigator.clipboard?.writeText($('adresse').textContent).then(()=>$('kopieren').textContent='Kopiert ✓');
@@ -114,8 +114,8 @@ function male(){const s=katalog.find(x=>x.id===raum.spiel);
  const e=$('einstellungen');e.replaceChildren();
  if(s.extern)e.append(el('p','Das Rennen hat eine eigene Lobby und eigene Effekte. Öffne nach dem Start die Rennleitung.'));
  else if(!raum.laeuft){if(s.modi.length>1)e.append(reihe('Modus',s.modi.map(m=>wahlKnopf(m[1],m[0]===raum.modus,()=>waehle(s.id,m[0],raum.leicht)))));
-  if(s.id==='klassenlabor')e.append(el('p','Eine gemeinsame Runde ohne Zeitdruck. Die Klasse füllt 18 Felder.'));
-  else if(s.id==='modellstudio')e.append(el('p',raum.modus==='besuch'?'Etwa 5 bis 8 Minuten, ohne Zeitdruck. Setzt die vier Atommodelle voraus.':'Etwa 12 bis 15 Minuten, ohne Zeitdruck. Kein Vorwissen zu Atommodellen nötig.'),el('p','Dreierteams werden beim Start ausgelost. Geht es nicht auf, gibt es Zweierteams.'));
+  if(s.id==='klassenlabor')e.append(el('p','Die Klasse füllt 18 Felder in höchstens 15 Minuten Spielzeit. Klassenpausen zählen nicht mit.'));
+  else if(s.id==='modellstudio')e.append(el('p',raum.modus==='besuch'?'Etwa 5 bis 8 Minuten, höchstens 15 Minuten Spielzeit. Klassenpausen zählen nicht mit. Setzt die vier Atommodelle voraus.':'Etwa 12 bis 15 Minuten, höchstens 15 Minuten Spielzeit. Klassenpausen zählen nicht mit. Kein Vorwissen zu Atommodellen nötig.'),el('p','Dreierteams werden beim Start ausgelost. Geht es nicht auf, gibt es Zweierteams.'));
   else if(s.crew)e.append(reihe('Zeit',[wahlKnopf('Sonnensturm, 4:30 Minuten je Runde (erste 6:00)',!raum.ohneZeit,()=>waehle(s.id,raum.modus,raum.leicht,raum.form,false)),wahlKnopf('Ohne Zeitdruck',raum.ohneZeit,()=>waehle(s.id,raum.modus,raum.leicht,raum.form,true))]),reihe('Störfälle',[wahlKnopf('Mit Nebel',raum.stoerfaelle,()=>sende({t:'wahl',spiel:s.id,modus:raum.modus,leicht:raum.leicht,form:raum.form,ohneZeit:raum.ohneZeit,stoerfaelle:true})),wahlKnopf('Ohne',!raum.stoerfaelle,()=>sende({t:'wahl',spiel:s.id,modus:raum.modus,leicht:raum.leicht,form:raum.form,ohneZeit:raum.ohneZeit,stoerfaelle:false}))]),el('p','Vierer-Crews werden beim Start ausgelost. Geht es nicht auf, gibt es Crews mit drei oder fünf Personen.'));
   if(s.id!=='pse'){if(!s.crew)e.append(reihe('Spielform',FORM.map(f=>wahlKnopf(f[1],f[0]===raum.form,()=>waehle(s.id,raum.modus,raum.leicht,f[0])))));
    e.append(wahlKnopf('Mit Einfacher Sprache starten: '+(raum.leicht?'an':'aus'),raum.leicht,()=>waehle(s.id,raum.modus,!raum.leicht)))}

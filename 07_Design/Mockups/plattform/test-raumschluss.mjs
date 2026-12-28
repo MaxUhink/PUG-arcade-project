@@ -54,6 +54,11 @@ try {
   ablauf(x.bis);await Promise.all([geschlossen(bild,'abgemeldet'),geschlossen(gleich,'abgemeldet')]);
   assert(!sitzungen.has(bild.token));assert(sitzungen.has(l.token));assert(raeume.has(l.code));
   const aus=await klient();await aus.frag({t:'weiter',token:bild.token},'abgemeldet');await aus.weg();
+  for(const nr of [-1,0.5,4,'0'])l.sag({t:'effekt',art:'text',nr});
+  const gut=await l.frag({t:'effekt',art:'text',nr:0},'effekt');
+  assert.equal(gut.text,'Nutzt die Hilfe!');
+  await bis(()=>kind.letzte('effekt'),'Text beim Kind');
+  assert.equal(kind.post.filter(m=>m.t==='effekt').length,1);
   sitzungen.get(l.token).bis=jetzt;
   ablauf(jetzt);await geschlossen(l,'abgemeldet');
   assert.equal(raeume.get(l.code).lehrkraefte.size,0);

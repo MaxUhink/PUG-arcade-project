@@ -74,7 +74,7 @@ function stand(r) {
   const offen = { ...d, leute: leute.map(({ name, farbe, da, steine }) => ({ name, farbe, da, steine })) };
   for (const ws of r.tafeln) sende(ws, offen);
   const s = r.spiel && spiel(r.spiel);
-  const ueben = s?.ueben && (s.extern ? { extern: s.ueben } : { url: `/spiele/${s.datei}.html`, funktion: s.ueben[0], wert: s.ueben[1], leicht: r.leicht });
+  const ueben = s?.datei !== 'Schatzkammer' && s?.ueben && (s.extern ? { extern: s.ueben } : { url: `/spiele/${s.datei}.html`, funktion: s.ueben[0], wert: s.ueben[1], leicht: r.leicht });
   for (const p of r.leute.values()) sende(p.ws, { t: 'lobby', ich: { name: p.name, farbe: p.farbe }, anzahl: leute.length, spiel: s?.name, ueben, ton: r.ton });
 }
 // Klassenspiele: Der Server führt die Partie. Jedes Regelmodul liefert neu, start, zug, takt, sicht, tafel, dazu, da und weg (KI-039).
@@ -96,7 +96,7 @@ function crewStand(r, alle) {
 function startNachricht(r) {
   const s = spiel(r.spiel), m = s.modi.find(x => x[0] === r.modus);
   if (s.crew) return { t: 'start', halt: r.halt, crew: true, url: `/spiele/${s.datei}.html`, leicht: r.leicht };
-  return { t: 'start', halt: r.halt, extern: s.extern, url: s.datei && `/spiele/${s.datei}.html`, funktion: m?.[2], wert: m?.[3], leicht: r.leicht };
+  return { t: 'start', halt: r.halt, extern: s.extern, url: s.datei && `/spiele/${s.datei}.html`, funktion: m?.[2], wert: m?.[3], zweiterWert: m?.[4], leicht: r.leicht };
 }
 // Sitzung vollständig beenden. Verbindungsreferenzen lösen, bevor der Raum verworfen wird.
 function trenne(ws, nachricht, abgelaufen) {
@@ -307,6 +307,7 @@ wss.on('connection', (ws, req) => {
       r.laeuft = false; r.halt = false;
       for (const p of r.leute.values()) sende(p.ws, { t: 'zurueck' });
     } else if (m.t === 'effekt' && ['halt', 'weiter', 'jubel', 'text'].includes(m.art)) {
+      if (m.art === 'text' && (!Number.isInteger(m.nr) || m.nr < 0 || m.nr >= TEXTE.length)) return;
       if (m.art === 'halt') r.halt = true;
       if (m.art === 'weiter') r.halt = false;
       const d = { t: 'effekt', art: m.art, text: m.art === 'text' ? TEXTE[m.nr] : undefined };

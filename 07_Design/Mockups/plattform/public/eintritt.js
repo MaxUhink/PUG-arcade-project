@@ -62,7 +62,7 @@ const endText=t=>t==='entfernt'?'Du wurdest aus dem Raum entfernt.':t==='ersetzt
 const sende=d=>ws?.readyState===1&&ws.send(JSON.stringify(d));
 function lade(m){
  Ton.musik(null);rahmen=document.createElement('iframe');rahmen.title='Spiel';rahmen.src=m.url+(m.leicht?'?leicht=1':'');
- rahmen.onload=()=>{if(m.funktion)try{rahmen.contentWindow[m.funktion](m.wert??false)}catch{}if(decke)rahmen.contentWindow.postMessage({pug:'halt'},location.origin)};
+ rahmen.onload=()=>{if(m.funktion)try{rahmen.contentWindow[m.funktion](m.wert??false,m.zweiterWert)}catch{}if(decke)rahmen.contentWindow.postMessage({pug:'halt'},location.origin)};
  document.body.append(rahmen);spielFarbe(m)}
 // Alle zur Tafel: Spiel anhalten und abdecken
 function halt(an){decke?.remove();decke=null;if(!an){tonSenden();return}decke=document.createElement('div');decke.className='decke';decke.setAttribute('role','alert');decke.textContent='Schau nach vorne zur Tafel.';document.body.append(decke);rahmen?.contentWindow.postMessage({pug:'halt'},location.origin);tonSenden()}

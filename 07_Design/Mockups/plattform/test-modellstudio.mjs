@@ -22,6 +22,14 @@ try {
   await new Promise(r => setTimeout(r, 700));
   const lk = await seite(1180, 820); await lk.goto(URL_ + '/lehrkraft'); await lk.fill('#nn', 'Beispiel'); await lk.fill('#pw', PW); await lk.click('#form button');
   await lk.getByRole('button', { name: /^Modellstudio/ }).click(); await lk.locator('#adresse').waitFor(); const link = await lk.textContent('#adresse');
+  const zeittext=()=>lk.locator('#einstellungen').innerText();
+  assert.match(await zeittext(),/höchstens 15 Minuten Spielzeit/);
+  assert.doesNotMatch(await zeittext(),/ohne Zeitdruck/i);
+  await lk.getByRole('button',{name:'Nur Besuchertag (Übung)'}).click();
+  await lk.waitForFunction(()=>raum.modus==='besuch');
+  assert.match(await zeittext(),/5 bis 8 Minuten, höchstens 15 Minuten Spielzeit/);
+  await lk.getByRole('button',{name:'Ausstellung bauen'}).click();
+  await lk.waitForFunction(()=>raum.modus==='ausstellung');
   const leute = await Promise.all([[1180, 820], [820, 1180], [1080, 810], [810, 1080], [1024, 768]].map(async ([w, h], i) => { const p = await seite(w, h); await p.goto(link); await p.fill('#name', 'Komet ' + i); await p.click('#form .big'); await p.locator('#warten').waitFor(); return p; }));
   // Aufwärmen im Warteraum
   await leute[0].click('#ueben'); await leute[0].frameLocator('iframe').getByText('Welcher Versuch hilft?').filter({ visible: true }).first().waitFor(); await tipp(leute[0], '[data-i="0"]'); await F(leute[0]).getByText('Das hilft nicht.').filter({ visible: true }).first().waitFor(); await tipp(leute[0], '[data-i="1"]'); await F(leute[0]).getByText('Genau.').filter({ visible: true }).first().waitFor(); await shot(leute[0], 'm0-probe'); await leute[0].getByText('Zum Warteraum').click();
