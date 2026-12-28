@@ -602,24 +602,28 @@ return{set beiWahl(f){beiWahl=f},musik,eff,knopf,begrenzen,setze,wecken,STUECK,
 // Name und Klasse bleiben im Arbeitsspeicher dieses Tabs. Sie werden weder gespeichert noch übertragen.
 // Aufruf im Spiel: Nachweis.knopf({zeilen:[['Punkte',120]]}) liefert den Knopf, Nachweis.antwort('Lernziel',true) zählt Quizfragen.
 const Nachweis=(()=>{
- const quiz=[],wer={vorname:'',nachname:'',klasse:''},B=1240,H=1754,RAND=96;
- let daten={zeilen:[]},logo='',fenster=null,pdf=null;
+ const runden={spiel:[],stein:[],klasse:[]},wer={vorname:'',nachname:'',klasse:''},B=1240,H=1754,RAND=96;
+ let daten={zeilen:[],quiz:[]},logo='',fenster=null,pdf=null;
  const spielName=()=>daten.spiel||document.title.split(/\s*[·|]\s*/)[0].trim();
  // Spieltexte enthalten teils HTML in zwei Sprachfassungen. Ins PDF kommt nur die sichtbare.
  function klartext(x){const d=new DOMParser().parseFromString(String(x??''),'text/html');d.querySelectorAll(document.body.classList.contains('leicht')?'.n':'.e').forEach(e=>e.remove());return d.body.textContent.replace(/\s+/g,' ').trim()}
  const teil=s=>s.normalize('NFC').trim().replace(/\s+/g,'-').replace(/[^\p{L}\p{N}-]/gu,'');
  const dateiname=()=>['PUG',teil(spielName()),teil(wer.nachname),teil(wer.vorname)].join('_')+'.pdf';
- const antwort=(ziel,ok)=>{quiz.push({ziel,ok:!!ok})};
- function knopf(d){daten=d||{zeilen:[]};return'<button type="button" class="big nw-knopf" data-nachweis>Ergebnis als PDF sichern</button>'}
+ // Getrennte Listen für parallele Übungen. Der Knopf hält seinen eigenen Stand fest.
+ const start=(art='spiel')=>{runden[art]=[]};
+ const antwort=(ziel,ok,frage='',wahl='',art='spiel')=>{runden[art].push({ziel,ok:!!ok,frage,wahl})};
+ function knopf(d,art='spiel'){
+  const stand=JSON.stringify({...d,quiz:runden[art]}).replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;');
+  return '<button type="button" class="big nw-knopf" data-nachweis="'+stand+'">Ergebnis als PDF sichern</button>'}
 
  // ---------- Blatt zeichnen ----------
  const FARBEN=['#2D6F9D','#00809A','#4F90B0','#84A717','#F2B409','#EA9300','#D64317','#AA2A8A'];
  const serif=g=>`700 ${g}px Bitter, Georgia, serif`,sans=(g,f=400)=>`${f} ${g}px "Atkinson Hyperlegible", system-ui, sans-serif`;
  function umbrechen(g,text,breite){const zeilen=[];let z='';for(let w of text.split(' ')){while(g.measureText(w).width>breite){let n=w.length;while(n>1&&g.measureText(w.slice(0,n)).width>breite)n--;if(z){zeilen.push(z);z=''}zeilen.push(w.slice(0,n));w=w.slice(n)}const t=z?z+' '+w:w;if(g.measureText(t).width>breite){zeilen.push(z);z=w}else z=t}if(z)zeilen.push(z);return zeilen}
  function blaetter(bild,jetzt){
-  const seiten=[];let g,y;
+  const seiten=[],quiz=daten.quiz;let g,y;
   const datum=jetzt.toLocaleDateString('de-DE',{day:'2-digit',month:'2-digit',year:'numeric'}),zeit=jetzt.toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'});
-  const schreib=(t,x,yy,font,farbe='#1E293B',aus='left')=>{g.font=font;g.fillStyle=farbe;g.textAlign=aus;g.fillText(t,x,yy)};
+  const schreib=(t,x,yy,font,farbe='#1E293B',aus='left')=>{g.font=font;g.fillStyle=farbe;g.textAlign=aus;g.fillText(t,x,yy,B-2*RAND)};
   const neu=()=>{const c=document.createElement('canvas');c.width=B;c.height=H;g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,B,H);FARBEN.forEach((f,i)=>{g.fillStyle=f;g.fillRect(i*B/8,0,B/8+1,26);g.fillRect(i*B/8,H-26,B/8+1,26)});
    schreib(`${wer.vorname} ${wer.nachname} · Klasse ${wer.klasse} · ${spielName()}`,RAND,H-92,sans(22),'#475569');schreib('Auf dem Gerät erstellt. Name und Klasse selbst eingetragen. Kein benoteter Leistungsnachweis.',RAND,H-58,sans(22),'#475569');seiten.push(c);y=110};
   const platz=h=>{if(y+h>H-150){neu();y+=20}};
@@ -634,13 +638,23 @@ const Nachweis=(()=>{
   g.fillStyle='#fff';g.beginPath();g.arc(B/2,y,52,0,7);g.fill();g.fillStyle='#EA9300';g.beginPath();for(let i=0;i<10;i++){const r=i%2?17:40,w=i*Math.PI/5;g[i?'lineTo':'moveTo'](B/2+r*Math.sin(w),y-r*Math.cos(w))}g.fill();g.restore();
   y+=128;const name=`${wer.vorname} ${wer.nachname}`;let gr=68;g.font=serif(gr);while(gr>30&&g.measureText(name).width>B-2*RAND){g.font=serif(--gr)}schreib(name,B/2,y,serif(gr),'#1E293B','center');
   y+=56;schreib(`Klasse ${wer.klasse} · ${datum}, ${zeit} Uhr`,B/2,y,sans(32),'#475569','center');
-  if(daten.zeilen.length){ueberschrift('Ergebnis im Spiel');
+  if(daten.zeilen.length){ueberschrift('Ergebnis dieser Runde');
    // Bezeichnung links, Wert daneben. So passt der Nachweis meist auf eine Seite.
    for(const [was,wert] of daten.zeilen){const w=klartext(wert);if(!w)continue;const links=(g.font=sans(26,700),umbrechen(g,klartext(was),360)),rechts=(g.font=sans(29),umbrechen(g,w,B-2*RAND-390)),n=Math.max(links.length,rechts.length);
     platz(Math.min(n,3)*40+10);y+=10;for(let i=0;i<n;i++){platz(40);y+=40;if(links[i])schreib(links[i],RAND,y,sans(26,700),'#475569');if(rechts[i])schreib(rechts[i],RAND+390,y,sans(29))}}}
-  if(quiz.length){ueberschrift('Quizfragen seit dem Öffnen des Spiels');const ziele=new Map();for(const q of quiz){const z=ziele.get(q.ziel)||[0,0];z[0]+=q.ok;z[1]++;ziele.set(q.ziel,z)}
-   y+=12;absatz(`${quiz.filter(q=>q.ok).length} von ${quiz.length} richtig`,sans(34,700),'#1E293B',46);
-   for(const [ziel,[r,n]] of ziele)absatz(`${r===n?'✓':'↻'}  ${klartext(ziel)}: ${r} von ${n}`,sans(29),r===n?'#4B6408':'#8A5300',44)}
+  if(quiz.length){
+   ueberschrift('Meine Antworten in dieser Runde');
+   const summe=`${quiz.filter(q=>q.ok).length} von ${quiz.length} richtig`;
+   if(!daten.zeilen.some(([,wert])=>String(wert).endsWith(summe)))absatz(summe,sans(34,700),'#1E293B',46);
+   quiz.forEach(({ziel,ok,frage,wahl},i)=>{
+    const text=klartext(frage),antworttext=wahl?'Gewählt · '+klartext(wahl):'';
+    g.font=sans(27);
+    platz(56+37*(umbrechen(g,text,B-2*RAND).length+umbrechen(g,antworttext,B-2*RAND).length));
+    y+=12;absatz(`${i+1}. ${klartext(ziel)} · ${ok?'Richtig':'Noch üben'}`,sans(28,700),ok?'#4B6408':'#8A5300',40);
+    if(text)absatz(text,sans(27),'#1E293B',37);
+    if(antworttext)absatz(antworttext,sans(27),'#475569',37);
+   });
+  }
   return seiten;
  }
 
@@ -670,18 +684,18 @@ const Nachweis=(()=>{
 
  // ---------- Fenster ----------
  const STIL='.nw{box-sizing:border-box;width:min(560px,94vw);max-height:92vh;overflow:auto;border:0;border-radius:22px;padding:22px;background:#fff;color:#1E293B;font:400 18px/1.5 "Atkinson Hyperlegible",system-ui,sans-serif;text-align:left;box-shadow:0 24px 60px #0007}.nw::backdrop{background:#0b1726b3}.nw h2{margin:0 0 8px;font:700 26px/1.25 Bitter,Georgia,serif;color:#2D6F9D}.nw p{margin:8px 0}.nw label{display:block;margin:12px 0 4px;font-weight:700}.nw input{box-sizing:border-box;width:100%;min-height:52px;padding:10px 14px;border:2px solid #94A3B8;border-radius:12px;background:#fff;color:#1E293B;font:inherit;font-size:19px;-webkit-user-select:text;user-select:text}.nw img{display:block;width:100%;margin:0 0 10px;border:1px solid #CBD5E1}.nw .nw-b{display:block;box-sizing:border-box;width:100%;min-height:52px;margin:10px 0 0;padding:12px;border:2px solid #006276;border-radius:14px;background:#fff;color:#006276;font:700 19px/1.3 "Atkinson Hyperlegible",system-ui,sans-serif;text-align:center;text-decoration:none;text-transform:none;cursor:pointer;box-shadow:none}.nw .nw-haupt{background:#006276;color:#fff}.nw .nw-datei{font-size:17px;color:#475569;overflow-wrap:anywhere}.nw .nw-fehler{color:#A83412;font-weight:700}';
- function zu(){if(!fenster)return;fenster.close();fenster.remove();fenster=null;if(pdf?.url)URL.revokeObjectURL(pdf.url);pdf=null}
+ function zu(){if(!fenster)return;fenster.close();fenster.remove();fenster=null;wer.vorname=wer.nachname=wer.klasse='';daten={zeilen:[],quiz:[]};if(pdf?.url)URL.revokeObjectURL(pdf.url);pdf=null}
  const el=(tag,attr,text)=>{const e=Object.assign(document.createElement(tag),attr);if(text)e.textContent=text;return e};
  const taste=(text,tun,haupt)=>el('button',{type:'button',className:'nw-b'+(haupt?' nw-haupt':''),onclick:tun},text);
  function formular(){
   const f=el('div',{}),fehler=el('p',{className:'nw-fehler'});fehler.setAttribute('role','alert');
-  f.append(el('h2',{},'Dein Lernnachweis'),el('p',{},'Trag deinen Namen ein. Er bleibt nur auf diesem iPad.'));
+  f.append(el('h2',{},'Dein Lernnachweis'),el('p',{},'Name und Klasse stehen im PDF. Das Spiel sendet sie nicht. Beim Schließen werden die Eingaben gelöscht.'));
   for(const [id,text,max] of [['vorname','Vorname',30],['nachname','Nachname',30],['klasse','Klasse (zum Beispiel 8b)',6]]){const i=el('input',{id:'nw-'+id,name:id,type:'text',enterKeyHint:id==='klasse'?'done':'next',value:wer[id],maxLength:max,autocomplete:'off'});i.oninput=()=>{wer[id]=i.value};f.append(el('label',{htmlFor:'nw-'+id},text),i)}
   // kein <form>: in eingebetteten Seiten ohne Rechte wäre das Absenden gesperrt
   const los=taste('Nachweis erstellen',()=>weiter(),true);los.dataset.weiter='';
   f.append(fehler,los,taste('Zurück',zu));
   f.onkeydown=e=>{if(e.key==='Enter'&&e.target.tagName==='INPUT'){e.preventDefault();weiter()}};
-  const weiter=async()=>{for(const i of f.querySelectorAll('input'))wer[i.name]=i.value.trim().replace(/\s+/g,' ');
+  const weiter=async()=>{if(los.disabled)return;for(const i of f.querySelectorAll('input'))wer[i.name]=i.value.trim().replace(/\s+/g,' ');
    if(!teil(wer.vorname)||!teil(wer.nachname)||!teil(wer.klasse)){fehler.textContent='Fülle alle drei Felder aus.';return}
    los.disabled=true;const hier=fenster;try{const p=await erzeugen();if(fenster===hier)fertig(p)}catch{fehler.textContent='Das hat nicht geklappt. Mach ein Bildschirmfoto von deinem Ergebnis.';los.disabled=false}};
   fenster.replaceChildren(f);
@@ -699,8 +713,9 @@ const Nachweis=(()=>{
   teile.push(taste('Name ändern',()=>{if(p.url)URL.revokeObjectURL(p.url);formular()}),taste('Zurück zum Spiel',zu));
   fenster.replaceChildren(...teile);fenster.scrollTop=0;
  }
- function oeffne(){
+ function oeffne(stand){
   if(fenster)return;
+  daten=stand||{zeilen:[],quiz:runden.spiel.slice()};
   if(!document.getElementById('nw-stil'))document.head.append(el('style',{id:'nw-stil'},STIL));
   fenster=el('dialog',{className:'nw'});fenster.setAttribute('aria-label','Lernnachweis');fenster.setAttribute('data-leise','');
   // Tasten im Fenster steuern nicht das Spiel darunter
@@ -708,9 +723,9 @@ const Nachweis=(()=>{
   fenster.addEventListener('cancel',e=>{e.preventDefault();zu()});
   document.body.append(fenster);formular();fenster.showModal();
  }
- document.addEventListener('click',e=>{if(e.target.closest?.('[data-nachweis]')){e.preventDefault();e.stopPropagation();oeffne()}},true);
- addEventListener('message',e=>{if(e.source!==parent||parent===window||e.origin!==location.origin||e.data?.pug!=='schatz'||!e.data.name||wer.vorname)return;wer.vorname=String(e.data.name).slice(0,30);const i=document.getElementById('nw-vorname');if(i&&!i.value)i.value=wer.vorname});
- return{knopf,antwort,oeffne,set logo(v){logo=v}};
+ document.addEventListener('click',e=>{const k=e.target.closest?.('[data-nachweis]');if(k){e.preventDefault();e.stopPropagation();oeffne(JSON.parse(k.dataset.nachweis))}},true);
+ addEventListener('message',e=>{if(!fenster||e.source!==parent||parent===window||e.origin!==location.origin||e.data?.pug!=='schatz'||!e.data.name||wer.vorname)return;wer.vorname=String(e.data.name).slice(0,30);const i=document.getElementById('nw-vorname');if(i&&!i.value)i.value=wer.vorname});
+ return{start,knopf,antwort,oeffne,set logo(v){logo=v}};
 })();
 // NACHWEIS-ENDE
 // GEMEINSAM-ANFANG
@@ -840,10 +855,10 @@ document.addEventListener('click',e=>{if(e.target.closest('[data-regeln]'))zeige
 // Jede neue Rückmeldung richtig oder noch nicht klingt einmal. #meld und #amt werden im Modellstudio ständig neu gezeichnet und klingen dort eigens.
 new MutationObserver(l=>{for(const m of l)for(const n of m.addedNodes){const r=n.nodeType===1&&(n.matches('.rueck')?n:n.querySelector('.rueck'));if(r&&r.matches('.gut,.noch')&&!r.closest('#meld,#amt'))Ton.eff(r.matches('.gut')?'richtig':'falsch')}}).observe(document.body,{childList:true,subtree:true});
 // Quizfrage: Das Spiel stellt zeigeDialog(html) bereit und erfährt über nachAntwort(ziel, richtig) das Ergebnis.
-function frage(q,kopf,knopf,fertig){const a=mix(q[2].map((x,i)=>[x,i===q[3]]));
+function frage(q,kopf,knopf,fertig,artNachweis='spiel'){const a=mix(q[2].map((x,i)=>[x,i===q[3]]));
  zeigeDialog(`<div class="quiz"><p class="ueber">${kopf}</p><h2>${q[1]}</h2><div class="ans">${a.map((x,j)=>`<button><i>${'ABCD'[j]}</i><span>${x[0]}</span></button>`).join('')}</div><div id="fb" role="status"></div>${hilfeKarte(hilfeZu(q),leicht)}${psBlatt(/^Suche|Suche die/.test(q[1]))}</div>`);
  const bs=[...document.querySelectorAll('.ans button')],c=a.findIndex(x=>x[1]);
- bs.forEach((b,j)=>b.onclick=()=>{const ok=j===c;bs.forEach(x=>x.disabled=true);bs[c].classList.add('ok');bs[c].append(' ✓');if(!ok){b.classList.add('no');b.append(' ✗')}nachAntwort(nr(q),ok);Nachweis.antwort(SCHATZ[nr(q)]?.[0]||'Lernziel '+nr(q),ok);melde({pug:'antwort',ok});Ton.eff(ok?'richtig':'falsch');if(ok)konfetti(26);
+ bs.forEach((b,j)=>b.onclick=()=>{const ok=j===c;bs.forEach(x=>x.disabled=true);bs[c].classList.add('ok');bs[c].append(' ✓');if(!ok){b.classList.add('no');b.append(' ✗')}Nachweis.antwort(SCHATZ[nr(q)]?.[0]||'Lernziel '+nr(q),ok,q[1],a[j][0],artNachweis);nachAntwort(nr(q),ok);melde({pug:'antwort',ok});Ton.eff(ok?'richtig':'falsch');if(ok)konfetti(26);
   $('fb').innerHTML=`<div class="rueck mit ${ok?'gut':'noch'}"><img src="${BILD[ok?'atomi-jubel':'atomi-denk']}" alt=""><p><b>${ok?'✓ Richtig.':'↻ Noch nicht ganz. Richtig ist '+'ABCD'[c]+'.'}</b> ${q[4]}</p></div><button class="big" id="nx">${knopf(ok)}</button>`;$('nx').onclick=()=>fertig(ok);$('nx').scrollIntoView({block:'nearest'})})}
 // Voll-Logo auf Start- und Abschlussseiten (Überschrift mit class="voll"), sonst der Farbkreis
 function kopfLogo(){const st=!!$('dc').querySelector('.start');$('dc').classList.toggle('blatt',!st);if($('dlg')){$('dlg').classList.toggle('start',st);$('dlg').style.backgroundImage=st?`url(${BILD.held})`:''}const g=!!$('dc').querySelector('.voll'),l=$('logo');l.src=g?LOGO:'data:image/svg+xml;base64,'+KREIS;l.className=g?'':'klein';l.alt=g?'Peter-Ustinov-Gesamtschule Monheim am Rhein':''}
@@ -906,10 +921,10 @@ function kammer(){document.querySelector('.kammer')?.remove();const n=SZ.filter(
  d.classList.add('kammer');d.firstChild.style.width='min(100%,820px)';
  d.querySelectorAll('[data-stein]').forEach(b=>b.onclick=()=>{const z=+b.dataset.stein;if(hat(schatz.bits,z)){Ton.eff('stein',z);return steinFrage(z)}popup(`<img src="${BILD['atomi-denk']}" alt=""><h2>Noch versteckt</h2><p>Diesen Edelstein findest du in: <b>${Object.keys(FUNDORT).filter(k=>FUNDORT[k].includes(z)).join(', ')}</b>.</p><button class="big" data-zu>Alles klar!</button>`)})}
 // Merksatz und alle Übungsfragen zu einem Ziel, im Fenster, damit das Spiel dahinter unverändert bleibt
-function steinFrage(z,liste=mix(POOL.filter(q=>nr(q)===z)),i=0,gut=0){const q=liste[i];if(!q){popup(`<img src="${BILD['atomi-jubel']}" alt=""><h2>${gut} von ${liste.length} richtig</h2>${Nachweis.knopf({zeilen:[['Edelstein-Übung',(SCHATZ[z]?.[0]||'Lernziel '+z)+': '+gut+' von '+liste.length+' richtig']]})}<p>${gut===liste.length?'Diesen Edelstein hast du auf Hochglanz poliert!':'Schau dir den Merksatz noch einmal an und versuch es später wieder.'}</p><button class="big" data-zu>Zur Schatzkammer</button>`);if(gut===liste.length)konfetti();return}
+function steinFrage(z,liste=mix(POOL.filter(q=>nr(q)===z)),i=0,gut=0){if(!i)Nachweis.start('stein');const q=liste[i];if(!q){popup(`<img src="${BILD['atomi-jubel']}" alt=""><h2>${gut} von ${liste.length} richtig</h2>${Nachweis.knopf({zeilen:[['Edelstein-Übung',(SCHATZ[z]?.[0]||'Lernziel '+z)+': '+gut+' von '+liste.length+' richtig']]},'stein')}<p>${gut===liste.length?'Diesen Edelstein hast du auf Hochglanz poliert!':'Schau dir den Merksatz noch einmal an und versuch es später wieder.'}</p><button class="big" data-zu>Zur Schatzkammer</button>`);if(gut===liste.length)konfetti();return}
  const a=mix(q[2].map((x,j)=>[x,j===q[3]])),d=popup(`<div class="quiz" style="text-align:left"><details class="abruf" ${leicht?"open":""}><summary>Merksatz als Hilfe</summary><div class="merk"><img src="${steinBild(z)}" alt=""><span><b>${SCHATZ[z][0]}.</b> ${SCHATZ[z][1]}</span></div></details><p class="ueber">Frage ${i+1} von ${liste.length}</p><h2>${q[1]}</h2><div class="ans">${a.map((x,j)=>`<button><i>${'ABCD'[j]}</i><span>${x[0]}</span></button>`).join('')}</div><div class="fb" role="status"></div><div class="row"><button data-zu>Aufhören</button></div></div>`),bs=[...d.querySelectorAll('.ans button')],c=a.findIndex(x=>x[1]);
  d.firstChild.style.width='min(100%,720px)';
- bs.forEach((b,j)=>b.onclick=()=>{const ok=j===c;bs.forEach(x=>x.disabled=true);bs[c].classList.add('ok');Ton.eff(ok?'richtig':'falsch');bs[c].append(' ✓');if(!ok){b.classList.add('no');b.append(' ✗');d.querySelector('.abruf').open=true}else konfetti(20);const f=d.querySelector('.fb');f.innerHTML=`<div class="rueck mit ${ok?'gut':'noch'}"><img src="${BILD[ok?'atomi-jubel':'atomi-denk']}" alt=""><p><b>${ok?'✓ Richtig.':'↻ Noch nicht ganz. Richtig ist '+'ABCD'[c]+'.'}</b> ${q[4]}</p></div><button class="big" data-zu>Weiter</button>`;const w=f.querySelector('button');w.addEventListener('click',()=>steinFrage(z,liste,i+1,gut+ok));w.scrollIntoView({block:'nearest'})})}
+ bs.forEach((b,j)=>b.onclick=()=>{const ok=j===c;bs.forEach(x=>x.disabled=true);bs[c].classList.add('ok');Nachweis.antwort(SCHATZ[z][0],ok,q[1],a[j][0],'stein');Ton.eff(ok?'richtig':'falsch');bs[c].append(' ✓');if(!ok){b.classList.add('no');b.append(' ✗');d.querySelector('.abruf').open=true}else konfetti(20);const f=d.querySelector('.fb');f.innerHTML=`<div class="rueck mit ${ok?'gut':'noch'}"><img src="${BILD[ok?'atomi-jubel':'atomi-denk']}" alt=""><p><b>${ok?'✓ Richtig.':'↻ Noch nicht ganz. Richtig ist '+'ABCD'[c]+'.'}</b> ${q[4]}</p></div><button class="big" data-zu>Weiter</button>`;const w=f.querySelector('button');w.addEventListener('click',()=>steinFrage(z,liste,i+1,gut+ok));w.scrollIntoView({block:'nearest'})})}
 // GEMEINSAM-ENDE
 // STUDIO-ANFANG
 // Modelle 0 bis 3, vom einfachsten zum genauesten. plus: 0 keins, 1 verteilt, 2 im Kern. el: 0 keine, 1 eingebettet, 2 Hülle, 3 Schalen.
@@ -1267,9 +1282,9 @@ function amt(){const s=S,r=s.rollen,h=[];
   zeigSzene(w==null?{art:'geheim'}:{art:'modell',...MS_MODELLE[w]});schild(w==null?'Welches Modell reicht?':MODELL[w].n)}
  if(s.schritt==='antwort'){const m=MODELL[s.neu];zeigSzene({art:'modell',...MS_MODELLE[s.neu]});schild(m.n,'reicht für diese Gruppe');const frageJetzt=s.besuche%5===3&&!s.gefragt;
   h.push(`<div class="amt dran"><p class="rueck gut"><b>✓ Das ${m.n} reicht.</b> Einfacher geht es nicht.</p><div class="liste">${s.karten.map(k=>`<div class="info"><b>${KARTE[k][0]}</b>${KARTE[k][1]}</div>`).join('')}</div>${warten?'<p><b>Warte kurz auf dein Team.</b></p>':`<button class="big" id="weiter">${frageJetzt?'Weiter mit einer Quizfrage':'Weiter'}</button>`}</div>`)}
- if(s.schritt==='teilstand'){zeigSzene(s.modus==='besuch'?{art:'geheim'}:{art:'modell',...MS_MODELLE[s.sterne.filter(Boolean).length]});schild('Euer Zwischenstand');h.push(`<div class="amt dran"><h2>Runde beendet</h2>${s.modus==='besuch'?'':`<p>${s.sterne.filter(Boolean).length} von 3 Sälen fertig.</p>`}<p>${s.bedient} von 5 Besuchen geschafft.</p><p>Ihr könnt später weiter üben.</p>${Nachweis.knopf({zeilen:[['Zwischenstand',s.modus==='besuch'?'':s.sterne.filter(Boolean).length+' von 3 Sälen fertig'],['Besuche geschafft',s.bedient+' von 5']]})}${lokal?'<button id="menue">Menü</button>':''}</div>`)}
+ if(s.schritt==='teilstand'){zeigSzene(s.modus==='besuch'?{art:'geheim'}:{art:'modell',...MS_MODELLE[s.sterne.filter(Boolean).length]});schild('Euer Zwischenstand');h.push(`<div class="amt dran"><h2>Runde beendet</h2>${s.modus==='besuch'?'':`<p>${s.sterne.filter(Boolean).length} von 3 Sälen fertig.</p>`}<p>${s.bedient} von 5 Besuchen geschafft.</p><p>Ihr könnt später weiter üben.</p>${Nachweis.knopf({zeilen:[['Modellstudio',s.modus==='besuch'?'Besuchertag · Zwischenstand':'Ausstellung · Zwischenstand'],['Säle',s.modus==='besuch'?'':s.sterne.filter(Boolean).length+' von 3 Sälen fertig'],['Besuche geschafft',s.bedient+' von 5']]})}${lokal?'<button id="menue">Menü</button>':''}</div>`)}
  if(s.schritt==='fertig'){zeigSzene({art:'modell',plus:2,el:3});schild('Eure Ausstellung ist eröffnet');const st=s.sterne.reduce((a,b)=>a+(b||0),0);
-  h.push(`<div class="amt dran"><h2>${s.modus==='besuch'?'Besuchertag geschafft!':'Alle Säle sind fertig!'}</h2>${s.modus==='besuch'?'':`<p class="sterne">${'★'.repeat(st)}${'☆'.repeat(9-st)}</p>`}${Nachweis.knopf({zeilen:[['Ausstellung',s.modus==='besuch'?'Besuchertag geschafft':'Alle Säle fertig'],['Sterne im Team',s.modus==='besuch'?'':st+' von 9'],['Besuche beim ersten Versuch gelöst',s.sofort+' von '+s.bedient]]})}${schatzKiste(lokal||'netz')}<p>${s.sofort} von ${s.bedient} Besuchen habt ihr beim ersten Versuch gelöst.</p>${zeitleiste(3)}<p>${T('Ein altes Modell ist nicht einfach falsch. Man nimmt das einfachste, das für die Frage reicht.','Alte Modelle sind noch nützlich. Nimm das einfachste, das reicht.')}</p><div class="row">${lokal?'<button class="big" id="mehr">Neuen Besuchertag starten</button><button id="menue">Menü</button>':s.phase==='spiel'?`<button class="big" id="extra">Weiter üben</button><p>${T('Andere Teams bauen noch. Zusatzbesuche ändern euer Ergebnis nicht.','Andere Teams spielen noch. Ihr könnt üben. Euer Ergebnis bleibt.')}</p>`:'<p>Wartet auf die Lehrkraft.</p>'}</div></div>`)}
+  h.push(`<div class="amt dran"><h2>${s.modus==='besuch'?'Besuchertag geschafft!':'Alle Säle sind fertig!'}</h2>${s.modus==='besuch'?'':`<p class="sterne">${'★'.repeat(st)}${'☆'.repeat(9-st)}</p>`}${Nachweis.knopf({zeilen:[['Ausstellung',s.modus==='besuch'?'Besuchertag geschafft':'Alle Säle fertig'],['Sterne im Team',s.modus==='besuch'?'':st+' von 9'],['Besuche beim ersten Versuch gelöst',s.bedient?s.sofort+' von '+s.bedient:'Keine Besuche']]})}${schatzKiste(lokal||'netz')}<p>${s.sofort} von ${s.bedient} Besuchen habt ihr beim ersten Versuch gelöst.</p>${zeitleiste(3)}<p>${T('Ein altes Modell ist nicht einfach falsch. Man nimmt das einfachste, das für die Frage reicht.','Alte Modelle sind noch nützlich. Nimm das einfachste, das reicht.')}</p><div class="row">${lokal?'<button class="big" id="mehr">Neuen Besuchertag starten</button><button id="menue">Menü</button>':s.phase==='spiel'?`<button class="big" id="extra">Weiter üben</button><p>${T('Andere Teams bauen noch. Zusatzbesuche ändern euer Ergebnis nicht.','Andere Teams spielen noch. Ihr könnt üben. Euer Ergebnis bleibt.')}</p>`:'<p>Wartet auf die Lehrkraft.</p>'}</div></div>`)}
  $('amt').innerHTML=h.sort((a,b)=>b.includes('amt dran')-a.includes('amt dran')).join('');binden()}
 function binden(){const alle=(q,f)=>document.querySelectorAll('#amt '+q).forEach(b=>b.onclick=()=>f(b.dataset,b)),neu=()=>{amt();sprache()};
  alle('[data-v]',d=>{Ton.eff('karte');wahlV=d.v;neu();document.querySelector('#amt [data-v][aria-pressed=true]')?.focus({preventScroll:true})});alle('[data-u]',d=>zug({art:'urteil',u:d.u}));alle('[data-p]',d=>{Ton.eff('legen');bau.plus=+d.p;neu()});alle('[data-e]',d=>{Ton.eff('legen');bau.el=+d.e;neu()});alle('[data-m]',d=>Ton.eff('stempel')||zug({art:'wahl',m:+d.m}));alle('[data-tipp]',()=>Ton.eff('gut')||zug({art:'tipp'}));
@@ -1282,7 +1297,7 @@ function quiz(){const nrJetzt=S.nr,i=S.schritt==='schau'?S.saal:3,pool=POOL.filt
  nachAntwort=(z,ok)=>{nachAntwort=()=>{};falsch=falsch.filter(x=>x!==z);if(!ok)falsch.push(z);if(S?.phase==='spiel'&&S.nr===nrJetzt)zug({art:'quiz',nr:nrJetzt,ok})};
  frage(q,T('Quizfrage · Eine richtige Antwort bringt eurem Team einen Tipp.','Frage · Richtig? Dann bekommt ihr einen Tipp.'),()=>'Weiter',()=>{zu();if(S.nr===nrJetzt)zug({art:'weiter'})})}
 // ---------- Menü, Demo, Übung, Probe ----------
-function start(modus){lokal=msNeu(['ich'],{modus});msStart(lokal);letzte='';weg=[];falsch=[];steinStand=0;zeige(msSicht(lokal,'ich',{ich:'Du'},{ich:'#D64317'}));zu()}
+function start(modus){Nachweis.start();lokal=msNeu(['ich'],{modus});msStart(lokal);letzte='';weg=[];falsch=[];steinStand=0;zeige(msSicht(lokal,'ich',{ich:'Du'},{ich:'#D64317'}));zu()}
 // Verdeckte oder unterbrochene Seite: keine Takte, beim Zurückkehren keine nachträgliche Aufholzeit.
 let letztesSolo=performance.now();document.addEventListener('visibilitychange',()=>{letztesSolo=performance.now()});setInterval(()=>{const jetzt=performance.now(),dt=Math.min(2000,jetzt-letztesSolo);letztesSolo=jetzt;if(lokal&&!document.hidden&&$('dlg').hidden&&msTakt(lokal,dt))zeige(msSicht(lokal,'ich',{ich:'Du'},{ich:'#D64317'}))},1000);
 function demo(modus){start(typeof modus==='string'?modus:'ausstellung')}
@@ -1290,7 +1305,7 @@ function menu(){lokal=S=null;letzte='';auf(startseite({titel:'Modellstudio',satz
  karten:[['atomi-denk','Versuch wählen',T('Nur ein Versuch hilft, bei dem die Modelle Verschiedenes vorhersagen.','Nimm einen Versuch, bei dem die Modelle etwas anderes sagen.')],['atomi-oh','Auswerten',T('Welches Modell fliegt raus?','Welches Modell passt nicht?')],['atomi-jubel','Neu bauen',T('Setzt ein Modell zusammen, das alles erklärt.','Baut ein neues Modell.')]],
  mehr:`<p>${T('Im Unterricht spielt ihr zu dritt, jede Person sieht etwas anderes. Allein übernimmst du alle drei Aufgaben.','In der Klasse spielt ihr zu dritt. Allein machst du alles selbst.')}</p><div class="row"><button id="b2">Aufwärmen mit der Schachtel</button>${uebKnoepfe()}</div>`}));
  $('b0').onclick=()=>start('ausstellung');$('b1').onclick=()=>start('besuch');$('b2').onclick=()=>probe(true);uebStart(basis)}
-function basis(ids,i=0,gut=0){if(i>=ids.length){auf(`<h1 class="voll">${gut} von ${ids.length} richtig</h1>${uebEnde('m',gut,ids.length)}`);uebStart(basis);$('m').onclick=menu;return}
+function basis(ids,i=0,gut=0){if(!i)Nachweis.start();if(i>=ids.length){auf(`<h1 class="voll">${gut} von ${ids.length} richtig</h1>${uebEnde('m',gut,ids.length)}`);uebStart(basis);$('m').onclick=menu;return}
  nachAntwort=()=>{};frage(POOL.find(q=>q[0]===ids[i]),`Übung · Frage ${i+1} von ${ids.length}`,()=>'Weiter',ok=>basis(ids,i+1,gut+ok))}
 // Aufwärmrunde für den Warteraum: gleiche Denkweise, aber ohne Atome
 function probe(vomMenue){const V=[['Wiegen','Beide sind gleich schwer.','Beide sind gleich schwer.'],['Kippen','Es rollt.','Es rutscht.'],['Anschauen','Man sieht nur Pappe.','Man sieht nur Pappe.']];

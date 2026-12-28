@@ -523,24 +523,28 @@ return{set beiWahl(f){beiWahl=f},musik,eff,knopf,begrenzen,setze,wecken,STUECK,
 // Name und Klasse bleiben im Arbeitsspeicher dieses Tabs. Sie werden weder gespeichert noch übertragen.
 // Aufruf im Spiel: Nachweis.knopf({zeilen:[['Punkte',120]]}) liefert den Knopf, Nachweis.antwort('Lernziel',true) zählt Quizfragen.
 const Nachweis=(()=>{
- const quiz=[],wer={vorname:'',nachname:'',klasse:''},B=1240,H=1754,RAND=96;
- let daten={zeilen:[]},logo='',fenster=null,pdf=null;
+ const runden={spiel:[],stein:[],klasse:[]},wer={vorname:'',nachname:'',klasse:''},B=1240,H=1754,RAND=96;
+ let daten={zeilen:[],quiz:[]},logo='',fenster=null,pdf=null;
  const spielName=()=>daten.spiel||document.title.split(/\s*[·|]\s*/)[0].trim();
  // Spieltexte enthalten teils HTML in zwei Sprachfassungen. Ins PDF kommt nur die sichtbare.
  function klartext(x){const d=new DOMParser().parseFromString(String(x??''),'text/html');d.querySelectorAll(document.body.classList.contains('leicht')?'.n':'.e').forEach(e=>e.remove());return d.body.textContent.replace(/\s+/g,' ').trim()}
  const teil=s=>s.normalize('NFC').trim().replace(/\s+/g,'-').replace(/[^\p{L}\p{N}-]/gu,'');
  const dateiname=()=>['PUG',teil(spielName()),teil(wer.nachname),teil(wer.vorname)].join('_')+'.pdf';
- const antwort=(ziel,ok)=>{quiz.push({ziel,ok:!!ok})};
- function knopf(d){daten=d||{zeilen:[]};return'<button type="button" class="big nw-knopf" data-nachweis>Ergebnis als PDF sichern</button>'}
+ // Getrennte Listen für parallele Übungen. Der Knopf hält seinen eigenen Stand fest.
+ const start=(art='spiel')=>{runden[art]=[]};
+ const antwort=(ziel,ok,frage='',wahl='',art='spiel')=>{runden[art].push({ziel,ok:!!ok,frage,wahl})};
+ function knopf(d,art='spiel'){
+  const stand=JSON.stringify({...d,quiz:runden[art]}).replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;');
+  return '<button type="button" class="big nw-knopf" data-nachweis="'+stand+'">Ergebnis als PDF sichern</button>'}
 
  // ---------- Blatt zeichnen ----------
  const FARBEN=['#2D6F9D','#00809A','#4F90B0','#84A717','#F2B409','#EA9300','#D64317','#AA2A8A'];
  const serif=g=>`700 ${g}px Bitter, Georgia, serif`,sans=(g,f=400)=>`${f} ${g}px "Atkinson Hyperlegible", system-ui, sans-serif`;
  function umbrechen(g,text,breite){const zeilen=[];let z='';for(let w of text.split(' ')){while(g.measureText(w).width>breite){let n=w.length;while(n>1&&g.measureText(w.slice(0,n)).width>breite)n--;if(z){zeilen.push(z);z=''}zeilen.push(w.slice(0,n));w=w.slice(n)}const t=z?z+' '+w:w;if(g.measureText(t).width>breite){zeilen.push(z);z=w}else z=t}if(z)zeilen.push(z);return zeilen}
  function blaetter(bild,jetzt){
-  const seiten=[];let g,y;
+  const seiten=[],quiz=daten.quiz;let g,y;
   const datum=jetzt.toLocaleDateString('de-DE',{day:'2-digit',month:'2-digit',year:'numeric'}),zeit=jetzt.toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'});
-  const schreib=(t,x,yy,font,farbe='#1E293B',aus='left')=>{g.font=font;g.fillStyle=farbe;g.textAlign=aus;g.fillText(t,x,yy)};
+  const schreib=(t,x,yy,font,farbe='#1E293B',aus='left')=>{g.font=font;g.fillStyle=farbe;g.textAlign=aus;g.fillText(t,x,yy,B-2*RAND)};
   const neu=()=>{const c=document.createElement('canvas');c.width=B;c.height=H;g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,B,H);FARBEN.forEach((f,i)=>{g.fillStyle=f;g.fillRect(i*B/8,0,B/8+1,26);g.fillRect(i*B/8,H-26,B/8+1,26)});
    schreib(`${wer.vorname} ${wer.nachname} · Klasse ${wer.klasse} · ${spielName()}`,RAND,H-92,sans(22),'#475569');schreib('Auf dem Gerät erstellt. Name und Klasse selbst eingetragen. Kein benoteter Leistungsnachweis.',RAND,H-58,sans(22),'#475569');seiten.push(c);y=110};
   const platz=h=>{if(y+h>H-150){neu();y+=20}};
@@ -555,13 +559,23 @@ const Nachweis=(()=>{
   g.fillStyle='#fff';g.beginPath();g.arc(B/2,y,52,0,7);g.fill();g.fillStyle='#EA9300';g.beginPath();for(let i=0;i<10;i++){const r=i%2?17:40,w=i*Math.PI/5;g[i?'lineTo':'moveTo'](B/2+r*Math.sin(w),y-r*Math.cos(w))}g.fill();g.restore();
   y+=128;const name=`${wer.vorname} ${wer.nachname}`;let gr=68;g.font=serif(gr);while(gr>30&&g.measureText(name).width>B-2*RAND){g.font=serif(--gr)}schreib(name,B/2,y,serif(gr),'#1E293B','center');
   y+=56;schreib(`Klasse ${wer.klasse} · ${datum}, ${zeit} Uhr`,B/2,y,sans(32),'#475569','center');
-  if(daten.zeilen.length){ueberschrift('Ergebnis im Spiel');
+  if(daten.zeilen.length){ueberschrift('Ergebnis dieser Runde');
    // Bezeichnung links, Wert daneben. So passt der Nachweis meist auf eine Seite.
    for(const [was,wert] of daten.zeilen){const w=klartext(wert);if(!w)continue;const links=(g.font=sans(26,700),umbrechen(g,klartext(was),360)),rechts=(g.font=sans(29),umbrechen(g,w,B-2*RAND-390)),n=Math.max(links.length,rechts.length);
     platz(Math.min(n,3)*40+10);y+=10;for(let i=0;i<n;i++){platz(40);y+=40;if(links[i])schreib(links[i],RAND,y,sans(26,700),'#475569');if(rechts[i])schreib(rechts[i],RAND+390,y,sans(29))}}}
-  if(quiz.length){ueberschrift('Quizfragen seit dem Öffnen des Spiels');const ziele=new Map();for(const q of quiz){const z=ziele.get(q.ziel)||[0,0];z[0]+=q.ok;z[1]++;ziele.set(q.ziel,z)}
-   y+=12;absatz(`${quiz.filter(q=>q.ok).length} von ${quiz.length} richtig`,sans(34,700),'#1E293B',46);
-   for(const [ziel,[r,n]] of ziele)absatz(`${r===n?'✓':'↻'}  ${klartext(ziel)}: ${r} von ${n}`,sans(29),r===n?'#4B6408':'#8A5300',44)}
+  if(quiz.length){
+   ueberschrift('Meine Antworten in dieser Runde');
+   const summe=`${quiz.filter(q=>q.ok).length} von ${quiz.length} richtig`;
+   if(!daten.zeilen.some(([,wert])=>String(wert).endsWith(summe)))absatz(summe,sans(34,700),'#1E293B',46);
+   quiz.forEach(({ziel,ok,frage,wahl},i)=>{
+    const text=klartext(frage),antworttext=wahl?'Gewählt · '+klartext(wahl):'';
+    g.font=sans(27);
+    platz(56+37*(umbrechen(g,text,B-2*RAND).length+umbrechen(g,antworttext,B-2*RAND).length));
+    y+=12;absatz(`${i+1}. ${klartext(ziel)} · ${ok?'Richtig':'Noch üben'}`,sans(28,700),ok?'#4B6408':'#8A5300',40);
+    if(text)absatz(text,sans(27),'#1E293B',37);
+    if(antworttext)absatz(antworttext,sans(27),'#475569',37);
+   });
+  }
   return seiten;
  }
 
@@ -591,18 +605,18 @@ const Nachweis=(()=>{
 
  // ---------- Fenster ----------
  const STIL='.nw{box-sizing:border-box;width:min(560px,94vw);max-height:92vh;overflow:auto;border:0;border-radius:22px;padding:22px;background:#fff;color:#1E293B;font:400 18px/1.5 "Atkinson Hyperlegible",system-ui,sans-serif;text-align:left;box-shadow:0 24px 60px #0007}.nw::backdrop{background:#0b1726b3}.nw h2{margin:0 0 8px;font:700 26px/1.25 Bitter,Georgia,serif;color:#2D6F9D}.nw p{margin:8px 0}.nw label{display:block;margin:12px 0 4px;font-weight:700}.nw input{box-sizing:border-box;width:100%;min-height:52px;padding:10px 14px;border:2px solid #94A3B8;border-radius:12px;background:#fff;color:#1E293B;font:inherit;font-size:19px;-webkit-user-select:text;user-select:text}.nw img{display:block;width:100%;margin:0 0 10px;border:1px solid #CBD5E1}.nw .nw-b{display:block;box-sizing:border-box;width:100%;min-height:52px;margin:10px 0 0;padding:12px;border:2px solid #006276;border-radius:14px;background:#fff;color:#006276;font:700 19px/1.3 "Atkinson Hyperlegible",system-ui,sans-serif;text-align:center;text-decoration:none;text-transform:none;cursor:pointer;box-shadow:none}.nw .nw-haupt{background:#006276;color:#fff}.nw .nw-datei{font-size:17px;color:#475569;overflow-wrap:anywhere}.nw .nw-fehler{color:#A83412;font-weight:700}';
- function zu(){if(!fenster)return;fenster.close();fenster.remove();fenster=null;if(pdf?.url)URL.revokeObjectURL(pdf.url);pdf=null}
+ function zu(){if(!fenster)return;fenster.close();fenster.remove();fenster=null;wer.vorname=wer.nachname=wer.klasse='';daten={zeilen:[],quiz:[]};if(pdf?.url)URL.revokeObjectURL(pdf.url);pdf=null}
  const el=(tag,attr,text)=>{const e=Object.assign(document.createElement(tag),attr);if(text)e.textContent=text;return e};
  const taste=(text,tun,haupt)=>el('button',{type:'button',className:'nw-b'+(haupt?' nw-haupt':''),onclick:tun},text);
  function formular(){
   const f=el('div',{}),fehler=el('p',{className:'nw-fehler'});fehler.setAttribute('role','alert');
-  f.append(el('h2',{},'Dein Lernnachweis'),el('p',{},'Trag deinen Namen ein. Er bleibt nur auf diesem iPad.'));
+  f.append(el('h2',{},'Dein Lernnachweis'),el('p',{},'Name und Klasse stehen im PDF. Das Spiel sendet sie nicht. Beim Schließen werden die Eingaben gelöscht.'));
   for(const [id,text,max] of [['vorname','Vorname',30],['nachname','Nachname',30],['klasse','Klasse (zum Beispiel 8b)',6]]){const i=el('input',{id:'nw-'+id,name:id,type:'text',enterKeyHint:id==='klasse'?'done':'next',value:wer[id],maxLength:max,autocomplete:'off'});i.oninput=()=>{wer[id]=i.value};f.append(el('label',{htmlFor:'nw-'+id},text),i)}
   // kein <form>: in eingebetteten Seiten ohne Rechte wäre das Absenden gesperrt
   const los=taste('Nachweis erstellen',()=>weiter(),true);los.dataset.weiter='';
   f.append(fehler,los,taste('Zurück',zu));
   f.onkeydown=e=>{if(e.key==='Enter'&&e.target.tagName==='INPUT'){e.preventDefault();weiter()}};
-  const weiter=async()=>{for(const i of f.querySelectorAll('input'))wer[i.name]=i.value.trim().replace(/\s+/g,' ');
+  const weiter=async()=>{if(los.disabled)return;for(const i of f.querySelectorAll('input'))wer[i.name]=i.value.trim().replace(/\s+/g,' ');
    if(!teil(wer.vorname)||!teil(wer.nachname)||!teil(wer.klasse)){fehler.textContent='Fülle alle drei Felder aus.';return}
    los.disabled=true;const hier=fenster;try{const p=await erzeugen();if(fenster===hier)fertig(p)}catch{fehler.textContent='Das hat nicht geklappt. Mach ein Bildschirmfoto von deinem Ergebnis.';los.disabled=false}};
   fenster.replaceChildren(f);
@@ -620,8 +634,9 @@ const Nachweis=(()=>{
   teile.push(taste('Name ändern',()=>{if(p.url)URL.revokeObjectURL(p.url);formular()}),taste('Zurück zum Spiel',zu));
   fenster.replaceChildren(...teile);fenster.scrollTop=0;
  }
- function oeffne(){
+ function oeffne(stand){
   if(fenster)return;
+  daten=stand||{zeilen:[],quiz:runden.spiel.slice()};
   if(!document.getElementById('nw-stil'))document.head.append(el('style',{id:'nw-stil'},STIL));
   fenster=el('dialog',{className:'nw'});fenster.setAttribute('aria-label','Lernnachweis');fenster.setAttribute('data-leise','');
   // Tasten im Fenster steuern nicht das Spiel darunter
@@ -629,9 +644,9 @@ const Nachweis=(()=>{
   fenster.addEventListener('cancel',e=>{e.preventDefault();zu()});
   document.body.append(fenster);formular();fenster.showModal();
  }
- document.addEventListener('click',e=>{if(e.target.closest?.('[data-nachweis]')){e.preventDefault();e.stopPropagation();oeffne()}},true);
- addEventListener('message',e=>{if(e.source!==parent||parent===window||e.origin!==location.origin||e.data?.pug!=='schatz'||!e.data.name||wer.vorname)return;wer.vorname=String(e.data.name).slice(0,30);const i=document.getElementById('nw-vorname');if(i&&!i.value)i.value=wer.vorname});
- return{knopf,antwort,oeffne,set logo(v){logo=v}};
+ document.addEventListener('click',e=>{const k=e.target.closest?.('[data-nachweis]');if(k){e.preventDefault();e.stopPropagation();oeffne(JSON.parse(k.dataset.nachweis))}},true);
+ addEventListener('message',e=>{if(!fenster||e.source!==parent||parent===window||e.origin!==location.origin||e.data?.pug!=='schatz'||!e.data.name||wer.vorname)return;wer.vorname=String(e.data.name).slice(0,30);const i=document.getElementById('nw-vorname');if(i&&!i.value)i.value=wer.vorname});
+ return{start,knopf,antwort,oeffne,set logo(v){logo=v}};
 })();
 // NACHWEIS-ENDE
 
@@ -780,7 +795,7 @@ const destinations=['sicherheit','material','proben','bank','protokoll'];
 let state=L.neuer(['li','na','k'][Math.floor(Math.random()*3)]),selected=null,light=false,walking=false,quizFeedback=null,toastTimer,planDraft={frage:'',hypothese:'',variable:''},outDraft={result:'',grund:'',hypStatus:''},obsDraft='',hintLevel=0,seen={},nochmal=false;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const T=(a,b)=>light?b:a;
-const avatar=$('avatar'),logo=$('brand'),fullLogo=logo.getAttribute('src');const circle=logo.getAttribute('data-circle'),sprite=avatar.getAttribute('src');
+const avatar=$('avatar'),logo=$('brand'),fullLogo=logo.getAttribute('src');Nachweis.logo=fullLogo;const circle=logo.getAttribute('data-circle'),sprite=avatar.getAttribute('src');
 // Kleine Zeichnungen für Geräte und Proben, damit man Gegenstände statt Wörter antippt
 const flasche=(f,t)=>'<path d="M17 6h14v9l7 7v17a4 4 0 0 1-4 4H14a4 4 0 0 1-4-4V22l7-7z" fill="#EEF7FB" stroke="#44637A" stroke-width="2.5"/><path d="M12 27h24v11a3 3 0 0 1-3 3H15a3 3 0 0 1-3-3z" fill="'+f+'"/><rect x="15" y="3" width="18" height="6" rx="2" fill="#44637A"/><text x="24" y="38" text-anchor="middle" font-size="12" font-weight="700" fill="#14293A">'+t+'</text>';
 const ICON={brille:'<path d="M3 21q0-8 9-8h24q9 0 9 8v4q0 8-9 8h-3q-5 0-7-5-2-3-4 0-2 5-7 5h-3q-9 0-9-8z" fill="#BFE6F5" stroke="#00677C" stroke-width="3"/><path d="M10 20q2-3 7-3" stroke="#fff" stroke-width="3" fill="none"/>',
@@ -914,9 +929,9 @@ function quiz(){
  if(!q.order){q.order=q.a.map((_,i)=>i);for(let i=q.order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[q.order[i],q.order[j]]=[q.order[j],q.order[i]]}}
  const intro=state.quiz.length===0?'<p class="intro-note">'+esc(state.result===state.unknown?'Dein Ergebnis passt.':'Die Simulation zeigt: X entspricht '+L.ITEMS[state.unknown].name+'. Ein Irrtum gehört zum Forschen, er steht ehrlich in deinem Bericht.')+'</p><p>'+T('Lithium, Natrium und Kalium gehören zur ersten Hauptgruppe. Ihre neutralen Atome haben je ein Außenelektron. Die Flammenfarbe ist dagegen für jedes Element charakteristisch.','Li, Na und K sind eine Familie. Ihre neutralen Atome haben außen je ein Elektron. Die Flammenfarben sind verschieden.')+'</p>':'';
  paint(speaker('Forschung abgeschlossen. Zwei kurze Fragen sichern dein Wissen.')+'<h2>Labor-Check · '+(state.quiz.length+1)+'/2</h2>'+intro+'<h3>'+esc(q.q)+'</h3>'+q.order.map(i=>'<button class="quiz-button" data-ans="'+i+'">'+esc(q.a[i])+'</button>').join(''));
- $('panel').querySelectorAll('[data-ans]').forEach(b=>b.onclick=()=>{const r=act({type:'quiz',id:q.id,answer:+b.dataset.ans});if(r.ok){Nachweis.antwort(q.id==='P-04a'?'Familien':'Verwandte',r.correct);quizFeedback=r;hintLevel=0;render()}});
+ $('panel').querySelectorAll('[data-ans]').forEach(b=>b.onclick=()=>{const r=act({type:'quiz',id:q.id,answer:+b.dataset.ans});if(r.ok){Nachweis.antwort(q.id==='P-04a'?'Elementfamilien':'Außenelektronen und Hauptgruppe',r.correct,q.q,q.a[+b.dataset.ans]);quizFeedback=r;hintLevel=0;render()}});
 }
-function nachweisKnopf(p){const a=p.auswertung;Nachweis.logo=fullLogo;return Nachweis.knopf({spiel:'Labor-Expedition',zeilen:[['Forschungsfrage',esc(p.frage)],['Hypothese',esc(p.hypothese)],...p.beobachtung.map(x=>['Beobachtung '+x.probe,esc(x.text)]),['Zuordnung',a?esc(a.zuordnung):''],['Begründung',a?esc(a.grund):''],['Hypothese geprüft',a?'Sie '+a.hypothesenpruefung:''],['Abgleich',a?esc(a.abgleich):'']]})}
+function nachweisKnopf(p){const a=p.auswertung;return Nachweis.knopf({spiel:'Labor-Expedition',zeilen:[['Versuch',state.team?'Simulation im Team · Rolle '+'ABC'[state.team.role]:'Simulation · Einzelspiel'],['Forschungsfrage',esc(p.frage)],['Hypothese',esc(p.hypothese)],...p.beobachtung.map(x=>['Beobachtung '+x.probe,esc(x.text)]),['Zuordnung',a?esc(a.zuordnung):''],['Begründung',a?esc(a.grund):''],['Hypothese geprüft',a?'Sie '+a.hypothesenpruefung:''],['Abgleich',a?esc(a.abgleich):'']]})}
 function finish(){
  const p=L.protokoll(state);if(!state.fanfare){Ton.eff('ende');state.fanfare=true}logo.src=fullLogo;document.querySelector('.lab-header').classList.remove('live');
  paint('<div class="finish"><img src="'+esc(circle)+'" alt=""><h2>Labor-Fall abgeschlossen</h2><p>Fünf Beobachtungen, ein eigener Forschungsbericht.</p><p>'+esc(p.auswertung?.abgleich||'')+'</p>'+nachweisKnopf(p)+'<button id="show-protocol" class="big">Mein Versuchsprotokoll</button><button id="download" class="big">Protokoll als Datei sichern</button><p class="muted">Die Datei enthält nur deinen Bericht. Kein Leistungsnachweis.</p><button id="again">Neuer Fall</button></div>',false);
@@ -950,7 +965,7 @@ $('pause').onclick=()=>{$('modalcontent').innerHTML='<h2>Pause</h2><p>Deine Hand
 $('lang').before(Ton.knopf());Ton.musik('Labor');
 $('lang').onclick=()=>{light=!light;$('lang').setAttribute('aria-pressed',String(light));document.body.classList.toggle('leicht',light);if(!$('play').hidden)render()};
 $('map').onkeydown=e=>{const dir={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(!dir)return;e.preventDefault();const p=coords[state.station],best=(graph[state.station]||[]).map(k=>{let q=coords[k],x=q[0]-p[0],y=q[1]-p[1];return {k,score:(x*dir[0]+y*dir[1])/Math.hypot(x,y)}}).filter(k=>k.score>.25).sort((a,b)=>b.score-a.score)[0];if(best)go(best.k)};
-function reset(team=null){nochmal=false;state=team||L.neuer(['li','na','k'][Math.floor(Math.random()*3)]);$('mission').textContent=team?'Fall '+team.team.code+' · Rolle '+'ABC'[team.team.role]+' / '+team.team.size:'Die Probe X';L.QUESTIONS.forEach(q=>delete q.order);selected=null;quizFeedback=null;seen={};planDraft={frage:'',hypothese:'',variable:''};outDraft={result:'',grund:'',hypStatus:''};obsDraft='';hintLevel=0;logo.src=circle;document.querySelector('.lab-header').classList.add('live');render()}
+function reset(team=null){Nachweis.start();nochmal=false;state=team||L.neuer(['li','na','k'][Math.floor(Math.random()*3)]);$('mission').textContent=team?'Fall '+team.team.code+' · Rolle '+'ABC'[team.team.role]+' / '+team.team.size:'Die Probe X';L.QUESTIONS.forEach(q=>delete q.order);selected=null;quizFeedback=null;seen={};planDraft={frage:'',hypothese:'',variable:''};outDraft={result:'',grund:'',hypStatus:''};obsDraft='';hintLevel=0;logo.src=circle;document.querySelector('.lab-header').classList.add('live');render()}
 $('teamlos').onclick=()=>{const v=$('teamwahl').value,c=$('fallnr').value.trim();if(!/^[1-9][0-9]{2}$/.test(c)){toast('Wählt gemeinsam eine Zahl von 100 bis 999.');$('fallnr').focus();return}begin(L.teamfall(c,+v[0],+v[1]))};
 $('start').onclick=()=>begin(null);
 function begin(team){Ton.eff('start');$('welcome').hidden=true;$('play').hidden=false;$('journal').hidden=$('pause').hidden=false;reset(team)};
@@ -1042,9 +1057,19 @@ const $=i=>document.getElementById(i),leicht=()=>document.body.classList.contain
 let notiz='',s,wahl='',grund='',meldung='',alsText=false,gruende=[],rueckblick=null,torFehler=0;
 const flamme=(k,t)=>'<figure class="mini"><div class="flame" style="--flame:'+FARBE[k][0]+'"></div><figcaption>'+t+(alsText?'<small>'+FARBE[k][1]+'</small>':'')+'</figcaption></figure>';
 function mischen(){gruende=Object.keys(GRUND);for(let i=gruende.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[gruende[i],gruende[j]]=[gruende[j],gruende[i]]}}
+function blindNachweis(){
+ // Je Schritt das letzte Urteil samt Rückmeldung, auch bei einer Auflösung.
+ const letzte=new Map(s.log.map(x=>[x.nr+(x.frisch?' · Wiederholung':''),x]));
+ const zeilen=[['Blindprobe',s.team?'Simulation im Team · Rolle '+'ABC'[s.team.role]:'Simulation · Einzelspiel'],
+  ['Beim ersten Versuch belegt',s.erst+' von 4 Entscheidungen']];
+ for(const [nr,x] of letzte){
+  zeilen.push(['Fall '+nr,x.urteil+' · '+x.grund],['Rückmeldung',x.feedback]);
+ }
+ return Nachweis.knopf({spiel:'Labor-Expedition',zeilen});
+}
 function zeigen(){
  const box=$('blind');
- if(s.fertig&&!rueckblick){box.innerHTML='<div class="box blind-box finish"><h2>Spurensuche abgeschlossen</h2><p><b>'+s.erst+' von 4</b> Entscheidungen waren beim ersten Versuch belegt.</p><p>Ein Beleg zählt erst, wenn die Kontrolle stimmt. Manchmal ist „noch offen“ die beste Antwort.</p><p class="muted">Vereinfachte Simulation. Gelb kann auf Natrium hinweisen, auch wenn die Probe ein anderes Salz enthält. Keine Versuchsanleitung.</p><button id="b-save" class="big">Mein Protokoll als TXT sichern</button><p id="b-saved" role="status"></p><button id="b-neu" class="big">Noch einmal spielen</button><button id="b-zurueck">Zum Labor</button></div>';$('b-save').onclick=()=>{
+ if(s.fertig&&!rueckblick){box.innerHTML='<div class="box blind-box finish"><h2>Spurensuche abgeschlossen</h2><p><b>'+s.erst+' von 4</b> Entscheidungen waren beim ersten Versuch belegt.</p><p>Ein Beleg zählt erst, wenn die Kontrolle stimmt. Manchmal ist „noch offen“ die beste Antwort.</p><p class="muted">Vereinfachte Simulation. Gelb kann auf Natrium hinweisen, auch wenn die Probe ein anderes Salz enthält. Keine Versuchsanleitung.</p>'+blindNachweis()+'<button id="b-save" class="big">Mein Protokoll als TXT sichern</button><p id="b-saved" role="status"></p><button id="b-neu" class="big">Noch einmal spielen</button><button id="b-zurueck">Zum Labor</button></div>';$('b-save').onclick=()=>{
  const link=document.createElement('a'),url=URL.createObjectURL(new Blob([bericht(s)],{type:'text/plain;charset=utf-8'}));
  link.href=url;link.download='pug-blindprobe.txt';document.body.appendChild(link);link.click();link.remove();
  setTimeout(()=>URL.revokeObjectURL(url),4000);$('b-saved').textContent='Prüfe in Dateien, ob dein Bericht gespeichert ist.';
@@ -1093,7 +1118,7 @@ function zeigen(){
   zeigen()
  };
 }
-function start(team){notiz='';torFehler=0;s=team||neu([Math.floor(Math.random()*3),Math.floor(Math.random()*3)]);rueckblick=null;wahl=grund=meldung='';mischen();root.Ton?.eff('start');$('welcome').hidden=true;$('blind').hidden=false;$('mission').textContent='Die gestörte Blindprobe';zeigen();scrollTo(0,0)}
+function start(team){Nachweis.start();notiz='';torFehler=0;s=team||neu([Math.floor(Math.random()*3),Math.floor(Math.random()*3)]);rueckblick=null;wahl=grund=meldung='';mischen();root.Ton?.eff('start');$('welcome').hidden=true;$('blind').hidden=false;$('mission').textContent='Die gestörte Blindprobe';zeigen();scrollTo(0,0)}
 function ende(){$('blind').hidden=true;$('welcome').hidden=false;$('mission').textContent='Die Probe X'}
 $('blindlos').onclick=()=>start(null);
 if($('blindteam'))$('blindteam').onclick=()=>{

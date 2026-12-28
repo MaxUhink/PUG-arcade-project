@@ -93,3 +93,12 @@ Nach Änderungen `python3 09_Quizfragen/aktualisiere_spiele.py` aus dem Reposito
 | `uebEnde(id, richtig, gesamt)` | Abschluss einer Übungsrunde, Knopf inklusive |
 
 **Neues Spiel:** `// NACHWEIS-ANFANG` und `// NACHWEIS-ENDE` vor `// GEMEINSAM-ANFANG` setzen, am Spielende `Nachweis.knopf` einbauen, Spiel in [test_nachweis.cjs](../../../06_Projektergebnisse/tests/test_nachweis.cjs) ergänzen.
+
+### Runden im Nachweis · R-52
+
+28.12.2026, 03:33 Uhr · ChatGPT · Prototyp
+
+- Bei jedem neuen Spiel oder Übungsstart einmal `Nachweis.start()` aufrufen, auch nach einem Abbruch. Beim Fortsetzen, Sprachwechsel oder Neuzeichnen bleibt die Liste bestehen.
+- `Nachweis.antwort(ziel, richtig, frage, wahl)` hält die tatsächlich gewählte Antwort fest. Die gemeinsame Quizfunktion erledigt das automatisch. Bei parallelen Übungen durchgängig denselben Bereich verwenden. Für die Edelsteine gilt `stein`, für das Klassenlabor `klasse`, sonst `spiel`. Bei `start` ist der Bereich das erste Argument, bei `antwort` das fünfte und bei `knopf` das zweite.
+- Jeder Knopf enthält den Stand dieser Runde. Name und Klasse werden erst im Dialog ergänzt. Beim Schließen löscht das Spiel die Eingaben. Eine neu geöffnete Plattformansicht kann den Lobby-Vornamen wieder einsetzen. Gesicherte oder geteilte Dateien bleiben bestehen.
+- [Zusatzprüfung](../../../06_Projektergebnisse/tests/test_r52.cjs) mit Playwright und Chromium. Die PDF-Seiten sind Bilder, daher sind Textsuche und Vorlesen im fertigen PDF eingeschränkt.

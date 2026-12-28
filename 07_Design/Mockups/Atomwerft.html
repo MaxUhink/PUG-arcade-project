@@ -563,24 +563,28 @@ return{set beiWahl(f){beiWahl=f},musik,eff,knopf,begrenzen,setze,wecken,STUECK,
 // Name und Klasse bleiben im Arbeitsspeicher dieses Tabs. Sie werden weder gespeichert noch übertragen.
 // Aufruf im Spiel: Nachweis.knopf({zeilen:[['Punkte',120]]}) liefert den Knopf, Nachweis.antwort('Lernziel',true) zählt Quizfragen.
 const Nachweis=(()=>{
- const quiz=[],wer={vorname:'',nachname:'',klasse:''},B=1240,H=1754,RAND=96;
- let daten={zeilen:[]},logo='',fenster=null,pdf=null;
+ const runden={spiel:[],stein:[],klasse:[]},wer={vorname:'',nachname:'',klasse:''},B=1240,H=1754,RAND=96;
+ let daten={zeilen:[],quiz:[]},logo='',fenster=null,pdf=null;
  const spielName=()=>daten.spiel||document.title.split(/\s*[·|]\s*/)[0].trim();
  // Spieltexte enthalten teils HTML in zwei Sprachfassungen. Ins PDF kommt nur die sichtbare.
  function klartext(x){const d=new DOMParser().parseFromString(String(x??''),'text/html');d.querySelectorAll(document.body.classList.contains('leicht')?'.n':'.e').forEach(e=>e.remove());return d.body.textContent.replace(/\s+/g,' ').trim()}
  const teil=s=>s.normalize('NFC').trim().replace(/\s+/g,'-').replace(/[^\p{L}\p{N}-]/gu,'');
  const dateiname=()=>['PUG',teil(spielName()),teil(wer.nachname),teil(wer.vorname)].join('_')+'.pdf';
- const antwort=(ziel,ok)=>{quiz.push({ziel,ok:!!ok})};
- function knopf(d){daten=d||{zeilen:[]};return'<button type="button" class="big nw-knopf" data-nachweis>Ergebnis als PDF sichern</button>'}
+ // Getrennte Listen für parallele Übungen. Der Knopf hält seinen eigenen Stand fest.
+ const start=(art='spiel')=>{runden[art]=[]};
+ const antwort=(ziel,ok,frage='',wahl='',art='spiel')=>{runden[art].push({ziel,ok:!!ok,frage,wahl})};
+ function knopf(d,art='spiel'){
+  const stand=JSON.stringify({...d,quiz:runden[art]}).replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;');
+  return '<button type="button" class="big nw-knopf" data-nachweis="'+stand+'">Ergebnis als PDF sichern</button>'}
 
  // ---------- Blatt zeichnen ----------
  const FARBEN=['#2D6F9D','#00809A','#4F90B0','#84A717','#F2B409','#EA9300','#D64317','#AA2A8A'];
  const serif=g=>`700 ${g}px Bitter, Georgia, serif`,sans=(g,f=400)=>`${f} ${g}px "Atkinson Hyperlegible", system-ui, sans-serif`;
  function umbrechen(g,text,breite){const zeilen=[];let z='';for(let w of text.split(' ')){while(g.measureText(w).width>breite){let n=w.length;while(n>1&&g.measureText(w.slice(0,n)).width>breite)n--;if(z){zeilen.push(z);z=''}zeilen.push(w.slice(0,n));w=w.slice(n)}const t=z?z+' '+w:w;if(g.measureText(t).width>breite){zeilen.push(z);z=w}else z=t}if(z)zeilen.push(z);return zeilen}
  function blaetter(bild,jetzt){
-  const seiten=[];let g,y;
+  const seiten=[],quiz=daten.quiz;let g,y;
   const datum=jetzt.toLocaleDateString('de-DE',{day:'2-digit',month:'2-digit',year:'numeric'}),zeit=jetzt.toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'});
-  const schreib=(t,x,yy,font,farbe='#1E293B',aus='left')=>{g.font=font;g.fillStyle=farbe;g.textAlign=aus;g.fillText(t,x,yy)};
+  const schreib=(t,x,yy,font,farbe='#1E293B',aus='left')=>{g.font=font;g.fillStyle=farbe;g.textAlign=aus;g.fillText(t,x,yy,B-2*RAND)};
   const neu=()=>{const c=document.createElement('canvas');c.width=B;c.height=H;g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,B,H);FARBEN.forEach((f,i)=>{g.fillStyle=f;g.fillRect(i*B/8,0,B/8+1,26);g.fillRect(i*B/8,H-26,B/8+1,26)});
    schreib(`${wer.vorname} ${wer.nachname} · Klasse ${wer.klasse} · ${spielName()}`,RAND,H-92,sans(22),'#475569');schreib('Auf dem Gerät erstellt. Name und Klasse selbst eingetragen. Kein benoteter Leistungsnachweis.',RAND,H-58,sans(22),'#475569');seiten.push(c);y=110};
   const platz=h=>{if(y+h>H-150){neu();y+=20}};
@@ -595,13 +599,23 @@ const Nachweis=(()=>{
   g.fillStyle='#fff';g.beginPath();g.arc(B/2,y,52,0,7);g.fill();g.fillStyle='#EA9300';g.beginPath();for(let i=0;i<10;i++){const r=i%2?17:40,w=i*Math.PI/5;g[i?'lineTo':'moveTo'](B/2+r*Math.sin(w),y-r*Math.cos(w))}g.fill();g.restore();
   y+=128;const name=`${wer.vorname} ${wer.nachname}`;let gr=68;g.font=serif(gr);while(gr>30&&g.measureText(name).width>B-2*RAND){g.font=serif(--gr)}schreib(name,B/2,y,serif(gr),'#1E293B','center');
   y+=56;schreib(`Klasse ${wer.klasse} · ${datum}, ${zeit} Uhr`,B/2,y,sans(32),'#475569','center');
-  if(daten.zeilen.length){ueberschrift('Ergebnis im Spiel');
+  if(daten.zeilen.length){ueberschrift('Ergebnis dieser Runde');
    // Bezeichnung links, Wert daneben. So passt der Nachweis meist auf eine Seite.
    for(const [was,wert] of daten.zeilen){const w=klartext(wert);if(!w)continue;const links=(g.font=sans(26,700),umbrechen(g,klartext(was),360)),rechts=(g.font=sans(29),umbrechen(g,w,B-2*RAND-390)),n=Math.max(links.length,rechts.length);
     platz(Math.min(n,3)*40+10);y+=10;for(let i=0;i<n;i++){platz(40);y+=40;if(links[i])schreib(links[i],RAND,y,sans(26,700),'#475569');if(rechts[i])schreib(rechts[i],RAND+390,y,sans(29))}}}
-  if(quiz.length){ueberschrift('Quizfragen seit dem Öffnen des Spiels');const ziele=new Map();for(const q of quiz){const z=ziele.get(q.ziel)||[0,0];z[0]+=q.ok;z[1]++;ziele.set(q.ziel,z)}
-   y+=12;absatz(`${quiz.filter(q=>q.ok).length} von ${quiz.length} richtig`,sans(34,700),'#1E293B',46);
-   for(const [ziel,[r,n]] of ziele)absatz(`${r===n?'✓':'↻'}  ${klartext(ziel)}: ${r} von ${n}`,sans(29),r===n?'#4B6408':'#8A5300',44)}
+  if(quiz.length){
+   ueberschrift('Meine Antworten in dieser Runde');
+   const summe=`${quiz.filter(q=>q.ok).length} von ${quiz.length} richtig`;
+   if(!daten.zeilen.some(([,wert])=>String(wert).endsWith(summe)))absatz(summe,sans(34,700),'#1E293B',46);
+   quiz.forEach(({ziel,ok,frage,wahl},i)=>{
+    const text=klartext(frage),antworttext=wahl?'Gewählt · '+klartext(wahl):'';
+    g.font=sans(27);
+    platz(56+37*(umbrechen(g,text,B-2*RAND).length+umbrechen(g,antworttext,B-2*RAND).length));
+    y+=12;absatz(`${i+1}. ${klartext(ziel)} · ${ok?'Richtig':'Noch üben'}`,sans(28,700),ok?'#4B6408':'#8A5300',40);
+    if(text)absatz(text,sans(27),'#1E293B',37);
+    if(antworttext)absatz(antworttext,sans(27),'#475569',37);
+   });
+  }
   return seiten;
  }
 
@@ -631,18 +645,18 @@ const Nachweis=(()=>{
 
  // ---------- Fenster ----------
  const STIL='.nw{box-sizing:border-box;width:min(560px,94vw);max-height:92vh;overflow:auto;border:0;border-radius:22px;padding:22px;background:#fff;color:#1E293B;font:400 18px/1.5 "Atkinson Hyperlegible",system-ui,sans-serif;text-align:left;box-shadow:0 24px 60px #0007}.nw::backdrop{background:#0b1726b3}.nw h2{margin:0 0 8px;font:700 26px/1.25 Bitter,Georgia,serif;color:#2D6F9D}.nw p{margin:8px 0}.nw label{display:block;margin:12px 0 4px;font-weight:700}.nw input{box-sizing:border-box;width:100%;min-height:52px;padding:10px 14px;border:2px solid #94A3B8;border-radius:12px;background:#fff;color:#1E293B;font:inherit;font-size:19px;-webkit-user-select:text;user-select:text}.nw img{display:block;width:100%;margin:0 0 10px;border:1px solid #CBD5E1}.nw .nw-b{display:block;box-sizing:border-box;width:100%;min-height:52px;margin:10px 0 0;padding:12px;border:2px solid #006276;border-radius:14px;background:#fff;color:#006276;font:700 19px/1.3 "Atkinson Hyperlegible",system-ui,sans-serif;text-align:center;text-decoration:none;text-transform:none;cursor:pointer;box-shadow:none}.nw .nw-haupt{background:#006276;color:#fff}.nw .nw-datei{font-size:17px;color:#475569;overflow-wrap:anywhere}.nw .nw-fehler{color:#A83412;font-weight:700}';
- function zu(){if(!fenster)return;fenster.close();fenster.remove();fenster=null;if(pdf?.url)URL.revokeObjectURL(pdf.url);pdf=null}
+ function zu(){if(!fenster)return;fenster.close();fenster.remove();fenster=null;wer.vorname=wer.nachname=wer.klasse='';daten={zeilen:[],quiz:[]};if(pdf?.url)URL.revokeObjectURL(pdf.url);pdf=null}
  const el=(tag,attr,text)=>{const e=Object.assign(document.createElement(tag),attr);if(text)e.textContent=text;return e};
  const taste=(text,tun,haupt)=>el('button',{type:'button',className:'nw-b'+(haupt?' nw-haupt':''),onclick:tun},text);
  function formular(){
   const f=el('div',{}),fehler=el('p',{className:'nw-fehler'});fehler.setAttribute('role','alert');
-  f.append(el('h2',{},'Dein Lernnachweis'),el('p',{},'Trag deinen Namen ein. Er bleibt nur auf diesem iPad.'));
+  f.append(el('h2',{},'Dein Lernnachweis'),el('p',{},'Name und Klasse stehen im PDF. Das Spiel sendet sie nicht. Beim Schließen werden die Eingaben gelöscht.'));
   for(const [id,text,max] of [['vorname','Vorname',30],['nachname','Nachname',30],['klasse','Klasse (zum Beispiel 8b)',6]]){const i=el('input',{id:'nw-'+id,name:id,type:'text',enterKeyHint:id==='klasse'?'done':'next',value:wer[id],maxLength:max,autocomplete:'off'});i.oninput=()=>{wer[id]=i.value};f.append(el('label',{htmlFor:'nw-'+id},text),i)}
   // kein <form>: in eingebetteten Seiten ohne Rechte wäre das Absenden gesperrt
   const los=taste('Nachweis erstellen',()=>weiter(),true);los.dataset.weiter='';
   f.append(fehler,los,taste('Zurück',zu));
   f.onkeydown=e=>{if(e.key==='Enter'&&e.target.tagName==='INPUT'){e.preventDefault();weiter()}};
-  const weiter=async()=>{for(const i of f.querySelectorAll('input'))wer[i.name]=i.value.trim().replace(/\s+/g,' ');
+  const weiter=async()=>{if(los.disabled)return;for(const i of f.querySelectorAll('input'))wer[i.name]=i.value.trim().replace(/\s+/g,' ');
    if(!teil(wer.vorname)||!teil(wer.nachname)||!teil(wer.klasse)){fehler.textContent='Fülle alle drei Felder aus.';return}
    los.disabled=true;const hier=fenster;try{const p=await erzeugen();if(fenster===hier)fertig(p)}catch{fehler.textContent='Das hat nicht geklappt. Mach ein Bildschirmfoto von deinem Ergebnis.';los.disabled=false}};
   fenster.replaceChildren(f);
@@ -660,8 +674,9 @@ const Nachweis=(()=>{
   teile.push(taste('Name ändern',()=>{if(p.url)URL.revokeObjectURL(p.url);formular()}),taste('Zurück zum Spiel',zu));
   fenster.replaceChildren(...teile);fenster.scrollTop=0;
  }
- function oeffne(){
+ function oeffne(stand){
   if(fenster)return;
+  daten=stand||{zeilen:[],quiz:runden.spiel.slice()};
   if(!document.getElementById('nw-stil'))document.head.append(el('style',{id:'nw-stil'},STIL));
   fenster=el('dialog',{className:'nw'});fenster.setAttribute('aria-label','Lernnachweis');fenster.setAttribute('data-leise','');
   // Tasten im Fenster steuern nicht das Spiel darunter
@@ -669,9 +684,9 @@ const Nachweis=(()=>{
   fenster.addEventListener('cancel',e=>{e.preventDefault();zu()});
   document.body.append(fenster);formular();fenster.showModal();
  }
- document.addEventListener('click',e=>{if(e.target.closest?.('[data-nachweis]')){e.preventDefault();e.stopPropagation();oeffne()}},true);
- addEventListener('message',e=>{if(e.source!==parent||parent===window||e.origin!==location.origin||e.data?.pug!=='schatz'||!e.data.name||wer.vorname)return;wer.vorname=String(e.data.name).slice(0,30);const i=document.getElementById('nw-vorname');if(i&&!i.value)i.value=wer.vorname});
- return{knopf,antwort,oeffne,set logo(v){logo=v}};
+ document.addEventListener('click',e=>{const k=e.target.closest?.('[data-nachweis]');if(k){e.preventDefault();e.stopPropagation();oeffne(JSON.parse(k.dataset.nachweis))}},true);
+ addEventListener('message',e=>{if(!fenster||e.source!==parent||parent===window||e.origin!==location.origin||e.data?.pug!=='schatz'||!e.data.name||wer.vorname)return;wer.vorname=String(e.data.name).slice(0,30);const i=document.getElementById('nw-vorname');if(i&&!i.value)i.value=wer.vorname});
+ return{start,knopf,antwort,oeffne,set logo(v){logo=v}};
 })();
 // NACHWEIS-ENDE
 // GEMEINSAM-ANFANG
@@ -801,10 +816,10 @@ document.addEventListener('click',e=>{if(e.target.closest('[data-regeln]'))zeige
 // Jede neue Rückmeldung richtig oder noch nicht klingt einmal. #meld und #amt werden im Modellstudio ständig neu gezeichnet und klingen dort eigens.
 new MutationObserver(l=>{for(const m of l)for(const n of m.addedNodes){const r=n.nodeType===1&&(n.matches('.rueck')?n:n.querySelector('.rueck'));if(r&&r.matches('.gut,.noch')&&!r.closest('#meld,#amt'))Ton.eff(r.matches('.gut')?'richtig':'falsch')}}).observe(document.body,{childList:true,subtree:true});
 // Quizfrage: Das Spiel stellt zeigeDialog(html) bereit und erfährt über nachAntwort(ziel, richtig) das Ergebnis.
-function frage(q,kopf,knopf,fertig){const a=mix(q[2].map((x,i)=>[x,i===q[3]]));
+function frage(q,kopf,knopf,fertig,artNachweis='spiel'){const a=mix(q[2].map((x,i)=>[x,i===q[3]]));
  zeigeDialog(`<div class="quiz"><p class="ueber">${kopf}</p><h2>${q[1]}</h2><div class="ans">${a.map((x,j)=>`<button><i>${'ABCD'[j]}</i><span>${x[0]}</span></button>`).join('')}</div><div id="fb" role="status"></div>${hilfeKarte(hilfeZu(q),leicht)}${psBlatt(/^Suche|Suche die/.test(q[1]))}</div>`);
  const bs=[...document.querySelectorAll('.ans button')],c=a.findIndex(x=>x[1]);
- bs.forEach((b,j)=>b.onclick=()=>{const ok=j===c;bs.forEach(x=>x.disabled=true);bs[c].classList.add('ok');bs[c].append(' ✓');if(!ok){b.classList.add('no');b.append(' ✗')}nachAntwort(nr(q),ok);Nachweis.antwort(SCHATZ[nr(q)]?.[0]||'Lernziel '+nr(q),ok);melde({pug:'antwort',ok});Ton.eff(ok?'richtig':'falsch');if(ok)konfetti(26);
+ bs.forEach((b,j)=>b.onclick=()=>{const ok=j===c;bs.forEach(x=>x.disabled=true);bs[c].classList.add('ok');bs[c].append(' ✓');if(!ok){b.classList.add('no');b.append(' ✗')}Nachweis.antwort(SCHATZ[nr(q)]?.[0]||'Lernziel '+nr(q),ok,q[1],a[j][0],artNachweis);nachAntwort(nr(q),ok);melde({pug:'antwort',ok});Ton.eff(ok?'richtig':'falsch');if(ok)konfetti(26);
   $('fb').innerHTML=`<div class="rueck mit ${ok?'gut':'noch'}"><img src="${BILD[ok?'atomi-jubel':'atomi-denk']}" alt=""><p><b>${ok?'✓ Richtig.':'↻ Noch nicht ganz. Richtig ist '+'ABCD'[c]+'.'}</b> ${q[4]}</p></div><button class="big" id="nx">${knopf(ok)}</button>`;$('nx').onclick=()=>fertig(ok);$('nx').scrollIntoView({block:'nearest'})})}
 // Voll-Logo auf Start- und Abschlussseiten (Überschrift mit class="voll"), sonst der Farbkreis
 function kopfLogo(){const st=!!$('dc').querySelector('.start');$('dc').classList.toggle('blatt',!st);if($('dlg')){$('dlg').classList.toggle('start',st);$('dlg').style.backgroundImage=st?`url(${BILD.held})`:''}const g=!!$('dc').querySelector('.voll'),l=$('logo');l.src=g?LOGO:'data:image/svg+xml;base64,'+KREIS;l.className=g?'':'klein';l.alt=g?'Peter-Ustinov-Gesamtschule Monheim am Rhein':''}
@@ -867,10 +882,10 @@ function kammer(){document.querySelector('.kammer')?.remove();const n=SZ.filter(
  d.classList.add('kammer');d.firstChild.style.width='min(100%,820px)';
  d.querySelectorAll('[data-stein]').forEach(b=>b.onclick=()=>{const z=+b.dataset.stein;if(hat(schatz.bits,z)){Ton.eff('stein',z);return steinFrage(z)}popup(`<img src="${BILD['atomi-denk']}" alt=""><h2>Noch versteckt</h2><p>Diesen Edelstein findest du in: <b>${Object.keys(FUNDORT).filter(k=>FUNDORT[k].includes(z)).join(', ')}</b>.</p><button class="big" data-zu>Alles klar!</button>`)})}
 // Merksatz und alle Übungsfragen zu einem Ziel, im Fenster, damit das Spiel dahinter unverändert bleibt
-function steinFrage(z,liste=mix(POOL.filter(q=>nr(q)===z)),i=0,gut=0){const q=liste[i];if(!q){popup(`<img src="${BILD['atomi-jubel']}" alt=""><h2>${gut} von ${liste.length} richtig</h2>${Nachweis.knopf({zeilen:[['Edelstein-Übung',(SCHATZ[z]?.[0]||'Lernziel '+z)+': '+gut+' von '+liste.length+' richtig']]})}<p>${gut===liste.length?'Diesen Edelstein hast du auf Hochglanz poliert!':'Schau dir den Merksatz noch einmal an und versuch es später wieder.'}</p><button class="big" data-zu>Zur Schatzkammer</button>`);if(gut===liste.length)konfetti();return}
+function steinFrage(z,liste=mix(POOL.filter(q=>nr(q)===z)),i=0,gut=0){if(!i)Nachweis.start('stein');const q=liste[i];if(!q){popup(`<img src="${BILD['atomi-jubel']}" alt=""><h2>${gut} von ${liste.length} richtig</h2>${Nachweis.knopf({zeilen:[['Edelstein-Übung',(SCHATZ[z]?.[0]||'Lernziel '+z)+': '+gut+' von '+liste.length+' richtig']]},'stein')}<p>${gut===liste.length?'Diesen Edelstein hast du auf Hochglanz poliert!':'Schau dir den Merksatz noch einmal an und versuch es später wieder.'}</p><button class="big" data-zu>Zur Schatzkammer</button>`);if(gut===liste.length)konfetti();return}
  const a=mix(q[2].map((x,j)=>[x,j===q[3]])),d=popup(`<div class="quiz" style="text-align:left"><details class="abruf" ${leicht?"open":""}><summary>Merksatz als Hilfe</summary><div class="merk"><img src="${steinBild(z)}" alt=""><span><b>${SCHATZ[z][0]}.</b> ${SCHATZ[z][1]}</span></div></details><p class="ueber">Frage ${i+1} von ${liste.length}</p><h2>${q[1]}</h2><div class="ans">${a.map((x,j)=>`<button><i>${'ABCD'[j]}</i><span>${x[0]}</span></button>`).join('')}</div><div class="fb" role="status"></div><div class="row"><button data-zu>Aufhören</button></div></div>`),bs=[...d.querySelectorAll('.ans button')],c=a.findIndex(x=>x[1]);
  d.firstChild.style.width='min(100%,720px)';
- bs.forEach((b,j)=>b.onclick=()=>{const ok=j===c;bs.forEach(x=>x.disabled=true);bs[c].classList.add('ok');Ton.eff(ok?'richtig':'falsch');bs[c].append(' ✓');if(!ok){b.classList.add('no');b.append(' ✗');d.querySelector('.abruf').open=true}else konfetti(20);const f=d.querySelector('.fb');f.innerHTML=`<div class="rueck mit ${ok?'gut':'noch'}"><img src="${BILD[ok?'atomi-jubel':'atomi-denk']}" alt=""><p><b>${ok?'✓ Richtig.':'↻ Noch nicht ganz. Richtig ist '+'ABCD'[c]+'.'}</b> ${q[4]}</p></div><button class="big" data-zu>Weiter</button>`;const w=f.querySelector('button');w.addEventListener('click',()=>steinFrage(z,liste,i+1,gut+ok));w.scrollIntoView({block:'nearest'})})}
+ bs.forEach((b,j)=>b.onclick=()=>{const ok=j===c;bs.forEach(x=>x.disabled=true);bs[c].classList.add('ok');Nachweis.antwort(SCHATZ[z][0],ok,q[1],a[j][0],'stein');Ton.eff(ok?'richtig':'falsch');bs[c].append(' ✓');if(!ok){b.classList.add('no');b.append(' ✗');d.querySelector('.abruf').open=true}else konfetti(20);const f=d.querySelector('.fb');f.innerHTML=`<div class="rueck mit ${ok?'gut':'noch'}"><img src="${BILD[ok?'atomi-jubel':'atomi-denk']}" alt=""><p><b>${ok?'✓ Richtig.':'↻ Noch nicht ganz. Richtig ist '+'ABCD'[c]+'.'}</b> ${q[4]}</p></div><button class="big" data-zu>Weiter</button>`;const w=f.querySelector('button');w.addEventListener('click',()=>steinFrage(z,liste,i+1,gut+ok));w.scrollIntoView({block:'nearest'})})}
 // GEMEINSAM-ENDE
 const root=$('dc'),range=n=>Array.from({length:n},(_,i)=>i);
 const sy='– H He Li Be B C N O F Ne Na Mg Al Si P S Cl Ar'.split(' '),names='– Wasserstoff Helium Lithium Beryllium Bor Kohlenstoff Stickstoff Sauerstoff Fluor Neon Natrium Magnesium Aluminium Silicium Phosphor Schwefel Chlor Argon'.split(' '),roman='– I II III IV V VI VII VIII'.split(' ');
@@ -956,7 +971,7 @@ const flights=[[2,4,0],[3,7,1],[6,12,2],[8,18,0],[11,23,1],[17,35,2]];
 const particles=['Proton','Neutron','Elektron'],codes=['p⁺','n⁰','e⁻'];
 function chooseFlight(){
 render(startPage('hangar')+'<div class="box win"><div class="caption">Frachtflug · 1 Person</div><div style="max-width:290px;margin:auto">'+jet('He')+'</div><h2>Fülle die letzte Lücke</h2><p>'+T("In jedem Atom fehlt eine Teilchensorte. Flieg auf die Bahn mit dem richtigen Paket!","Es fehlen Teilchen. Tippe auf das richtige Paket. Z = Ordnungszahl (Protonen). A = Massenzahl (Protonen und Neutronen).")+'</p><p class="soft">'+T("Z heißt Ordnungszahl, A heißt Massenzahl. Im Sprint hast du acht Sekunden.","Beim Sprint hast du 8 Sekunden. Ohne Zeitdruck kannst du in Ruhe wählen. Du kannst jeden Flug wiederholen.")+'</p><div class="bar">'+button('Ohne Zeitdruck',()=>flyStart(false),'go')+button('Sprint · 8 s',()=>flyStart(true))+'</div><p class="note">'+T("Die Fracht ist nur ein Modell.","Du sammelst Teile für ein Modell. Die Teile sind noch kein Atom.")+'</p></div>')}
-function flyStart(timed){Ton.eff('start');state={timed,i:0,stars:0,streak:0};newFlight()}
+function flyStart(timed){Nachweis.start();Ton.eff('start');state={timed,i:0,stars:0,streak:0};newFlight()}
 function newFlight(){
 const f=state,[z,a,base]=f.i===4?mix([[11,23,2],[12,24,2],[13,27,2]])[0]:flights[f.i],target=[z,a-z,z];
 let missing=f.i<2?base:f.i===4?2:f.i===5?1:Math.floor(Math.random()*3),qty=Math.min(target[missing],1+Math.floor(Math.random()*Math.min(3,f.i+1)));
@@ -997,7 +1012,7 @@ document.addEventListener('click',e=>{if(e.target.closest('.schalter')&&mode==='
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&mode==='flight'&&state.timed&&!state.done){state.paused=true;flightView()}});
 document.addEventListener('keydown',e=>{if(mode==='flight'&&['1','2','3'].includes(e.key))steer(+e.key-1)});
 const tour=[2,3,8,10,11,12,17,18];
-function dockStart(extra){Ton.eff('start');state={seq:extra?mix(range(18).map(i=>i+1)).slice(0,8):tour.slice(),i:0,stars:0,extra};dockNext()}
+function dockStart(extra){Nachweis.start();Ton.eff('start');state={seq:extra?mix(range(18).map(i=>i+1)).slice(0,8):tour.slice(),i:0,stars:0,extra};dockNext()}
 function dockNext(){let f=state;if(f.i===8){finish('Dock 18',f.stars+' von 8 Sternen',T("Bei Lithium und Natrium beginnt eine neue Periode. Erstmals ist die nächste Schale besetzt. Beide haben wieder ein Außenelektron. So wiederholt sich das Muster der Hauptgruppen.","Bei Lithium und Natrium beginnt eine neue Zeile. Beide haben ein Elektron ganz außen. Darum stehen sie in derselben Spalte."),()=>dockStart(false),'<p>'+button('Zufällige Route',()=>dockStart(true))+'</p>');return}
 Object.assign(f,{z:f.seq[f.i],phase:0,clean:true,note:'',wrong:false,link:false});dockView()}
 function dockShell(k){let f=state;if(f.phase!==0)return;let n=shells(f.z).length;
@@ -1041,7 +1056,7 @@ if(phase===2)s+=button(i===7?'Auswertung →':'Weiter →',()=>{f.i++;
  else dockNext()},'go');
 render(s+'</div>'+(phase!==2?dockHelp(f):extraWissen()))}
 function pairMenu(){render(startPage('pairMenu')+'<section class="win box"><div class="caption">Funkschatten</div><h2>Wer sendet auf derselben Frequenz?</h2><p>'+T("Decke zwei Karten auf. Gleich viele Außenelektronen? Dann sind es Geschwister!","Drehe zwei Karten um. Zähle die Elektronen ganz außen. Ist die Zahl gleich? Dann gehören beide in dieselbe Spalte.")+'</p><p class="soft">'+T("Den Punkt gibt es für die richtige Hauptgruppe. Zu zweit reicht ein iPad.","Wähle auch die richtige Spalte. Zu zweit wechselt ihr nach jedem Versuch. Ihr braucht nur ein iPad.")+'</p><div class="bar">'+button('Alleine',()=>pairStart(false),'go')+button('Zu zweit',()=>pairStart(true))+'</div></section>')}
-function pairStart(duo){Ton.eff('start');let base=[1,2,7,8,...mix([3,4,5,6]).slice(0,2)];state={duo,cards:mix([...base.map(g=>g+2),...base.map(g=>g+10)]),picked:[],paired:[],turn:0,points:[0,0],steps:0,note:'',phase:0,style:''};pairView()}
+function pairStart(duo){Nachweis.start();Ton.eff('start');let base=[1,2,7,8,...mix([3,4,5,6]).slice(0,2)];state={duo,cards:mix([...base.map(g=>g+2),...base.map(g=>g+10)]),picked:[],paired:[],turn:0,points:[0,0],steps:0,note:'',phase:0,style:''};pairView()}
 function flip(k){let f=state;if(f.phase||f.picked.includes(k)||f.paired.includes(k))return;f.peek=undefined;f.picked.push(k);Ton.eff('karte');
 if(f.picked.length===2){f.steps++;let [a,b]=f.picked.map(i=>f.cards[i]);
 if(group(a)===group(b)){f.phase=1;Ton.eff('paar');f.note=T("Gleich viele Außenelektronen! Zu welcher Hauptgruppe gehören beide?","Außen gleich viele! Welche Spalte passt zu beiden?");f.options=mix([group(a),...mix(range(8).map(i=>i+1).filter(g=>g!==group(a))).slice(0,3)])}
@@ -1132,7 +1147,7 @@ function messTafel(){
 function messMenu(meldung=''){
  render(startPage('messMenu')+'<section class="win box"><div class="caption">Das verschwundene Messgerät</div><div style="max-width:220px;margin:auto">'+jet('?')+'</div><h2>'+T('Reichen dir die Zahlen?','Kennst du genug Zahlen?')+'</h2><p>'+T('An deiner Rakete ist ein Messgerät kaputt. Berechne die fehlende Zahl. Geht das nicht? Dann schalte ein anderes Gerät ein.','Ein Gerät ist kaputt. Welche Zahl fehlt? Du kannst andere Geräte einschalten.')+'</p><p class="soft">'+T('Unnötiges Einschalten und Raten kosten Strom. Eine nötige Messung ist frei.','Fehlt eine Zahl? Dann ist Messen kostenlos. Raten und überflüssige Messungen kosten Strom.')+'</p><div class="bar">'+button('Alleine',()=>messStart(1+Math.floor(Math.random()*9e5)),'go','id="messSolo"')+'</div>'+
  '<details class="karte duo"'+(meldung?' open':'')+'><summary>Zu zweit mit zwei iPads</summary><p>'+T('Jede Person sieht andere Messgeräte. Wählt dieselbe Nummer und verschiedene Plätze.','Ihr seht verschiedene Geräte. Wählt die gleiche Nummer. Eine Person nimmt A, eine nimmt B.')+'</p><label for="messNr">Gemeinsame Nummer (100–999)</label><input id="messNr" inputmode="numeric" maxlength="3" autocomplete="off" placeholder="z. B. 427"><div class="bar">'+['A','B'].map((x,i)=>button('Platz '+x,()=>{const n=$('messNr').value.trim();if(!/^[1-9]\d\d$/.test(n)){$('messInfo').textContent='Wählt eine Nummer von 100 bis 999.';return}messStart(+n,i)},'','id="messPlatz'+x+'"')).join('')+'</div><p id="messInfo" role="status">'+meldung+'</p></details>'+button('Tafelkarte für die Klasse',messTafel,'','id="messTafel"')+'</section>')}
-function messStart(nummer,rolle=null){Ton.eff('start');state={nummer,rolle,liste:auftraege(nummer),i:0,strom:0,messungen:0,noetig:0};messNeu()}
+function messStart(nummer,rolle=null){Nachweis.start();Ton.eff('start');state={nummer,rolle,liste:auftraege(nummer),i:0,strom:0,messungen:0,noetig:0};messNeu()}
 function messNeu(){const f=state;if(f.i===9)return messEnde();const a=f.liste[f.i];
  Object.assign(f,{akku:3,an:new Set(a.bekannt),da:new Set(f.rolle===null?a.bekannt:meineAnzeigen(a,f.i,f.rolle).filter(x=>a.bekannt.includes(x))),fertig:false,note:'',stil:'',zeige:null,falsch:new Set(),tor:0});messView()}
 const messMein=x=>state.rolle===null||meineAnzeigen(state.liste[state.i],state.i,state.rolle).includes(x);
@@ -1359,7 +1374,7 @@ function quizMenu(){
  });
  render(s+'</section>')
 }
-function quizBegin(list){uebTeil=-1;saved={list,i:0,hits:0};quizShow()}
+function quizBegin(list){Nachweis.start();uebTeil=-1;saved={list,i:0,hits:0};quizShow()}
 function uebRunde(i,allein){quizBegin(uebIds(i).map(lookup));uebTeil=i;uebAllein=allein}
 function quizShow(){
  let f=saved;
