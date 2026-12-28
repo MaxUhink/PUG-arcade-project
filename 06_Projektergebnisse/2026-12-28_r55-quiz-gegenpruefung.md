@@ -36,3 +36,7 @@ Der Vorschlag, vor weiteren Spielen R-03 und eine Spielprobe mit Erwachsenen zu 
 - Kein echter iPad-/Safari-Test, keine menschliche Spielprobe, kein Unterrichts-, Zeit- oder Lernerfolgsnachweis. Browser-Viewport ist kein Gerätetest.
 - Kein Deploy. PR #36 bleibt offen, da Max über den Labor-Check entscheidet. Auf main bleibt die bisherige Laborregel gültig.
 - R-03 und R-02 haben Vorrang. Beim iPad-Kurztest besonders Sprachschalter, zweite Wahl, PDF-Erstversuch und Scobees-Abgabe mit erfundenen Daten testen. Logo-Freigabe/Datenschutz (R-14) bleiben offen.
+
+## 5. Freigabe und Integration
+
+28.12.2026 · 05:23 Uhr · Max hat die Übernahme des PR #36 ausdrücklich freigegeben. Automatische Codeprüfung ohne Befund abgeschlossen. Squash-Merge [7edf1af](https://github.com/MaxUhink/PUG-arcade-project/commit/7edf1afd2ec04b16ef53e314a173173dd019e046) erfolgreich. Alle acht Blobs auf main entsprechen exakt dem geprüften PR-Head 915acd3; keine nachträgliche Codeänderung. Kein Deploy, kein iPad- oder Unterrichtstest. R-55 abgeschlossen (KI-104).
