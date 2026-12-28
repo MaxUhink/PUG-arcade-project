@@ -17,7 +17,9 @@ function test(a,b){
  },get(){return markup}});
  blind.querySelectorAll=sel=>buttons.filter(x=>Object.hasOwn(x.dataset,sel.includes('data-w')?'w':'g'));
  const math=Object.create(Math);math.random=()=>randoms.shift()??.42;
- const ctx={document:{getElementById:id=>dynamic.get(id)||nodes.get(id)||null,body:{classList:{contains:()=>leicht}}},Math:math,scrollTo(){},setTimeout:f=>f(),Ton:{eff:e=>effects.push(e)}};
+ let starts=0;
+ const Nachweis={start(){starts++},knopf(d){assert.equal(d.spiel,'Labor-Expedition');assert(d.zeilen.length>0);return '<button>PDF</button>'}};
+ const ctx={Nachweis,document:{getElementById:id=>dynamic.get(id)||nodes.get(id)||null,body:{classList:{contains:()=>leicht}}},Math:math,scrollTo(){},setTimeout:f=>f(),Ton:{eff:e=>effects.push(e)}};
  vm.runInNewContext(source,ctx);
  const click=id=>{const el=dynamic.get(id)||nodes.get(id);assert(el?.onclick,'fehlender Knopf '+id);el.onclick()};
  const choice=(k,v)=>{const el=buttons.find(x=>x.dataset[k]===v);assert(el);el.onclick()};
@@ -35,7 +37,7 @@ function test(a,b){
  click('b-weiter');assertFall(3);assert(markup.includes('aufgebraucht'));
  urteilen('offen','spur');assertFall(3);click('b-text');assertFall(3);
  leicht=false;nodes.get('lang').click();assertFall(3);assert(dynamic.has('b-weiter'));
- click('b-weiter');assert(markup.includes('4 von 4'));click('b-zurueck');
+ click('b-weiter');assert(markup.includes('4 von 4'));assert.equal(starts,1);assert(markup.includes('<button>PDF</button>'));click('b-zurueck');
  assert(nodes.get('blind').hidden);assert(!nodes.get('welcome').hidden);
  click('blindlos');assertFall(1);urteilen('li','kraeftig');urteilen('li','kraeftig');
  assert(markup.includes('Auflösung'));assert.equal(effects.at(-1),'falsch');

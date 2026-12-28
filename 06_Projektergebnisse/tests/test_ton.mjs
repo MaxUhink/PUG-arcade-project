@@ -1,8 +1,8 @@
-// R-34 · Claude · 27.12.2026 · NODE_PATH=$(npm root -g) node 06_Projektergebnisse/tests/test_ton.mjs
+// R-34 · Claude · 27.12.2026 · node 06_Projektergebnisse/tests/test_ton.mjs
 // Misst Stücke und Geräusche und prüft Tonknopf, Ereignisse und Zurücktreten der Musik in allen neun Spielen.
 // Gemessen wird nur, ob es technisch stimmt. Ob es schön klingt, muss ein Mensch hören.
 import {createRequire} from 'node:module';import fs from 'node:fs';import path from 'node:path';import assert from 'node:assert/strict';import {pathToFileURL} from 'node:url';
-const {chromium}=createRequire(process.env.NODE_PATH+'/x.js')('playwright'),M=path.resolve('07_Design/Mockups');
+const {chromium}=createRequire(import.meta.url)('playwright'),M=path.resolve('07_Design/Mockups');
 const b=await chromium.launch();
 async function klang(teil){const p=await b.newPage();await p.setContent('<!doctype html><body></body>');await p.addScriptTag({content:fs.readFileSync(M+'/gemeinsam/ton.js','utf8')+';globalThis.Ton=Ton'});
  return p.evaluate(async teil=>{

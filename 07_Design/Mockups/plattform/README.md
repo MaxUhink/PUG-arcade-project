@@ -48,14 +48,35 @@ Nicht gebaut.
 | Atomwerft | Frachtflotte: Jedes Team liefert die Teilchen für ein gemeinsames Atom | Schutzschild |
 | Elementrennen | Teamrennen nach dem Vorbild von PUG-race | Turbo |
 
-## Starten
-```
-npm install
-LEHRKRAFT_PASSWORT=... npm start     # http://localhost:8090/lehrkraft
-```
-Für einen Dienst bei Render aus diesem Repository, ohne Root Directory: Build `npm install --prefix 07_Design/Mockups/plattform`, Start `node 07_Design/Mockups/plattform/server.mjs`, Region Frankfurt, Variable `LEHRKRAFT_PASSWORT`.
+## Starten und prüfen
 
-**Nachtrag 26.12.2026, Claude:** Der erste Versuch bei Render scheiterte. Seitdem liegt eine [package.json](../../../package.json) im Hauptordner. Damit funktionieren auch die Standardbefehle von Render (Build `yarn`, Start `yarn start`), die Befehle oben ebenfalls.
+**R-57 · ChatGPT · 28.12.2026 · 20:29 Uhr (Berlin) · Vorschlag im Prüfzweig.** Die folgenden Hinweise ersetzen die früheren Startbefehle. Alle Befehle beginnen im Hauptordner des Repositorys. Für die Tests werden Node 22 und Python 3.12 mit eigener virtueller Umgebung verwendet.
+
+~~~
+npm ci
+python -m pip install -r requirements-tests.txt
+npm test
+python -m playwright install --with-deps chromium
+npm run test:all
+~~~
+
+Der Kurzlauf prüft Fragen und Exporte, alle gebauten Lernspiele, Regelmodule, Blindproben-Oberfläche, Zugriff, Sitzungsende, Speicher und HTTP-Auslieferung. Der vollständige Lauf ergänzt die Browserprüfungen in den drei Testordnern. Er startet lokale Testserver mit eigenen Zugangsdaten. Die Ports der Einzeltests müssen frei sein. Die Tests bitte nacheinander starten. Der Lasttest ist separat. Das Python- und das Node-Paket verwenden dieselbe Playwright-Version. Bei einer Aktualisierung beide Versionen und das Browserpaket gemeinsam wechseln.
+
+Zum Spielen ein eigenes, zufälliges Geheimnis mit mindestens zwölf Zeichen als Umgebungsvariable `LEHRKRAFT_PASSWORT` setzen. Keine Kennwörter ins Repository schreiben. `.env.example` zeigt die Variablen, sie wird nicht automatisch geladen. `npm start` startet lokal unter `http://localhost:3000/lehrkraft`. `PORT` überschreibt die Portnummer. Ohne konfigurierte öffentliche Adresse ist der Server nur auf diesem Rechner erreichbar. Ein lokal erzeugter QR-Code eignet sich daher nur zum Testen auf demselben Rechner.
+
+### Vor öffentlichem Betrieb
+
+- Auf dem Dienst die eine öffentliche HTTPS-Adresse ohne Pfad in `PUG_ORIGIN` setzen. Alternativ wird `RENDER_EXTERNAL_URL` verwendet. `PUG_ORIGIN` hat Vorrang. Bei `NODE_ENV=production` führt eine fehlende Adresse zum Startabbruch. Die Anwendung erwartet vorgeschaltetes HTTPS und WebSocket-Weiterleitung. Die in der Adresse genannte Domain muss mit der aufgerufenen Seite übereinstimmen.
+- Vom Hauptordner aus `npm ci --omit=dev` und `npm start` verwenden. Eine Instanz hält die Räume im Arbeitsspeicher. Ein Neustart beendet alle Räume. Kein automatischer Neustart während des Unterrichts.
+- Vor der Freigabe mit Testnamen auf echten Geräten und aus zwei Netzen prüfen. Stimmen QR-Ziel und kopierter Link überein? Funktionieren Anmeldung, Tafel, Pause, Rückkehr und Raumschluss? Eine lokale Simulation beantwortet diese Fragen nur für die Testumgebung.
+
+### Änderungen im Unterricht
+
+Die Lehrkraft und die gekoppelte Tafel erhalten das QR-Bild über die jeweilige Sitzung. Der Link bleibt ein weitergebbarer Raumzugang. Die Plattformseiten dürfen nicht in andere Seiten eingebettet werden. Die Spielseiten lassen sich innerhalb derselben Herkunft einbetten. Die eigene Demo bleibt möglich.
+
+Nach vier Stunden endet die jeweilige Lehrkraft- oder Tafelsitzung. Bei bestehender Verbindung erscheint in den letzten fünf Minuten ein Hinweis. Ein Neuladen verlängert die Dauer nicht. Für die Rückkehr in einen noch offenen Raum sind Anmeldung und Raum-PIN nötig, für die Tafel ein neuer Code. Andere Geräte bleiben angemeldet. Räume ohne Lehrkraft werden nach zwei Stunden bereinigt. Am Stundenende weiterhin ausdrücklich „Raum schließen“ wählen.
+
+Fehlversuche werden je Zugangsart für 30 Sekunden serverweit gezählt. Die Zähler speichern weder IP-Adressen noch Namen. Bei vielen Fehlern kann auch ein berechtigter neuer Versuch derselben Art kurz warten müssen. Aktive Sitzungen bleiben bedienbar. Die Grenzen und vier Stunden sind Vorschläge für den Praxistest.
 
 **Einstellungen, 26.12.2026, Claude:** Branch `main`, Health Check Path `/healthz`, **Auto-Deploy aus** (sonst startet jeder Push den Server neu und alle offenen Räume sind weg). Zum Testen reicht die Stufe Free: Sie schläft nach 15 Minuten ohne Verbindung ein und braucht dann etwa eine Minute zum Aufwachen ([Überblick](https://actualdatabase.com/render-free-vs-starter-pricing/)). Für den Unterricht Starter (7 US-Dollar im Monat). Render ist ein US-Anbieter mit [Auftragsverarbeitungsvertrag](https://render.com/dpa); die Verarbeitung findet laut Vertrag überwiegend in den USA statt, auch wenn der Dienst in Frankfurt läuft. Das gehört in die Klärung R-14.
 
@@ -74,7 +95,7 @@ Lokale Prüfungen: `node test-raumschluss.mjs` und `node test-raumschluss-browse
 
 ## Offene Punkte vor dem Unterricht
 1. **Namen** sind personenbezogene Daten. Das widerspricht AGENTS.md Nr. 7 ("keine Erhebung personenbezogener Schülerdaten"). Max hat am 26.12.2026 Vornamen entschieden; die Klärung mit der Schule steht aus. Die Namen liegen nur im Arbeitsspeicher, der Raum wird beim Schließen oder nach zwei Stunden ohne Lehrkraft gelöscht.
-2. **Gemeinsames Passwort:** Wer es kennt, kann weiterhin eigene Räume öffnen, aber keine fremden übernehmen. Der Server bremst Raten, verhindert es aber nicht: Mit vielen Verbindungen zugleich lassen sich weiter viele Passwörter probieren. Für den Betrieb im Internet deshalb mindestens zwölf Zeichen, nicht aus Schulname oder Jahr gebildet. Bei kürzeren warnt der Server beim Start.
+2. **Gemeinsames Passwort.** Wer es kennt, kann eigene Räume öffnen. Ein Passwortwechsel gilt für die ganze Fachschaft. Die Begrenzung der Fehlversuche ersetzt weder ein starkes Geheimnis noch die Entscheidung über den späteren Zugang der Lehrkräfte.
 3. **Öffentliches Code-Repository:** PUG-arcade ist öffentlich. Die Spiele enthalten weiterhin ausschließlich Übungsfragen, markieren aber die 22 Basisübungen. Max hat den Übungspool und die bisherigen Kontrollfragen einschließlich Lösungen ausdrücklich zur öffentlichen Dokumentation freigegeben (E-002, 26.12.2026). Die Kontrollauswahl und ihr Lösungsschlüssel müssen für den Spielbetrieb nicht in den Code übernommen werden.
 4. **Hosting:** Der Anbieter verarbeitet IP-Adressen (siehe F-02 in der Ersteinschätzung).
 

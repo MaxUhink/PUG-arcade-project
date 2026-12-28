@@ -14,7 +14,7 @@ const run=async([w,h,wer])=>{const p=await b.newPage({viewport:{width:w,height:h
  let log=[],t0=Date.now();
  for(let k=0;k<200&&Date.now()-t0<110000;k++){await p.waitForTimeout(120);const m=await p.evaluate(()=>[mode,A?.art,S.i,A?.rest]);
   if(m[0]==='ende')break;await pr();
-  if(m[0]==='quiz'){const c=await p.evaluate(()=>{const f=document.querySelector('#dc h2').textContent,q=POOL.find(q=>q[1]===f);return[...document.querySelectorAll('.ans button')].findIndex(b=>b.textContent.slice(3)===q[2][q[3]])});const w0=wer==='gut'?c:Math.floor(Math.random()*4);await p.locator('.ans button').nth(w0).click();if(w0!==c)await p.locator('.ans button').nth(c).click();if(k<60)await shot('quiz');await p.click('#nx');continue}
+  if(m[0]==='quiz'){const c=await p.evaluate(()=>{const f=document.querySelector('#dc h2').textContent,q=POOL.find(q=>q[1]===f);return[...document.querySelectorAll('.ans button')].findIndex(b=>b.querySelector('span').textContent===q[2][q[3]])});if(c<0)throw Error('Antwort nicht gefunden');const w0=wer==='gut'?c:Math.floor(Math.random()*4);await p.locator('.ans button').nth(w0).click();if(w0!==c)await p.locator('.ans button').nth(c).click();if(k<60)await shot('quiz');await p.click('#nx');continue}
   if(m[0]==='pause'){if(await p.isVisible('#go')){await shot('level'+m[2]);await p.click('#go')}else if(await p.isVisible('#nx')){await shot('fb'+m[2]);await p.click('#nx')}else if(m[1]==='modell'&&await p.isVisible('.zu')){await shot('vorher');const o=await p.evaluate(()=>A.linien.map(b=>{const g=Math.abs(b.w);return g>90?0:g<8?1:2}));for(let v=0;v<2&&!await p.isVisible('#nx');v++){for(let l=0;l<3;l++)await p.click(`.zu button[data-p="${l}"][data-i="${wer==='gut'?o[l]:l}"]`);await p.click('#pr')}await shot('vorher2');await p.click('#nx');await p.waitForFunction(()=>A.shots.length===1&&!A.flug)}
     else if(await p.isVisible('.zu')){for(let i=0;i<3;i++){const z=wer==='gut'?await p.evaluate(i=>{const s=A.shots.filter(b=>stufe(b)===2&&b.probe<3).sort((a,b)=>Math.abs(a.w)-Math.abs(b.w));return s.findIndex(b=>b.probe===i)},i):i;await p.click(`.zu button[data-p="${i}"][data-i="${z}"]`)}await shot('zu');await p.click('#pr')}
     else if(m[1]==='finale'){await shot('finaleFrage');const bs=p.locator('.karten button');if(wer==='gut'){await bs.nth(0).click();await bs.nth(1).click()}else await bs.nth(Math.floor(Math.random()*3)).click();await p.click('#pr');await shot('finaleAntwort')}
@@ -40,6 +40,12 @@ const run=async([w,h,wer])=>{const p=await b.newPage({viewport:{width:w,height:h
    await p.waitForTimeout(300);await shot('auf'+m[2])}
   else{await feuer(Math.random()<.5?'l':'u',Math.random());const nK=await p.evaluate(()=>A.n);let g=0;while(await p.evaluate(()=>mode==='run')&&g++<15){for(let i=0;i<nK;i++)await marke(.2+.6*Math.random(),.2+.6*Math.random());await p.click('#ok');if(g<2)await shot('blind'+m[2]);await p.waitForTimeout(60)}}
  }
- await shot('ende');await pr();console.log(w,h,wer,JSON.stringify(await p.evaluate(()=>[mode,S.punkte,S.erst+'/8',S.qOk+'/'+S.qN,S.schuesse+' Schüsse',Object.keys(localStorage)])),((Date.now()-t0)/1000|0)+'s','Fehler',err,'Netz',net,'Überlauf',ov,'klein',[...klein],log);await p.close()};
+ await shot('ende');await pr();console.log(w,h,wer,JSON.stringify(await p.evaluate(()=>[mode,S.punkte,S.erst+'/8',S.qOk+'/'+S.qN,S.schuesse+' Schüsse',Object.keys(localStorage)])),((Date.now()-t0)/1000|0)+'s','Fehler',err,'Netz',net,'Überlauf',ov,'klein',[...klein],log);if(err.length||net.length||ov>1||await p.evaluate(()=>mode)!=='ende')throw Error('Abschluss, Darstellung, Konsole oder Netzwerk prüfen');await p.close()};
 const alle=process.argv[2]==='alle'?[[768,1024,'gut'],[1024,768,'gut'],[1180,820,'gut'],[390,800,'gut'],[768,1024,'blind'],[1180,820,'blind'],[390,800,'blind']]:[[768,1024,'gut'],[1180,820,'gut'],[390,800,'blind']];
-await Promise.all(alle.map(a=>run(a).catch(e=>console.log(a,'ABBRUCH',e.message.slice(0,400)))));await b.close()})();
+try {
+ const resultate=await Promise.allSettled(alle.map(run));
+ for(const [i,r] of resultate.entries())if(r.status==='rejected'){
+   console.error(alle[i],'ABBRUCH',r.reason);process.exitCode=1;
+ }
+} finally {await b.close()}
+})();
