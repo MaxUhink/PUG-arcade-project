@@ -4,6 +4,8 @@ Eigene UI-Entwürfe und Prototyp-Screenshots; Versionsnummer und Datum im Datein
 
 ## Aktuelle spielbare Entwürfe
 
+**28.12.2026, 03:33 Uhr · ChatGPT · R-52** · [PDF-Nachweise je Runde](gemeinsam/README.md#runden-im-nachweis--r-52) in allen acht Lernspielen und der Schatzkammer. Die Blindprobe und die Lernpass-Übung haben nun ebenfalls einen PDF-Abschluss. Schul-iPad und Scobees offen.
+
 Stand 27.12.2026, 14:28 Uhr (Claude). Alle acht Lernspiele, die Schatzkammer und die Lobby haben [Musik und Geräusche](#ton-in-allen-spielen). Die Spiele verwenden das gemeinsame PUG-Design mit den eingebetteten Schriften Bitter und Atkinson Hyperlegible. Bei der Labor-Expedition sind Schatztruhe und Klassenspiel-Anbindung noch offen; Demo und Solo sind angebunden. Die Tabelle nennt die aktuelle Fassung, die Abschnitte darunter dokumentieren den Verlauf. [Zweitprüfung und Änderungen](../../06_Projektergebnisse/2026-12-27_r35-spiele-und-ton.md).
 
 | Spiel | Fassung | Beschreibung |

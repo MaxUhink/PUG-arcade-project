@@ -83,9 +83,19 @@ const $=i=>document.getElementById(i),leicht=()=>document.body.classList.contain
 let notiz='',s,wahl='',grund='',meldung='',alsText=false,gruende=[],rueckblick=null,torFehler=0;
 const flamme=(k,t)=>'<figure class="mini"><div class="flame" style="--flame:'+FARBE[k][0]+'"></div><figcaption>'+t+(alsText?'<small>'+FARBE[k][1]+'</small>':'')+'</figcaption></figure>';
 function mischen(){gruende=Object.keys(GRUND);for(let i=gruende.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[gruende[i],gruende[j]]=[gruende[j],gruende[i]]}}
+function blindNachweis(){
+ // Je Schritt das letzte Urteil samt Rückmeldung, auch bei einer Auflösung.
+ const letzte=new Map(s.log.map(x=>[x.nr+(x.frisch?' · Wiederholung':''),x]));
+ const zeilen=[['Blindprobe',s.team?'Simulation im Team · Rolle '+'ABC'[s.team.role]:'Simulation · Einzelspiel'],
+  ['Beim ersten Versuch belegt',s.erst+' von 4 Entscheidungen']];
+ for(const [nr,x] of letzte){
+  zeilen.push(['Fall '+nr,x.urteil+' · '+x.grund],['Rückmeldung',x.feedback]);
+ }
+ return Nachweis.knopf({spiel:'Labor-Expedition',zeilen});
+}
 function zeigen(){
  const box=$('blind');
- if(s.fertig&&!rueckblick){box.innerHTML='<div class="box blind-box finish"><h2>Spurensuche abgeschlossen</h2><p><b>'+s.erst+' von 4</b> Entscheidungen waren beim ersten Versuch belegt.</p><p>Ein Beleg zählt erst, wenn die Kontrolle stimmt. Manchmal ist „noch offen“ die beste Antwort.</p><p class="muted">Vereinfachte Simulation. Gelb kann auf Natrium hinweisen, auch wenn die Probe ein anderes Salz enthält. Keine Versuchsanleitung.</p><button id="b-save" class="big">Mein Protokoll als TXT sichern</button><p id="b-saved" role="status"></p><button id="b-neu" class="big">Noch einmal spielen</button><button id="b-zurueck">Zum Labor</button></div>';$('b-save').onclick=()=>{
+ if(s.fertig&&!rueckblick){box.innerHTML='<div class="box blind-box finish"><h2>Spurensuche abgeschlossen</h2><p><b>'+s.erst+' von 4</b> Entscheidungen waren beim ersten Versuch belegt.</p><p>Ein Beleg zählt erst, wenn die Kontrolle stimmt. Manchmal ist „noch offen“ die beste Antwort.</p><p class="muted">Vereinfachte Simulation. Gelb kann auf Natrium hinweisen, auch wenn die Probe ein anderes Salz enthält. Keine Versuchsanleitung.</p>'+blindNachweis()+'<button id="b-save" class="big">Mein Protokoll als TXT sichern</button><p id="b-saved" role="status"></p><button id="b-neu" class="big">Noch einmal spielen</button><button id="b-zurueck">Zum Labor</button></div>';$('b-save').onclick=()=>{
  const link=document.createElement('a'),url=URL.createObjectURL(new Blob([bericht(s)],{type:'text/plain;charset=utf-8'}));
  link.href=url;link.download='pug-blindprobe.txt';document.body.appendChild(link);link.click();link.remove();
  setTimeout(()=>URL.revokeObjectURL(url),4000);$('b-saved').textContent='Prüfe in Dateien, ob dein Bericht gespeichert ist.';
@@ -134,7 +144,7 @@ function zeigen(){
   zeigen()
  };
 }
-function start(team){notiz='';torFehler=0;s=team||neu([Math.floor(Math.random()*3),Math.floor(Math.random()*3)]);rueckblick=null;wahl=grund=meldung='';mischen();root.Ton?.eff('start');$('welcome').hidden=true;$('blind').hidden=false;$('mission').textContent='Die gestörte Blindprobe';zeigen();scrollTo(0,0)}
+function start(team){Nachweis.start();notiz='';torFehler=0;s=team||neu([Math.floor(Math.random()*3),Math.floor(Math.random()*3)]);rueckblick=null;wahl=grund=meldung='';mischen();root.Ton?.eff('start');$('welcome').hidden=true;$('blind').hidden=false;$('mission').textContent='Die gestörte Blindprobe';zeigen();scrollTo(0,0)}
 function ende(){$('blind').hidden=true;$('welcome').hidden=false;$('mission').textContent='Die Probe X'}
 $('blindlos').onclick=()=>start(null);
 if($('blindteam'))$('blindteam').onclick=()=>{
