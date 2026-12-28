@@ -34,7 +34,7 @@ function teamfall(code,size,role){
 }
 function neuer(unknown='na'){
  if(!['li','na','k'].includes(unknown))throw Error('Unbekannte Probenvariante');
- return {version:1,phase:'planung',station:'start',frage:'',hypothese:'',variable:'',unknown,inventory:[],used:[],setup:{platz:null,waerme:null,probe:null,referenzen:[]},protected:false,observations:{},running:null,steps:[],result:null,grund:'',hypStatus:'',quiz:[],hint:0,vergleiche:0};
+ return {version:1,phase:'planung',station:'start',frage:'',hypothese:'',variable:'',unknown,inventory:[],used:[],setup:{platz:null,waerme:null,probe:null,referenzen:[]},protected:false,observations:{},running:null,steps:[],result:null,grund:'',hypStatus:'',quiz:[],quizFirst:null,hint:0,vergleiche:0};
 }
 const fail=m=>({ok:false,message:m}),ok=m=>({ok:true,message:m});
 function log(s,t){s.steps.push(t)}
@@ -107,9 +107,19 @@ function act(s,a){
   if(s.phase!=='quiz'||s.station!=='protokoll')return fail('Schließe zuerst die Auswertung ab.');
   const q=QUESTIONS[s.quiz.length];
   if(!q||a.id!==q.id||!Number.isInteger(a.answer)||a.answer<0||a.answer>3)return fail('Wähle eine Antwort.');
-  const correct=a.answer===q.correct;s.quiz.push({id:q.id,correct});
+  const first=s.quizFirst===null;
+  if(!first&&a.answer===s.quizFirst)return fail('Diese Antwort hast du bereits gewählt.');
+  const correct=a.answer===q.correct;
+  if(first&&!correct){
+   s.quizFirst=a.answer;
+   return {ok:true,correct:false,first,retry:true,message:'Wähle noch einmal.'};
+  }
+  // Nur die erste Antwort zählt, auch wenn die zweite richtig ist.
+  const firstCorrect=first&&correct;
+  s.quiz.push({id:q.id,correct:firstCorrect,solved:correct});
+  s.quizFirst=null;
   if(s.quiz.length===QUESTIONS.length)s.phase='fertig';
-  return {ok:true,correct,message:q.feedback};
+  return {ok:true,correct,first,firstCorrect,message:q.feedback};
  }
  default:return fail('Unbekannte Aktion.');
  }

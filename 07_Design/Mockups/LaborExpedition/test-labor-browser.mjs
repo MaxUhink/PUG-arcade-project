@@ -32,7 +32,29 @@ try{
   await p.locator('#observation').fill('Ich sehe '+notes[k]+'.');await p.locator('#record').tap();
  }
  await go('protokoll');await shot('04-auswertung');const id=notes.x===notes.li?'li':notes.x===notes.na?'na':'k';const falsch=['li','na','k'].find(x=>x!==id);await p.locator('#result').selectOption(falsch);await p.locator('#grund').fill('X und meine Referenz haben dieselbe Farbe.');await p.locator('#hypstatus').selectOption('offen');await p.locator('#conclude').tap();await p.locator('.reihe').waitFor();assert.equal(await p.locator('.reihe .mini').count(),4);await shot('04b-vergleich');await sizing();await p.locator('#result').selectOption(id);await p.locator('#conclude').tap();
- await p.getByRole('button',{name:'Alkalimetalle',exact:true}).tap();await p.locator('#quiz-next').tap();await p.getByRole('button',{name:'Lithium und Natrium haben je ein Außenelektron.',exact:true}).tap();await p.locator('#quiz-next').tap();
+ // R-55 · Ein Fehler, Sprachwechsel, Hilfe und richtiger zweiter Versuch. Dann zwei Fehler.
+ await p.getByRole('button',{name:'Halogene',exact:true}).tap();
+ assert.equal(await p.locator('#quiz-next').count(),0);
+ assert.equal(await p.locator('[data-ans]:enabled').count(),3);
+ assert.match(await p.locator('#quiz-retry').textContent(),/Noch ein Versuch/);
+ assert.equal(await p.locator('[data-ans]:disabled').count(),1);
+ await p.locator('#lang').tap();
+ assert.match(await p.locator('#quiz-retry').textContent(),/Wähle noch einmal/);
+ assert.equal(await p.locator('[data-ans]:enabled').count(),3);
+ await p.locator('.lab-hilfe summary').tap();await p.locator('[data-hint="2"]').tap();
+ assert(await p.locator('.hint-pic').isVisible());
+ await p.getByRole('button',{name:'Alkalimetalle',exact:true}).tap();
+ assert.match(await p.locator('#panel h2').textContent(),/Jetzt stimmt es/);
+ await p.locator('#quiz-next').tap();
+ await p.getByRole('button',{name:'Lithium und Natrium haben je zwei besetzte Schalen.',exact:true}).tap();
+ assert.equal(await p.locator('[data-ans]:enabled').count(),3);
+ await p.getByRole('button',{name:'Neon und Natrium besitzen gleich viele Protonen.',exact:true}).tap();
+ assert.match(await p.locator('.quiz-feedback').textContent(),/Richtig ist: Lithium und Natrium haben je ein Außenelektron/);
+ await p.locator('#quiz-next').tap();
+ const nachweis=JSON.parse(await p.locator('[data-nachweis]').getAttribute('data-nachweis'));
+ assert.equal(nachweis.quiz.length,2);
+ assert.deepEqual(nachweis.quiz.map(x=>[x.ok,x.wahl]),[[false,'Halogene'],[false,'Lithium und Natrium haben je zwei besetzte Schalen.']]);
+ await p.locator('#lang').tap();
  // R-51: Ergebnisnachweis am echten Spielende
  await p.locator('[data-nachweis]').tap();await p.locator('#nw-vorname').fill('Mia');await p.locator('#nw-nachname').fill('Muster');await p.locator('#nw-klasse').fill('8b');await p.locator('dialog.nw [data-weiter]').tap();await p.locator('dialog.nw img').first().waitFor();
  assert.equal(await p.locator('dialog.nw a[download]').getAttribute('download'),'PUG_Labor-Expedition_Muster_Mia.pdf');await p.getByRole('button',{name:'Zurück zum Spiel'}).tap();
