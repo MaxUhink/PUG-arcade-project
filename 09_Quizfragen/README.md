@@ -63,7 +63,7 @@ Das Programm prüft nur die Form. Ob eine Frage fachlich stimmt, muss ein Mensch
 
 - **Fragen kommen an natürlichen Pausen**, nicht mitten in einer schnellen Bewegung. Zeit und Gegner stehen still. Sonst gewinnt, wer schneller liest.
 - **Antworten muss man, richtig antworten nicht.** Wer falsch liegt, liest eine kurze Erklärung und spielt weiter, nur ohne Bonus. Niemand bleibt hängen.
-- **Zwei Versuche** (R-54). Nach dem ersten Fehler bleiben drei Antworten, die Hilfe ist offen erreichbar, die Lösung noch nicht sichtbar. Nach dem zweiten Versuch folgen Auflösung und Erklärung. Für Bonus, Wiedervorlage und Nachweis zählt nur die erste Antwort. Ausnahme: Die Labor-Expedition hat ein eigenes Quiz mit einem Versuch.
+- **Zwei Versuche** (R-54). Nach dem ersten Fehler bleiben drei Antworten, die Hilfe ist offen erreichbar, die Lösung noch nicht sichtbar. Nach dem zweiten Versuch folgen Auflösung und Erklärung. Für Bonus, Wiedervorlage und Nachweis zählt nur die erste Antwort. Das eigene Quiz der Labor-Expedition folgt derselben Regel. Die zweite Wahl ändert die Erstversuchswertung nicht.
 - **Falsches kommt wieder**, später und mit einer anderen Frage zum selben Lernziel.
 - **Die Frage passt zu dem, was gerade geschah.** Beim Rennen geht es um Teilchen, beim Kernradar um den Streuversuch.
 - **Das Periodensystem ist bei jeder Frage aufklappbar**, ohne Elementnamen, wie in der Kontrolle.

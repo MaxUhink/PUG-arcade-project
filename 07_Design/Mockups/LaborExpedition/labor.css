@@ -78,3 +78,7 @@
 .world-head small,.place-indicator,.pack-content span,#schutzstatus,.build-count,.bench-head span,.speaker,.perception,.muted,.lab-hilfe button,.hint-pic span,.lab-brand span,.evidence-table,.tagline,.mini,.spot,.lab-step,.bench .bench-slot strong,.bench .slot-status,.bench .socket,.bench .object small{font-size:16px}
 @media(max-width:600px){.world-head small,.place-indicator,.pack-content span,.bench-head span,.spot,.lab-step,.bench .bench-slot strong,.bench .slot-status,.bench .object small{font-size:14px}}
 #panel{scroll-margin-top:96px}
+
+/* R-55 · Zweiter Versuch: Rückmeldung mit Symbol und Text, nach Fehler bleibt die Wahl sichtbar. */
+.quiz-feedback.quiz-noch{background:#FDF0EC;color:#A83412}
+.quiz-button:disabled{opacity:1;border-color:#A83412;background:#FDF0EC;color:#1E293B;cursor:default}

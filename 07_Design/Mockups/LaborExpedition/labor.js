@@ -137,12 +137,27 @@ function analysis(){
  $('conclude').onclick=()=>{const r=act({type:'conclude',...outDraft});if(r.ok){hintLevel=0;render()}else if(r.nochmal){nochmal=true;outDraft.result='';render();$('panel').scrollIntoView({block:'start'})}};
 }
 function quiz(){
- if(quizFeedback){paint(speaker(quizFeedback.correct?'Gut gemacht!':'Das war noch nicht richtig.')+'<h2>'+ (quizFeedback.correct?'✓ Richtig':'↻ Weiterlernen')+'</h2><p class="quiz-feedback">'+esc(quizFeedback.message)+'</p><button id="quiz-next" class="big">Weiter</button>',false);$('quiz-next').onclick=()=>{quizFeedback=null;render()};return}
+ if(quizFeedback){
+  const r=quizFeedback;
+  const titel=r.correct?(r.firstCorrect?'✓ Richtig':'✓ Jetzt stimmt es'):'↻ Noch nicht ganz';
+  paint(speaker(r.correct?'Gut gemacht!':T('Hier siehst du die Lösung.','Schau dir die Lösung an.'))+'<h2>'+titel+'</h2><div class="quiz-feedback '+(r.correct?'':'quiz-noch')+'" role="status">'+(!r.correct?'<b>Richtig ist: '+esc(r.solution)+'</b><br>':'')+esc(r.message)+'</div><button id="quiz-next" class="big">Weiter</button>',false);
+  $('quiz-next').onclick=()=>{quizFeedback=null;render()};return
+ }
  const q=L.QUESTIONS[state.quiz.length];if(!q){finish();return}
  if(!q.order){q.order=q.a.map((_,i)=>i);for(let i=q.order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[q.order[i],q.order[j]]=[q.order[j],q.order[i]]}}
  const intro=state.quiz.length===0?'<p class="intro-note">'+esc(state.result===state.unknown?'Dein Ergebnis passt.':'Die Simulation zeigt: X entspricht '+L.ITEMS[state.unknown].name+'. Ein Irrtum gehört zum Forschen, er steht ehrlich in deinem Bericht.')+'</p><p>'+T('Lithium, Natrium und Kalium gehören zur ersten Hauptgruppe. Ihre neutralen Atome haben je ein Außenelektron. Die Flammenfarbe ist dagegen für jedes Element charakteristisch.','Li, Na und K sind eine Familie. Ihre neutralen Atome haben außen je ein Elektron. Die Flammenfarben sind verschieden.')+'</p>':'';
- paint(speaker('Forschung abgeschlossen. Zwei kurze Fragen sichern dein Wissen.')+'<h2>Labor-Check · '+(state.quiz.length+1)+'/2</h2>'+intro+'<h3>'+esc(q.q)+'</h3>'+q.order.map(i=>'<button class="quiz-button" data-ans="'+i+'">'+esc(q.a[i])+'</button>').join(''));
- $('panel').querySelectorAll('[data-ans]').forEach(b=>b.onclick=()=>{const r=act({type:'quiz',id:q.id,answer:+b.dataset.ans});if(r.ok){Nachweis.antwort(q.id==='P-04a'?'Elementfamilien':'Außenelektronen und Hauptgruppe',r.correct,q.q,q.a[+b.dataset.ans]);quizFeedback=r;hintLevel=0;render()}});
+ const retry=state.quizFirst!==null;
+ const hinweis=retry?'<div id="quiz-retry" class="quiz-feedback quiz-noch" role="status" tabindex="-1"><b>↻ '+T('Noch ein Versuch.','Wähle noch einmal.')+'</b> '+T('Deine erste Antwort passt nicht. Die Hilfe gibt dir einen Tipp.','Die Hilfe gibt dir einen Tipp.')+'</div>':'';
+ paint(speaker('Forschung abgeschlossen. Zwei kurze Fragen sichern dein Wissen.')+'<h2>Labor-Check · '+(state.quiz.length+1)+'/2</h2>'+intro+'<h3>'+esc(q.q)+'</h3>'+hinweis+'<div role="group" aria-label="Antworten">'+q.order.map(i=>'<button class="quiz-button" data-ans="'+i+'"'+(i===state.quizFirst?' disabled':'')+'>'+esc(q.a[i])+(i===state.quizFirst?' · ✗ '+T('Erster Versuch','Schon gewählt'):'')+'</button>').join('')+'</div>');
+ $('panel').querySelectorAll('[data-ans]').forEach(b=>b.onclick=()=>{
+  const gewahlt=+b.dataset.ans,r=act({type:'quiz',id:q.id,answer:gewahlt});
+  if(!r.ok)return;
+  if(r.first)Nachweis.antwort(q.id==='P-04a'?'Elementfamilien':'Außenelektronen und Hauptgruppe',r.correct,q.q,q.a[gewahlt]);
+  if(r.retry){
+   render();const info=$('quiz-retry');info.focus({preventScroll:true});info.scrollIntoView({block:'nearest'});return
+  }
+  quizFeedback={...r,solution:q.a[q.correct]};hintLevel=0;render()
+ });
 }
 function nachweisKnopf(p){const a=p.auswertung;return Nachweis.knopf({spiel:'Labor-Expedition',zeilen:[['Versuch',state.team?'Simulation im Team · Rolle '+'ABC'[state.team.role]:'Simulation · Einzelspiel'],['Forschungsfrage',esc(p.frage)],['Hypothese',esc(p.hypothese)],...p.beobachtung.map(x=>['Beobachtung '+x.probe,esc(x.text)]),['Zuordnung',a?esc(a.zuordnung):''],['Begründung',a?esc(a.grund):''],['Hypothese geprüft',a?'Sie '+a.hypothesenpruefung:''],['Abgleich',a?esc(a.abgleich):'']]})}
 function finish(){
