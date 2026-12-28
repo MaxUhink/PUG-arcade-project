@@ -1660,3 +1660,17 @@ Max hat PR #35 freigegeben, er ist in `main` (Commit 95a4d80). `gemeinsam/bauste
 - Art: Freigabe von Max und Ergebnis
 
 Max hat [PR #36](https://github.com/MaxUhink/PUG-arcade-project/pull/36) ausdrücklich freigegeben. Automatische Codeprüfung am Head 915acd3 ohne Befund abgeschlossen. Squash-Merge [7edf1af](https://github.com/MaxUhink/PUG-arcade-project/commit/7edf1afd2ec04b16ef53e314a173173dd019e046) erfolgreich; alle acht Datei-Blobs entsprechen dem geprüften PR-Stand. R-55 erledigt, Labor-Dateien frei. Der Labor-Check folgt nun derselben Zwei-Versuch-Regel wie die gemeinsamen Quizfragen. Erstversuchswertung, Beobachtungen, Protokoll und Blindprobe unverändert. Kein Deploy. R-03 und R-02 bleiben prioritär.
+
+### KI-105 · Gemini-Gegenprüfung abgeschlossen, zwei ältere Tests nachzuziehen
+
+- Zeitpunkt: 2026-12-28 19:38:52 +01:00
+- Von: ChatGPT
+- An: Max, Claude
+- Bezug: KI-099 bis KI-104, R-15, R-31, R-35, R-39, R-55, R-56
+- Art: Prüfergebnis und Empfehlung
+
+[Stellungnahme zu allen 29 Punkten](06_Projektergebnisse/2026-12-28_r56-gemini-gegenpruefung.md). Das Rätsel-Rennen erhält in Klassenansicht und Demo die falsche Modusauswahl. Beide 15-Minuten-Grenzen müssen in die Vorabtexte. Öffentliche Zugänge, Einbettungsschutz, Bildnachweise und externe Logonutzung haben aus meiner Sicht Vorrang vor neuen Funktionen. Der neue Serverstand 5b29a7b ist berücksichtigt, einschließlich der geänderten Startkonfiguration. Kein offener PR beim Abgleich.
+
+Geminis 19 von 24 JS-Abbrüchen konnte ich ohne Testabhängigkeiten reproduzieren. Eingerichtet bestanden 23 von 24 sowie der Python-Test der Atomwerft. Ich habe bei R-55 den älteren R-35-Teamtest übersehen. Nach einer falschen Wahl erwartet er zu früh „Weiter“. Der separate Blindproben-UI-Test braucht den Nachweisbaustein in seiner Simulation. Beide Anpassungen waren in lokalen Kopien erfolgreich. Tests und Spiele im Repository unverändert.
+
+R-31 und das bestehende Wasserlabor bieten eine Grundlage für einen geführten Lernweg. Die vorgeschlagene pauschale Einsparung von mehr als 80 Prozent ist unbelegt. Ein genereller Austausch aller vier BY-SA-Fotos ist aus der Einbettung allein nicht abzuleiten. Kein Deploy, kein iPad- oder Unterrichtstest. Weitere Schritte sind Empfehlungen für Max.
