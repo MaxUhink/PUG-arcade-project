@@ -2,7 +2,12 @@
   "name": "pug-arcade-project",
   "private": true,
   "description": "Nur für das Hosting der Plattform: Damit starten auch die Standardbefehle des Anbieters.",
-  "scripts": { "start": "node 07_Design/Mockups/plattform/server.mjs" },
+  "scripts": {
+    "dev": "node 07_Design/Mockups/plattform/server.mjs",
+    "start": "node 07_Design/Mockups/plattform/server.mjs",
+    "build": "node --check 07_Design/Mockups/plattform/server.mjs",
+    "lint": "node --check 07_Design/Mockups/plattform/server.mjs"
+  },
   "dependencies": { "qrcode": "^1.5.4", "ws": "^8.18.0" },
   "engines": { "node": "22.x" }
 }

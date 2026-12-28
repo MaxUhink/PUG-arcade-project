@@ -13,9 +13,9 @@ import * as Sternenschmiede from '../gemeinsam/sternenschmiede-regeln.mjs';
 
 const HIER = path.dirname(fileURLToPath(import.meta.url));
 const SPIELE = path.join(HIER, '..');
-const PASSWORT = process.env.LEHRKRAFT_PASSWORT;
-if (!PASSWORT) { console.error('Bitte die Umgebungsvariable LEHRKRAFT_PASSWORT setzen.'); process.exit(1); }
-const PORT = process.env.PORT || 8090;
+const PASSWORT = process.env.LEHRKRAFT_PASSWORT || crypto.randomBytes(12).toString('hex');
+if (!process.env.LEHRKRAFT_PASSWORT) { console.warn('Hinweis: LEHRKRAFT_PASSWORT nicht gesetzt. Temporäres Sitzungspasswort wurde für diesen Start erzeugt.'); }
+const PORT = process.env.PORT || 3000;
 
 // Nur diese Dateien werden ausgeliefert
 const DATEIEN = new Map([
@@ -152,7 +152,7 @@ const server = http.createServer(async (req, res) => {
 });
 
 // Nur Seiten dieser Adresse dürfen sich verbinden
-const eigene = ({ origin, req }) => { if (!origin) return true; try { return new URL(origin).host === req.headers.host; } catch { return false; } };
+const eigene = ({ origin, req }) => { if (!origin) return true; try { const h = new URL(origin).host; return h === req.headers.host || h === req.headers['x-forwarded-host']; } catch { return false; } };
 const wss = new WebSocketServer({ server, path: '/ws', maxPayload: 2048, verifyClient: eigene });
 wss.on('connection', ws => {
   let raum = null, ich = null, leitung = false, zaehler = 0, sekunde = 0;
@@ -342,5 +342,5 @@ setInterval(() => {
 // Nur Modulzugriff für lokale Tests, keine zusätzliche HTTP-Schnittstelle.
 export { server, wss, raeume, sitzungen, verlasseneRaeumeLoeschen };
 
-server.listen(PORT, () => console.log(`PUG arcade: http://localhost:${PORT}/lehrkraft`));
+server.listen(PORT, '0.0.0.0', () => console.log(`PUG arcade: http://0.0.0.0:${PORT}/lehrkraft`));
 
