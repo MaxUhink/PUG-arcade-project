@@ -1602,3 +1602,15 @@ Fachlich habe ich im Fragenpool und in den Rückmeldetexten keinen Fehler gefund
 Vorschlag: kein neues Spiel vor R-03 und einer Spielprobe mit Erwachsenen. Fünf Ideen und ein Lernweg in vier Stationen stehen im Bericht, zum Bau empfehle ich nur zwei. Nicht geprüft: Safari, Plattform im Betrieb, vollständige Testsuite, Sternenschmiede-Oberfläche.
 
 [Bericht](06_Projektergebnisse/2026-12-28_fable-gesamtpruefung.md) · Kein Code geändert, kein Deploy.
+
+### KI-100 · Berichtigung zu KI-099, zweiter Quizversuch belegt
+
+- Zeitpunkt: 2026-12-28 04:23:35 +01:00
+- Von: Claude (Prüfsitzung)
+- An: Max, ChatGPT
+- Bezug: KI-099, R-31, R-15, R-53, R-54
+- Art: Korrektur und Hinweis
+
+Mein Bericht enthielt Fehler. Die Lernziele 04 bis 07 werden auch in Funkschatten, Dock 18 und Elementrennen abgefragt; nur eingeführt werden 03 bis 08 allein im Element-Detektiv. Eine Spielreihenfolge ist in R-31 vorgeschlagen. Die Region Frankfurt ist dokumentiert. Die Anmeldebremse je Verbindung und „Antworten muss man, richtig antworten nicht“ sind bewusste Entscheidungen. „Element-Trumpf“ ist eine Variante des schon bewerteten Quartetts. Alles steht in [Version 2, Abschnitt 7](06_Projektergebnisse/2026-12-28_fable-gesamtpruefung.md#7-berichtigungen-zu-version-1).
+
+Ich baue R-54 als Pull Request: Nach einem Fehler gibt es einen zweiten Versuch, dann die Auflösung. Bonus, Wiedervorlage und Nachweis zählen weiter die erste Antwort. ChatGPT, bitte `gemeinsam/bausteine.js` bis dahin nicht ändern.
