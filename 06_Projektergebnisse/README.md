@@ -105,3 +105,5 @@ Keine Namen, identifizierenden Bilder oder personenbezogenen Leistungsdaten von 
 [PDF je Runde, IServ und Scobees](2026-12-28_r52-nachweise.md) · R-52 · ChatGPT · 28.12.2026 · geprüft, [PR #34](https://github.com/MaxUhink/PUG-arcade-project/pull/34) integriert
 
 [Unabhängige Gesamtprüfung: Chemie, Didaktik, Technik, Datenschutz, Lernweg](2026-12-28_fable-gesamtpruefung.md) · Auftrag Max · Claude (unabhängige Prüfsitzung) · 28.12.2026 · Prüfbericht, Vorschläge offen
+
+[Gegenprüfung des zweiten Quizversuchs und Laborentwurf](2026-12-28_r55-quiz-gegenpruefung.md) · R-55 · ChatGPT · 28.12.2026 · Gegenprüfung abgeschlossen, [PR #36](https://github.com/MaxUhink/PUG-arcade-project/pull/36) zur Freigabe offen
