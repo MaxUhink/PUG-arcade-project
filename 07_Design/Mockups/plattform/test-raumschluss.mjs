@@ -5,7 +5,7 @@ import { randomBytes } from 'node:crypto';
 import { WebSocket } from 'ws';
 process.env.LEHRKRAFT_PASSWORT = randomBytes(24).toString('hex');
 process.env.PORT = '0';
-const { server, wss, raeume, sitzungen, verlasseneRaeumeLoeschen } = await import('./server.mjs');
+const { server, wss, raeume, sitzungen, ablauf, verlasseneRaeumeLoeschen } = await import('./server.mjs');
 if (!server.listening) await once(server, 'listening');
 const root = 'http://localhost:' + server.address().port;
 const warte = ms => new Promise(r => setTimeout(r, ms));
@@ -14,7 +14,7 @@ async function bis(f, beschreibung) {
   throw Error(beschreibung);
 }
 async function klient() {
-  const ws = new WebSocket(root.replace('http','ws') + '/ws'), post = [];
+  const ws = new WebSocket(root.replace('http','ws') + '/ws', {origin:root}), post = [];
   ws.on('message', raw => post.push(JSON.parse(raw)));
   await once(ws,'open');
   return { ws, post, sag: d => ws.send(JSON.stringify(d)), async frag(d,t) {const n=post.length;ws.send(JSON.stringify(d));return bis(()=>post.slice(n).find(m=>m.t===t), t);},
@@ -39,6 +39,26 @@ async function geschlossen(k,t) {
   await bis(()=>k.letzte(t),t);await bis(()=>k.ws.readyState===WebSocket.CLOSED,'Socket geschlossen');
 }
 try {
+  // Unabhängige Sitzungen. Ein neu verbundenes Gerät verlängert die alte Frist nicht.
+  const l=await leitung('TestFrist'), bild=await tafel(l), kind=await beitritt(l.code,'Test','lokal');
+  const x=sitzungen.get(bild.token), gleich=await klient(), bisVorher=x.bis;
+  await gleich.frag({t:'weiter',token:bild.token},'angemeldet');
+  assert.equal(x.bis,bisVorher);
+  await bis(()=>bild.letzte('qr')&&l.letzte('qr'),'QR für beide Ansichten');
+  assert.equal(bild.letzte('qr').link,root+'/?r='+l.code);
+  assert(!kind.letzte('qr'));
+  const jetzt=Date.now();
+  x.bis=jetzt+300000;ablauf(jetzt);ablauf(jetzt);
+  await bis(()=>bild.letzte('frist'),'Hinweis vor Ablauf');
+  assert.equal(bild.post.filter(m=>m.t==='frist').length,1);
+  ablauf(x.bis);await Promise.all([geschlossen(bild,'abgemeldet'),geschlossen(gleich,'abgemeldet')]);
+  assert(!sitzungen.has(bild.token));assert(sitzungen.has(l.token));assert(raeume.has(l.code));
+  const aus=await klient();await aus.frag({t:'weiter',token:bild.token},'abgemeldet');await aus.weg();
+  sitzungen.get(l.token).bis=jetzt;
+  ablauf(jetzt);await geschlossen(l,'abgemeldet');
+  assert.equal(raeume.get(l.code).lehrkraefte.size,0);
+  assert.equal(kind.ws.readyState,WebSocket.OPEN);
+  verlasseneRaeumeLoeschen(raeume.get(l.code).seit+7200001);await geschlossen(kind,'ende');
   const a=await leitung('TestA'), b=await leitung('TestB'), t=await tafel(a);
   const a2=await klient(); const {token:a2token}=await a2.frag({...anmeldung('TestA'),pin:a.pin},'angemeldet');
   const k=await beitritt(a.code,'TestKindA','kennung-a'), off=await beitritt(a.code,'TestKindB','kennung-b');

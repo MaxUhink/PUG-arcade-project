@@ -28,6 +28,19 @@ try {
   await F(leute[1]).locator('[data-f="3"]').tap(); await leute[1].waitForTimeout(400); { const l = (await S(leute[1])).leute, ich = l.find(x => x.du); assert.equal(ich.figur, 3); assert(l.every(x => /^#[0-9A-F]{6}$/.test(x.farbe))); assert.equal(await F(leute[1]).locator('[data-f="3"]').getAttribute('aria-pressed'), 'true'); } await shot(leute[1], 'c4-sammeln');
   const tafel = await lk.context().newPage(); await lk.getByRole('button', { name: 'Tafel verbinden' }).click(); await tafel.goto(URL_ + '/tafel#' + await lk.textContent('#hinweis .code')); await tafel.setViewportSize({ width: 1600, height: 900 });
   await lk.getByRole('button', { name: 'Runde 1 starten' }).click(); for (const p of leute) await F(p).locator('#zuend').waitFor();
+  // Nur echte Nachrichten des eigenen Elternfensters dürfen die Crew-Ansicht ändern.
+  await leute[0].frames().at(-1).evaluate(()=>{
+    const vorher=s;
+    const simulieren=(origin,source,sicht)=>dispatchEvent(new MessageEvent('message',{origin,source,data:{pug:'crew',sicht}}));
+    simulieren('https://fremd.example',parent,structuredClone(vorher));
+    simulieren(location.origin,window,structuredClone(vorher));
+    simulieren(location.origin,parent,{...vorher,pulte:['unbekannt']});
+    if(s!==vorher)throw Error('Unpassende Nachricht übernommen');
+    const text='A < B & C';
+    simulieren(location.origin,parent,{...vorher,karten:[{text}]});
+    if(document.querySelector('#zettel b')?.textContent!==text)throw Error('Kartentext verändert');
+    simulieren(location.origin,parent,vorher);
+  });
   const crews = Object.values(Object.groupBy(await Promise.all(leute.map(async p => ({ p, c: (await S(p)).crew }))), x => x.c)).map(x => x.map(y => y.p));
   assert.deepEqual(crews.map(c => c.length).sort(), [3, 4]);
   const wer = async (crew, pult) => { for (const p of crew) if ((await S(p)).pulte.includes(pult)) return p; };

@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; font-src data:">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
 <title>Sternenschmiede</title>
 <style>
 /* SCHRIFT-ANFANG */
@@ -4557,7 +4557,7 @@ function frage(q,kopf,knopf,fertig,artNachweis='spiel'){const a=mix(q[2].map((x,
 function kopfLogo(){const st=!!$('dc').querySelector('.start');$('dc').classList.toggle('blatt',!st);if($('dlg')){$('dlg').classList.toggle('start',st);$('dlg').style.backgroundImage=st?`url(${BILD.held})`:''}const g=!!$('dc').querySelector('.voll'),l=$('logo');l.src=g?LOGO:'data:image/svg+xml;base64,'+KREIS;l.className=g?'':'klein';l.alt=g?'Peter-Ustinov-Gesamtschule Monheim am Rhein':''}
 // Läuft das Spiel in der Plattform, meldet es Fortschritt und Antworten und lässt sich anhalten. Allein geöffnet passiert nichts.
 function melde(d){if(parent!==window)try{parent.postMessage(d,location.origin)}catch{}}
-addEventListener('message',e=>{if(e.source!==parent||parent===window||e.data?.pug!=='halt')return;typeof halten==='function'?halten():$('pause')?.click()});
+addEventListener('message',e=>{if(e.source!==parent||parent===window||e.origin==='null'||e.origin!==location.origin||e.data?.pug!=='halt')return;typeof halten==='function'?halten():$('pause')?.click()});
 // Fortschritt mit acht PUG-Steinen, neue Steine springen auf
 let steinStand=0;
 function steine(n,text){melde({pug:'stand',steine:n});document.querySelectorAll('#steine path').forEach((x,i)=>x.setAttribute('class',i>=n?'aus':i>=steinStand?'frisch':''));steinStand=n;$('steine').setAttribute('aria-label',text)}
@@ -5222,8 +5222,23 @@ let s=null,lokal=null,bots=null,meineFigur=0,letzteMeldung=null,pultStand='',res
 // ---------- Verbindung: Plattform oder Übung auf diesem Gerät ----------
 const zug=z=>{if(lokal){if(sgZug(lokal,'ich',z))zeigLokal()}else melde({pug:'zug',zug:z})};
 const zeigLokal=()=>neu(sgSicht(lokal,'ich',{ich:'Du',...BOTS},{ich:'#D64317',nova:'#EA9300',blitz:'#84A717',pixel:'#4F90B0'}));
-addEventListener('message',e=>{if(imNetz&&e.source===parent&&e.data?.pug==='jubel'&&s?.phase==='spiel')szene?.blitz({art:'jubel'})});
-addEventListener('message',e=>{if(imNetz&&e.source===parent&&e.data?.pug==='crew'&&e.data.sicht){lokal=null;neu(e.data.sicht)}});
+const sgText=t=>String(t).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+function gueltigeSicht(x){
+ const zahl=n=>Number.isSafeInteger(n)&&n>=0, pulte=p=>Array.isArray(p)&&p.every(k=>SG_PULTE.includes(k));
+ return x && ['sammeln','spiel','ende'].includes(x.phase) && SG_CREWS.some(([n,f])=>n===x.crew&&f===x.farbe)
+   && [x.atome,x.gebaut,x.sauber,x.ziel,x.energie,x.runde].every(zahl) && x.energie<=SG_ENERGIE
+   && x.atom && [x.atom.p,x.atom.n,x.atom.platz].every(n=>n===null||zahl(n))
+   && Array.isArray(x.atom.ringe)&&x.atom.ringe.every(zahl)&&pulte(x.pulte)
+   && Array.isArray(x.leute)&&x.leute.every(l=>l&&pulte(l.pulte)&&zahl(l.figur)&&l.figur<SG_FIGUREN.length&&/^#[a-f0-9]{6}$/i.test(l.farbe))
+   && Array.isArray(x.karten)&&x.karten.every(k=>typeof k?.text==='string')
+   && (!x.pruefung || (typeof x.pruefung.frage==='string' && Array.isArray(x.pruefung.antworten)))
+   && (!x.meldung?.familie || (Array.isArray(x.meldung.familie)&&x.meldung.familie.every(zahl)));
+}
+addEventListener('message',e=>{
+ if(!imNetz||parent===window||e.source!==parent||e.origin==='null'||e.origin!==location.origin)return;
+ if(e.data?.pug==='jubel'&&s?.phase==='spiel')szene?.blitz({art:'jubel'});
+ if(e.data?.pug==='crew'&&gueltigeSicht(e.data.sicht)){lokal=null;neu(e.data.sicht)}
+});
 let takt0=0;
 setInterval(()=>{const t=performance.now(),ms=t-takt0;takt0=t;if(lokal&&!document.hidden&&sgTakt(lokal,Math.min(ms,1000)))zeigLokal();if(bots&&lokal&&!document.hidden&&($('dlg').hidden||s?.quiz)&&(bots.zeit+=ms)>700){bots.zeit=0;botSchritt()}uhr()},250);
 const BOTS={nova:'Nova',blitz:'Blitz',pixel:'Pixel'};
@@ -5314,7 +5329,7 @@ function neu(x){const vor=s;s=x;restUm=performance.now()+(s.rest||0)*1000;docume
  $('crew').textContent='Crew '+s.crew;$('atomNr').textContent=`Station: ${s.gebaut} von ${s.ziel}`;$('energie').innerHTML='<i></i>'.repeat(s.energie)+(s.frei?' ★':'');$('energie').setAttribute('aria-label',`Energie ${s.energie} von 3${s.frei?' und ein Freiversuch':''}`);uhr();
  zeichne();const e=s.atom.ringe.reduce((a,b)=>a+b,0);
  $('werte').innerHTML=s.nebel?T('Störfall Nebel! Du siehst das Atom nicht. Lass es dir beschreiben.','Nebel! Du siehst das Atom nicht. Frag die anderen.'):`Protonen ${s.atom.p} · Neutronen ${s.atom.n} · Elektronen ${e} (${s.atom.ringe.join(' · ')}) · Platz ${s.atom.platz?SG_SY[s.atom.platz]:'offen'}`;
- zettel(s.karten.length?s.karten.map(k=>k.zu?`<div class="zettel zu"><small>Massenzahl, noch verdeckt</small><b>${T('Baut Protonen, Hülle und Platz. Dann prüft das Neutronen-Pult.','Baut Protonen, Elektronen und Platz. Dann prüft das Neutronen-Pult.')}</b></div>`:`<div class="zettel"><small>${T(s.leute.length>1?'Deine Karte. Lies sie den anderen vor.':'Karte','Lies laut vor:')}</small><b>${k.text}</b>${vorlesen(k.text)}</div>`).join(''):`<div class="zettel leer">${s.pulte.length?T('Du hast keine Karte. Frag die anderen, was auf ihren steht.','Frag die anderen: Was steht auf euren Karten?'):T('Du steigst beim nächsten Atom ein. Hilf solange mit und halte beim Zünden.','Du bist gleich dran. Hilf den anderen.')}</div>`);
+ zettel(s.karten.length?s.karten.map(k=>k.zu?`<div class="zettel zu"><small>Massenzahl, noch verdeckt</small><b>${T('Baut Protonen, Hülle und Platz. Dann prüft das Neutronen-Pult.','Baut Protonen, Elektronen und Platz. Dann prüft das Neutronen-Pult.')}</b></div>`:`<div class="zettel"><small>${T(s.leute.length>1?'Deine Karte. Lies sie den anderen vor.':'Karte','Lies laut vor:')}</small><b>${sgText(k.text)}</b>${vorlesen(k.text)}</div>`).join(''):`<div class="zettel leer">${s.pulte.length?T('Du hast keine Karte. Frag die anderen, was auf ihren steht.','Frag die anderen: Was steht auf euren Karten?'):T('Du steigst beim nächsten Atom ein. Hilf solange mit und halte beim Zünden.','Du bist gleich dran. Hilf den anderen.')}</div>`);
  const stand=!s.gebaut+s.pulte.join()+(s.stufe||'')+JSON.stringify(s.pruefung);if(stand!==pultStand||!$('pulte').children.length&&s.pulte.length){pultStand=stand;baue()}werte();
  $('leute').innerHTML='';for(const l of s.leute){const d=document.createElement('span'),k=document.createElement('small'),t=document.createElement('div');d.innerHTML=figurBild(l.figur,l.farbe,26);t.textContent=(l.haelt?'✓ ':'')+(l.name||'?')+(l.du&&l.name!=='Du'?' (du)':'');k.textContent=l.da?pultListe(l.pulte)+(l.nebel?' · im Nebel':''):'Verbindung weg';d.className=(l.haelt?'an':'')+(l.da?'':' weg');t.append(k);d.append(t);$('leute').append(d)}
  $('zuend').disabled=s.gesperrt;if(s.gesperrt){$('zuend').classList.remove('an');haelt=false}
@@ -5342,7 +5357,7 @@ function warteQuiz(){auf(`<h2>${T('Gleich geht es weiter.','Gleich geht es weite
 // Am ersten Atom sagt jedes Pult in einem Satz, was zu tun ist (R-41: Der erste Handgriff war ohne Vorwissen unklar)
 const AUFTRAG={kern:T('Lies die Karten. Stelle ein, wie viele Protonen das Atom hat.','Lies die Karten. Wie viele Protonen hat das Atom? Stelle die Zahl ein.'),schale:T('Das Atom soll neutral sein. Setze die passende Zahl Elektronen ein, innen zuerst.','Das Atom braucht gleich viele Elektronen und Protonen. Fülle zuerst die innere Schale.'),lotse:T('Finde das Element mit den Karten und tippe auf sein Feld.','Lies die Karten. Tippe auf das richtige Element.')};
 function baue(){$('pulte').innerHTML=s.pulte.map(p=>{const kopf=`<h2>${PULT[p][0]}</h2>${!s.gebaut&&AUFTRAG[p]?`<p class="auftrag">${AUFTRAG[p]}</p>`:''}`;
- if(p==='kern'||p==='masse')return`<div class="pult" data-p="${p}">${kopf}${p==='masse'?s.pruefung?`<div class="pruef"><b>${s.pruefung.frage}</b>${s.pruefung.antworten.map((x,i)=>`<button data-i="${i}">${x}</button>`).join('')}</div>`:'<p class="tipp"></p>':''}<div class="zahl"><button data-d="-5" aria-label="fünf weniger">−5</button><button data-d="-1" aria-label="eins weniger">−1</button><output></output><button data-d="1" aria-label="eins mehr">+1</button><button data-d="5" aria-label="fünf mehr">+5</button></div></div>`;
+ if(p==='kern'||p==='masse')return`<div class="pult" data-p="${p}">${kopf}${p==='masse'?s.pruefung?`<div class="pruef"><b>${sgText(s.pruefung.frage)}</b>${s.pruefung.antworten.map((x,i)=>`<button data-i="${i}">${sgText(x)}</button>`).join('')}</div>`:'<p class="tipp"></p>':''}<div class="zahl"><button data-d="-5" aria-label="fünf weniger">−5</button><button data-d="-1" aria-label="eins weniger">−1</button><output></output><button data-d="1" aria-label="eins mehr">+1</button><button data-d="5" aria-label="fünf mehr">+5</button></div></div>`;
  if(p==='schale')return`<div class="pult" data-p="schale">${kopf}<div class="schale"><output></output><button data-d="-1">− Elektron</button><button data-d="1">+ Elektron</button><button class="neu" data-neu="1">Neue Schale beginnen</button></div></div>`;
  return`<div class="pult" data-p="lotse">${kopf}<div class="pse">${ROM.map(x=>`<b>${x}</b>`).join('')}${HG.slice(0,24).map((e,i)=>(i%8?'':`<b>${i/8+1}</b>`)+(e?`<button data-z="${e[1]}"><small>${e[1]}</small>${e[0]}</button>`:'<i></i>')).join('')}</div></div>`}).join('');
  document.querySelectorAll('.pult button').forEach(b=>{const p=b.closest('.pult').dataset.p,tu=()=>zug(b.dataset.i?{art:'pruefen',i:+b.dataset.i}:b.dataset.z?{art:p,z:+b.dataset.z}:b.dataset.neu?{art:p,neu:true}:{art:p,d:+b.dataset.d});

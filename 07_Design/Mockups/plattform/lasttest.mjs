@@ -13,7 +13,7 @@ let beendet = false; server.on('exit', () => (beendet = true));
 
 function verbinde(erste, beiNachricht) {
   return new Promise((ok, nein) => {
-    const ws = new WebSocket(`ws://localhost:${PORT}/ws`);
+    const ws = new WebSocket(`ws://localhost:${PORT}/ws`, {origin:'http://localhost:'+PORT});
     ws.on('open', () => { ws.send(JSON.stringify(erste)); ok(ws); });
     ws.on('error', nein);
     ws.on('message', d => beiNachricht(JSON.parse(d)));

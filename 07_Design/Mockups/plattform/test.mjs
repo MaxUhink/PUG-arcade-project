@@ -20,7 +20,8 @@ try {
   assert.equal(await lk.locator('.kacheln button').count(), 10);
   await lk.getByRole('button', { name: /^Schalendreher(?! ·)/ }).click(); await lk.locator('#qr').waitFor();
   const link = await lk.textContent('#adresse'), code = link.split('=')[1];
-  assert.equal((await lk.request.get(`${URL_}/qr.svg?r=${code}`)).status(), 200);
+  assert.equal((await lk.request.get(`${URL_}/qr.svg?r=${code}`)).status(), 404);
+  await lk.waitForFunction(()=>document.querySelector('#qr').src.startsWith('data:image/png;base64,') && document.querySelector('#qr').naturalWidth > 0);
   const s1 = await seite(390, 800), s2 = await seite(1024, 768);
   for (const [p, n] of [[s1, 'Mia'], [s2, 'Mia']]) { await p.goto(link); await p.fill('#name', n); await p.click('#form .big'); await p.locator('#warten').waitFor(); }
   await lk.getByText('2 dabei').waitFor();

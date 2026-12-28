@@ -1,10 +1,11 @@
 // R-37: HTTP-Auslieferung ohne Browser. Prüft keine Benutzerinteraktion.
+import {fileURLToPath} from 'node:url';
 import {spawn} from 'node:child_process';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {Script} from 'node:vm';
 const port=18771, url='http://127.0.0.1:'+port;
-const server=spawn(process.execPath,['server.mjs'],{env:{...process.env,PORT:String(port),LEHRKRAFT_PASSWORT:'lokaler-test'},stdio:'ignore'});
+const server=spawn(process.execPath,[fileURLToPath(new URL('./server.mjs',import.meta.url))],{env:{...process.env,PORT:String(port),LEHRKRAFT_PASSWORT:'lokaler-test'},stdio:'ignore'});
 try {
   for(let i=0;i<80;i++){
     try { if((await fetch(url+'/healthz')).ok)break; }catch{}
@@ -15,11 +16,25 @@ try {
     const r=await fetch(url+name);assert.equal(r.status,200,name);
     assert((await r.arrayBuffer()).byteLength>0,name);
   }
+  for(const pfad of ['/','/tafel','/lehrkraft','/lernpass','/solo','/demo']){
+    const res=await fetch(url+pfad);
+    assert.equal(res.headers.get('x-frame-options'),'DENY');
+    assert.match(res.headers.get('content-security-policy'),/frame-ancestors 'none'/);
+    if(['/', '/tafel', '/lehrkraft'].includes(pfad)){
+      const html=await res.text();
+      assert(!html.includes("script-src 'self' 'unsafe-inline'"));assert(!html.includes('<script>'));
+    }
+  }
+  for(const datei of ['eintritt.js','lehrkraft.js','fluechtig.js']){
+    const res=await fetch(url+'/'+datei);assert.equal(res.status,200);new Script(await res.text());
+  }
   const u=await (await fetch(url+'/uebersicht.js')).text();new Script(u);
   const names=[...u.matchAll(/^  \['([^']+)',/gm)].map(x=>x[1]);assert.equal(names.length,9);
-  const speicher=readFileSync('public/spiel-speicher.js','utf8');
+  const speicher=readFileSync(new URL('./public/spiel-speicher.js',import.meta.url),'utf8');
   for(const name of names){
     const res=await fetch(url+'/spiele/'+name+'.html');assert.equal(res.status,200,name);
+    assert.match(res.headers.get('content-security-policy'),/frame-ancestors 'self'/);
+    assert.equal(res.headers.get('x-frame-options'),'SAMEORIGIN');
     const d=await res.text();
     assert(d.includes('<script>'+speicher+'</script>'),name+' Speicher-Adapter');
     assert.equal(d,(await (await fetch(url+'/spiele/'+name+'.html?solo=1')).text()),name+' identische Auslieferung');
