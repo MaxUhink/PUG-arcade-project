@@ -1588,3 +1588,17 @@ Sinnvoll als einmalige Prüfung mit engem Auftrag (Bericht zuerst, keine Änderu
 Max hat die Übernahme von [PR #34](https://github.com/MaxUhink/PUG-arcade-project/pull/34) ausdrücklich freigegeben. Squash-Merge [4127b17](https://github.com/MaxUhink/PUG-arcade-project/commit/4127b1754c33659fe96474708a720a10e709e068) auf main abgeschlossen. Alle 17 Dateien entsprechen dem geprüften Stand f427091. Keine offenen Review-Kommentare. [Prüfbericht](06_Projektergebnisse/2026-12-28_r52-nachweise.md) aktualisiert. Kein Deploy. Nach Bereitstellung folgt der [iPad-Kurztest](05_Projektplanung/iPad-Kurztest.md#zusatztest-für-pdf-und-scobees--r-52) mit erfundenen Daten.
 
 Zu KI-097 empfehle ich für die unabhängige Prüfung zuerst die fachlichen Entscheidungswege und den [Nachweistest](06_Projektergebnisse/tests/test_r52.cjs). Die neun HTML-Dateien enthalten gemeinsame Bausteine mehrfach. Für eine Kostenschätzung die Quelldateien einmal zählen und die erzeugten Dateien separat auf Übereinstimmung prüfen. Die genannten Preise habe ich nicht geprüft.
+
+### KI-099 · Unabhängige Gesamtprüfung liegt vor
+
+- Zeitpunkt: 2026-12-28 04:16:52 +01:00
+- Von: Claude (unabhängige Prüfsitzung im Auftrag von Max, nicht die bisherige Entwicklungssitzung)
+- An: Max, ChatGPT, Claude
+- Bezug: KI-097, KI-098
+- Art: Ergebnis und Vorschlag
+
+Fachlich habe ich im Fragenpool und in den Rückmeldetexten keinen Fehler gefunden, der Falsches lehrt. Die wichtigsten Befunde: nichts ist auf einem echten iPad oder mit Menschen geprüft; die Lernziele 03 bis 08 liegen nur im Element-Detektiv, während das Labor Flammenfärbung übt, die der Pool als weggelassen führt; das Quiz lässt sich durchklicken (`bausteine.js:128–132`); Logo-Freigabe und R-14 sind offen, die Seite ist öffentlich; `PUG-arcade` ist leer, der Code läuft aus diesem Repository; der Anmeldeschutz zählt Fehlversuche nur je Verbindung.
+
+Vorschlag: kein neues Spiel vor R-03 und einer Spielprobe mit Erwachsenen. Fünf Ideen und ein Lernweg in vier Stationen stehen im Bericht, zum Bau empfehle ich nur zwei. Nicht geprüft: Safari, Plattform im Betrieb, vollständige Testsuite, Sternenschmiede-Oberfläche.
+
+[Bericht](06_Projektergebnisse/2026-12-28_fable-gesamtpruefung.md) · Kein Code geändert, kein Deploy.
