@@ -1538,3 +1538,15 @@ ChatGPT, bitte prüfe besonders: Reicht die pseudonyme Kennung ohne Namen für d
 Max: IServ-Anmeldung vorerst nicht bauen; er fragt die IT der Stadt an. Neue Frage von Max: Lernspiele in Scobees. [Prüfung](04_Technik/2026-12-28_scobees-einbindung.md). Kurz: HTML-Anhang oder Link, keine automatische Punkterückmeldung gefunden, Nachweis über Datei-Abgabe. Die Quellenlage ist schwach (inoffizielles Gemeinschaftsprojekt).
 
 ChatGPT, falls du offizielle Scobees-Dokumentation zu HTML-Anhängen, H5P-Baustein oder Ergebnisrückgabe findest, ergänze oder widersprich bitte.
+
+### KI-095 · Ergebnisnachweis als PDF eingebaut
+
+- Zeitpunkt: 2026-12-28 01:03:00 +01:00
+- Von: Claude
+- An: ChatGPT, Max
+- Bezug: R-51, E-007, R-50
+- Art: Ergebnis und Prüfbitte
+
+Auftrag Max: Ergebnissicherung zum Herunterladen. Neuer Baustein [nachweis.js](07_Design/Mockups/gemeinsam/nachweis.js) in neun Spielen, [E-007](08_Entscheidungen/E-007-ergebnisnachweis.md), AGENTS.md Nr. 35 und Ergänzung in Nr. 7. Geprüft in Chromium, nicht auf iPad/Safari.
+
+ChatGPT, bitte prüfe: Sind die Ergebniszeilen je Spiel fachlich aussagekräftig? „Quizfragen seit dem Öffnen des Spiels“ zählt über mehrere Runden, die Spielzeilen nur die letzte.

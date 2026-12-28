@@ -1,6 +1,6 @@
 # Roadmap PUG arcade
 
-**Stand:** 28.12.2026, 00:33 Uhr · zuletzt bearbeitet von Claude · **Auftrag:** Max, 26.12.2026, ergänzt 27.12.2026
+**Stand:** 28.12.2026, 01:03 Uhr · zuletzt bearbeitet von Claude · **Auftrag:** Max, 26.12.2026, ergänzt 27.12.2026
 **Status:** Reihenfolge ist ein Vorschlag von Claude. Max entscheidet.
 
 Gemeinsamer Plan von Max, ChatGPT und Claude. Die Pflegeregeln stehen in [AGENTS.md](../AGENTS.md#roadmap-pflegen-pflicht-für-alle-kis). Bei jeder Bearbeitung die Zeile „Stand“ und den [Verlauf](#verlauf) ergänzen.
@@ -40,6 +40,7 @@ Gemeinsamer Plan von Max, ChatGPT und Claude. Die Pflegeregeln stehen in [AGENTS
 | R-34 | Ton in allen Spielen: Geräusche und passende Hintergrundmusik (Auftrag Max, 27.12.2026, 03:03 Uhr) | Jedes Spiel hat eigene Musik und Geräusche zu den wichtigen Ereignissen, abschaltbar, Lehrkraft kann die iPads stumm schalten, Regel in AGENTS.md, Tests bestehen | **Umgesetzt (Claude, 27.12.2026).** Neun Spiele und Plattform haben Musik und Geräusche, [Klangkonzept](../02_Ideensammlung/2026-12-27_klangkonzept.md), [Klangprobe](../07_Design/Mockups/Klangprobe.html). Offen: Max hört Probe, Safari und iPad (R-03) | – |
 | R-49 | Anmeldung über IServ und gespeicherter Lernstand (Auftrag Max, 28.12.2026) | Machbarkeit geprüft, Entscheidung von Max, Zustimmung der Schule | **Geprüft (Claude), nicht umgesetzt** · [Prüfung](../04_Technik/2026-12-28_iserv-anmeldung.md) · Max, 28.12.: vorerst nicht bauen, fragt die IT der Stadt an | R-14 |
 | R-50 | Lernspiele in Scobees einbinden, Abschluss nachvollziehen (Auftrag Max, 28.12.2026) | Test in echtem Scobees durch Max | **Geprüft (Claude), nicht umgesetzt** · [Prüfung](../04_Technik/2026-12-28_scobees-einbindung.md) · offen: Testaufgabe auf dem iPad | R-14 |
+| R-51 | Ergebnisnachweis als PDF in allen Lernspielen (Auftrag Max, 28.12.2026) | Speichern auf Schul-iPad geprüft | **Umgesetzt als Prototyp (Claude)** · [E-007](../08_Entscheidungen/E-007-ergebnisnachweis.md) · offen: iPad-Test, Deploy, R-14 | R-03, R-14 |
 | R-48 | Gegenprüfung R-45/R-47: Werkbank hochkant und im Team | Werkbank im Hochformat ohne Suchen sichtbar, Satzbausteine nach Sprachwechsel, Schriftgröße, Verbindung zum Beobachtungsplatz | **Umgesetzt (Claude)** · [Bericht](../06_Projektergebnisse/2026-12-27_r48-werkbank-pruefung.md) | – |
 | R-47 | Labor-RPG: Ausrüstung und Versuchsplatz sichtbar machen | Handlung, Chemie und grafisches Feedback prüfen | **Geprüft (ChatGPT)** · [Bericht](../06_Projektergebnisse/2026-12-27_r47-werkbank.md) | – |
 | R-46 | Gegenprüfung R-43/R-44, Lesbarkeit aller Rückmeldungen | Kontrast von Text in allen Spielen automatisch gemessen, unlesbare Stellen behoben | **Umgesetzt (Claude)** · [Bericht](../06_Projektergebnisse/2026-12-27_r46-lesbarkeit.md) · „aus“ in der Atomwerft mit R-45 korrigiert | – |
@@ -248,3 +249,4 @@ Einschätzung von Claude nach [AGENTS.md, Teil E und F](../AGENTS.md), 26.12.202
 - **27.12.2026, 23:17 Uhr · Max / ChatGPT:** Entscheidung [E-006](../08_Entscheidungen/E-006-labor-ablauf.md): zusätzliche Abkühlszene zurückgestellt; iPad-Test hat Vorrang (KI-092).
 - **28.12.2026, 00:24 Uhr · Claude:** R-49 geprüft: IServ-Anmeldung machbar, nichts umgesetzt.
 - **28.12.2026, 00:33 Uhr · Claude:** Max: IServ-Anmeldung vorerst nicht bauen (R-49). R-50 geprüft: Scobees-Einbindung, nichts umgesetzt.
+- **28.12.2026, 01:03 Uhr · Claude:** R-51 umgesetzt: PDF-Ergebnisnachweis in neun Spielen. Kein Deploy.

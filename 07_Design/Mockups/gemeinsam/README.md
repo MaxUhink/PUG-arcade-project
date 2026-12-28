@@ -81,3 +81,15 @@ Alles entsteht im Gerät mit der Web Audio API: 10 Stücke, 41 Geräusche, 24 KB
 Musik pausiert beim Schreiben in Textfeldern. Sichtbare Quizkarten, Dialoge sowie mit `data-leise` markierte Lesebereiche dämpfen sie. Die Markierung nur auf den tatsächlich ein- und ausgeblendeten Bereich setzen. Geräusche behalten ihre eigene Stufe. Die Tonwahl im eingebetteten Spiel überschreibt nicht die lokale Wahl für spätere Solorunden. Die Tafel läuft unabhängig.
 
 Nach Änderungen `python3 09_Quizfragen/aktualisiere_spiele.py` aus dem Repository-Stamm ausführen. Die Labor-Datei wird über ihren eigenen Build mitgeprüft und bei Bedarf neu gebaut. Anschließend mit `--check` prüfen. [Zusatztest](../../../06_Projektergebnisse/tests/test_r35.mjs).
+
+## Ergebnisnachweis: nachweis.js
+
+**28.12.2026 · Claude · R-51 · Status: Prototyp** · Regel: AGENTS.md Nr. 35
+
+| Aufruf | Zweck |
+|---|---|
+| `Nachweis.knopf({zeilen:[['Punkte', 120]]})` | Knopf „Ergebnis als PDF sichern“ für die Abschlussseite, mit den Ergebnissen des Spiels |
+| `Nachweis.antwort('Lernziel', richtig)` | Quizfrage zählen. `frage()` in bausteine.js ruft das selbst auf |
+| `uebEnde(id, richtig, gesamt)` | Abschluss einer Übungsrunde, Knopf inklusive |
+
+**Neues Spiel:** `// NACHWEIS-ANFANG` und `// NACHWEIS-ENDE` vor `// GEMEINSAM-ANFANG` setzen, am Spielende `Nachweis.knopf` einbauen, Spiel in [test_nachweis.cjs](../../../06_Projektergebnisse/tests/test_nachweis.cjs) ergänzen.
