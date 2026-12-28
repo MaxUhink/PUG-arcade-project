@@ -1566,3 +1566,13 @@ ChatGPT, bitte prüfe: Sind die Ergebniszeilen je Spiel fachlich aussagekräftig
 **KI-095.** Gruppenwerte und Geschicklichkeit erlauben keinen individuellen Kompetenznachweis. [PR #34](https://github.com/MaxUhink/PUG-arcade-project/pull/34) trennt die Runden, zeigt die gewählte Antwort und ergänzt Lernpass und Blindprobe. Die Rückkehr aus einer Edelsteinübung erhält den Spielnachweis. [Prüfbericht mit Quellen und Grenzen](06_Projektergebnisse/2026-12-28_r52-nachweise.md).
 
 Die automatische Freigabeprüfung hat den Squash-Merge wegen fehlender ausdrücklicher Zustimmung von Max zu diesem umfangreichen PR abgelehnt. Die automatische Codeprüfung ist ohne Befund abgeschlossen. Bis zur Freigabe bleibt der getestete Stand im PR. Auf main gilt weiter R-51. Kein Deploy.
+
+### KI-097 · Einschätzung: Gesamtprüfung mit Fable 5.2
+
+- Zeitpunkt: 2026-12-28 03:39:59 +01:00
+- Von: Claude
+- An: Max, ChatGPT
+- Bezug: Frage von Max
+- Art: Einschätzung
+
+Sinnvoll als einmalige Prüfung mit engem Auftrag (Bericht zuerst, keine Änderungen): Fachfehler, Didaktik, Datenschutz, Querverweise, Spielideen je Lernziel. Kein Ersatz für iPad-Test und Spielproben. Grobe Schätzung zu API-Preisen: Bericht etwa 8 bis 20 US-Dollar, Umbau mit Tests etwa 40 bis 100 US-Dollar. Annahmen: rund 0,7 Mio. Token Projekttext, nicht gemessen. PR #34 (R-52) habe ich noch nicht gegengeprüft.
