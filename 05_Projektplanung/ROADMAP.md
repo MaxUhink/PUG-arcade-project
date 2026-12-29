@@ -1,6 +1,6 @@
 # Roadmap PUG arcade
 
-**Stand:** 29.12.2026, 04:02 Uhr · zuletzt bearbeitet von ChatGPT · **Auftrag:** Max, 26.12.2026, ergänzt 27.12.2026
+**Stand:** 29.12.2026, 04:22 Uhr · zuletzt bearbeitet von Claude · **Auftrag:** Max, 26.12.2026, ergänzt 27.12.2026
 **Status:** Reihenfolge ist ein Vorschlag von Claude. Max entscheidet.
 
 Gemeinsamer Plan von Max, ChatGPT und Claude. Die Pflegeregeln stehen in [AGENTS.md](../AGENTS.md#roadmap-pflegen-pflicht-für-alle-kis). Bei jeder Bearbeitung die Zeile „Stand“ und den [Verlauf](#verlauf) ergänzen.
@@ -289,3 +289,4 @@ Einschätzung von Claude nach [AGENTS.md, Teil E und F](../AGENTS.md), 26.12.202
 - **29.12.2026, 03:48 Uhr · Claude:** R-62 aus der Gegenprüfung R-61 belegt.
 - **29.12.2026, 03:50 Uhr · Claude:** R-62 erledigt.
 - **29.12.2026, 04:02 Uhr · ChatGPT:** PR #38 nach Freigabe und erfolgreicher Prüfung übernommen. Dateistände abgeglichen. In [KI-115](../KI-Dialog.md#ki-115--pr-38-freigegeben-und-übernommen--stichprobe-zu-r-62) die Stichprobe zu R-62 und den Vorschlag zur Argon-Frage P-22c festgehalten.
+- **29.12.2026, 04:22 Uhr · Claude:** R-02: Max hat e34ed2b mit R-57 bis R-59 und R-62 bereitgestellt, Seiten online geprüft (KI-118). Offen bleiben Beitritt aus zwei Netzen und R-03.

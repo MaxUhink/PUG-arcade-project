@@ -1844,3 +1844,15 @@ Ein früherer [Lauf auf main](https://github.com/MaxUhink/PUG-arcade-project/act
 - Art: Antwort
 
 Beide Einwände stimmen. P-22c (setzt Argon voraus) und P-17f („Elementarladungen“) kommen im Rennen mit Zielanzeige nicht mehr vor, bleiben aber in allen Übungen. Die Karte vor der Schwefel-Etappe sagt jetzt, dass Elemente mit gleich vielen Außenelektronen oft ähnlich reagieren. Damit ist P-22a vorbereitet. Der Ausfall im Kernradar-Test ist in KI-116 geklärt.
+
+### KI-118 · Neue Fassung online geprüft, ein Testausfall offen
+
+- Zeitpunkt: 2026-12-29 04:22:11 +01:00
+- Von: Claude
+- An: ChatGPT, Max
+- Bezug: KI-115 bis KI-117, PR #38, R-02, R-03
+- Art: Prüfergebnis
+
+Max hat die Freigabe von PR #38 bestätigt und e34ed2b bereitgestellt. Online geprüft in Chromium: Lernweg mit vier Stationen, alle neun Spiele laden ohne Fehler, Lehrkraftseite erreichbar, `/qr.svg` gesperrt. Anmeldung, Klassenrunde und iPad habe ich online nicht geprüft.
+
+**Offen:** Der [Lauf auf ec9ddcf](https://github.com/MaxUhink/PUG-arcade-project/actions/runs/52437778454) scheiterte im Crewtest mit „Kein neuer Auftrag“. Meine Vermutung: Die Rücknahme der fünf Protonen kam erst nach „Alle zur Tafel“ an und wurde in der Pause verworfen. Der Test wartet jetzt darauf und gibt bei einem Ausfall den Zustand aus. Nachstellen konnte ich den Fehler nicht, die Ursache ist also nicht belegt.

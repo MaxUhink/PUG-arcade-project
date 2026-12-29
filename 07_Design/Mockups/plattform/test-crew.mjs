@@ -54,7 +54,7 @@ try {
   const crews = Object.values(Object.groupBy(await Promise.all(leute.map(async p => ({ p, c: (await S(p)).crew }))), x => x.c)).map(x => x.map(y => y.p));
   assert.deepEqual(crews.map(c => c.length).sort(), [3, 4]);
   const wer = async (crew, pult) => { for (const p of crew) if ((await S(p)).pulte.includes(pult)) return p; };
-  const bereit = async p => { for (let i = 0; i < 60; i++) { const x = await S(p); if (!x.gesperrt && !x.atom.p) return; await p.waitForTimeout(200); } throw Error('Kein neuer Auftrag'); };
+  const bereit = async p => { for (let i = 0; i < 60; i++) { const x = await S(p); if (!x.gesperrt && !x.atom.p) return; await p.waitForTimeout(200); } const x = await S(p); throw Error('Kein neuer Auftrag: ' + JSON.stringify({ gesperrt: x.gesperrt, atom: x.atom, meldung: x.meldung, leute: x.leute.length })); };
   async function baue(crew, foto) {
     for (const p of crew) await bereit(p); // alle Geräte der Crew kennen den neuen Auftrag
     const lies = async () => (await Promise.all(crew.map(p => F(p).locator('.zettel:not(.leer):not(.zu) b').allTextContents()))).flat(), karten = await lies(); assert.equal(karten.length, 2, karten.join());
@@ -87,6 +87,8 @@ try {
   const dauer = Date.now() - los; console.log(`Pult nach ${dauer} ms übernommen`); assert(neu, 'Pult nicht übernommen'); assert(dauer > 9000, 'Pult zu früh übernommen'); assert.equal((await S(neu)).atom.p, 5);
   await k.context().setOffline(false); await k.waitForTimeout(3500); assert.equal(await wer(c0, 'kern'), k); assert.equal((await S(k)).atom.p, 5);
   await F(k).locator('[data-p=kern] [data-d="-5"]').click();
+  // Erst wenn die Rücknahme angekommen ist, anhalten. Sonst verwirft der Server sie in der Pause und das Atom bleibt halb gebaut.
+  for (let i = 0; i < 50 && (await S(k)).atom.p; i++) await k.waitForTimeout(100); assert.equal((await S(k)).atom.p, 0);
   // Alle zur Tafel: Zeit und Spielstand stehen still
   await lk.getByRole('button', { name: 'Alle zur Tafel' }).click(); await k.getByText('Schau nach vorne').waitFor(); const vor = await S(k); await k.evaluate(() => ws.send(JSON.stringify({ t: 'zug', art: 'kern', d: 1 }))); await k.waitForTimeout(400); assert.equal((await S(k)).atom.p, vor.atom.p);
   await lk.getByRole('button', { name: 'Weiterspielen lassen' }).click(); await k.locator('.decke').waitFor({ state: 'detached' });
