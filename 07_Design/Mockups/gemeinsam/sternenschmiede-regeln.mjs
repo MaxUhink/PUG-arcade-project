@@ -38,8 +38,8 @@ const SG_FIGUREN = ['Astro', 'Robo', 'Katze', 'Alien'];
 function sgPruefung(z, zufall, rechenweg = null) {
   const [per, hg] = sgOrt(z), s = sgSchalen(z), aussen = s.at(-1), e = n => `${n} ${n === 1 ? 'Elektron' : 'Elektronen'}`, sch = n => `${n} ${n === 1 ? 'Schale' : 'Schalen'}`;
   const arten = [
-    [`Warum steht das Atom in der ${per}. Periode?`, `Weil ${sch(per)} besetzt ${per === 1 ? 'ist' : 'sind'}.`, `Weil ganz außen ${e(aussen)} ${aussen === 1 ? 'ist' : 'sind'}.`, `Weil es insgesamt ${e(z)} hat.`],
-    [`Warum steht das Atom in Hauptgruppe ${SG_ROM[hg]}?`, z === 2 ? 'Weil die äußerste Schale voll ist.' : `Weil ganz außen ${e(aussen)} ${aussen === 1 ? 'ist' : 'sind'}.`, `Weil ${sch(per)} besetzt ${per === 1 ? 'ist' : 'sind'}.`, `Weil es insgesamt ${e(z)} hat.`],
+    [`Woran erkennst du im Schalenbild die ${per}. Periode?`, `${sch(per)} ${per === 1 ? 'ist' : 'sind'} besetzt.`, `Ganz außen ${aussen === 1 ? 'ist' : 'sind'} ${e(aussen)}.`, `Insgesamt sind es ${e(z)}.`],
+    [`Woran erkennst du im Schalenbild die Hauptgruppe ${SG_ROM[hg]}?`, `Ganz außen ${aussen === 1 ? 'ist' : 'sind'} ${e(aussen)}.`, `${sch(per)} ${per === 1 ? 'ist' : 'sind'} besetzt.`, `Insgesamt sind es ${e(z)}.`],
     ['Warum ist das Atom neutral?', 'Weil es gleich viele Protonen und Elektronen hat.', 'Weil es gleich viele Protonen und Neutronen hat.', 'Weil es mehr Elektronen als Protonen hat.']];
   // Bei Wasserstoff und Helium ist die äußerste Schale zugleich die einzige, falsche Gründe wären dort nicht eindeutig falsch
   // Stufe 4: Die Massenzahl ist offen, geprüft wird der Rechenweg des Auftrags (KI-042)

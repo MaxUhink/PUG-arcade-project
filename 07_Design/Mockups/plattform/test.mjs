@@ -18,6 +18,9 @@ try {
   await lk.getByText('stimmt nicht').waitFor();
   await lk.fill('#pw', PW); await lk.click('#form button'); await lk.locator('.kacheln button').first().waitFor(); await shot(lk, '1-uebersicht');
   assert.equal(await lk.locator('.kacheln button').count(), 10);
+  // R-62: normaler Schalendreher vor dem Klassenlabor, Hinweis auf den Zugang zum Labor
+  assert.deepEqual((await lk.locator('.kacheln button b').allTextContents()).filter(t => /Schalendreher/.test(t)), ['Schalendreher', 'Schalendreher · Klassenlabor']);
+  await lk.locator('.station', { hasText: 'Labor-Expedition' }).getByText('/solo').waitFor();
   await lk.getByRole('button', { name: /^Schalendreher(?! ·)/ }).click(); await lk.locator('#qr').waitFor();
   const link = await lk.textContent('#adresse'), code = link.split('=')[1];
   assert.equal((await lk.request.get(`${URL_}/qr.svg?r=${code}`)).status(), 404);

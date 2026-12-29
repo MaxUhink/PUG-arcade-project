@@ -995,6 +995,10 @@ const REGEL={e:T('Dein Atom soll neutral sein. Wie viele Elektronen brauchst du 
 const zeigeDialog=h=>dlg(h),nachAntwort=(z,ok)=>merke(z,ok);
 const ZIELE={"1": "Ordnungsprinzip des Periodensystems nennen", "2": "Perioden und Hauptgruppen unterscheiden", "3": "Metalle, Halbmetalle und Nichtmetalle im Periodensystem finden", "4": "Elementfamilien benennen und der Hauptgruppe zuordnen", "5": "Eigenschaften der Alkalimetalle beschreiben", "6": "Eigenschaften der Halogene beschreiben", "7": "Reaktionsträgheit der Edelgase kennen und nutzen", "8": "Die Leistung von Mendelejew und Meyer beschreiben", "9": "Atommodelle und ihre Forscher zuordnen", "10": "Den Streuversuch beschreiben und deuten", "11": "Kern und Hülle vergleichen", "12": "Ladung der drei Elementarteilchen nennen", "13": "Ort und Masse der Elementarteilchen nennen", "14": "Element an der Protonenzahl erkennen", "15": "Elektronenzahl im neutralen Atom bestimmen", "16": "Massenzahl berechnen", "17": "Neutronenzahl aus Massenzahl und Ordnungszahl berechnen", "19": "Schalenbesetzung und Beginn einer neuen Periode erkennen", "20": "Außenelektronen bestimmen", "21": "Platz im Periodensystem aus dem Atombau ableiten", "22": "Ähnlichkeit in einer Elementfamilie mit Außenelektronen erklären", "23": "Wichtige Elemente und ihre Symbole kennen"};
 const PIT=[[12,14,15,19],[13,16,17,23],[1,2,19,21],[4,20,21,22]];
+// R-62: Im Rennen mit Zielanzeige fragt jeder Stopp nur, was Startkarten, Etappenkarten und Teilchenwaage bis dahin gezeigt haben.
+// Rätsel- und Profi-Rennen behalten die breite Auswahl aus PIT.
+const NEU=['12abcdef 13abcf 14ad 15abdef 19ad','13d 14bcf 15cg 16abcdef 23ae','01abcdef 17abcdefg 19bcef 23b','02abdef 04c 20abcdef 21abcdef 22acef']
+ .map(t=>t.split(' ').flatMap(x=>[...x.slice(2)].map(b=>'P-'+x.slice(0,2)+b)));
 const shells=e=>{const r=[];for(const m of[2,8,8,8]){if(e<=0)break;r.push(Math.min(m,e));e-=m}return r};
 const place=z=>{const s=shells(z);return[s.length,z===2?8:s[s.length-1]]};
 // ---------- Spielzustand ----------
@@ -1171,12 +1175,14 @@ function finish(){mode='end';ui();const wo=(S.profi?'profi-':S.raetsel?'raetsel-
  if(S.offen.length){const retry=S.offen.map(g=>waehle([g],[],S.zuletzt)[0]);$('mn').insertAdjacentHTML('beforebegin','<button id="repeat">Offene Ziele üben</button>');$('repeat').onclick=()=>{uebTeil=-1;basis(retry)}}
  $('go').onclick=()=>start(S.profi,S.raetsel);uebStart(basis);$('qz').onclick=()=>quiz(0,0);$('mn').onclick=menu}
 // Auswahl: erst falsch beantwortete Lernziele (mit anderer Frage), dann noch nicht geschaffte, dann beliebige
-function waehle(erlaubt,offen,weg){
+function waehle(erlaubt,offen,weg,nur=null){
  const g=ziele(),frei=erlaubt.filter(z=>!weg.some(id=>+id.slice(2,4)===z)),neu=frei.filter(z=>!g.has(z));
- const z=offen.length?offen[0]:wahl(neu.length?neu:frei.length?frei:erlaubt),q=POOL.filter(x=>nr(x)===z);
+ const z=offen.length?offen[0]:wahl(neu.length?neu:frei.length?frei:erlaubt),q=POOL.filter(x=>nr(x)===z&&(!nur||nur.includes(x[0])));
  return wahl(q.filter(x=>!weg.includes(x[0])).length?q.filter(x=>!weg.includes(x[0])):q)}
 function boxenstopp(){mode='quiz';$('msg').classList.remove('on');msgT=0;
- const q=waehle(PIT[S.qN],S.offen,S.zuletzt),z=nr(q);S.zuletzt.push(q[0]);S.qN++;
+ // Neue Fragen kommen aus dem Stoff dieses Stopps, ein zweiter Versuch darf auch frühere Fragen nehmen
+ const eng=!S.profi&&!S.raetsel,nur=eng?(S.offen.length?NEU.slice(0,S.qN+1).flat():NEU[S.qN]):null;
+ const q=waehle(eng?[...new Set(NEU[S.qN].map(id=>+id.slice(2,4)))]:PIT[S.qN],S.offen,S.zuletzt,nur),z=nr(q);S.zuletzt.push(q[0]);S.qN++;
  frage(q,`Boxenstopp ${S.qN} von 4 · ${S.offen.length?"Zweiter Versuch":EL[ORD[S.i-1][0]][1]} · ${T('Die Uhr steht.','Du hast Zeit.')}`,ok=>ok?'Mit Turbo weiter':'Weiterfahren',ok=>{
   S.offen=S.offen.filter(x=>x!==z);if(ok){S.qOk++;S.boost=5;Ton.eff('turbo')}else{S.boost=0;S.offen.push(z)}
   mode='run';dlg('',false);ui();say(ok?'Turbo! Gut gewusst.':S.qN<4?'Beim nächsten Stopp kommt eine ähnliche Frage.':'Im Ziel kannst du eine Variante üben.');karte()})}

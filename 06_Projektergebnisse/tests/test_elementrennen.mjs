@@ -28,6 +28,17 @@ await Promise.all([[1180,820],[820,1106],[390,800]].map(async([width,height])=>{
  for(const[modus,art,max]of[['Etappen','gut',300],['Etappen','kind',480],['Rätsel','gut',300],['Rätsel','kind',600],['Profi','gut',300]]){const e=await fahre(modus,art);console.log(width,modus,art,JSON.stringify(e));assert.equal(e.i,9);assert.equal(e.fragen,4);assert(e.zeit<max)}
  if(width===1180)console.log('Etappen blind',JSON.stringify(await fahre('Etappen','blind')));
  assert.equal(await p.locator('.truhe').count(),1);await foto('ende');
+ // R-62: Mit Zielanzeige fragt jeder Stopp nur Eingeführtes, auch beim zweiten Versuch. Rätsel und Profi behalten die breite Auswahl.
+ if(width===1180){const stopp=await p.evaluate(()=>{const r=[[],[],[],[]],zweit=[],weit=new Set(),alt=frage;let gezogen;frage=q=>{gezogen=q[0]};
+   try{for(let k=0;k<4;k++)for(let i=0;i<600;i++){S=fresh();S.i=2*k+2;S.qN=k;if(i%2)localStorage.removeItem('elementrennen.ziele');boxenstopp();r[k].push(gezogen);
+     if(k<3){const z=+gezogen.slice(2,4),erst=gezogen;S.offen=[z];S.i+=2;boxenstopp();zweit.push([k+1,erst,gezogen])}
+     S=fresh();S.raetsel=true;S.i=2;boxenstopp();weit.add(gezogen)}}finally{frage=alt}
+   return{r:r.map(x=>[...new Set(x)]),zweit,weit:[...weit],neu:NEU,ids:POOL.map(q=>q[0])}});
+  stopp.r.forEach((x,k)=>{assert(x.every(id=>stopp.neu[k].includes(id)),'Stopp '+(k+1));assert.equal(x.length,stopp.neu[k].length,'jede Frage erreichbar, Stopp '+(k+1))});
+  assert(stopp.neu.flat().every(id=>stopp.ids.includes(id)));assert.equal(new Set(stopp.neu.flat()).size,stopp.neu.flat().length);
+  assert(!stopp.neu[0].includes('P-19b')&&stopp.neu[2].includes('P-19b')&&stopp.weit.includes('P-19b'));
+  for(const[k,erst,noch]of stopp.zweit){assert.notEqual(erst,noch);assert.equal(erst.slice(0,4),noch.slice(0,4));assert(stopp.neu.slice(0,k+1).flat().includes(noch),noch)}
+  console.log('Boxenstopps: '+stopp.neu.map(x=>x.length).join(' + ')+' Fragen nach vermitteltem Wissen')}
  // Bilder: spätere Etappe, Zielbogen, Profi
  await p.evaluate(()=>{start();document.querySelector('.popup [data-zu]').click();S.p=6;S.n=6;S.e=6;S.i=3;ui();karte()});await p.waitForTimeout(500);await foto('karte4');await p.getByRole('button',{name:'Los!'}).click();await p.waitForTimeout(700);await foto('fahrt4');
  await p.evaluate(()=>{S.p=7;S.n=7;S.e=6;take('e')});await p.waitForTimeout(900);await foto('bogen');

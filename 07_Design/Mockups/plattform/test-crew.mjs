@@ -66,7 +66,7 @@ try {
     for (let i = 0; i < r.length; i++) { if (i) await sk.locator('.neu').click(); for (let j = 0; j < r[i]; j++) await sk.locator('[data-d="1"]').click(); }
     await F(await wer(crew, 'lotse')).locator(`[data-z="${z}"]`).click(); await crew[0].waitForTimeout(200);
     const mp = await wer(crew, 'masse'), grund = await F(mp).locator('.pruef b').textContent(); if (foto) await shot(mp, foto + '-pruefung');
-    await F(mp).locator('.pruef button', { hasText: /Periode/.test(grund) ? /Schalen? besetzt/ : /Hauptgruppe/.test(grund) ? /ganz außen|voll/ : /Protonen und Elektronen/ }).click();
+    await F(mp).locator('.pruef button', { hasText: /Periode/.test(grund) ? /Schalen? (ist|sind) besetzt/ : /Hauptgruppe/.test(grund) ? /Ganz außen/ : /Protonen und Elektronen/ }).click();
     let masse; for (let i = 0; i < 50 && !(masse = (await lies()).find(k => /Massenzahl \d/.test(k))); i++) await crew[0].waitForTimeout(100);
     const A = +masse.match(/\d+/)[0]; assert.equal(MASSEN[z], A); await stelle('masse', A - z); await crew[0].waitForTimeout(150);
     if (foto) for (const [i, p] of crew.entries()) await shot(p, `${foto}-${i}`);
@@ -82,7 +82,7 @@ try {
   // Eine Person fällt aus und kommt zurück, ihr Pult wandert und kehrt zurück
   const c0 = crews.find(c => c.length === 4), k = await wer(c0, 'kern'), rest = c0.filter(p => p !== k); await F(k).locator('[data-p=kern] [data-d="5"]').click();
   await k.waitForTimeout(300); const los = Date.now(); await k.context().setOffline(true); await k.evaluate(() => ws.close());
-  // Übergabe nach 10 s Ausfall, geprüft im Sekundentakt: auf das Ereignis warten, nicht auf eine feste Zeit
+  // Übergabe nach 10 s Spielzeit, Takt 250 ms: auf das Ereignis warten, nicht auf eine feste Zeit
   let neu; while (!(neu = await wer(rest, 'kern')) && Date.now() - los < 25000) await rest[0].waitForTimeout(200);
   const dauer = Date.now() - los; console.log(`Pult nach ${dauer} ms übernommen`); assert(neu, 'Pult nicht übernommen'); assert(dauer > 9000, 'Pult zu früh übernommen'); assert.equal((await S(neu)).atom.p, 5);
   await k.context().setOffline(false); await k.waitForTimeout(3500); assert.equal(await wer(c0, 'kern'), k); assert.equal((await S(k)).atom.p, 5);

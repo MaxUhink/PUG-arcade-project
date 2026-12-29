@@ -1,10 +1,10 @@
 # PUG arcade, Entscheidungsvorlage für die Schule
 
-29.12.2026 · 03:28 Uhr (Europe/Berlin) · Claude im Auftrag von Max · Version 1 · **Entwurf, rechtlich nicht geprüft** · R-14
+29.12.2026 · 03:28 Uhr (Europe/Berlin) · Claude im Auftrag von Max · Version 1.1 (03:55 Uhr) · **Entwurf, rechtlich nicht geprüft** · R-14
 
-PUG arcade ist eine Sammlung von Lernspielen für Chemie, Klasse 8, die im Browser der Schul-iPads laufen. Sie ist ein Prototyp. Bisher haben keine Lernenden damit gespielt.
+PUG arcade ist eine Sammlung von Lernspielen für Chemie, Klasse 8, die für den Browser der Schul-iPads vorgesehen sind. Der Test auf einem echten Schul-iPad steht noch aus. Sie ist ein Prototyp. Bisher haben keine Lernenden damit gespielt.
 
-**Gebeten wird um fünf Entscheidungen.** Jede kann einzeln getroffen werden. Technische Angaben stehen in der [Datenschutz-Vorlage](2026-12-26_datenschutz-vorlage.md).
+**Gebeten wird um fünf Entscheidungen.** Jede kann einzeln getroffen werden. Technische Angaben stehen in der [Datenschutz-Vorlage](2026-12-26_datenschutz-vorlage.md), ausführlichere Klärungsfragen und ein Feld zum Dokumentieren im [Gesprächsblatt von ChatGPT](2026-12-29_r61-schulfreigabe-entwurf.md).
 
 | Nr. | Entscheidung | Heutiger Stand | Vorschlag | Ergebnis, Datum, Name |
 |---|---|---|---|---|
@@ -16,4 +16,4 @@ PUG arcade ist eine Sammlung von Lernspielen für Chemie, Klasse 8, die im Brows
 
 **Zuständig** sind je nach Frage Schulleitung, Datenschutzbeauftragte oder Datenschutzbeauftragter und der Schulträger. Wer genau was entscheidet, ist noch zu klären.
 
-Bis zur Antwort auf 2 und 3 findet kein Einsatz mit Lernenden statt.
+Ein Einsatz mit Lernenden beginnt erst, wenn 2 und 3 für die eingesetzte Fassung positiv geklärt sind. Dieses Blatt nur in einer schulinternen Kopie ausfüllen, nicht im öffentlichen Projektordner.

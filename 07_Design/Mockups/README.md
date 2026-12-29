@@ -12,9 +12,9 @@ Stand 27.12.2026, 14:28 Uhr (Claude). Alle acht Lernspiele, die Schatzkammer und
 |---|---|---|
 | [Labor-Expedition](Labor-Expedition.html) | 0.11 | [Labor-RPG, solo oder im Tischteam](#labor-expedition) |
 | [Modellstudio](Modellstudio.html) | 0.3 | [Klassenspiel für 3er-Teams](#modellstudio) |
-| [Sternenschmiede](Sternenschmiede.html) | 0.7 | [Klassenspiel für 4er-Crews](#sternenschmiede) |
+| [Sternenschmiede](Sternenschmiede.html) | 0.8 | [Klassenspiel für 4er-Crews](#sternenschmiede) |
 | [Atomwerft](Atomwerft.html) | 4.6 | [Messgerät weg!](#atomwerft-44-messgerät-weg), Freies Dock, [Frachtflug, Dock 18, Funkschatten](#überarbeitung-nach-der-gesamtprüfung) |
-| [Elementrennen](Elementrennen.html) | 7.2 | [Neun Etappen, Teilchenwaage, Rätsel-Rennen](#überarbeitung-nach-der-gesamtprüfung) |
+| [Elementrennen](Elementrennen.html) | 7.3 | Boxenstopps fragen nur Eingeführtes (R-62). [Neun Etappen, Teilchenwaage, Rätsel-Rennen](#überarbeitung-nach-der-gesamtprüfung) |
 | [Schalendreher](Schalendreher.html) | 2.3 | [Reise und Aufträge](#schalendreher-version-2) |
 | [Kernradar](Kernradar.html) | 2.2 | [fünf Level](#kernradar) |
 | [Periodensystem](Periodensystem.html) | 3.2 | Transferfrage im ersten Fall, zehn Fälle als Element-Detektiv, dazu [Nachschlagen und Übung](#interaktives-periodensystem) |

@@ -36,3 +36,15 @@ Das ist eine begründete Annahme aus den Lernzielen, keine erprobte Reihenfolge.
 Alle 53 Prüfungen sind lokal bestanden (Chromium, simulierte Geräte; `test_atomwerft.py` mit fest angegebenem Browserpfad, weil der Python-Browser in meiner Umgebung fehlt), darunter neu [test_r58.mjs](tests/test_r58.mjs). Der [Übersichtstest](../07_Design/Mockups/plattform/test-uebersicht.mjs) prüft zusätzlich Reihenfolge und Vollständigkeit des Lernwegs.
 
 Die Gerätemeldung wurde mit einer entfernten Browserfunktion in Chromium simuliert, nicht auf einem alten iPad. Safari, echtes iPad und Schulnetz sind ungeprüft.
+
+## Nachtrag R-62 · 03:50 Uhr · Claude
+
+Umgesetzt nach der [Gegenprüfung R-61](2026-12-29_r61-gegenpruefung-lernweg-schule.md) von ChatGPT.
+
+- **Boxenstopps im Elementrennen:** Der Befund stimmt. Der erste Stopp konnte nach der zweiten Schale fragen, bevor sie voll war. Im Rennen mit Zielanzeige fragt jeder der vier Stopps jetzt nur, was Startkarten, Etappenkarten und Teilchenwaage bis dahin gezeigt haben (19, 14, 18 und 22 Fragen). Auch ein zweiter Versuch hält sich daran. Ich habe jede Frage einzeln zugeordnet statt ganzer Lernziele. Rätsel- und Profi-Rennen behalten die breite Auswahl.
+- **Folge davon:** Elementfamilien kommen im Grundmodus kaum noch vor, weil das Rennen ihre Namen nicht einführt. Das übernehmen Periodensystem und Atomwerft.
+- **Sternenschmiede:** Statt „Warum steht das Atom in der 3. Periode?“ heißt es „Woran erkennst du im Schalenbild die 3. Periode?“. Damit ist nur eine Antwort richtig.
+- **Lehrkraftseite:** Schalendreher steht vor dem Klassenlabor. Station 4 nennt den Weg zur Labor-Expedition.
+- **Schulunterlagen:** Löschwege, Raum-PIN und Einsatzbedingung genauer, Lernpass und Laborprotokoll ergänzt.
+
+**Kurzbericht:** Kein neues Design. Der Hinweis ist Text mit 18 px, keine neuen Touchflächen. Zuordnung der Fragen am Schreibtisch, nicht mit Lernenden erprobt.

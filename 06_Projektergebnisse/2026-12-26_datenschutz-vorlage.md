@@ -1,6 +1,6 @@
 # Datenschutz der Plattform, Vorlage für die Schule
 
-26.12.2026 · 13:40 Uhr (Europe/Berlin) · Claude im Auftrag von Max · Version 2 vom 29.12.2026 · **Entwurf, rechtlich nicht geprüft** · R-14
+26.12.2026 · 13:40 Uhr (Europe/Berlin) · Claude im Auftrag von Max · Version 2.1 vom 29.12.2026 · **Entwurf, rechtlich nicht geprüft** · R-14
 
 Diese Vorlage beschreibt, was die Plattform technisch tut. Sie ist keine Rechtsberatung. Ob der Einsatz zulässig ist, entscheiden die Schulleitung und die oder der Datenschutzbeauftragte. Grundlage ist der [Servercode](../07_Design/Mockups/plattform/server.mjs) vom 29.12.2026. Neu in Version 2: Ergebnisnachweis als PDF, freiwilliger Spielstand, begrenzte Anmeldedauer. Was die Schule entscheiden muss, steht kurz in der [Entscheidungsvorlage](2026-12-29_entscheidungsvorlage-schule.md).
 
@@ -19,14 +19,16 @@ Lernspiele im Chemieunterricht. Die Lehrkraft öffnet einen Raum, die Lernenden 
 | Rekorde, geübte Lernziele, „Einfache Sprache“ in Klassenraum und Demo | Arbeitsspeicher der Seite | bis das Spiel geschlossen wird | wer das iPad nutzt |
 | Dieselben Angaben im Solospiel, nur nach Zustimmung | lokaler Speicher des Browsers, nichts wird gesendet | bis zum Löschen auf der Solo-Seite oder im Browser | wer das iPad nutzt |
 | Ergebnisnachweis: Vorname, Nachname, Klasse, Datum, Ergebnis, beantwortete Übungsfragen | wird im iPad als PDF erzeugt, die Plattform erhält und speichert ihn nicht | als Datei, bis jemand sie löscht | wer die Datei hat, nach Abgabe die Lehrkraft |
+| Lernpass (Versuch zum Kernradar), nur nach Zustimmung: Lernstand ohne Namen | lokaler Speicher des Browsers, auf Wunsch als Datei | bis zum Löschen im Browser und der Datei | wer das iPad oder die Datei nutzt |
+| Laborprotokoll mit eigenen Texten | Arbeitsspeicher der Seite, auf Wunsch als Datei | Datei, bis jemand sie löscht | wer die Datei hat |
 | IP-Adresse und technische Anfragedaten | beim Hosting-Anbieter | nicht geprüft | Anbieter |
 
-Lehrkraft und Tafel werden vier Stunden nach der Anmeldung abgemeldet. Ein Raum ohne verbundenes Lehrkraftgerät wird nach zwei Stunden gelöscht. Ein Neustart des Servers löscht alles. Die Plattform hat keine Datenbank und schreibt keine Namen in Protokolle.
+Lehrkraft und Tafel werden vier Stunden nach der Anmeldung abgemeldet. Ein Raum ohne verbundenes Lehrkraftgerät wird nach zwei Stunden gelöscht. Ein Neustart des Spielservers löscht dessen Arbeitsspeicher, also Räume, Namen und Spielstände. Dateien und freiwillige Speicherstände auf den iPads sowie Protokolle des Anbieters bleiben davon unberührt. Die Plattform hat keine Datenbank und schreibt keine Namen in Protokolle.
 
 ## Schutzmaßnahmen
 - Verschlüsselte Verbindung (HTTPS), Schriften und Spiele vom eigenen Server.
 - Keine Cookies, keine Werbung, keine Analysewerkzeuge.
-- Lehrkraft-Anmeldung mit gemeinsamem Passwort, das nur beim Anbieter hinterlegt ist. Rückkehr in einen Raum nur mit Raum-PIN.
+- Lehrkraft-Anmeldung mit gemeinsamem Passwort, das nur beim Anbieter hinterlegt ist. Wer sich als Lehrkraft neu an einem offenen Raum anmeldet, braucht die Raum-PIN. Nach einer kurzen Unterbrechung genügt die noch gültige Sitzung. Der Raum bleibt offen, auch wenn der Tab geschlossen wird, deshalb am Stundenende „Raum schließen“ wählen.
 - Fehlversuche bei der Anmeldung werden gebremst. Zugelassen ist nur die eine festgelegte HTTPS-Adresse.
 - Den QR-Code erhalten nur Lehrkraft und gekoppelte Tafel.
 - Die Tafel meldet sich mit einem Einmalcode an und sieht keine Antworten einzelner Personen.
