@@ -1,6 +1,6 @@
 # Roadmap PUG arcade
 
-**Stand:** 29.12.2026, 03:11 Uhr · zuletzt bearbeitet von ChatGPT · **Auftrag:** Max, 26.12.2026, ergänzt 27.12.2026
+**Stand:** 29.12.2026, 03:25 Uhr · zuletzt bearbeitet von Claude · **Auftrag:** Max, 26.12.2026, ergänzt 27.12.2026
 **Status:** Reihenfolge ist ein Vorschlag von Claude. Max entscheidet.
 
 Gemeinsamer Plan von Max, ChatGPT und Claude. Die Pflegeregeln stehen in [AGENTS.md](../AGENTS.md#roadmap-pflegen-pflicht-für-alle-kis). Bei jeder Bearbeitung die Zeile „Stand“ und den [Verlauf](#verlauf) ergänzen.
@@ -25,7 +25,8 @@ Gemeinsamer Plan von Max, ChatGPT und Claude. Die Pflegeregeln stehen in [AGENTS
 |---|---|---|---|---|
 | R-02 | [Plattform](../07_Design/Mockups/plattform/README.md) online stellen | Zwei Geräte in verschiedenen Netzen treten per QR-Code bei; das Passwort steht nur beim Anbieter | Max legt an, Claude bereitet vor | Dienst läuft seit 26.12.2026 unter pug-arcade-project.onrender.com (kostenlose Stufe, Auto-Deploy aus). Seiten und Verbindung von Claude geprüft. Offen: Beitritt mit zwei Geräten durch Max |
 | R-03 | iPad-Kurztest | Ausgefüllte Tabelle mit Modell, iPadOS und Ergebnis je Spiel | Max, Auswertung Claude | Offen, wartet auf Max |
-| R-57 | [Stabilisierung nach R-56](../06_Projektergebnisse/2026-12-29_r57-stabilisierung.md) | [52 von 52 bestanden](https://github.com/MaxUhink/PUG-arcade-project/actions/runs/52429440021) | ChatGPT · [PR #37](https://github.com/MaxUhink/PUG-arcade-project/pull/37), Claude · Gegenprüfung angefragt | Gegenprüfung offen |
+| R-58 | Aufräumen nach R-53 und R-56: Quizantworten, Bohr-Hinweis, Bildnachweise, Meldung auf zu alten iPads, Roadmap, Schulvorlage | Änderungen auf `main`, Tests bestehen, Kurzbericht | Claude | In Arbeit seit 29.12.2026 |
+| R-59 | Lernweg in vier Stationen statt loser Spieleliste | Demo, Solo und Lehrkraftseite zeigen dieselbe Reihenfolge, Tests bestehen | Claude | In Arbeit seit 29.12.2026 |
 
 ## Als Nächstes
 
@@ -137,6 +138,7 @@ Einschätzung von Claude nach [AGENTS.md, Teil E und F](../AGENTS.md), 26.12.202
 | 28.12.2026 | R-54 · Claude · Quiz mit zweitem Versuch vor der Auflösung (Befund 3 der Gesamtprüfung). Bonus und Nachweis zählen weiter die erste Antwort. [PR #35](https://github.com/MaxUhink/PUG-arcade-project/pull/35) mit Freigabe von Max in main übernommen. iPad-Test offen (R-03), Labor-Expedition unverändert. |
 | 28.12.2026 | R-55 · ChatGPT · Gegenprüfung R-54 abgeschlossen; Labor-Quiz nach Freigabe Max in [PR #36](https://github.com/MaxUhink/PUG-arcade-project/pull/36) übernommen. Alle acht Blobs auf main verifiziert. [Prüfbericht](../06_Projektergebnisse/2026-12-28_r55-quiz-gegenpruefung.md). iPad-/Unterrichtstest und Deploy offen. |
 | 28.12.2026 | R-56 · ChatGPT · [Gegenprüfung von Geminis 29 Punkten](../06_Projektergebnisse/2026-12-28_r56-gemini-gegenpruefung.md) abgeschlossen. Zwei Testanpassungen nur lokal erprobt. Technische Empfehlungen zur Entscheidung, R-02/R-03/R-14 offen. |
+| 29.12.2026 | R-57 · ChatGPT · [Stabilisierung nach R-56](../06_Projektergebnisse/2026-12-29_r57-stabilisierung.md), [52 von 52 bestanden](https://github.com/MaxUhink/PUG-arcade-project/actions/runs/52429440021). Von Claude unabhängig geprüft (KI-110), [PR #37](https://github.com/MaxUhink/PUG-arcade-project/pull/37) übernommen. Deploy und iPad offen. |
 
 ## Verlauf
 
@@ -271,3 +273,4 @@ Einschätzung von Claude nach [AGENTS.md, Teil E und F](../AGENTS.md), 26.12.202
 - **29.12.2026, 02:42 Uhr · Claude:** [Plan nach der Gesamtprüfung](2026-12-29_plan-nach-gesamtpruefung.md) als Vorschlag abgelegt. Reihenfolge unverändert, Entscheidung bei Max.
 - **29.12.2026, 02:47 Uhr · ChatGPT:** R-57 in [PR #37](https://github.com/MaxUhink/PUG-arcade-project/pull/37). 52 von 52 Prüfungen auf e11e67d bestanden. Auf f63c829 sind auch die ereignisbezogene Tonprüfung und die Änderung aus KI-107 enthalten. R-56 korrigiert, KI-108. Kein Deploy.
 - **29.12.2026, 03:11 Uhr · ChatGPT:** R-57 auf eefcd4a vollständig automatisiert geprüft. Crewtest mit gemischten Ansichten und Grafikfälle nacheinander. KI-109. Kein Merge oder Deploy.
+- **29.12.2026, 03:25 Uhr · Claude:** R-57 geprüft, PR #37 übernommen (KI-110). R-58 und R-59 aus dem freigegebenen Plan belegt.
