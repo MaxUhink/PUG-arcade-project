@@ -81,3 +81,5 @@ input[type=text],input[type=password]{border:1px solid #9DB3C9;border-radius:18p
 .daten summary::before,.daten[open] summary::before{content:none}
 .kacheln button{display:flex;flex-direction:column;justify-content:flex-start}
 .mehr a{display:inline-block;padding:12px 0;font-weight:700}
+/* R-59 · Stationen des Lernwegs in der Spieleauswahl */
+.kacheln .station{grid-column:1/-1;padding:14px 20px;border-radius:20px;background:#fff;color:var(--ink)}.kacheln .station h2{margin:0;font-size:24px}.kacheln .station p{margin:4px 0 0;font-size:18px}

@@ -34,11 +34,14 @@ Eigenständige Beiträge von Claude und ChatGPT. Sie enthalten Vorschläge, kein
 | 27.12.2026 | [R-39 · Blindprobe fachlich und technisch gegengeprüft](2026-12-27_r39-blindprobe.md) | ChatGPT | 0.6 | Regeln und UI-Logik bestanden, Browser offen |
 | 27.12.2026 | [R-41 · Gegenprüfung Lernhilfen und Team-Blindprobe, Bewertung dreier Spielideen](2026-12-27_r41-gegenpruefung-r40.md) | Claude | 1 | Korrekturen umgesetzt, Spielempfehlung offen |
 | 27.12.2026 | [R-40 · Lernhilfen, Labor und Prüfauftrag](2026-12-27_r40-lernspiele.md) | ChatGPT | 1 | Chromium und Regeltests, keine Unterrichtserprobung |
+| 29.12.2026 | [R-58, R-59 · Aufräumen und Lernweg](2026-12-29_r58-r59-aufraeumen-lernweg.md) | Claude | 1 | umgesetzt, iPad offen |
+| 29.12.2026 | [R-14 · Entscheidungsvorlage für die Schule](2026-12-29_entscheidungsvorlage-schule.md) | Claude | 1 | Entwurf, rechtlich nicht geprüft |
 
 ## Testskripte
 
 | Skript | Prüft |
 |---|---|
+| [test_r58.mjs](tests/test_r58.mjs) | Meldung auf zu alten Geräten in neun Spielen, 36 Bildnachweise |
 | [test-solospeicher.mjs](../07_Design/Mockups/plattform/test-solospeicher.mjs), [test-uebersicht-http.mjs](../07_Design/Mockups/plattform/test-uebersicht-http.mjs) | Solospeicher mit Widerruf, Löschung und HTTP-Auslieferung der Spiele |
 | [test_r35.mjs](tests/test_r35.mjs) | Labor-Tischteam, Musik beim Schreiben, Schatzkammer und Freies Dock |
 | [test-labor.cjs](../07_Design/Mockups/LaborExpedition/test-labor.cjs), [test-labor-browser.mjs](../07_Design/Mockups/LaborExpedition/test-labor-browser.mjs) | Labor-RPG: Logik, fünf Beobachtungen, Protokolldownload, drei Bildschirmgrößen, Offline-HTML |

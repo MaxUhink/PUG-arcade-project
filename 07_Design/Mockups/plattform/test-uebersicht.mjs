@@ -19,7 +19,10 @@ try {
   assert.equal(ziele.length, 9); assert(await p.locator('#stand').isHidden());
   if (process.env.PUG_BILDER) await p.screenshot({ path: process.env.PUG_BILDER + '/demo.png' });
   for (const z of ziele) { const r = await p.goto(U + z); assert.equal(r.status(), 200, z); await p.waitForTimeout(300); }
-  await p.goto(U + '/solo'); assert.equal(await p.locator('#spiele a').first().getAttribute('href'), '/spiele/Elementrennen.html');
+  // R-59: vier Stationen in empfohlener Reihenfolge, jedes Spiel genau einmal
+  await p.goto(U + '/solo'); assert.deepEqual(await p.locator('#spiele h2').allTextContents(), ['1 · Teilchen kennenlernen', '2 · Ins Atom schauen', '3 · Ordnung verstehen', '4 · Wissen anwenden']);
+  assert.equal(new Set(ziele).size, 9); assert.equal(await p.locator('#altgeraet').count(), 0);
+  assert.equal(await p.locator('#spiele a').first().getAttribute('href'), '/spiele/Elementrennen.html');
   await p.goto(U+'/spiele/Elementrennen.html?solo=1');
   await p.evaluate(()=>pugSpielspeicher.setItem('elementrennen.ziele','1'));
   assert.equal(await p.evaluate(()=>localStorage.getItem('pug-solo.elementrennen.ziele')),null);

@@ -2,8 +2,8 @@
 
 - Datum: 25.12.2026, 17:15 Uhr (Europe/Berlin)
 - Urheber: Claude, im Auftrag von Max
-- Bearbeitungsstand: Version 2 · ChatGPT · 17:20 Uhr (Europe/Berlin) · auf Grundlage von Claudes Version 1; Version 3 · Claude · 17:29 Uhr · Version 4 · ChatGPT · 17:34 Uhr
-- Status: Entwurf. Fachlich von Max noch nicht geprüft, nicht mit Lernenden erprobt.
+- Bearbeitungsstand: Version 2 · ChatGPT · 17:20 Uhr (Europe/Berlin) · auf Grundlage von Claudes Version 1; Version 3 · Claude · 17:29 Uhr · Version 4 · ChatGPT · 17:34 Uhr · Version 5 · Claude · 29.12.2026, 03:25 Uhr
+- Status: Teil 1 (Übungspool) ist in den Spielen eingebaut, die fachliche Durchsicht durch Max steht aus (R-12). Teil 2 enthält die Fragen der letzten Kontrolle.
 - Umfang: **22 Lernziele**, **136 Poolfragen** zum Üben, **22 Kontrollfragen**, dazu 10 Zusatzfragen
 
 > **Öffentlich lesbar und ausdrücklich freigegeben.** Max hat klargestellt, dass Teil 2 Fragen der letzten Kontrolle samt Lösungen enthält und öffentlich bleiben darf. Die ursprüngliche fachliche Entwurfs-/Prüfkennzeichnung dokumentiert den Bearbeitungsstand der Datei; daraus wird kein neuer Test behauptet. Max entscheidet über eine spätere Verwendung ([E-002](../08_Entscheidungen/E-002-lernzielkontrolle.md), 26.12.2026).
@@ -13,7 +13,7 @@
 ## So ist die Datei aufgebaut
 
 - Zu jedem geprüften Lernziel gehören **mindestens sechs Poolfragen** (z. B. `P-01a` bis `P-01f`) und **eine Kontrollfrage** (`K-01`).
-- Die letzte Spalte der Kontrolle verweist auf eine Übung mit demselben Denkschritt und Niveau. In beiden Spielen führt „Basisrunde“ gezielt durch diese 22 Übungsvarianten. Ob ein Kind sie tatsächlich bearbeitet, wird nicht protokolliert.
+- Die letzte Spalte der Kontrolle verweist auf eine Übung mit demselben Denkschritt und Niveau. In allen Lernspielen mit Übungspool führt „Basisrunde“ gezielt durch diese 22 Übungsvarianten. Ob ein Kind sie tatsächlich bearbeitet, wird nicht protokolliert.
 - Spiele verwenden **nur Poolfragen** und mischen die Antworten bei jedem Aufruf.
 - Regeln zum Ergänzen und das Prüfprogramm stehen in der [Übersicht des Ordners](README.md).
 
@@ -28,36 +28,38 @@ Max erlaubt in der Kontrolle ein Periodensystem ohne Elementnamen, denn daraus I
 
 ## Übersicht der Lernziele
 
-Die Buchseiten beziehen sich auf Blickpunkt Chemie, Kapitel „Atombau und Periodensystem“. Alle Fragen sind eigene Formulierungen. Die [Atomwerft](../07_Design/Mockups/Atomwerft.html) und das [Elementrennen v3](../07_Design/Mockups/Elementrennen.html) nutzen ausschließlich Teil 1. [Spielanlässe und Pflege](README.md)
+Die Buchseiten beziehen sich auf Blickpunkt Chemie, Kapitel „Atombau und Periodensystem“. Alle Fragen sind eigene Formulierungen. Alle Spiele nutzen ausschließlich Teil 1. [Spielanlässe und Pflege](README.md)
+
+„Eingeführt in“ folgt der [Übersicht R-31](../06_Projektergebnisse/2026-12-26_r31-ohne-buch.md). „Edelstein auch in“ zeigt, wo die Schatztruhe dieses Ziel ebenfalls vergibt (`FUNDORT` in `gemeinsam/bausteine.js`, Stand 29.12.2026). Zusätzlich kann jede Übungsfrage in den Quizrunden aller acht Spiele vorkommen. Die Labor-Expedition übt Flammenfärbung, das ist hier bewusst nur Vertiefung.
 
 Für Aufgaben zum Schalenmodell betrachten wir neutrale Atome im Grundzustand. Die Hauptgruppennummern I bis VIII folgen der Buchdarstellung. Helium ist bei der Zahl der Außenelektronen die Ausnahme. Die Besetzung 2 · 8 · 8 beschreibt Argon und keine allgemeine Kapazitätsgrenze der dritten Schale.
 
-| Nr. | Lernziel | Wichtige Begriffe | Buch | Niveau der Kontrollfrage | Passt am besten in |
-|---|---|---|---|---|---|
-| 01 | Ordnungsprinzip des Periodensystems nennen | Ordnungszahl, Protonenzahl | S. 207, 226 | leicht | Rennen, Schalendreher |
-| 02 | Perioden und Hauptgruppen unterscheiden | Periode, Hauptgruppe | S. 206–207 | leicht | Rennen, Elementhotel |
-| 03 | Metalle, Halbmetalle und Nichtmetalle im Periodensystem finden | Metall, Halbmetall, Nichtmetall | S. 206 | leicht | Elementhotel |
-| 04 | Elementfamilien benennen und der Hauptgruppe zuordnen | Alkalimetalle, Erdalkalimetalle, Halogene, Edelgase | S. 206, 208–214, 228 | leicht | Elementhotel, Elementlinge |
-| 05 | Eigenschaften der Alkalimetalle beschreiben | Alkalimetall, reaktionsfreudig | S. 208–209 | leicht | Elementlinge |
-| 06 | Eigenschaften der Halogene beschreiben | Halogen, Salzbildner | S. 212–213 | leicht | Elementlinge |
-| 07 | Reaktionsträgheit der Edelgase kennen und nutzen | Edelgas, reaktionsträge | S. 214, 223 | leicht | Elementlinge |
-| 08 | Die Leistung von Mendelejew und Meyer beschreiben | Mendelejew, Vorhersage | S. 207 | mittel | Elementlinge |
-| 09 | Atommodelle und ihre Forscher zuordnen | Kugelmodell, Rosinenkuchenmodell, Kern-Hülle-Modell, Schalenmodell | S. 216–217, 222, 225 | leicht | Kernradar |
-| 10 | Den Streuversuch beschreiben und deuten | Streuversuch, Alpha-Teilchen, Goldfolie | S. 216–217 | mittel | Kernradar, Goldfolie |
-| 11 | Kern und Hülle vergleichen | Atomkern, Atomhülle | S. 217–218 | leicht | Kernradar |
-| 12 | Ladung der drei Elementarteilchen nennen | Proton, Neutron, Elektron | S. 220 | leicht | Rennen |
-| 13 | Ort und Masse der Elementarteilchen nennen | Kernbaustein, Atommasseneinheit u | S. 220 | leicht | Rennen |
-| 14 | Element an der Protonenzahl erkennen | Protonenzahl, Ordnungszahl, Kernladungszahl | S. 221, 226 | leicht | Rennen |
-| 15 | Elektronenzahl im neutralen Atom bestimmen | elektrisch neutral | S. 220–221 | leicht | Rennen |
-| 16 | Massenzahl berechnen | Massenzahl | S. 220–221 | leicht | Rennen, Kernarchiv |
-| 17 | Neutronenzahl aus Massenzahl und Ordnungszahl berechnen | Symbolschreibweise | S. 221 | mittel | Rennen, Kernarchiv |
-| 19 | Schalenbesetzung und Beginn einer neuen Periode erkennen | Elektronenschale, K-, L-, M-Schale, Periodenwechsel | S. 222, 226 | leicht | Schalendreher |
-| 20 | Außenelektronen bestimmen | Außenschale, Außenelektron, Valenzelektron | S. 222–223 | leicht | Schalendreher, Das falsche Atom |
-| 21 | Platz im Periodensystem aus dem Atombau ableiten | Schalenzahl, Hauptgruppennummer | S. 226–227 | mittel | Rennen, Elementhotel, Schalendreher |
-| 22 | Ähnlichkeit in einer Elementfamilie mit Außenelektronen erklären | Edelgaskonfiguration, chemische Verwandtschaft | S. 223, 226 | anspruchsvoll | Elementlinge, Das falsche Atom |
-| 23 | Wichtige Elemente und ihre Symbole kennen | Elementsymbol | S. 206, 226 | leicht | alle Spiele |
-| *18* | *Zusatz: Isotope erklären* | *Isotop* | *S. 221* | *keine Kontrollfrage* | *Kernarchiv* |
-| *24* | *Zusatz: Stoffmenge und Mol kennenlernen* | *Stoffmenge, Mol* | *S. 219* | *keine Kontrollfrage* | *offen* |
+| Nr. | Lernziel | Wichtige Begriffe | Buch | Niveau der Kontrollfrage | Eingeführt in | Edelstein auch in |
+|---|---|---|---|---|---|---|
+| 01 | Ordnungsprinzip des Periodensystems nennen | Ordnungszahl, Protonenzahl | S. 207, 226 | leicht | Periodensystem | Elementrennen |
+| 02 | Perioden und Hauptgruppen unterscheiden | Periode, Hauptgruppe | S. 206–207 | leicht | Periodensystem | Schalendreher |
+| 03 | Metalle, Halbmetalle und Nichtmetalle im Periodensystem finden | Metall, Halbmetall, Nichtmetall | S. 206 | leicht | Periodensystem | – |
+| 04 | Elementfamilien benennen und der Hauptgruppe zuordnen | Alkalimetalle, Erdalkalimetalle, Halogene, Edelgase | S. 206, 208–214, 228 | leicht | Periodensystem | Atomwerft |
+| 05 | Eigenschaften der Alkalimetalle beschreiben | Alkalimetall, reaktionsfreudig | S. 208–209 | leicht | Periodensystem | – |
+| 06 | Eigenschaften der Halogene beschreiben | Halogen, Salzbildner | S. 212–213 | leicht | Periodensystem | – |
+| 07 | Reaktionsträgheit der Edelgase kennen und nutzen | Edelgas, reaktionsträge | S. 214, 223 | leicht | Periodensystem | – |
+| 08 | Die Leistung von Mendelejew und Meyer beschreiben | Mendelejew, Vorhersage | S. 207 | mittel | Periodensystem | – |
+| 09 | Atommodelle und ihre Forscher zuordnen | Kugelmodell, Rosinenkuchenmodell, Kern-Hülle-Modell, Schalenmodell | S. 216–217, 222, 225 | leicht | Modellstudio | Kernradar |
+| 10 | Den Streuversuch beschreiben und deuten | Streuversuch, Alpha-Teilchen, Goldfolie | S. 216–217 | mittel | Kernradar | Modellstudio |
+| 11 | Kern und Hülle vergleichen | Atomkern, Atomhülle | S. 217–218 | leicht | Kernradar | Modellstudio |
+| 12 | Ladung der drei Elementarteilchen nennen | Proton, Neutron, Elektron | S. 220 | leicht | Elementrennen | Kernradar |
+| 13 | Ort und Masse der Elementarteilchen nennen | Kernbaustein, Atommasseneinheit u | S. 220 | leicht | Elementrennen | Modellstudio, Atomwerft |
+| 14 | Element an der Protonenzahl erkennen | Protonenzahl, Ordnungszahl, Kernladungszahl | S. 221, 226 | leicht | Elementrennen | Atomwerft |
+| 15 | Elektronenzahl im neutralen Atom bestimmen | elektrisch neutral | S. 220–221 | leicht | Elementrennen | Schalendreher, Atomwerft, Sternenschmiede |
+| 16 | Massenzahl berechnen | Massenzahl | S. 220–221 | leicht | Elementrennen | Atomwerft, Sternenschmiede |
+| 17 | Neutronenzahl aus Massenzahl und Ordnungszahl berechnen | Symbolschreibweise | S. 221 | mittel | Elementrennen | Atomwerft, Sternenschmiede |
+| 19 | Schalenbesetzung und Beginn einer neuen Periode erkennen | Elektronenschale, K-, L-, M-Schale, Periodenwechsel | S. 222, 226 | leicht | Schalendreher | – |
+| 20 | Außenelektronen bestimmen | Außenschale, Außenelektron, Valenzelektron | S. 222–223 | leicht | Schalendreher | Sternenschmiede |
+| 21 | Platz im Periodensystem aus dem Atombau ableiten | Schalenzahl, Hauptgruppennummer | S. 226–227 | mittel | Schalendreher | Sternenschmiede |
+| 22 | Ähnlichkeit in einer Elementfamilie mit Außenelektronen erklären | Edelgaskonfiguration, chemische Verwandtschaft | S. 223, 226 | anspruchsvoll | Atomwerft | Sternenschmiede |
+| 23 | Wichtige Elemente und ihre Symbole kennen | Elementsymbol | S. 206, 226 | leicht | Periodensystem | Elementrennen |
+| *18* | *Zusatz: Isotope erklären* | *Isotop* | *S. 221* | *keine Kontrollfrage* | *kein eigenes Spiel* | *–* |
+| *24* | *Zusatz: Stoffmenge und Mol kennenlernen* | *Stoffmenge, Mol* | *S. 219* | *keine Kontrollfrage* | *kein eigenes Spiel* | *–* |
 
 **Niveau:** *leicht* heißt wissen oder in einem Schritt anwenden, *mittel* heißt zwei Schritte oder einen Zusammenhang nutzen, *anspruchsvoll* heißt etwas begründen.
 
@@ -199,7 +201,7 @@ Die Erklärung erscheint im Spiel nach jeder Antwort, auch nach einer richtigen.
 | P-12a | leicht | Welche Ladung hat ein Proton? | negativ | positiv | mal positiv, mal negativ | keine | B | Protonen sind positiv, Elektronen negativ, Neutronen ungeladen. |
 | P-12b | leicht | Welches Teilchen ist elektrisch ungeladen? | Neutron | Alpha-Teilchen | Elektron | Proton | A | Neutron klingt wie neutral. Es trägt keine Ladung. |
 | P-12c | leicht | Welches Teilchen im Atom ist negativ geladen? | Atomkern | Proton | Elektron | Neutron | C | Die negativen Elektronen bilden die Hülle. |
-| P-12d | mittel | Warum ist jeder Atomkern positiv geladen? | Er enthält mehr Neutronen als Elektronen. | Er enthält gar keine Teilchen. | Er enthält nur Elektronen. | Er enthält Protonen und keine Elektronen. | D | Protonen sind positiv, Neutronen ungeladen. Zusammen ist der Kern positiv. |
+| P-12d | mittel | Warum ist jeder Atomkern positiv geladen? | Er enthält mehr Elektronen als Protonen. | Er enthält gar keine Teilchen. | Er enthält nur Elektronen. | Er enthält Protonen und keine Elektronen. | D | Protonen sind positiv, Neutronen ungeladen. Zusammen ist der Kern positiv. |
 | P-12e | leicht | Welche Ladungen haben Proton, Neutron und Elektron in dieser Reihenfolge? | negativ, neutral, positiv | positiv, negativ, neutral | positiv, neutral, negativ | neutral, positiv, negativ | C | Das Proton trägt eine positive Ladung, das Neutron keine und das Elektron eine negative. |
 | P-12f | leicht | Welche elektrische Ladung trägt das Teilchen, das die Atomhülle bildet? | negativ | positiv | keine | zweifach positiv | A | Die Atomhülle enthält Elektronen. Jedes Elektron trägt eine negative Elementarladung. |
 
@@ -244,7 +246,7 @@ Die Erklärung erscheint im Spiel nach jeder Antwort, auch nach einer richtigen.
 | P-16a | leicht | Ein Kern enthält 5 Protonen und 6 Neutronen. Wie groß ist die Massenzahl? | 30 | 5 | 11 | 1 | C | Massenzahl = Protonen + Neutronen. 5 + 6 = 11. |
 | P-16b | leicht | Wie berechnet man die Massenzahl? | Protonen plus Neutronen | Neutronen minus Protonen | Protonen mal Neutronen | Protonen plus Elektronen | A | Die Massenzahl zählt alle Teilchen im Kern. |
 | P-16c | leicht | Ein Lithiumkern enthält 3 Protonen und 4 Neutronen. Wie groß ist seine Massenzahl? | 1 | 7 | 12 | 3 | B | 3 + 4 = 7. |
-| P-16d | mittel | Warum werden Elektronen bei der Massenzahl nicht mitgezählt? | Sie haben überhaupt keine Masse. | Sie haben eine negative Ladung. | Ihre Anzahl ist immer null. | Sie sind keine Kernteilchen. | D | Die Massenzahl zählt Protonen und Neutronen. Elektronen haben eine kleine Masse, gehören aber zur Hülle. |
+| P-16d | mittel | Warum werden Elektronen bei der Massenzahl nicht mitgezählt? | Sie haben überhaupt keine Masse. | Sie sind bei den Neutronen schon mitgezählt. | Ihre Anzahl ist immer null. | Sie sind keine Kernteilchen. | D | Die Massenzahl zählt Protonen und Neutronen. Elektronen haben eine kleine Masse, gehören aber zur Hülle. |
 | P-16e | leicht | Im Kern eines Sauerstoffatoms sitzen 8 Protonen und 8 Neutronen. Welche Rechnung liefert die Massenzahl? | 8 − 8 | 8 × 8 | 8 + 8 | 8 + 8 + 8 | C | Die Massenzahl ist die Gesamtzahl der Protonen und Neutronen im Kern. |
 | P-16f | leicht | Ein Kern hat 4 Protonen und 5 Neutronen. Welche Massenzahl gehört auf sein Etikett? | 9 | 4 | 5 | 1 | A | Vier Protonen und fünf Neutronen ergeben neun Kernteilchen. |
 
@@ -342,7 +344,7 @@ Nur für den Fall, dass am Ende Zeit bleibt. Diese Fragen kommen weder in die Ko
 
 ## Teil 2: Lernzielkontrolle
 
-Auswahlentwurf für die Lehrkraft, Stand 17:34 Uhr. 22 Fragen, je Lernziel eine. Die Freigabe und tatsächliche Verwendung dokumentiert Max gesondert. Vorschlag: 1 Punkt je Frage, Antworten und Reihenfolge digital mischen. Diese Fragen kommen **nicht** wörtlich in den Spielen vor.
+Stand der Texte: 25.12.2026, 17:34 Uhr. Laut Max wurden diese Fragen in der letzten Kontrolle verwendet. Eine fachliche Durchsicht durch Max ist hier noch nicht vermerkt (R-12). 22 Fragen, je Lernziel eine. Die Freigabe und tatsächliche Verwendung dokumentiert Max gesondert. Vorschlag: 1 Punkt je Frage, Antworten und Reihenfolge digital mischen. Diese Fragen kommen **nicht** wörtlich in den Spielen vor.
 
 | ID | Niveau | Frage | A | B | C | D | Richtig | Zwilling im Pool |
 |---|---|---|---|---|---|---|---|---|
@@ -385,3 +387,4 @@ Auswahlentwurf für die Lehrkraft, Stand 17:34 Uhr. 22 Fragen, je Lernziel eine.
 | 25.12.2026 · 17:20 Uhr (Europe/Berlin) | ChatGPT | Version 2 · 44 Varianten e/f ergänzt. Aufgaben und Distraktoren präzisiert. Übungsbezüge für 22 Kontrollaufgaben geprüft. K-19 prüft den Periodenwechsel. |
 | 25.12.2026, 17:29 Uhr | Claude | Version 3 nach Rückmeldung von Max: Isotope und Mol nur noch Zusatz, K-18 durch K-23 ersetzt. K-15 und K-17 mit Periodensystem. K-16 neue Zahlen, weil P-16f sonst gleich wäre. K-08, K-13, P-13f, P-14d, P-16e, P-17b und P-17e ohne Isotopenbezug. Neu: P-15g, P-17g, P-21g, P-23a–f, P-24a–d |
 | 25.12.2026 · 17:34 Uhr (Europe/Berlin) | ChatGPT | Version 4 nach Prüfung mit dem Hilfsblatt. K-02 und die neue P-02g verlangen das Auffinden eines zweiten Elements derselben Periode. P-02e bleibt zur Wortschatzübung erhalten. K-23, P-23a und P-23f verwenden nur echte Symbole. P-01a erklärt den Sprung hinter Calcium. |
+| 29.12.2026, 03:25 Uhr | Claude | Version 5 (R-58, Auftrag Max). In P-12d und P-16d je eine wahre, aber nicht begründende Antwort durch eine falsche ersetzt. Spalte mit nicht gebauten Spielen durch die tatsächlichen Fundorte ersetzt, Status klargestellt. Kontrollfragen unverändert. |

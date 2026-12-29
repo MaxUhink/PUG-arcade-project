@@ -12,7 +12,7 @@ try {
     if(i===79)throw Error('Testserver nicht erreichbar');
     await new Promise(r=>setTimeout(r,100));
   }
-  for(const name of ['/','/lehrkraft','/demo','/solo','/uebersicht.js','/stil.css','/glanz.css','/plattform.css','/logo.svg','/kreis.svg','/schriften/bitter-700.woff2','/schriften/atkinson-400.woff2','/schriften/atkinson-700.woff2']){
+  for(const name of ['/','/lehrkraft','/demo','/solo','/uebersicht.js','/lernweg.js','/geraet.js','/stil.css','/glanz.css','/plattform.css','/logo.svg','/kreis.svg','/schriften/bitter-700.woff2','/schriften/atkinson-400.woff2','/schriften/atkinson-700.woff2']){
     const r=await fetch(url+name);assert.equal(r.status,200,name);
     assert((await r.arrayBuffer()).byteLength>0,name);
   }

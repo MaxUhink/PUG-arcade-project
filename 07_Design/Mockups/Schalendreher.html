@@ -210,7 +210,23 @@ summary{display:flex!important;align-items:center;gap:9px;list-style:none}summar
 .schaltpaar{flex:none;display:inline-flex;align-items:center;gap:8px}#dkopf .schaltpaar,#stat .schaltpaar{margin-left:auto}#dkopf .schaltpaar .schalter{margin-left:0}
 .tonhinweis{position:fixed;z-index:99;left:50%;top:14px;transform:translateX(-50%);margin:0;padding:10px 22px;border-radius:24px;background:#10294AF2;color:#fff;font-weight:700;font-size:18px;box-shadow:inset 0 1px 0 #ffffff59,0 8px 24px #0008;pointer-events:none;white-space:nowrap;animation:plopp .22s}@media(prefers-reduced-motion:reduce){.tonhinweis{animation:none}}
 /* GLANZ-ENDE */
-</style></head><body>
+</style></head><body><script>
+/* GERAET-ANFANG */
+/* R-58: Meldung statt leerer Seite auf zu alten Geräten. Bewusst in sehr altem JavaScript, damit es dort noch läuft.
+   Geprüft werden die jüngsten Funktionen, die Spiele und Plattform brauchen. Safari kennt sie alle ab iPadOS 15.4. */
+(function () {
+  var ok = false;
+  try { ok = !!([].at && Object.hasOwn && window.structuredClone && window.HTMLDialogElement && window.CSS && CSS.supports('selector(:has(a))')); } catch (e) {}
+  if (ok) return;
+  var d = document.createElement('div');
+  d.id = 'altgeraet'; d.setAttribute('role', 'alert');
+  d.style.cssText = 'position:fixed;top:0;left:0;right:0;bottom:0;z-index:2147483647;overflow:auto;padding:12% 24px 24px;background:#fff;color:#1E293B;font:20px/1.5 sans-serif;text-align:center';
+  d.innerHTML = '<h1 style="font-size:28px;color:#1E293B">Dieses Gerät braucht ein Update</h1><p>Das Spiel läuft ab iPadOS 15.4.</p><p>So geht es: Einstellungen, Allgemein, Softwareupdate.</p><p>Frag deine Lehrkraft, wenn das nicht klappt.</p><p><button type="button" style="min-height:48px;padding:0 24px;font-size:18px">Trotzdem versuchen</button></p>';
+  d.getElementsByTagName('button')[0].onclick = function () { d.parentNode.removeChild(d); };
+  document.body.appendChild(d);
+})();
+/* GERAET-ENDE */
+</script>
 <div id="app"><div id="panel"><div id="kopf"><div id="steine" role="img"></div><div id="order"></div></div><div class="pse" id="pse"></div><div id="stat"><span id="pt"></span><span id="se"></span><button class="schalter" aria-pressed="false"><i></i>Einfache Sprache</button></div></div>
 <div id="feld"><canvas id="cv" aria-label="Spielfeld: Tippen schießt ein Elektron ab"></canvas><div id="top"><button id="hilfe">Hilfe</button><button id="pause">Pause</button></div><div id="msg" role="status"></div><button class="st" id="neu">Neue Schale</button><button class="st" id="fertig">Atom ist fertig</button></div></div>
 <div id="dlg"><div id="dkopf"><img id="logo" alt=""><button class="schalter" aria-pressed="false"><i></i>Einfache Sprache</button></div><div id="dc"></div></div>
@@ -288,7 +304,7 @@ const POOL=[
 ["P-12a", "Welche Ladung hat ein Proton?", ["negativ", "positiv", "mal positiv, mal negativ", "keine"], 1, "Protonen sind positiv, Elektronen negativ, Neutronen ungeladen."],
 ["P-12b", "Welches Teilchen ist elektrisch ungeladen?", ["Neutron", "Alpha-Teilchen", "Elektron", "Proton"], 0, "Neutron klingt wie neutral. Es trägt keine Ladung."],
 ["P-12c", "Welches Teilchen im Atom ist negativ geladen?", ["Atomkern", "Proton", "Elektron", "Neutron"], 2, "Die negativen Elektronen bilden die Hülle."],
-["P-12d", "Warum ist jeder Atomkern positiv geladen?", ["Er enthält mehr Neutronen als Elektronen.", "Er enthält gar keine Teilchen.", "Er enthält nur Elektronen.", "Er enthält Protonen und keine Elektronen."], 3, "Protonen sind positiv, Neutronen ungeladen. Zusammen ist der Kern positiv."],
+["P-12d", "Warum ist jeder Atomkern positiv geladen?", ["Er enthält mehr Elektronen als Protonen.", "Er enthält gar keine Teilchen.", "Er enthält nur Elektronen.", "Er enthält Protonen und keine Elektronen."], 3, "Protonen sind positiv, Neutronen ungeladen. Zusammen ist der Kern positiv."],
 ["P-12e", "Welche Ladungen haben Proton, Neutron und Elektron in dieser Reihenfolge?", ["negativ, neutral, positiv", "positiv, negativ, neutral", "positiv, neutral, negativ", "neutral, positiv, negativ"], 2, "Das Proton trägt eine positive Ladung, das Neutron keine und das Elektron eine negative."],
 ["P-12f", "Welche elektrische Ladung trägt das Teilchen, das die Atomhülle bildet?", ["negativ", "positiv", "keine", "zweifach positiv"], 0, "Die Atomhülle enthält Elektronen. Jedes Elektron trägt eine negative Elementarladung."],
 ["P-13a", "Aus welchen Teilchen besteht der Kern eines Helium-Atoms?", ["Protonen und Neutronen", "Elektronen und Protonen", "nur Elektronen", "Elektronen und Neutronen"], 0, "Im Kern sind Protonen und Neutronen. Die Elektronen sind in der Hülle."],
@@ -313,7 +329,7 @@ const POOL=[
 ["P-16a", "Ein Kern enthält 5 Protonen und 6 Neutronen. Wie groß ist die Massenzahl?", ["30", "5", "11", "1"], 2, "Massenzahl = Protonen + Neutronen. 5 + 6 = 11."],
 ["P-16b", "Wie berechnet man die Massenzahl?", ["Protonen plus Neutronen", "Neutronen minus Protonen", "Protonen mal Neutronen", "Protonen plus Elektronen"], 0, "Die Massenzahl zählt alle Teilchen im Kern."],
 ["P-16c", "Ein Lithiumkern enthält 3 Protonen und 4 Neutronen. Wie groß ist seine Massenzahl?", ["1", "7", "12", "3"], 1, "3 + 4 = 7."],
-["P-16d", "Warum werden Elektronen bei der Massenzahl nicht mitgezählt?", ["Sie haben überhaupt keine Masse.", "Sie haben eine negative Ladung.", "Ihre Anzahl ist immer null.", "Sie sind keine Kernteilchen."], 3, "Die Massenzahl zählt Protonen und Neutronen. Elektronen haben eine kleine Masse, gehören aber zur Hülle."],
+["P-16d", "Warum werden Elektronen bei der Massenzahl nicht mitgezählt?", ["Sie haben überhaupt keine Masse.", "Sie sind bei den Neutronen schon mitgezählt.", "Ihre Anzahl ist immer null.", "Sie sind keine Kernteilchen."], 3, "Die Massenzahl zählt Protonen und Neutronen. Elektronen haben eine kleine Masse, gehören aber zur Hülle."],
 ["P-16e", "Im Kern eines Sauerstoffatoms sitzen 8 Protonen und 8 Neutronen. Welche Rechnung liefert die Massenzahl?", ["8 − 8", "8 × 8", "8 + 8", "8 + 8 + 8"], 2, "Die Massenzahl ist die Gesamtzahl der Protonen und Neutronen im Kern."],
 ["P-16f", "Ein Kern hat 4 Protonen und 5 Neutronen. Welche Massenzahl gehört auf sein Etikett?", ["9", "4", "5", "1"], 0, "Vier Protonen und fünf Neutronen ergeben neun Kernteilchen."],
 ["P-17a", "Ein Fluoratom hat die Massenzahl 19 und die Ordnungszahl 9. Wie viele Neutronen enthält sein Kern?", ["28", "9", "19", "10"], 3, "Neutronen = Massenzahl − Ordnungszahl. 19 − 9 = 10."],
@@ -1061,7 +1077,7 @@ function ende(){mode='ende';Ton.eff('ende');ui();const alt=lies(S.art),neu=S.pun
  auf(`<h1 class="voll">${S.punkte} Punkte</h1><p>${neu?'Das ist dein Rekord.':'Dein Rekord: '+alt+'.'}</p>${Nachweis.knopf({zeilen:[['Spielart',S.art==='reise'?'Reise':'Auftrag'],['Punkte',S.punkte],['Entscheidungen beim ersten Versuch richtig',S.gut+' von '+S.ent],['Fragen im Spiel',S.qOk+' von '+S.qN+' richtig'],['Schüsse in eine Lücke',S.treffer+' von '+sch]]})}${schatzKiste()}<p><b>Gewusst:</b> ${T(`${S.gut} von ${S.ent} Entscheidungen beim ersten Versuch richtig, ${S.qOk} von ${S.qN} Fragen.`,`${S.gut} von ${S.ent} mal sofort richtig. ${S.qOk} von ${S.qN} Fragen richtig.`)}<br><b>Gezielt:</b> ${T(`${S.treffer} von ${sch} Schüssen in eine Lücke.`,`${S.treffer} von ${sch} Schüssen getroffen.`)}</p>${S.fehler.length?`<p><b>Noch einmal ansehen:</b> ${S.fehler.join(', ')}.</p>`:''}
  <h2>${T('Warum springt das Periodensystem in eine neue Zeile?','Warum gibt es eine neue Zeile?')}</h2><p>${T('Weil eine neue Schale beginnt: nach Helium die zweite, nach Neon die dritte.','Weil eine neue Schale beginnt. Nach Helium kommt Schale 2. Nach Neon kommt Schale 3.')}</p>
 <details class="mehr"><summary>Mehr entdecken</summary><p>${T('Bis Argon zählen wir höchstens acht Elektronen auf der dritten Schale. Bei späteren Elementen kann sie bis zu 18 enthalten.','Wir spielen nur bis Argon. Bis dahin sind es außen höchstens 8 Elektronen. In Schale 3 passen insgesamt 18.')}</p>${S.art==='reise'?PROFI1():PROFI2()}
- <details><summary>Was im Spiel anders ist als in echt</summary><ul><li>${T('Elektronen kreisen nicht auf festen Bahnen. Die Ringe stehen für Schalen.','Elektronen fliegen nicht im Kreis. Die Ringe sind nur ein Bild.')}</li><li>${T('Atome entstehen nicht durch Abschießen von Elektronen. In der Reise bekommt der Kern bei jedem Treffer auch ein Proton dazu.','Man baut echte Atome nicht so. In der Reise bekommt auch der Kern ein Proton dazu.')}</li><li>${T('Neutronen sind weggelassen, und der Kern ist viel zu groß gezeichnet.','Neutronen fehlen im Bild. Der Kern ist in echt viel kleiner.')}</li></ul></details></details><div class="row"><button class="big" id="b1">Noch einmal</button>${S.offen.length?'<button id="b4">Offene Frage üben</button>':''}<button id="mn">Startseite</button></div>`,false,true);
+ <details><summary>Was im Spiel anders ist als in echt</summary><ul><li>${T('Elektronen kreisen nicht auf festen Bahnen. Bohr stellte sich das 1913 noch so vor. Heute steht eine Schale für Elektronen mit ähnlicher Energie.','Elektronen fliegen nicht im Kreis. Bohr dachte das 1913 noch. Die Ringe sind nur ein Bild für die Schalen.')}</li><li>${T('Atome entstehen nicht durch Abschießen von Elektronen. In der Reise bekommt der Kern bei jedem Treffer auch ein Proton dazu.','Man baut echte Atome nicht so. In der Reise bekommt auch der Kern ein Proton dazu.')}</li><li>${T('Neutronen sind weggelassen, und der Kern ist viel zu groß gezeichnet.','Neutronen fehlen im Bild. Der Kern ist in echt viel kleiner.')}</li></ul></details></details><div class="row"><button class="big" id="b1">Noch einmal</button>${S.offen.length?'<button id="b4">Offene Frage üben</button>':''}<button id="mn">Startseite</button></div>`,false,true);
  const art=S.art;$('b1').onclick=()=>start(art);$('mn').onclick=menu;if($('b4'))$('b4').onclick=()=>runde(S.offen.map(z=>waehle([z])[0]))}
 function anhalten(h){if(mode!=='run')return false;mode='pause';auf(h);$('go').onclick=()=>{mode='run';zu()};return true}
 $('pause').onclick=()=>{if(klStand)return anhalten('<h1>Pause</h1><button class="big" id="go">Weiterspielen</button>');if(anhalten(`<h1>Pause</h1><div class="row"><button class="big" id="go">Weiterspielen</button>${ENDE_KNOPF}</div>${ENDE_FRAGE}`))haltenKnopf(menu)};

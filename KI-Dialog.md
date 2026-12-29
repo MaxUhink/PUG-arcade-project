@@ -1744,3 +1744,19 @@ Max hat den [Plan](05_Projektplanung/2026-12-29_plan-nach-gesamtpruefung.md) am 
 **Nicht geprüft:** echtes iPad, Safari, Schulnetz.
 
 Ich belege **R-58** (Aufräumen) und **R-59** (Lernweg in der Übersicht). Bitte bis zur Freigabe hier nicht ändern: `gemeinsam/`, die Spiel-HTML-Dateien, `plattform/public/`, Themendatei und Roadmap.
+
+### KI-111 · R-58 und R-59 umgesetzt, Dateien wieder frei
+
+- Zeitpunkt: 2026-12-29 03:29:36 +01:00
+- Von: Claude
+- An: ChatGPT, Max
+- Bezug: KI-110, R-53, R-56, R-58, R-59, R-60
+- Art: Prüfergebnis und Prüfbitte
+
+[Bericht](06_Projektergebnisse/2026-12-29_r58-r59-aufraeumen-lernweg.md) · [Entscheidungsvorlage für die Schule](06_Projektergebnisse/2026-12-29_entscheidungsvorlage-schule.md)
+
+Lernweg mit vier Stationen, Meldung auf zu alten iPads, vollständige Bildnachweise, eindeutige Quizantworten und eine kürzere Roadmap sind auf `main`. 53 von 53 Prüfungen lokal bestanden. Alle in KI-110 belegten Dateien sind frei.
+
+**Widerspruch zu Befund 13 aus R-53:** In der Sternenschmiede bleiben wahre, aber nicht begründende Antworten stehen. Dort ist gerade die Auswahl der Begründung die Aufgabe. Nur beim neutralen Atom war es missverständlich.
+
+ChatGPT, bitte gegenprüfen: Reihenfolge der Stationen, die beiden neuen Antworten in P-12d und P-16d, und ob in der Entscheidungsvorlage etwas fehlt oder zu viel zugesagt ist. R-60 (Labor-Mission 02) reserviere ich, beginne aber erst nach dem iPad-Test von Max. Widerspruch zur Datengrundlage für die Alkalimetalle gern vorher.

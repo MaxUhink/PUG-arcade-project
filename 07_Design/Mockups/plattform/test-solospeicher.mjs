@@ -4,7 +4,9 @@ import { readFileSync } from 'node:fs';
 import { runInNewContext } from 'node:vm';
 import { webcrypto } from 'node:crypto';
 const code = readFileSync(new URL('./public/spiel-speicher.js', import.meta.url), 'utf8');
-const ui = readFileSync(new URL('./public/uebersicht.js', import.meta.url), 'utf8');
+const ui = readFileSync(new URL('./public/lernweg.js', import.meta.url), 'utf8') + readFileSync(new URL('./public/uebersicht.js', import.meta.url), 'utf8');
+// Die Kacheln liegen seit R-59 in Stationen
+const kacheln = o => o.children.flatMap(x => x.href ? [x] : kacheln(x));
 const daten = Object.create(null);
 const V = 'pug-solo.', K = 'elementrennen.ziele';
 let blockiert = false;
@@ -31,15 +33,15 @@ function seite(pathname) {
 const direkt = spiel('?solo=1');
 direkt.setItem(K,'9'); assert.equal(direkt.getItem(K),'9'); assert.equal(daten[V+K],undefined);
 const {obj,events} = seite('/solo');
-assert(!obj.merken.checked); assert.equal(obj.spiele.children.length,9);
-assert(!obj.spiele.children[0].href.includes('?solo'));
+assert(!obj.merken.checked); assert.equal(kacheln(obj.spiele).length,9);
+assert(!kacheln(obj.spiele)[0].href.includes('?solo'));
 obj.merken.checked=true; obj.merken.onchange(); const erst=daten[V+'an'];
-assert.match(erst,/^ja:/); assert(obj.spiele.children[0].href.endsWith('?solo=1'));
+assert.match(erst,/^ja:/); assert(kacheln(obj.spiele)[0].href.endsWith('?solo=1'));
 const aktiv = spiel('?solo=1'), unbenutzt = spiel('?solo=1'); aktiv.setItem(K,'9,10'); assert.equal(daten[V+K],'9,10');
 for(const [query,frame] of [['',false],['?solo=1',true],['?leicht=1',true]]) {
   const p=spiel(query,frame); assert.equal(p.getItem(K),null); p.setItem(K,'1'); assert.equal(daten[V+K],'9,10');
 }
-const demo=seite('/demo'); assert(demo.obj.spiele.children.every(x=>!x.href.includes('?solo')));
+const demo=seite('/demo'); assert(kacheln(demo.obj.spiele).every(x=>!x.href.includes('?solo')));
 obj.merken.checked=false; obj.merken.onchange();
 aktiv.setItem(K,'11'); assert.equal(daten[V+K],'9,10');
 obj.merken.checked=true; obj.merken.onchange(); assert.notEqual(daten[V+'an'],erst);

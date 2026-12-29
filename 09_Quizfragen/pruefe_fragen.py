@@ -11,6 +11,8 @@ import re
 import sys
 
 pool, kontrolle, fehler = [], [], []
+if len(sys.argv) < 2:
+    sys.exit("Aufruf: python3 pruefe_fragen.py chemie-8_atombau-periodensystem.md [pool.json]")
 for zeile in open(sys.argv[1], encoding="utf-8"):
     if not re.match(r"\| [PK]-\d\d", zeile):
         continue

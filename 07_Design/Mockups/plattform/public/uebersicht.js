@@ -21,10 +21,14 @@ let loeschBestaetigung = false;
 $('titel').textContent = solo ? 'Alleine spielen' : 'Alle Spiele ausprobieren';
 $('satz').textContent = solo ? 'Spiele ohne Lehrkraft und ohne Raumcode.' : 'Für Kolleginnen, Kollegen und Neugierige. Ohne Anmeldung. Spielstände verschwinden beim Verlassen der Seite.';
 function karten() {
-  $('spiele').replaceChildren(...SPIELE.map(([datei, name, text]) => {
+  const karte = ([datei, name, text]) => {
     const a = document.createElement('a'), b = document.createElement('b'), s = document.createElement('small');
     a.href = `/spiele/${datei}.html${an() ? '?solo=1' : ''}`; b.textContent = name;
     s.textContent = text + (an() && datei === 'Labor-Expedition' ? ' · Protokoll separat als Datei sichern' : ''); a.append(b, s); return a;
+  };
+  $('spiele').replaceChildren(...lernwegOrdnen(SPIELE, s => s[0]).map(st => {
+    const teil = document.createElement('section'), h = document.createElement('h2'), p = document.createElement('p'), reihe = document.createElement('div');
+    h.textContent = st.titel; p.textContent = st.frage; reihe.className = 'spiele'; reihe.append(...st.spiele.map(karte)); teil.append(h, p, reihe); return teil;
   }));
 }
 function fortschritt() {

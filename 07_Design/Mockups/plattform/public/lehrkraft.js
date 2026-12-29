@@ -107,7 +107,8 @@ $('kopieren').onclick=()=>navigator.clipboard?.writeText($('adresse').textConten
 function male(){const s=katalog.find(x=>x.id===raum.spiel);
  if(!s){zeig('uebersicht');$('hallo').textContent=`Hallo ${raum.nachname}! Was wird gespielt?`;
   if(document.body.classList.contains('tafel'))$('hallo').textContent='Gleich geht es los.';
-  $('kacheln').replaceChildren(...katalog.map(x=>{const b=el('button'),i=el('img');i.src='/bilder/held-'+(x.datei||'elementrennen').toLowerCase()+'.webp';i.alt='';b.append(i,el('b',x.name),el('span',x.text));b.onclick=()=>waehle(x.id,'frei',raum.leicht);return b}));return}
+  const kachel=x=>{const b=el('button'),i=el('img');i.src='/bilder/held-'+(x.datei||'elementrennen').toLowerCase()+'.webp';i.alt='';b.append(i,el('b',x.name),el('span',x.text));b.onclick=()=>waehle(x.id,'frei',raum.leicht);return b};
+  $('kacheln').replaceChildren(...lernwegOrdnen(katalog,x=>x.datei).flatMap(st=>{const k=el('div',null,'station');k.append(el('h2',st.titel));if(st.frage)k.append(el('p',st.frage));return[k,...st.spiele.map(kachel)]}));return}
  zeig('lobby');$('titel').textContent=s.name+(raum.laeuft?' läuft':'');
  const adresse=`${location.origin}/?r=${raum.code}`;if($('adresse').textContent!==adresse){$('adresse').textContent=adresse}
  uebersicht(s);

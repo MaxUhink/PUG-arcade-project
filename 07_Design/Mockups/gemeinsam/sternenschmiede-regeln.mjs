@@ -40,7 +40,7 @@ function sgPruefung(z, zufall, rechenweg = null) {
   const arten = [
     [`Warum steht das Atom in der ${per}. Periode?`, `Weil ${sch(per)} besetzt ${per === 1 ? 'ist' : 'sind'}.`, `Weil ganz außen ${e(aussen)} ${aussen === 1 ? 'ist' : 'sind'}.`, `Weil es insgesamt ${e(z)} hat.`],
     [`Warum steht das Atom in Hauptgruppe ${SG_ROM[hg]}?`, z === 2 ? 'Weil die äußerste Schale voll ist.' : `Weil ganz außen ${e(aussen)} ${aussen === 1 ? 'ist' : 'sind'}.`, `Weil ${sch(per)} besetzt ${per === 1 ? 'ist' : 'sind'}.`, `Weil es insgesamt ${e(z)} hat.`],
-    ['Warum ist das Atom neutral?', 'Weil es gleich viele Protonen und Elektronen hat.', 'Weil es gleich viele Protonen und Neutronen hat.', 'Weil Neutronen keine Ladung haben.']];
+    ['Warum ist das Atom neutral?', 'Weil es gleich viele Protonen und Elektronen hat.', 'Weil es gleich viele Protonen und Neutronen hat.', 'Weil es mehr Elektronen als Protonen hat.']];
   // Bei Wasserstoff und Helium ist die äußerste Schale zugleich die einzige, falsche Gründe wären dort nicht eindeutig falsch
   // Stufe 4: Die Massenzahl ist offen, geprüft wird der Rechenweg des Auftrags (KI-042)
   const d = Math.abs(rechenweg), weniger = `Ziehe ${d} ab.`, mehr = `Addiere ${d}.`, weg = ['Wie kommt ihr von der Massenzahl zur Protonenzahl?', ...(!rechenweg ? ['Halbiere die Massenzahl.', 'Verdopple die Massenzahl.', 'Nimm die Massenzahl.'] : [`${rechenweg > 0 ? weniger : mehr} Halbiere das Ergebnis.`, `${rechenweg > 0 ? mehr : weniger} Halbiere das Ergebnis.`, `${rechenweg > 0 ? weniger : mehr} Nimm das Ergebnis.`])];

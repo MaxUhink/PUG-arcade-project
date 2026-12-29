@@ -3,11 +3,11 @@
 <title>PUG arcade · Spiele</title><link rel="icon" href="/kreis.svg">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; script-src 'self'; style-src 'self' 'unsafe-inline'">
 <link rel="stylesheet" href="/stil.css"><link rel="stylesheet" href="/glanz.css"><link rel="stylesheet" href="/plattform.css">
-<style>.spiele{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;margin:16px 0}.spiele a,.weiter a{display:block;min-height:48px;padding:14px 16px;border:2px solid var(--rand);border-radius:16px;background:#fff;color:var(--ink);text-decoration:none}.spiele b{display:block;font:700 22px/1.25 var(--titel)}.spiele small{display:block;font-size:17px;margin-top:6px}.merken{display:flex;align-items:center;gap:12px;min-height:48px;font-weight:700}.merken input{width:28px;height:28px}.weiter{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}</style></head><body>
+<style>.spiele{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;margin:16px 0}.spiele a,.weiter a{display:block;min-height:48px;padding:14px 16px;border:2px solid var(--rand);border-radius:16px;background:#fff;color:var(--ink);text-decoration:none}.spiele b{display:block;font:700 22px/1.25 var(--titel)}.spiele small{display:block;font-size:17px;margin-top:6px}main>section+section{margin-top:26px}.weg section{margin:24px 0 0;padding:0 0 0 18px;border-left:6px solid #1F7A8C;border-radius:3px}.weg h2{margin:0 0 4px;font-size:24px}.weg section>p{margin:0}.spiele{margin-bottom:0}.merken{display:flex;align-items:center;gap:12px;min-height:48px;font-weight:700}.merken input{width:28px;height:28px}.weiter{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}</style></head><body><script src="/geraet.js"></script>
 <header><img src="/logo.svg" alt="Peter-Ustinov-Gesamtschule Monheim am Rhein"></header>
 <main><section><h1 id="titel"></h1><p id="satz"></p></section>
 <section id="stand" hidden><label class="merken"><input type="checkbox" id="merken"> Meinen Fortschritt auf diesem iPad merken</label>
 <p>Freiwillig und nur in diesem Browser, nichts wird gesendet. Nimm dafür nur dein eigenes iPad. Safari kann den Stand nach längerer Pause löschen.</p>
 <p id="speicherhinweis" role="status"></p><ul id="fortschritt"></ul><button id="loeschen" hidden>Fortschritt löschen</button></section>
-<div class="spiele" id="spiele"></div><nav class="weiter" id="weiter"></nav></main>
-<script src="/uebersicht.js"></script></body></html>
+<section><h2>Unser Lernweg</h2><p>Vier Stationen, am besten der Reihe nach. Du kannst aber überall anfangen.</p><div class="weg" id="spiele"></div></section><nav class="weiter" id="weiter"></nav></main>
+<script src="/lernweg.js"></script><script src="/uebersicht.js"></script></body></html>

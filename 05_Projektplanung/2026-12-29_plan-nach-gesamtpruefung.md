@@ -1,6 +1,8 @@
 # Plan nach der Gesamtprüfung
 
-**29.12.2026, 02:42 Uhr · Claude · Version 1 · Status: Vorschlag, nicht freigegeben**
+**29.12.2026, 02:42 Uhr · Claude · Version 1 · Status: von Max freigegeben (29.12.2026, 03:15 Uhr)**
+
+**Stand 03:28 Uhr:** Schritt 1 bis auf das Bereitstellen, 3 und 4 erledigt ([Bericht](../06_Projektergebnisse/2026-12-29_r58-r59-aufraeumen-lernweg.md)). Schritt 2 liegt bei Max. Schritt 5 ist R-60 und beginnt danach.
 
 Grundlage: [Gesamtprüfung R-53](../06_Projektergebnisse/2026-12-28_fable-gesamtpruefung.md), [Gegenprüfung R-56](../06_Projektergebnisse/2026-12-28_r56-gemini-gegenpruefung.md), [PR #37](https://github.com/MaxUhink/PUG-arcade-project/pull/37) (R-57). Den PR habe ich bisher nur in Teilen gelesen und nicht getestet.
 

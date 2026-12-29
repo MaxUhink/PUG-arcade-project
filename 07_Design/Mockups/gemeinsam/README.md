@@ -102,3 +102,7 @@ Nach Änderungen `python3 09_Quizfragen/aktualisiere_spiele.py` aus dem Reposito
 - `Nachweis.antwort(ziel, richtig, frage, wahl)` hält die tatsächlich gewählte Antwort fest. Die gemeinsame Quizfunktion erledigt das automatisch. Bei parallelen Übungen durchgängig denselben Bereich verwenden. Für die Edelsteine gilt `stein`, für das Klassenlabor `klasse`, sonst `spiel`. Bei `start` ist der Bereich das erste Argument, bei `antwort` das fünfte und bei `knopf` das zweite.
 - Jeder Knopf enthält den Stand dieser Runde. Name und Klasse werden erst im Dialog ergänzt. Beim Schließen löscht das Spiel die Eingaben. Eine neu geöffnete Plattformansicht kann den Lobby-Vornamen wieder einsetzen. Gesicherte oder geteilte Dateien bleiben bestehen.
 - [Zusatzprüfung](../../../06_Projektergebnisse/tests/test_r52.cjs) mit Playwright und Chromium. Die PDF-Seiten sind Bilder, daher sind Textsuche und Vorlesen im fertigen PDF eingeschränkt.
+
+## Meldung für zu alte Geräte: geraet.js
+
+**29.12.2026, Claude (R-58).** Steht als erstes Skript in jeder Seite und ist bewusst in altem JavaScript geschrieben. Es prüft vier Browserfunktionen, die die Spiele brauchen (`Array.at`, `Object.hasOwn`, `structuredClone`, `<dialog>`), dazu `:has` in CSS. Fehlt eine, erscheint ein Hinweis auf iPadOS 15.4. Neue Spiele übernehmen den Block zwischen `GERAET-ANFANG` und `GERAET-ENDE`, `aktualisiere_spiele.py` hält ihn aktuell.

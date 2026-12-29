@@ -12,7 +12,7 @@ Pro Unterrichtsthema gibt es hier **eine Datei** mit dem Fragenpool für die Spi
 
 | Thema | Datei | Pool | Kontrolle | Status |
 |---|---|---|---|---|
-| Atombau und Periodensystem, Klasse 8 | [chemie-8_atombau-periodensystem.md](chemie-8_atombau-periodensystem.md) | 136, dazu 10 Zusatzfragen | 22 | Entwurf v4 |
+| Atombau und Periodensystem, Klasse 8 | [chemie-8_atombau-periodensystem.md](chemie-8_atombau-periodensystem.md) | 136, dazu 10 Zusatzfragen | 22 | v5, 29.12.2026 |
 
 **Öffentlich lesbar:** Laut Max beziehen sich die vorhandenen 22 Kontrollfragen auf die letzte Kontrolle. Die Fragen, Lösungen und Importdateien dürfen öffentlich bleiben; ebenso der Übungspool und frühere Kontrollen anderer Themen. Max entscheidet über die Auswahl für künftig benotete Kontrollen ([E-002](../08_Entscheidungen/E-002-lernzielkontrolle.md), Klarstellung vom 26.12.2026).
 

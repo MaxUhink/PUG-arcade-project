@@ -224,7 +224,23 @@ summary{display:flex!important;align-items:center;gap:9px;list-style:none}summar
 .schaltpaar{flex:none;display:inline-flex;align-items:center;gap:8px}#dkopf .schaltpaar,#stat .schaltpaar{margin-left:auto}#dkopf .schaltpaar .schalter{margin-left:0}
 .tonhinweis{position:fixed;z-index:99;left:50%;top:14px;transform:translateX(-50%);margin:0;padding:10px 22px;border-radius:24px;background:#10294AF2;color:#fff;font-weight:700;font-size:18px;box-shadow:inset 0 1px 0 #ffffff59,0 8px 24px #0008;pointer-events:none;white-space:nowrap;animation:plopp .22s}@media(prefers-reduced-motion:reduce){.tonhinweis{animation:none}}
 /* GLANZ-ENDE */
-</style></head><body>
+</style></head><body><script>
+/* GERAET-ANFANG */
+/* R-58: Meldung statt leerer Seite auf zu alten Geräten. Bewusst in sehr altem JavaScript, damit es dort noch läuft.
+   Geprüft werden die jüngsten Funktionen, die Spiele und Plattform brauchen. Safari kennt sie alle ab iPadOS 15.4. */
+(function () {
+  var ok = false;
+  try { ok = !!([].at && Object.hasOwn && window.structuredClone && window.HTMLDialogElement && window.CSS && CSS.supports('selector(:has(a))')); } catch (e) {}
+  if (ok) return;
+  var d = document.createElement('div');
+  d.id = 'altgeraet'; d.setAttribute('role', 'alert');
+  d.style.cssText = 'position:fixed;top:0;left:0;right:0;bottom:0;z-index:2147483647;overflow:auto;padding:12% 24px 24px;background:#fff;color:#1E293B;font:20px/1.5 sans-serif;text-align:center';
+  d.innerHTML = '<h1 style="font-size:28px;color:#1E293B">Dieses Gerät braucht ein Update</h1><p>Das Spiel läuft ab iPadOS 15.4.</p><p>So geht es: Einstellungen, Allgemein, Softwareupdate.</p><p>Frag deine Lehrkraft, wenn das nicht klappt.</p><p><button type="button" style="min-height:48px;padding:0 24px;font-size:18px">Trotzdem versuchen</button></p>';
+  d.getElementsByTagName('button')[0].onclick = function () { d.parentNode.removeChild(d); };
+  document.body.appendChild(d);
+})();
+/* GERAET-ENDE */
+</script>
 <div id="app">
  <aside id="panel">
   <div id="kopf"><div id="steine" role="img"></div><div id="order"></div><button class="schalter" aria-pressed="false"><i></i>Einfache Sprache</button></div>
@@ -318,7 +334,7 @@ const POOL=[
 ["P-12a", "Welche Ladung hat ein Proton?", ["negativ", "positiv", "mal positiv, mal negativ", "keine"], 1, "Protonen sind positiv, Elektronen negativ, Neutronen ungeladen."],
 ["P-12b", "Welches Teilchen ist elektrisch ungeladen?", ["Neutron", "Alpha-Teilchen", "Elektron", "Proton"], 0, "Neutron klingt wie neutral. Es trägt keine Ladung."],
 ["P-12c", "Welches Teilchen im Atom ist negativ geladen?", ["Atomkern", "Proton", "Elektron", "Neutron"], 2, "Die negativen Elektronen bilden die Hülle."],
-["P-12d", "Warum ist jeder Atomkern positiv geladen?", ["Er enthält mehr Neutronen als Elektronen.", "Er enthält gar keine Teilchen.", "Er enthält nur Elektronen.", "Er enthält Protonen und keine Elektronen."], 3, "Protonen sind positiv, Neutronen ungeladen. Zusammen ist der Kern positiv."],
+["P-12d", "Warum ist jeder Atomkern positiv geladen?", ["Er enthält mehr Elektronen als Protonen.", "Er enthält gar keine Teilchen.", "Er enthält nur Elektronen.", "Er enthält Protonen und keine Elektronen."], 3, "Protonen sind positiv, Neutronen ungeladen. Zusammen ist der Kern positiv."],
 ["P-12e", "Welche Ladungen haben Proton, Neutron und Elektron in dieser Reihenfolge?", ["negativ, neutral, positiv", "positiv, negativ, neutral", "positiv, neutral, negativ", "neutral, positiv, negativ"], 2, "Das Proton trägt eine positive Ladung, das Neutron keine und das Elektron eine negative."],
 ["P-12f", "Welche elektrische Ladung trägt das Teilchen, das die Atomhülle bildet?", ["negativ", "positiv", "keine", "zweifach positiv"], 0, "Die Atomhülle enthält Elektronen. Jedes Elektron trägt eine negative Elementarladung."],
 ["P-13a", "Aus welchen Teilchen besteht der Kern eines Helium-Atoms?", ["Protonen und Neutronen", "Elektronen und Protonen", "nur Elektronen", "Elektronen und Neutronen"], 0, "Im Kern sind Protonen und Neutronen. Die Elektronen sind in der Hülle."],
@@ -343,7 +359,7 @@ const POOL=[
 ["P-16a", "Ein Kern enthält 5 Protonen und 6 Neutronen. Wie groß ist die Massenzahl?", ["30", "5", "11", "1"], 2, "Massenzahl = Protonen + Neutronen. 5 + 6 = 11."],
 ["P-16b", "Wie berechnet man die Massenzahl?", ["Protonen plus Neutronen", "Neutronen minus Protonen", "Protonen mal Neutronen", "Protonen plus Elektronen"], 0, "Die Massenzahl zählt alle Teilchen im Kern."],
 ["P-16c", "Ein Lithiumkern enthält 3 Protonen und 4 Neutronen. Wie groß ist seine Massenzahl?", ["1", "7", "12", "3"], 1, "3 + 4 = 7."],
-["P-16d", "Warum werden Elektronen bei der Massenzahl nicht mitgezählt?", ["Sie haben überhaupt keine Masse.", "Sie haben eine negative Ladung.", "Ihre Anzahl ist immer null.", "Sie sind keine Kernteilchen."], 3, "Die Massenzahl zählt Protonen und Neutronen. Elektronen haben eine kleine Masse, gehören aber zur Hülle."],
+["P-16d", "Warum werden Elektronen bei der Massenzahl nicht mitgezählt?", ["Sie haben überhaupt keine Masse.", "Sie sind bei den Neutronen schon mitgezählt.", "Ihre Anzahl ist immer null.", "Sie sind keine Kernteilchen."], 3, "Die Massenzahl zählt Protonen und Neutronen. Elektronen haben eine kleine Masse, gehören aber zur Hülle."],
 ["P-16e", "Im Kern eines Sauerstoffatoms sitzen 8 Protonen und 8 Neutronen. Welche Rechnung liefert die Massenzahl?", ["8 − 8", "8 × 8", "8 + 8", "8 + 8 + 8"], 2, "Die Massenzahl ist die Gesamtzahl der Protonen und Neutronen im Kern."],
 ["P-16f", "Ein Kern hat 4 Protonen und 5 Neutronen. Welche Massenzahl gehört auf sein Etikett?", ["9", "4", "5", "1"], 0, "Vier Protonen und fünf Neutronen ergeben neun Kernteilchen."],
 ["P-17a", "Ein Fluoratom hat die Massenzahl 19 und die Ordnungszahl 9. Wie viele Neutronen enthält sein Kern?", ["28", "9", "19", "10"], 3, "Neutronen = Massenzahl − Ordnungszahl. 19 − 9 = 10."],

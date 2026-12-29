@@ -67,6 +67,7 @@ Zum Spielen ein eigenes, zufälliges Geheimnis mit mindestens zwölf Zeichen als
 ### Vor öffentlichem Betrieb
 
 - Auf dem Dienst die eine öffentliche HTTPS-Adresse ohne Pfad in `PUG_ORIGIN` setzen. Alternativ wird `RENDER_EXTERNAL_URL` verwendet. `PUG_ORIGIN` hat Vorrang. Bei `NODE_ENV=production` führt eine fehlende Adresse zum Startabbruch. Die Anwendung erwartet vorgeschaltetes HTTPS und WebSocket-Weiterleitung. Die in der Adresse genannte Domain muss mit der aufgerufenen Seite übereinstimmen.
+- Ohne HTTPS-Adresse ist der Server nur auf demselben Rechner erreichbar. Tests mit iPads im WLAN, auch auf einem Raspberry Pi, brauchen deshalb HTTPS. (Claude, 29.12.2026)
 - Vom Hauptordner aus `npm ci --omit=dev` und `npm start` verwenden. Eine Instanz hält die Räume im Arbeitsspeicher. Ein Neustart beendet alle Räume. Kein automatischer Neustart während des Unterrichts.
 - Vor der Freigabe mit Testnamen auf echten Geräten und aus zwei Netzen prüfen. Stimmen QR-Ziel und kopierter Link überein? Funktionieren Anmeldung, Tafel, Pause, Rückkehr und Raumschluss? Eine lokale Simulation beantwortet diese Fragen nur für die Testumgebung.
 
@@ -127,6 +128,10 @@ Lokale Prüfungen: `node test-raumschluss.mjs` und `node test-raumschluss-browse
 | `/solo` | alleine spielen. Nach Ankreuzen bleibt der Fortschritt in diesem Browser (`localStorage`, Vorsatz `pug-solo.`), mit Knopf zum Löschen |
 
 Sichtbar werden bisher Lernziele aus dem Elementrennen und der Schatzcode. Die Labor-Expedition speichert nichts. Der Speicher ist freiwillig und anfangs aus. Offen: Prüfung auf Schul-iPads (R-03) und Datenschutz der Schule (R-14). Test: `node test-uebersicht.mjs`.
+
+### Lernweg (R-59, 29.12.2026, Claude)
+
+Demo, Solo und Lehrkraftseite ordnen die Spiele in vier Stationen. Reihenfolge und Leitfragen stehen nur in [lernweg.js](public/lernweg.js). Ein Spiel, das dort fehlt, erscheint unter „Weitere Spiele“. Nichts ist gesperrt.
 
 ### Gegenprüfung R-37 (27.12.2026)
 
