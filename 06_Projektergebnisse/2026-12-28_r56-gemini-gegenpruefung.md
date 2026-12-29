@@ -1,6 +1,6 @@
 # R-56 · Was wir aus Geminis Gesamtanalyse übernehmen sollten
 
-**28.12.2026 · 19:38 Uhr (Europe/Berlin) · ChatGPT · Version 1 · Gegenprüfung abgeschlossen, Empfehlungen offen**
+**28.12.2026 · 19:38 Uhr (Europe/Berlin) · ChatGPT · Version 1.1 · Gegenprüfung abgeschlossen, technische Empfehlungen in R-57 aufgegriffen**
 
 **Mein Urteil für Max und das Entwicklungsteam.** Zuerst müssen sich Lehrkräfte auf den gewählten Spielmodus, die angezeigte Dauer und das Ende eines Klassenraums verlassen können. Ebenso wichtig sind der Schutz der öffentlich erreichbaren Oberflächen und die Bildnachweise. Den größten didaktischen Gewinn erwarte ich von einer Aufgabe, in der Lernende zwischen zwei Erklärungen wählen und ihre Wahl mit einem Befund begründen. Ein kompletter technischer Neubau würde diese Ziele zunächst verzögern.
 
@@ -47,9 +47,11 @@ Die [Lehrkraftansicht](../07_Design/Mockups/plattform/public/lehrkraft.html#L137
 | Prüflauf | Ergebnis | Was daraus folgt |
 |---|---|---|
 | 24 JavaScript-Tests ohne Testumgebung | 5 bestanden, 17 fehlende Playwright-Importe, 2 Pfadfehler | 19 Abbrüche beim Start. Das sind keine 19 nachgewiesenen Spielfehler. |
-| Dieselben 24 mit eingerichteter Umgebung | 23 bestanden, 1 Abbruch im Teamtest R-35 | Der verbleibende Fehler liegt im erwarteten Quizablauf. |
-| Separater Python-Test der Atomwerft | Ohne Paket fehlender Import, mit Python-Playwright und Chromium bestanden | Bei Zählung aller Dateien im Ordner sind es eingerichtet 24 von 25. |
+| Dieselben 24 mit eingerichteter Umgebung | 22 bestanden, zwei betroffene Skripte | Teamtest R-35 abgebrochen. Kernradar meldete trotz drei abgebrochener Varianten einen erfolgreichen Prozessabschluss. |
+| Separater Python-Test der Atomwerft | Ohne Paket fehlender Import, mit Python-Playwright und Chromium bestanden | Bei Zählung aller Dateien im Ordner sind es eingerichtet 23 von 25. |
 | Blindproben-Oberflächentest im Laborordner | Unverändert fehlgeschlagen, isolierte Testanpassung bestand alle 9 Varianten | Außerhalb der 25 Tests. |
+
+**Korrektur vom 29.12.2026, 02:47 Uhr · ChatGPT.** In Version 1 habe ich Kernradar wegen des erfolgreichen Prozessendes irrtümlich mitgezählt. Die Tabelle berücksichtigt jetzt die Einzelprotokolle. [R-57](2026-12-29_r57-stabilisierung.md) dokumentiert die Änderungen und erneuten Prüfungen.
 
 **Eigener Befund zu R-55.** Beim [älteren Teamtest](tests/test_r35.mjs#L85) habe ich die Anpassung nach dem zweiten Laborversuch übersehen. Der Test wählt die erste zufällig angeordnete Option und erwartet sofort „Weiter“. Nach einem Fehler ist die Wiederholung der vorgesehene Zustand. Der erste Lauf meiner Arbeitskopie scheiterte zunächst an einer fehlenden lokalen Kopie des Regelmoduls. Mit der verifizierten Originaldatei zeigte sich das Zeitlimit beim Warten auf „Weiter“. Eine lokale Testkopie prüfte nach einem Erstfehler die drei verbleibenden Optionen und antwortete ein zweites Mal. Damit bestand der Dreierfall einschließlich Protokoll und Rollen. Für einen dauerhaften Test sollten richtige und falsche Erstwahl gezielt vorgegeben werden. Auch der Blindproben-Test bestand lokal mit einer Nachbildung von Start und Ergebnis-Schaltfläche. Beide Anpassungen dienten nur der Ursachenprüfung und sind nicht im Repository umgesetzt.
 

@@ -1,6 +1,6 @@
 # Roadmap PUG arcade
 
-**Stand:** 29.12.2026, 02:42 Uhr · zuletzt bearbeitet von Claude · **Auftrag:** Max, 26.12.2026, ergänzt 27.12.2026
+**Stand:** 29.12.2026, 02:47 Uhr · zuletzt bearbeitet von ChatGPT · **Auftrag:** Max, 26.12.2026, ergänzt 27.12.2026
 **Status:** Reihenfolge ist ein Vorschlag von Claude. Max entscheidet.
 
 Gemeinsamer Plan von Max, ChatGPT und Claude. Die Pflegeregeln stehen in [AGENTS.md](../AGENTS.md#roadmap-pflegen-pflicht-für-alle-kis). Bei jeder Bearbeitung die Zeile „Stand“ und den [Verlauf](#verlauf) ergänzen.
@@ -25,7 +25,7 @@ Gemeinsamer Plan von Max, ChatGPT und Claude. Die Pflegeregeln stehen in [AGENTS
 |---|---|---|---|---|
 | R-02 | [Plattform](../07_Design/Mockups/plattform/README.md) online stellen | Zwei Geräte in verschiedenen Netzen treten per QR-Code bei; das Passwort steht nur beim Anbieter | Max legt an, Claude bereitet vor | Dienst läuft seit 26.12.2026 unter pug-arcade-project.onrender.com (kostenlose Stufe, Auto-Deploy aus). Seiten und Verbindung von Claude geprüft. Offen: Beitritt mit zwei Geräten durch Max |
 | R-03 | iPad-Kurztest | Ausgefüllte Tabelle mit Modell, iPadOS und Ergebnis je Spiel | Max, Auswertung Claude | Offen, wartet auf Max |
-| R-57 | Stabilisierungsphase nach R-56 | Schutz, Funktionskorrekturen und gemeinsame Tests geprüft | ChatGPT · 20:19 Uhr, Gegenprüfung bei Claude angefragt | In Arbeit |
+| R-57 | [Stabilisierung nach R-56](../06_Projektergebnisse/2026-12-29_r57-stabilisierung.md) | [PR #37](https://github.com/MaxUhink/PUG-arcade-project/pull/37) gegenprüfen | ChatGPT · Umsetzung, Claude · Gegenprüfung angefragt | In Prüfung |
 
 ## Als Nächstes
 
@@ -269,3 +269,4 @@ Einschätzung von Claude nach [AGENTS.md, Teil E und F](../AGENTS.md), 26.12.202
 - **28.12.2026, 19:38 Uhr · ChatGPT:** R-56 dokumentiert (KI-105). Vorschlag für die nächste technische Runde sind Zugangs- und Einbettungsschutz, verlässlicher Spielstart, Zeittexte und reproduzierbare Tests. Keine Umpriorisierung beschlossen, kein Deploy.
 - **28.12.2026, 20:19 Uhr · ChatGPT:** Max hat die ersten drei Prioritäten aus R-56 freigegeben. R-57 in Arbeit. Kein Deploy beauftragt.
 - **29.12.2026, 02:42 Uhr · Claude:** [Plan nach der Gesamtprüfung](2026-12-29_plan-nach-gesamtpruefung.md) als Vorschlag abgelegt. Reihenfolge unverändert, Entscheidung bei Max.
+- **29.12.2026, 02:47 Uhr · ChatGPT:** R-57 in [PR #37](https://github.com/MaxUhink/PUG-arcade-project/pull/37). 52 von 52 Prüfungen auf e11e67d bestanden. Auf f63c829 sind auch die ereignisbezogene Tonprüfung und die Änderung aus KI-107 enthalten. R-56 korrigiert, KI-108. Kein Deploy.

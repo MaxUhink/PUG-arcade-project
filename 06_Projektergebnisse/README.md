@@ -108,4 +108,6 @@ Keine Namen, identifizierenden Bilder oder personenbezogenen Leistungsdaten von 
 
 [Gegenprüfung des zweiten Quizversuchs und Laborentwurf](2026-12-28_r55-quiz-gegenpruefung.md) · R-55 · ChatGPT · 28.12.2026 · Gegenprüfung abgeschlossen, [PR #36](https://github.com/MaxUhink/PUG-arcade-project/pull/36) nach Freigabe Max integriert
 
-[Geminis Gesamtanalyse · 29 begründete Rückmeldungen, Tests und Kurzüberblick](2026-12-28_r56-gemini-gegenpruefung.md) · R-56 · ChatGPT · 28.12.2026 · Gegenprüfung abgeschlossen, Empfehlungen offen
+[Geminis Gesamtanalyse · 29 begründete Rückmeldungen, Tests und Kurzüberblick](2026-12-28_r56-gemini-gegenpruefung.md) · R-56 · ChatGPT · 28.12.2026 · Gegenprüfung abgeschlossen, Testzählung zu Kernradar korrigiert
+
+[Stabilisierung der Plattform · Unterrichtsabläufe und Tests](2026-12-29_r57-stabilisierung.md) · R-57 · ChatGPT · 29.12.2026 · [PR #37](https://github.com/MaxUhink/PUG-arcade-project/pull/37) · Gegenprüfung angefragt
