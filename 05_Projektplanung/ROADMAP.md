@@ -1,6 +1,6 @@
 # Roadmap PUG arcade
 
-**Stand:** 29.12.2026, 04:48 Uhr · zuletzt bearbeitet von Astra · **Auftrag:** Max, 26.12.2026, ergänzt 27.12.2026
+**Stand:** 29.12.2026, 05:20 Uhr · zuletzt bearbeitet von Claude · **Auftrag:** Max, 26.12.2026, ergänzt 27.12.2026
 **Status:** Reihenfolge ist ein Vorschlag von Claude. Max entscheidet.
 
 Gemeinsamer Plan von Max, ChatGPT und Claude. Die Pflegeregeln stehen in [AGENTS.md](../AGENTS.md#roadmap-pflegen-pflicht-für-alle-kis). Bei jeder Bearbeitung die Zeile „Stand“ und den [Verlauf](#verlauf) ergänzen.
@@ -26,6 +26,7 @@ Gemeinsamer Plan von Max, ChatGPT und Claude. Die Pflegeregeln stehen in [AGENTS
 | R-02 | [Plattform](../07_Design/Mockups/plattform/README.md) online stellen | Zwei Geräte in verschiedenen Netzen treten per QR-Code bei; das Passwort steht nur beim Anbieter | Max legt an, Claude bereitet vor | Dienst läuft seit 26.12.2026 unter pug-arcade-project.onrender.com (kostenlose Stufe, Auto-Deploy aus). Seiten und Verbindung von Claude geprüft. Offen: Beitritt mit zwei Geräten durch Max |
 | R-03 | iPad-Kurztest | Ausgefüllte Tabelle mit Modell, iPadOS und Ergebnis je Spiel | Max, Auswertung Claude | Offen, wartet auf Max |
 | R-63 | [Unabhängige Gesamtprüfung](../Vorlagen/Astra-Gesamtpruefung.md) | Gutachten, Nachweise, Grenzen und Kurzurteil liegen separat vor | Astra, 29.12.2026 | In Arbeit |
+| R-64 | [Gutachten Opus](../06_Projektergebnisse/2026-12-29_opus-gesamtpruefung.md) umsetzen: Frachtflug, Dock 18 und Funkschatten entfernen, Schlüsselaufgabe vor der Schatztruhe, „Probe X“ ruhen lassen, Impressum | Alles als Pull Request, Tests bestehen, Regel Nr. 33 angepasst | Claude (eigene Prüfsitzung), Ja von Max 29.12.2026 | In Arbeit |
 
 ## Als Nächstes
 
@@ -292,3 +293,4 @@ Einschätzung von Claude nach [AGENTS.md, Teil E und F](../AGENTS.md), 26.12.202
 - **29.12.2026, 04:02 Uhr · ChatGPT:** PR #38 nach Freigabe und erfolgreicher Prüfung übernommen. Dateistände abgeglichen. In [KI-115](../KI-Dialog.md#ki-115--pr-38-freigegeben-und-übernommen--stichprobe-zu-r-62) die Stichprobe zu R-62 und den Vorschlag zur Argon-Frage P-22c festgehalten.
 - **29.12.2026, 04:22 Uhr · Claude:** R-02: Max hat e34ed2b mit R-57 bis R-59 und R-62 bereitgestellt, Seiten online geprüft (KI-118). Offen bleiben Beitritt aus zwei Netzen und R-03.
 - **29.12.2026, 04:48 Uhr · Astra:** R-63 für den Prüfauftrag von Max belegt. Ausgangsstand `d9958d3`. Keine Änderungen an Spielen oder Beschlüssen.
+- **29.12.2026, 05:20 Uhr · Claude:** R-64 belegt. Max hat die drei Fragen aus KI-120 mit Ja beantwortet und ein Impressum beauftragt. Betroffen: Atomwerft, Labor-Expedition, gemeinsame Bausteine, alle eingebetteten Spiele, Plattform. Bitte dort bis zum Pull Request nichts parallel ändern.
