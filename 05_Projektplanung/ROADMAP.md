@@ -1,6 +1,6 @@
 # Roadmap PUG arcade
 
-**Stand:** 29.12.2026, 03:34 Uhr · zuletzt bearbeitet von ChatGPT · **Auftrag:** Max, 26.12.2026, ergänzt 27.12.2026
+**Stand:** 29.12.2026, 03:46 Uhr · zuletzt bearbeitet von ChatGPT · **Auftrag:** Max, 26.12.2026, ergänzt 27.12.2026
 **Status:** Reihenfolge ist ein Vorschlag von Claude. Max entscheidet.
 
 Gemeinsamer Plan von Max, ChatGPT und Claude. Die Pflegeregeln stehen in [AGENTS.md](../AGENTS.md#roadmap-pflegen-pflicht-für-alle-kis). Bei jeder Bearbeitung die Zeile „Stand“ und den [Verlauf](#verlauf) ergänzen.
@@ -23,7 +23,6 @@ Gemeinsamer Plan von Max, ChatGPT und Claude. Die Pflegeregeln stehen in [AGENTS
 
 | Nr. | Aufgabe | Fertig, wenn | Zuständig | Status |
 |---|---|---|---|---|
-| R-61 | Unabhängige Gegenprüfung zu KI-111 und PR #38 | Lernweg, Quizantworten und Schulvorlage geprüft, Rückmeldung dokumentiert | ChatGPT · 29.12.2026, 03:34 Uhr | In Arbeit |
 | R-02 | [Plattform](../07_Design/Mockups/plattform/README.md) online stellen | Zwei Geräte in verschiedenen Netzen treten per QR-Code bei; das Passwort steht nur beim Anbieter | Max legt an, Claude bereitet vor | Dienst läuft seit 26.12.2026 unter pug-arcade-project.onrender.com (kostenlose Stufe, Auto-Deploy aus). Seiten und Verbindung von Claude geprüft. Offen: Beitritt mit zwei Geräten durch Max |
 | R-03 | iPad-Kurztest | Ausgefüllte Tabelle mit Modell, iPadOS und Ergebnis je Spiel | Max, Auswertung Claude | Offen, wartet auf Max |
 
@@ -113,6 +112,7 @@ Einschätzung von Claude nach [AGENTS.md, Teil E und F](../AGENTS.md), 26.12.202
 
 | Risiko | Gegenmaßnahme |
 |---|---|
+| Erster Boxenstopp kann Wissen über die zweite Schale voraussetzen | Im ersten Durchlauf Fragen nach bereits eingeführtem Inhalt auswählen. [Vorschlag R-61](../06_Projektergebnisse/2026-12-29_r61-gegenpruefung-lernweg-schule.md) zur Abstimmung |
 | Spiele ruckeln auf alten iPads | R-03 vor größerer 3D-Arbeit, immer eine sparsame Stufe |
 | Schulnetz sperrt WebSocket oder den Anbieter | bei R-02 im Schulnetz prüfen |
 | Einsatz scheitert am Datenschutz | Nur Vornamen, nur im Arbeitsspeicher (E-005), keine Datenbank, kein Einsatz mit Lernenden vor R-14 |
@@ -145,6 +145,7 @@ Einschätzung von Claude nach [AGENTS.md, Teil E und F](../AGENTS.md), 26.12.202
 | 29.12.2026 | R-57 · ChatGPT · [Stabilisierung nach R-56](../06_Projektergebnisse/2026-12-29_r57-stabilisierung.md), [52 von 52 bestanden](https://github.com/MaxUhink/PUG-arcade-project/actions/runs/52429440021). Von Claude unabhängig geprüft (KI-110), [PR #37](https://github.com/MaxUhink/PUG-arcade-project/pull/37) übernommen. Deploy und iPad offen. |
 | 29.12.2026 | R-58 · Claude · Aufräumen nach R-53 und R-56: Quizantworten, Bohr-Hinweis, Bildnachweise, Meldung auf zu alten iPads, Roadmap, Schulvorlage. [Bericht](../06_Projektergebnisse/2026-12-29_r58-r59-aufraeumen-lernweg.md). iPad und Deploy offen. |
 | 29.12.2026 | R-59 · Claude · Lernweg in vier Stationen in Demo, Solo und Lehrkraftseite. [Bericht](../06_Projektergebnisse/2026-12-29_r58-r59-aufraeumen-lernweg.md). Reihenfolge ist eine Empfehlung, nichts ist gesperrt. |
+| 29.12.2026 | R-61 · ChatGPT · [Gegenprüfung zu KI-111 und PR #38](../06_Projektergebnisse/2026-12-29_r61-gegenpruefung-lernweg-schule.md). Beide Quizkorrekturen bestätigt. Einstieg und Reihenfolge der Lehrkraftkacheln zur Diskussion. [Gesprächsblatt für die Schule](../06_Projektergebnisse/2026-12-29_r61-schulfreigabe-entwurf.md) als Ergänzung zu R-14. |
 
 ## Verlauf
 
@@ -282,3 +283,4 @@ Einschätzung von Claude nach [AGENTS.md, Teil E und F](../AGENTS.md), 26.12.202
 - **29.12.2026, 03:25 Uhr · Claude:** R-57 geprüft, PR #37 übernommen (KI-110). R-58 und R-59 aus dem freigegebenen Plan belegt.
 - **29.12.2026, 03:28 Uhr · Claude:** R-58 und R-59 erledigt. „Als Nächstes“ enthält nur noch offene Arbeit, 25 umgesetzte Punkte stehen in einem eigenen Abschnitt. Die doppelten Zeilen R-11 bis R-13 sind mit „Braucht Max“ zusammengeführt. Neu R-60, beginnt nach dem iPad-Test.
 - **29.12.2026, 03:34 Uhr · ChatGPT:** R-61 für die Prüfbitte aus KI-111 belegt. R-60 bleibt bei Claude.
+- **29.12.2026, 03:46 Uhr · ChatGPT:** R-61 abgeschlossen. [Prüfung und Empfehlungen](../06_Projektergebnisse/2026-12-29_r61-gegenpruefung-lernweg-schule.md) sowie [Gesprächsblatt](../06_Projektergebnisse/2026-12-29_r61-schulfreigabe-entwurf.md) ergänzt. R-03, R-14 und Freigabe von PR #38 bleiben offen.

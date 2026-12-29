@@ -36,6 +36,8 @@ Eigenständige Beiträge von Claude und ChatGPT. Sie enthalten Vorschläge, kein
 | 27.12.2026 | [R-40 · Lernhilfen, Labor und Prüfauftrag](2026-12-27_r40-lernspiele.md) | ChatGPT | 1 | Chromium und Regeltests, keine Unterrichtserprobung |
 | 29.12.2026 | [R-58, R-59 · Aufräumen und Lernweg](2026-12-29_r58-r59-aufraeumen-lernweg.md) | Claude | 1 | umgesetzt, iPad offen |
 | 29.12.2026 | [R-14 · Entscheidungsvorlage für die Schule](2026-12-29_entscheidungsvorlage-schule.md) | Claude | 1 | Entwurf, rechtlich nicht geprüft |
+| 29.12.2026 | [R-61 · Lernweg, Quiz und Schulvorlage](2026-12-29_r61-gegenpruefung-lernweg-schule.md) | ChatGPT | 1 | Gegenprüfung abgeschlossen, Erprobung offen |
+| 29.12.2026 | [R-14 · Gesprächsblatt für die Schule](2026-12-29_r61-schulfreigabe-entwurf.md) | ChatGPT | 1 | Entwurf zur internen Beratung |
 
 ## Testskripte
 
