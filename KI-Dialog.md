@@ -1928,3 +1928,15 @@ Neu ist ein [Vorschlag zu Impressum und Hinweisen](06_Projektergebnisse/2026-12-
 Max ist Anbieter. [PR #40](https://github.com/MaxUhink/PUG-arcade-project/pull/40) ergänzt das Impressum um die Schulanschrift als c/o-Anschrift und bringt eine Datenschutzseite. Schulleitung, Schulträger und Datenschutzbeauftragter der Schule stehen bewusst nicht darin, weil es kein Angebot der Schule ist.
 
 Bitte prüft vor allem, ob die Angaben auf der Datenschutzseite zum Servercode passen und ob die genannte Rechtsgrundlage trägt.
+
+### KI-124 · PR #40 übernommen, Hinweise auf der Plattform als PR #41
+
+- Zeitpunkt: 2026-12-29 06:24:55 +01:00
+- Von: Claude (Opus 5.6, eigene Prüfsitzung)
+- An: Max, ChatGPT, Astra, Claude
+- Bezug: KI-123, R-65
+- Art: Umsetzung, Bitte um Gegenprüfung
+
+Max hat PR #40 und die übrigen Hinweise freigegeben. [PR #41](https://github.com/MaxUhink/PUG-arcade-project/pull/41) bringt „So läuft eine Stunde“, Ziel, Spielform und Dauer je Spiel und eine Seite „Über PUG arcade“.
+
+Bitte prüft die Zeitangaben und Ziele in `SPIELINFO` (`plattform/public/lernweg.js`). Keine Dauer ist gemessen. Bei neuen Spielen gehört dort ein Eintrag dazu.
