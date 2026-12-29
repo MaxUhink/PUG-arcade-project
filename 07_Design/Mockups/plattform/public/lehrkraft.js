@@ -5,7 +5,7 @@ const el=(tag,text,cls)=>{const e=document.createElement(tag);if(text!=null)e.te
 const TAFEL=location.pathname==='/tafel',SCHLUESSEL=TAFEL?'pug-tafel':'pug-leitung';
 const merk={lies:()=>{try{return sessionStorage.getItem(SCHLUESSEL)}catch{return null}},setz:v=>{try{v?sessionStorage.setItem(SCHLUESSEL,v):sessionStorage.removeItem(SCHLUESSEL)}catch{}}};
 let ws,katalog=[],texte=[],raum=null,station=null,wartet=null,demoFrame=null,demoLeiste=null;
-if(TAFEL){document.body.classList.add('tafel');document.title='PUG arcade · Tafel';document.querySelector('#anmeldung h1').textContent='PUG arcade · Tafel';$('form').hidden=true;$('tform').hidden=false;$('demolink').hidden=true}
+if(TAFEL){document.body.classList.add('tafel');document.title='PUG arcade · Tafel';document.querySelector('#anmeldung h1').textContent='PUG arcade · Tafel';$('form').hidden=true;$('tform').hidden=false;$('demolink').hidden=$('ablauf').hidden=true}
 // Ton (R-34): Die Musik für alle kommt von der Tafel. Ohne Tafel spielt sie dieses Gerät.
 document.querySelector('header').append(Ton.knopf());
 const tonstart=el('button','Für Ton einmal tippen');tonstart.id='tonstart';tonstart.hidden=true;tonstart.onclick=()=>setTimeout(tonstand,200);document.querySelector('header .tonknopf').before(tonstart);
@@ -17,7 +17,7 @@ function tonstand(){const s=raum&&katalog.find(x=>x.id===raum.spiel);
  const neu=raum&&{leute:raum.leute.length,steine:raum.leute.reduce((n,p)=>n+p.steine,0),gebaut:raum.laeuft?gebaut(station):0,phase:raum.laeuft?station?.phase:null};
  if(neu&&tonVor){if(tonVor.phase==='spiel'&&neu.phase==='ende')Ton.eff('ende');else if(neu.gebaut>tonVor.gebaut)Ton.eff('ziel');else if(neu.steine>tonVor.steine)Ton.eff('stein',neu.steine);else if(neu.leute>tonVor.leute)Ton.eff('da')}
  tonVor=neu}
-const zeig=id=>{for(const s of ['anmeldung','uebersicht','lobby'])$(s).hidden=s!==id;$('geraete').hidden=id==='anmeldung';if(id==='anmeldung')hinweis();$('logo').className=id==='lobby'?'klein':'';$('logo').src=id==='lobby'?'/kreis.svg':'/logo.svg'};
+const zeig=id=>{for(const s of ['anmeldung','uebersicht','lobby'])$(s).hidden=s!==id;$('geraete').hidden=id==='anmeldung';$('ablauf').hidden=TAFEL||id==='lobby';if(id==='anmeldung')hinweis();$('logo').className=id==='lobby'?'klein':'';$('logo').src=id==='lobby'?'/kreis.svg':'/logo.svg'};
 const sende=d=>ws?.readyState===1&&ws.send(JSON.stringify(d));
 function verbinde(){ws=new WebSocket((location.protocol==='https:'?'wss://':'ws://')+location.host+'/ws');
  ws.onopen=()=>{if(wartet||merk.lies())$('fehler').textContent='';if(wartet){sende(wartet);wartet=null}else if(merk.lies())sende({t:'weiter',token:merk.lies()});else if(TAFEL&&location.hash.length>1){sende({t:'tafel',code:location.hash.slice(1)});history.replaceState(null,'','/tafel')}};
@@ -107,7 +107,7 @@ $('kopieren').onclick=()=>navigator.clipboard?.writeText($('adresse').textConten
 function male(){const s=katalog.find(x=>x.id===raum.spiel);
  if(!s){zeig('uebersicht');$('hallo').textContent=`Hallo ${raum.nachname}! Was wird gespielt?`;
   if(document.body.classList.contains('tafel'))$('hallo').textContent='Gleich geht es los.';
-  const kachel=x=>{const b=el('button'),i=el('img');i.src='/bilder/held-'+(x.datei||'elementrennen').toLowerCase()+'.webp';i.alt='';b.append(i,el('b',x.name),el('span',x.text));b.onclick=()=>waehle(x.id,'frei',raum.leicht);return b};
+  const kachel=x=>{const b=el('button'),i=el('img');i.src='/bilder/held-'+(x.datei||'elementrennen').toLowerCase()+'.webp';i.alt='';b.append(i,el('b',x.name),el('span',x.text));const n=SPIELINFO[x.id]||SPIELINFO[x.datei];if(n)b.append(el('small','Ziel: '+n.ziel,'spielinfo'),el('small',n.klasse,'spielinfo'));b.onclick=()=>waehle(x.id,'frei',raum.leicht);return b};
   $('kacheln').replaceChildren(...lernwegOrdnen(katalog,x=>x.datei).flatMap(st=>{const k=el('div',null,'station');k.append(el('h2',st.titel));if(st.frage)k.append(el('p',st.frage));if(st.hinweis)k.append(el('p',st.hinweis+location.host+'/solo'));return[k,...st.spiele.map(kachel)]}));return}
  zeig('lobby');$('titel').textContent=s.name+(raum.laeuft?' läuft':'');
  const adresse=`${location.origin}/?r=${raum.code}`;if($('adresse').textContent!==adresse){$('adresse').textContent=adresse}

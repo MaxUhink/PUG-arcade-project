@@ -24,7 +24,10 @@ function karten() {
   const karte = ([datei, name, text]) => {
     const a = document.createElement('a'), b = document.createElement('b'), s = document.createElement('small');
     a.href = `/spiele/${datei}.html${an() ? '?solo=1' : ''}`; b.textContent = name;
-    s.textContent = text + (an() && datei === 'Labor-Expedition' ? ' · Protokoll separat als Datei sichern' : ''); a.append(b, s); return a;
+    s.textContent = text + (an() && datei === 'Labor-Expedition' ? ' · Protokoll separat als Datei sichern' : ''); a.append(b, s);
+    const info = SPIELINFO[datei];
+    if (info) a.append(Object.assign(document.createElement('small'), { className: 'spielinfo', textContent: `Ziel: ${info.ziel}` }), Object.assign(document.createElement('small'), { className: 'spielinfo', textContent: info.solo }));
+    return a;
   };
   $('spiele').replaceChildren(...lernwegOrdnen(SPIELE, s => s[0]).map(st => {
     const teil = document.createElement('section'), h = document.createElement('h2'), p = document.createElement('p'), reihe = document.createElement('div');

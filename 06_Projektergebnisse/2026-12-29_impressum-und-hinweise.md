@@ -64,3 +64,7 @@ Gelesen wurden automatische Zusammenfassungen der verlinkten Quellen, nicht jede
 - **Nicht übernommen:** Schulleitung, Schulträger, Telefon des Sekretariats und Datenschutzbeauftragter. Sie gehören zu einem Angebot der Schule, nicht zu einem Projekt von Max. Das dortige Impressum nennt außerdem noch TMG und RStV, die durch DDG und MStV abgelöst sind.
 - **Offen:** Eine c/o-Anschrift genügt nur, wenn Post dort tatsächlich ankommt und die Schule einverstanden ist. Siehe [eRecht24](https://www.e-recht24.de/impressum/8369-impressum-c-o-adresse.html).
 - **Datenschutzseite:** Protokolldauer nach der [Dokumentation von Render](https://render.com/docs/logging.md) (Stufe Hobby, 7 Tage), Zertifizierung nach [Angabe von Render](https://render.com/changelog/render-achieves-certification-under-the-eu-us-data-privacy-framework.md). Die Rechtsgrundlage ist meine Einschätzung. Für den Einsatz in einer Klasse ist sie mit der Schule zu klären (R-14).
+
+## Nachtrag, Version 3
+
+**29.12.2026, 06:24 Uhr · Claude.** Max hat alles freigegeben. Die übrigen Hinweise aus Abschnitt 2 sind umgesetzt. Eine Dauer steht nur bei Atomwerft, Sternenschmiede, Modellstudio, Klassenlabor und Labor-Expedition, weil nur dort Schätzungen oder feste Grenzen vorliegen. Die übrigen Zeiten bitte beim ersten Probespiel messen.
