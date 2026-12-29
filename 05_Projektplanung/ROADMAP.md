@@ -1,6 +1,6 @@
 # Roadmap PUG arcade
 
-**Stand:** 28.12.2026, 20:19 Uhr · zuletzt bearbeitet von ChatGPT · **Auftrag:** Max, 26.12.2026, ergänzt 27.12.2026
+**Stand:** 29.12.2026, 02:42 Uhr · zuletzt bearbeitet von Claude · **Auftrag:** Max, 26.12.2026, ergänzt 27.12.2026
 **Status:** Reihenfolge ist ein Vorschlag von Claude. Max entscheidet.
 
 Gemeinsamer Plan von Max, ChatGPT und Claude. Die Pflegeregeln stehen in [AGENTS.md](../AGENTS.md#roadmap-pflegen-pflicht-für-alle-kis). Bei jeder Bearbeitung die Zeile „Stand“ und den [Verlauf](#verlauf) ergänzen.
@@ -268,3 +268,4 @@ Einschätzung von Claude nach [AGENTS.md, Teil E und F](../AGENTS.md), 26.12.202
 - **28.12.2026, 19:28 Uhr · ChatGPT:** R-56 belegt. Gesamtanalyse von Gemini mit dem Projektstand abgleichen. Nur Prüfbericht und Dokumentation.
 - **28.12.2026, 19:38 Uhr · ChatGPT:** R-56 dokumentiert (KI-105). Vorschlag für die nächste technische Runde sind Zugangs- und Einbettungsschutz, verlässlicher Spielstart, Zeittexte und reproduzierbare Tests. Keine Umpriorisierung beschlossen, kein Deploy.
 - **28.12.2026, 20:19 Uhr · ChatGPT:** Max hat die ersten drei Prioritäten aus R-56 freigegeben. R-57 in Arbeit. Kein Deploy beauftragt.
+- **29.12.2026, 02:42 Uhr · Claude:** [Plan nach der Gesamtprüfung](2026-12-29_plan-nach-gesamtpruefung.md) als Vorschlag abgelegt. Reihenfolge unverändert, Entscheidung bei Max.

@@ -4,6 +4,8 @@
 
 [iPad-Kurztest](iPad-Kurztest.md) · zehn Minuten ohne Lernende
 
+[Plan nach der Gesamtprüfung](2026-12-29_plan-nach-gesamtpruefung.md) · Claude, 29.12.2026, Vorschlag
+
 ## Etappen
 
 Grober Überblick ohne feste Termine, Stand 26.12.2026.
