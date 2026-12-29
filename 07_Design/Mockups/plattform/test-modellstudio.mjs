@@ -73,7 +73,7 @@ try {
   assert.equal((await st(leute[0])).stand, 8); await lk.getByText('Fragen: ').waitFor({ timeout: 500 }).catch(() => {});
   await lk.getByText('Neue Ausstellung beginnen').click(); await bisSchritt(leute, 'test'); await lk.getByText('Zurück zur Lobby').click();
   // Demo auf dem Gerät der Lehrkraft, Nur Besuchertag
-  await lk.getByRole('button', { name: 'Nur Besuchertag' }).click(); await lk.getByText('Demo auf diesem Gerät').click(); await F2(lk);
+  await lk.getByRole('button', { name: 'Nur Besuchertag' }).click(); await lk.getByRole('button', { name: 'Demo auf diesem Gerät' }).click(); await F2(lk);
   // Schmal, Einfache Sprache
   const s = await seite(390, 800); await s.goto(URL_ + '/spiele/Modellstudio.html'); await s.locator('#dkopf .schalter').tap(); await s.locator('#b0').tap(); await shot(s, 'm9-schmal'); assert.equal(await s.evaluate(() => document.documentElement.scrollWidth - innerWidth), 0);
   // R-28/ChatGPT: Solospiel, Zusatzrunde und angezeigter Zeit-Zwischenstand.
