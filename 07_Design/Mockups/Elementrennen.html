@@ -984,7 +984,7 @@ const ORD=[
  [8,8,'symbol',T('Sauerstoff! 6 Außenelektronen, Hauptgruppe VI.','Sauerstoff! Außen sind 6 Elektronen. Das ist Spalte VI.'),T('Neutronen findest du mit dem Code: oben minus unten.','Neutronen: Rechne oben minus unten.')],
  [10,10,'platz',T('Neon! Die zweite Schale ist voll: ein Edelgas.','Neon! Schale 2 ist voll. Neon ist ein Edelgas.'),T('Gleich ist die zweite Schale voll. Wie viele Elektronen sitzen dann außen? Schau auf dein Atom!','Gleich ist Schale 2 voll. Zähle die Elektronen außen!')],
  [11,12,'platz',T('Natrium! 1 Außenelektron, wie Lithium.','Natrium! Außen ist 1 Elektron, wie bei Lithium.'),T('Drei Schalen: <b>Periode</b> 3. Ein Elektron außen: <b>Hauptgruppe</b> I. So findest du die Adresse im Periodensystem.','3 Schalen: Zeile 3 (<b>Periode</b>). 1 Elektron außen: Spalte I (<b>Hauptgruppe</b>).')],
- [16,16,'platz',T('Schwefel! 6 Außenelektronen, wie Sauerstoff.','Schwefel! Außen sind 6 Elektronen, wie bei Sauerstoff.'),T('Eine lange Etappe! Schau auf dein Atom: Welchem Element wird es außen ähnlich?','Eine lange Etappe! Wem ist das Atom außen ähnlich?')],
+ [16,16,'platz',T('Schwefel! 6 Außenelektronen, wie Sauerstoff.','Schwefel! Außen sind 6 Elektronen, wie bei Sauerstoff.'),T('Eine lange Etappe! Schau auf dein Atom: Welchem Element wird es außen ähnlich? Gleich viele Außenelektronen heißt oft: Die Elemente reagieren ähnlich.','Eine lange Etappe! Wem ist das Atom außen ähnlich? Gleich viele Elektronen außen: Elemente reagieren oft ähnlich.')],
  [18,22,'platz',T('Argon! 8 Außenelektronen: ein Edelgas.','Argon! Außen sind 8 Elektronen. Argon ist ein Edelgas.'),T('Letzte Etappe! Das häufigste Argon-Atom hat mehr Neutronen als Protonen. Neutronen helfen, den Kern zusammenzuhalten.','Letzte Etappe! Das häufigste Argon-Atom hat mehr Neutronen als Protonen.')]];
 // Im Rennen stehen alle Zahlen da. Im Profi-Rennen muss man sie aus Symbol oder Platz herausfinden.
 // Im Rätsel-Rennen fehlt je Etappe genau eine Zahl. Das ist die Zwischenstufe zum Profi-Rennen (R-31).
@@ -997,7 +997,7 @@ const ZIELE={"1": "Ordnungsprinzip des Periodensystems nennen", "2": "Perioden u
 const PIT=[[12,14,15,19],[13,16,17,23],[1,2,19,21],[4,20,21,22]];
 // R-62: Im Rennen mit Zielanzeige fragt jeder Stopp nur, was Startkarten, Etappenkarten und Teilchenwaage bis dahin gezeigt haben.
 // Rätsel- und Profi-Rennen behalten die breite Auswahl aus PIT.
-const NEU=['12abcdef 13abcf 14ad 15abdef 19ad','13d 14bcf 15cg 16abcdef 23ae','01abcdef 17abcdefg 19bcef 23b','02abdef 04c 20abcdef 21abcdef 22acef']
+const NEU=['12abcdef 13abcf 14ad 15abdef 19ad','13d 14bcf 15cg 16abcdef 23ae','01abcdef 17abcdeg 19bcef 23b','02abdef 04c 20abcdef 21abcdef 22aef']
  .map(t=>t.split(' ').flatMap(x=>[...x.slice(2)].map(b=>'P-'+x.slice(0,2)+b)));
 const shells=e=>{const r=[];for(const m of[2,8,8,8]){if(e<=0)break;r.push(Math.min(m,e));e-=m}return r};
 const place=z=>{const s=shells(z);return[s.length,z===2?8:s[s.length-1]]};

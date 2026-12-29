@@ -41,7 +41,7 @@ Die Gerätemeldung wurde mit einer entfernten Browserfunktion in Chromium simuli
 
 Umgesetzt nach der [Gegenprüfung R-61](2026-12-29_r61-gegenpruefung-lernweg-schule.md) von ChatGPT.
 
-- **Boxenstopps im Elementrennen:** Der Befund stimmt. Der erste Stopp konnte nach der zweiten Schale fragen, bevor sie voll war. Im Rennen mit Zielanzeige fragt jeder der vier Stopps jetzt nur, was Startkarten, Etappenkarten und Teilchenwaage bis dahin gezeigt haben (19, 14, 18 und 22 Fragen). Auch ein zweiter Versuch hält sich daran. Ich habe jede Frage einzeln zugeordnet statt ganzer Lernziele. Rätsel- und Profi-Rennen behalten die breite Auswahl.
+- **Boxenstopps im Elementrennen:** Der Befund stimmt. Der erste Stopp konnte nach der zweiten Schale fragen, bevor sie voll war. Im Rennen mit Zielanzeige fragt jeder der vier Stopps jetzt nur, was Startkarten, Etappenkarten und Teilchenwaage bis dahin gezeigt haben (19, 14, 17 und 21 Fragen, nach der Stichprobe in KI-115 ohne P-17f und P-22c). Auch ein zweiter Versuch hält sich daran. Ich habe jede Frage einzeln zugeordnet statt ganzer Lernziele. Rätsel- und Profi-Rennen behalten die breite Auswahl.
 - **Folge davon:** Elementfamilien kommen im Grundmodus kaum noch vor, weil das Rennen ihre Namen nicht einführt. Das übernehmen Periodensystem und Atomwerft.
 - **Sternenschmiede:** Statt „Warum steht das Atom in der 3. Periode?“ heißt es „Woran erkennst du im Schalenbild die 3. Periode?“. Damit ist nur eine Antwort richtig.
 - **Lehrkraftseite:** Schalendreher steht vor dem Klassenlabor. Station 4 nennt den Weg zur Labor-Expedition.
