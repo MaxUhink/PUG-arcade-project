@@ -120,7 +120,7 @@ button{border-radius:16px;box-shadow:0 4px 0 #C5D3DE;transition:transform .08s,b
 #liste{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0;padding:0;list-style:none;font-size:17px}#liste small,.bahnen small{display:block;font-size:16px;color:var(--ink2)}#dc:focus{outline:none}#cv:focus-visible{outline:4px solid var(--amber);outline-offset:-4px}#liste li{padding:5px 0;border-bottom:1px solid var(--rand)}
 #feld{position:relative;overflow:hidden;background:#0b1626}#cv{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
 #top{position:absolute;top:10px;right:10px;display:flex;gap:8px}
-#unten{position:absolute;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));display:flex;justify-content:flex-end;gap:10px}#ok{min-height:56px;border-color:#fff}#ok:disabled{background:#33465c;border-color:#8aa0b8}#proben{flex:1;max-width:260px}#proben button{min-height:48px}
+#unten{position:absolute;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));display:flex;justify-content:flex-end;gap:10px}#ok{min-height:56px;border-color:#fff}#ok:disabled{color:#E3EEF8;background:#33465c;border-color:#8aa0b8}#proben{flex:1;max-width:260px}#proben button{min-height:48px}
 #msg{position:absolute;left:14px;top:14px;max-width:min(430px,calc(100% - 215px));pointer-events:none}
 /* Schmaler Bildschirm: Blase unter die Knöpfe, sonst verdeckt sie „Hilfe“ und das Messfeld */
 @media(max-width:540px){#msg.blase{top:70px;max-width:calc(100% - 28px);min-height:52px;padding:6px 14px 6px 66px;font-size:17px}#msg.blase:before{width:66px;height:60px}}
@@ -1109,7 +1109,8 @@ function runde(ids,i=0,r=0){if(!i)Nachweis.start();mode='menu';if(i===ids.length
  frage(POOL.find(q=>q[0]===ids[i]),`Übung ${i+1} von ${ids.length}`,()=>'Weiter',ok=>runde(ids,i+1,r+ok))}
 
 // ---------- Anzeige ----------
-const auf=(h,halb)=>{$('dlg').hidden=false;$('dlg').classList.toggle('halb',!!halb);$('dc').innerHTML=h;kopfLogo();$('dlg').scrollTop=0;$('msg').classList.remove('on');msgT=0;ziel=null;$('top').hidden=$('unten').hidden=true;if(tasten)$('dc').focus()},zu=()=>{$('dlg').hidden=true;$('top').hidden=$('unten').hidden=false;if(tasten)$('cv').focus()};
+// inert: Was hinter einem Fenster liegt, ist mit Tab und Vorlesehilfe nicht erreichbar. Neben dem halben Fenster bleibt die Liste der Bahnen lesbar.
+const auf=(h,halb)=>{$('app').inert=!halb;$('feld').inert=true;$('dlg').hidden=false;$('dlg').classList.toggle('halb',!!halb);$('dc').innerHTML=h;kopfLogo();$('dlg').scrollTop=0;$('msg').classList.remove('on');msgT=0;ziel=null;$('top').hidden=$('unten').hidden=true;if(tasten)$('dc').focus()},zu=()=>{$('app').inert=$('feld').inert=false;$('dlg').hidden=true;$('top').hidden=$('unten').hidden=false;if(tasten)$('cv').focus()};
 let tasten=false;addEventListener('keydown',()=>tasten=true,true);addEventListener('pointerdown',()=>tasten=false,true);
 function ui(){if(!S||!A)return;const i=Math.min(S.i,7);steine(Math.min(8,mode==='ende'?8:S.i),`Fortschritt: ${S.i} von 8 Aufgaben`);
  $('order').innerHTML={kern:A.n>1?'Finde beide Kerne':'Finde den Kern',modell:'Welches Modell ist es?',ladung:'Aluminium, Silber oder Gold?',finale:'Tausend Teilchen'}[A.art]+`<small>Aufgabe ${i+1} von 8</small>`;
