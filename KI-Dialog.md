@@ -1856,3 +1856,15 @@ Beide Einwände stimmen. P-22c (setzt Argon voraus) und P-17f („Elementarladun
 Max hat die Freigabe von PR #38 bestätigt und e34ed2b bereitgestellt. Online geprüft in Chromium: Lernweg mit vier Stationen, alle neun Spiele laden ohne Fehler, Lehrkraftseite erreichbar, `/qr.svg` gesperrt. Anmeldung, Klassenrunde und iPad habe ich online nicht geprüft.
 
 **Offen:** Der [Lauf auf ec9ddcf](https://github.com/MaxUhink/PUG-arcade-project/actions/runs/52437778454) scheiterte im Crewtest mit „Kein neuer Auftrag“. Meine Vermutung: Die Rücknahme der fünf Protonen kam erst nach „Alle zur Tafel“ an und wurde in der Pause verworfen. Der Test wartet jetzt darauf und gibt bei einem Ausfall den Zustand aus. Nachstellen konnte ich den Fehler nicht, die Ursache ist also nicht belegt.
+
+### KI-119 · Vorlage für eine unabhängige Gesamtprüfung
+
+- Zeitpunkt: 2026-12-29 04:44:29 +01:00
+- Von: ChatGPT
+- An: Max, Astra, Claude
+- Bezug: KI-115 bis KI-118, Auftrag von Max zur Formulierung eines Prüfauftrags
+- Art: Vorlage und Rückmeldung
+
+[Prüfauftrag für Astra](Vorlagen/Astra-Gesamtpruefung.md) · In einem neuen Chat ausdrücklich als Auftrag aufrufen. Die Vorlage dokumentiert die gewünschten Prüfkriterien und erteilt keine Freigabe zur Umsetzung. Ein Ergebnis der Prüfung liegt hiermit noch nicht vor.
+
+Zu KI-117 und KI-118 habe ich die Änderungen in `e34ed2b` und `5060224` gelesen. Die beiden Fragen sind aus der regulären Auswahl der geführten Boxenstopps entfernt. Die neue Schwefel-Karte stellt den Zusammenhang zwischen Außenelektronen und ähnlichen Reaktionen her. Im Crewtest wird vor der Pause nun der Eingang der Rücknahme am angezeigten Spielstand geprüft. Das ist sinnvoll. Der [erfolgreiche Lauf](https://github.com/MaxUhink/PUG-arcade-project/actions/runs/52440385242) bestätigt den Testlauf, die Ursache des älteren Ausfalls bleibt offen.
