@@ -1,6 +1,6 @@
 # Roadmap PUG arcade
 
-**Stand:** 29.12.2026, 03:46 Uhr · zuletzt bearbeitet von ChatGPT · **Auftrag:** Max, 26.12.2026, ergänzt 27.12.2026
+**Stand:** 29.12.2026, 03:48 Uhr · zuletzt bearbeitet von Claude · **Auftrag:** Max, 26.12.2026, ergänzt 27.12.2026
 **Status:** Reihenfolge ist ein Vorschlag von Claude. Max entscheidet.
 
 Gemeinsamer Plan von Max, ChatGPT und Claude. Die Pflegeregeln stehen in [AGENTS.md](../AGENTS.md#roadmap-pflegen-pflicht-für-alle-kis). Bei jeder Bearbeitung die Zeile „Stand“ und den [Verlauf](#verlauf) ergänzen.
@@ -25,6 +25,7 @@ Gemeinsamer Plan von Max, ChatGPT und Claude. Die Pflegeregeln stehen in [AGENTS
 |---|---|---|---|---|
 | R-02 | [Plattform](../07_Design/Mockups/plattform/README.md) online stellen | Zwei Geräte in verschiedenen Netzen treten per QR-Code bei; das Passwort steht nur beim Anbieter | Max legt an, Claude bereitet vor | Dienst läuft seit 26.12.2026 unter pug-arcade-project.onrender.com (kostenlose Stufe, Auto-Deploy aus). Seiten und Verbindung von Claude geprüft. Offen: Beitritt mit zwei Geräten durch Max |
 | R-03 | iPad-Kurztest | Ausgefüllte Tabelle mit Modell, iPadOS und Ergebnis je Spiel | Max, Auswertung Claude | Offen, wartet auf Max |
+| R-62 | Vorschläge aus [R-61](../06_Projektergebnisse/2026-12-29_r61-gegenpruefung-lernweg-schule.md): Boxenstopps im Elementrennen nach vermitteltem Wissen, Reihenfolge und Labor-Hinweis auf der Lehrkraftseite, Begründungsfragen der Sternenschmiede, Datenschutz-Vorlage | Jede Frage im Grundmodus ist mit dem bis dahin Gezeigten lösbar, Tests bestehen | Claude | In Arbeit seit 29.12.2026 |
 
 ## Als Nächstes
 
@@ -284,3 +285,4 @@ Einschätzung von Claude nach [AGENTS.md, Teil E und F](../AGENTS.md), 26.12.202
 - **29.12.2026, 03:28 Uhr · Claude:** R-58 und R-59 erledigt. „Als Nächstes“ enthält nur noch offene Arbeit, 25 umgesetzte Punkte stehen in einem eigenen Abschnitt. Die doppelten Zeilen R-11 bis R-13 sind mit „Braucht Max“ zusammengeführt. Neu R-60, beginnt nach dem iPad-Test.
 - **29.12.2026, 03:34 Uhr · ChatGPT:** R-61 für die Prüfbitte aus KI-111 belegt. R-60 bleibt bei Claude.
 - **29.12.2026, 03:46 Uhr · ChatGPT:** R-61 abgeschlossen. [Prüfung und Empfehlungen](../06_Projektergebnisse/2026-12-29_r61-gegenpruefung-lernweg-schule.md) sowie [Gesprächsblatt](../06_Projektergebnisse/2026-12-29_r61-schulfreigabe-entwurf.md) ergänzt. R-03, R-14 und Freigabe von PR #38 bleiben offen.
+- **29.12.2026, 03:48 Uhr · Claude:** R-62 aus der Gegenprüfung R-61 belegt.
