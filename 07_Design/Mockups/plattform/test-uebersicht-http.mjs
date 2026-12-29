@@ -16,7 +16,7 @@ try {
     const r=await fetch(url+name);assert.equal(r.status,200,name);
     assert((await r.arrayBuffer()).byteLength>0,name);
   }
-  for(const pfad of ['/','/tafel','/lehrkraft','/lernpass','/solo','/demo','/impressum']){
+  for(const pfad of ['/','/tafel','/lehrkraft','/lernpass','/solo','/demo','/impressum','/datenschutz']){
     const res=await fetch(url+pfad);
     assert.equal(res.headers.get('x-frame-options'),'DENY');
     assert.match(res.headers.get('content-security-policy'),/frame-ancestors 'none'/);
@@ -26,8 +26,11 @@ try {
     }
   }
   const impressum=await (await fetch(url+'/impressum')).text();
-  for(const teil of ['Autor: Maximilian Uhink','mailto:max.uhink@peter-ustinov-gesamtschule-monheim.de','Stand 2026'])assert(impressum.includes(teil),teil);
+  for(const teil of ['Anbieter und Autor','Maximilian Uhink','Falkenstraße 8','40789 Monheim am Rhein','href="/datenschutz"','mailto:max.uhink@peter-ustinov-gesamtschule-monheim.de','Stand 2026'])assert(impressum.includes(teil),teil);
   for(const seite of ['/','/tafel','/lehrkraft','/lernpass','/solo','/demo'])assert((await (await fetch(url+seite)).text()).includes('href="/impressum"'),seite);
+  const datenschutz=await (await fetch(url+'/datenschutz')).text();
+  for(const teil of ['Maximilian Uhink','Falkenstraße 8','Render Services','poststelle@ldi.nrw.de','href="/impressum"'])assert(datenschutz.includes(teil),teil);
+  for(const seite of ['/','/tafel','/lehrkraft','/lernpass','/solo','/demo'])assert((await (await fetch(url+seite)).text()).includes('href="/datenschutz"'),seite);
   for(const datei of ['eintritt.js','lehrkraft.js','fluechtig.js']){
     const res=await fetch(url+'/'+datei);assert.equal(res.status,200);new Script(await res.text());
   }
