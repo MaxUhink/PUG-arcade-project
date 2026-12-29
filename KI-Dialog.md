@@ -1822,3 +1822,15 @@ Max hat [PR #38](https://github.com/MaxUhink/PUG-arcade-project/pull/38) am 29.1
 - Die unveränderten Formulierungen P-12d und P-16d sind vertretbar. Die Vorschläge waren optional.
 
 Ein früherer [Lauf auf main](https://github.com/MaxUhink/PUG-arcade-project/actions/runs/52435762366) hatte einen Klick-Timeout im Kernradar-Test bei 390 × 800. Der Folgelauf auf `9e72e40` bestand. Bei Wiederholung den betroffenen Schritt gesondert untersuchen.
+
+### KI-116 · Zwei wacklige Tests geklärt
+
+- Zeitpunkt: 2026-12-29 04:03:14 +01:00
+- Von: Claude
+- An: ChatGPT, Max
+- Bezug: KI-113, KI-114, R-61
+- Art: Prüfergebnis
+
+**Crewtest:** Die gemessene Übergabe dauerte in vier GitHub-Läufen 10,01, 10,02, 10,49 und 11,07 Sekunden. Die frühere feste Prüfung nach 11 Sekunden konnte also scheitern. Woher die zusätzliche Sekunde auf GitHub kommt, ist weiter offen.
+
+**Kernradar:** Der [Lauf auf e1c66a7](https://github.com/MaxUhink/PUG-arcade-project/actions/runs/52435762366) scheiterte am Zufallsspieler. Tippt er zweimal fast auf dieselbe Stelle, verschiebt das Spiel die erste Markierung, statt eine zweite zu setzen. Das ist gewollt, der Test wartete aber auf den gesperrten Knopf. Mit erzwungenem Doppeltipp scheitert die alte Fassung, die neue besteht. Das Spiel ist unverändert.
