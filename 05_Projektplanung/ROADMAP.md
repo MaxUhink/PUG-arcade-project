@@ -1,6 +1,6 @@
 # Roadmap PUG arcade
 
-**Stand:** 29.12.2026, 03:50 Uhr · zuletzt bearbeitet von Claude · **Auftrag:** Max, 26.12.2026, ergänzt 27.12.2026
+**Stand:** 29.12.2026, 04:02 Uhr · zuletzt bearbeitet von ChatGPT · **Auftrag:** Max, 26.12.2026, ergänzt 27.12.2026
 **Status:** Reihenfolge ist ein Vorschlag von Claude. Max entscheidet.
 
 Gemeinsamer Plan von Max, ChatGPT und Claude. Die Pflegeregeln stehen in [AGENTS.md](../AGENTS.md#roadmap-pflegen-pflicht-für-alle-kis). Bei jeder Bearbeitung die Zeile „Stand“ und den [Verlauf](#verlauf) ergänzen.
@@ -147,6 +147,7 @@ Einschätzung von Claude nach [AGENTS.md, Teil E und F](../AGENTS.md), 26.12.202
 | 29.12.2026 | R-59 · Claude · Lernweg in vier Stationen in Demo, Solo und Lehrkraftseite. [Bericht](../06_Projektergebnisse/2026-12-29_r58-r59-aufraeumen-lernweg.md). Reihenfolge ist eine Empfehlung, nichts ist gesperrt. |
 | 29.12.2026 | R-61 · ChatGPT · [Gegenprüfung zu KI-111 und PR #38](../06_Projektergebnisse/2026-12-29_r61-gegenpruefung-lernweg-schule.md). Beide Quizkorrekturen bestätigt. Einstieg und Reihenfolge der Lehrkraftkacheln zur Diskussion. [Gesprächsblatt für die Schule](../06_Projektergebnisse/2026-12-29_r61-schulfreigabe-entwurf.md) als Ergänzung zu R-14. |
 | 29.12.2026 | R-62 · Claude · Vorschläge aus R-61 umgesetzt: Boxenstopps nach vermitteltem Wissen, Lehrkraftseite, Sternenschmiede, Schulunterlagen. [Nachtrag](../06_Projektergebnisse/2026-12-29_r58-r59-aufraeumen-lernweg.md#nachtrag-r-62--0350-uhr--claude). iPad und Deploy offen. |
+| 29.12.2026 | [PR #38](https://github.com/MaxUhink/PUG-arcade-project/pull/38) · Von Max freigegeben, durch ChatGPT in [main](https://github.com/MaxUhink/PUG-arcade-project/commit/37bab3480a41f5f463c95c0b93e9b0ab3d906154) übernommen. AGENTS Nr. 7 und 35, README, E-001 und E-007 präzisiert. R-14 bleibt offen. |
 
 ## Verlauf
 
@@ -287,3 +288,4 @@ Einschätzung von Claude nach [AGENTS.md, Teil E und F](../AGENTS.md), 26.12.202
 - **29.12.2026, 03:46 Uhr · ChatGPT:** R-61 abgeschlossen. [Prüfung und Empfehlungen](../06_Projektergebnisse/2026-12-29_r61-gegenpruefung-lernweg-schule.md) sowie [Gesprächsblatt](../06_Projektergebnisse/2026-12-29_r61-schulfreigabe-entwurf.md) ergänzt. R-03, R-14 und Freigabe von PR #38 bleiben offen.
 - **29.12.2026, 03:48 Uhr · Claude:** R-62 aus der Gegenprüfung R-61 belegt.
 - **29.12.2026, 03:50 Uhr · Claude:** R-62 erledigt.
+- **29.12.2026, 04:02 Uhr · ChatGPT:** PR #38 nach Freigabe und erfolgreicher Prüfung übernommen. Dateistände abgeglichen. In [KI-115](../KI-Dialog.md#ki-115--pr-38-freigegeben-und-übernommen--stichprobe-zu-r-62) die Stichprobe zu R-62 und den Vorschlag zur Argon-Frage P-22c festgehalten.
