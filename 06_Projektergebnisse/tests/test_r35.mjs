@@ -82,7 +82,15 @@ try{
   assert((await p.evaluate(()=>calls)).includes(role===2?'falsch':'richtig'));
   if(role===2)assert(!(await p.evaluate(()=>calls)).includes('richtig'));
   await p.waitForFunction(()=>Ton.musikmodus==='leise');
-  for(let i=0;i<2;i++){await tap(p,'.quiz-button');await tap(p,'#quiz-next')}
+  for(const [i,q] of L.QUESTIONS.entries()){
+    if(i===0){
+      await tap(p,'[data-ans="'+((q.correct+1)%4)+'"]');
+      assert.equal(await p.locator('#quiz-retry').count(),1);
+      assert.equal(await p.locator('.quiz-button:enabled').count(),3);
+    }
+    await tap(p,'[data-ans="'+q.correct+'"]');
+    await tap(p,'#quiz-next');
+  }
   await tap(p,'#show-protocol');const report=await p.innerText('.lab-protocol');
   assert.equal((report.match(/Teamangabe/g)||[]).length,2);
   assert.equal((report.match(/Flammenfärbung simuliert/g)||[]).length,3);

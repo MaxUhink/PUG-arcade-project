@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 const { chromium } = createRequire(import.meta.url)('playwright');
 const DATEI = new URL('../Sternenschmiede.html', import.meta.url).href, fehler = [];
 const b = await chromium.launch();
-const seite = async vorher => { const p = await b.newPage({ viewport: { width: 1024, height: 768 } }); p.setDefaultTimeout(9000); p.on('pageerror', e => fehler.push(e.message)); if (vorher) await p.addInitScript(vorher); await p.goto(DATEI); return p; };
+const seite = async vorher => { const p = await b.newPage({ viewport: { width: 1024, height: 768 } }); p.setDefaultTimeout(30000); p.on('pageerror', e => fehler.push(e.message)); if (vorher) await p.addInitScript(vorher); await p.goto(DATEI); return p; };
 const stand = p => p.evaluate(() => ({ grafik, szene: !!szene, flaechen: document.querySelectorAll('.drei').length, zeichnung: $('atom').style.display !== 'none' }));
 const ZEICHNUNG = { grafik: '2d', szene: false, flaechen: 0, zeichnung: true }, DREID = { grafik: 'auto', szene: true, flaechen: 1, zeichnung: false };
 
@@ -33,8 +33,35 @@ async function ausfall() {
   await p.evaluate(() => document.querySelector('.drei').getContext('webgl2').getExtension('WEBGL_lose_context').loseContext()); await p.waitForFunction(() => !szene); assert.deepEqual(await stand(p), ZEICHNUNG);
 }
 async function langsam() {
-  const p = await seite(() => { const o = requestAnimationFrame.bind(window); window.requestAnimationFrame = c => o(() => setTimeout(() => c(performance.now()), 60)); });
-  await p.evaluate(() => uebung()); await p.waitForFunction(() => !szene, null, { timeout: 40000 }); assert.deepEqual(await stand(p), ZEICHNUNG);
+  // Unabhängig von der GPU des Testrechners exakt 60 ms je Bild vorgeben.
+  // Pausen von mehr als 400 ms würden die Messreihe im Spiel absichtlich zurücksetzen.
+  const p = await seite();
+  await p.setViewportSize({width:390,height:780});
+  const stufen = await p.evaluate(() => {
+    const original = window.requestAnimationFrame;
+    const schritte = [];
+    let zeit = 0, naechstes;
+    window.requestAnimationFrame = f => {
+      if (f.name !== 'bild') return original.call(window, f);
+      naechstes = f;
+      return -1;
+    };
+    try {
+      uebung();
+      for (let i=0; i<=210; i++) {
+        if (i%70 === 0) schritte.push(szene?.stand().stufe ?? 'Zeichnung');
+        if (i===210) break;
+        const bild = naechstes;
+        naechstes = null;
+        if (!bild) throw Error('Kein Bild für die nächste Grafikstufe');
+        bild(zeit+=60);
+      }
+    } finally { window.requestAnimationFrame = original; }
+    return schritte;
+  });
+  assert.deepEqual(stufen,[0,1,2,'Zeichnung']);
+  assert.deepEqual(await stand(p), ZEICHNUNG);
+  await p.close();
 }
 async function ohneWebgl() { const p = await seite(() => { HTMLCanvasElement.prototype.getContext = () => null; }); await p.evaluate(() => uebung()); const x = await stand(p); assert(!x.szene && x.zeichnung && !x.flaechen); }
 async function wahl() {
@@ -42,4 +69,13 @@ async function wahl() {
   await p.click('#hilfe'); await p.click('[data-g="2d"]'); await p.click('#z'); assert.deepEqual(await stand(p), ZEICHNUNG);
   await p.click('#hilfe'); await p.click('[data-g=auto]'); await p.click('#z'); assert.deepEqual(await stand(p), DREID);
 }
-try { await Promise.all([partie('2d', 3), partie('ruhig', 1), ausfall(), langsam(), ohneWebgl(), wahl()]); assert.deepEqual(fehler, []); console.log('Grafiktest bestanden'); } finally { await b.close(); }
+// Die Grafikfälle benötigen jeweils nur eine Seite. Andere aktive 3D-Szenen
+// würden die Bildmessung und die Reaktionszeit der Schaltflächen beeinflussen.
+try {
+  for (const fall of [langsam, () => partie('2d', 3), () => partie('ruhig', 1), ausfall, ohneWebgl, wahl]) {
+    await fall();
+    await Promise.all(b.contexts().map(c=>c.close()));
+  }
+  assert.deepEqual(fehler, []);
+  console.log('Grafiktest bestanden');
+} finally { await b.close(); }

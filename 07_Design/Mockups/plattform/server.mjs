@@ -13,8 +13,10 @@ import * as Sternenschmiede from '../gemeinsam/sternenschmiede-regeln.mjs';
 
 const HIER = path.dirname(fileURLToPath(import.meta.url));
 const SPIELE = path.join(HIER, '..');
-const PASSWORT = process.env.LEHRKRAFT_PASSWORT || crypto.randomBytes(12).toString('hex');
-if (!process.env.LEHRKRAFT_PASSWORT) { console.warn('Hinweis: LEHRKRAFT_PASSWORT nicht gesetzt. Temporäres Sitzungspasswort wurde für diesen Start erzeugt.'); }
+import { konfiguration, zugelassen, fehlversuche } from './zugang.mjs';
+const { pw: PASSWORT, origin: ORIGIN } = konfiguration(process.env);
+const grenzen = new Map([['anmelden', fehlversuche(20)], ['tafel', fehlversuche(30)], ['beitreten', fehlversuche(90)]]);
+const DAUER = 4 * 3600e3;
 const PORT = process.env.PORT || 3000;
 
 // Nur diese Dateien werden ausgeliefert
@@ -22,6 +24,7 @@ const DATEIEN = new Map([
   ['/', path.join(HIER, 'public/index.html')], ['/lehrkraft', path.join(HIER, 'public/lehrkraft.html')], ['/tafel', path.join(HIER, 'public/lehrkraft.html')],
   ['/lernpass', path.join(HIER, 'public/lernpass.html')], ['/lernpass.css', path.join(HIER, 'public/lernpass.css')], ['/lernpass-kern.js', path.join(HIER, 'public/lernpass-kern.js')], ['/lernpass-ui.js', path.join(HIER, 'public/lernpass-ui.js')],
   ['/demo', path.join(HIER, 'public/uebersicht.html')], ['/solo', path.join(HIER, 'public/uebersicht.html')], ['/uebersicht.js', path.join(HIER, 'public/uebersicht.js')],
+  ...['eintritt.js', 'lehrkraft.js', 'fluechtig.js'].map(n => ['/' + n, path.join(HIER, 'public', n)]),
   ['/raumbereinigung.js', path.join(HIER, 'public/raumbereinigung.js')],
   ['/glanz.css', path.join(SPIELE, 'gemeinsam/glanz.css')], ['/plattform.css', path.join(HIER, 'public/plattform.css')], ['/effekte.js', path.join(HIER, 'public/effekte.js')], ['/ton.js', path.join(SPIELE, 'gemeinsam/ton.js')], ['/station.js', path.join(HIER, 'public/station.js')], ['/studio.js', path.join(HIER, 'public/studio.js')], ['/station-3d.js', path.join(SPIELE, 'gemeinsam/station-3d.js')], ['/drei.js', path.join(SPIELE, 'gemeinsam/drei/drei.min.js')], ['/stil.css', path.join(SPIELE, 'gemeinsam/stil.css')],
   ['/schriften/bitter-700.woff2', path.join(SPIELE, 'gemeinsam/schriften/bitter-700.woff2')], ['/schriften/atkinson-400.woff2', path.join(SPIELE, 'gemeinsam/schriften/atkinson-400.woff2')], ['/schriften/atkinson-700.woff2', path.join(SPIELE, 'gemeinsam/schriften/atkinson-700.woff2')],
@@ -56,7 +59,7 @@ const zufall = (n, z = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789') => Array.from({ length
 const gleich = (a, b) => { const h = s => crypto.createHash('sha256').update(String(s)).digest(); return crypto.timingSafeEqual(h(a), h(b)); };
 const sauber = s => String(s ?? '').replace(/[\u0000-\u001f\u007f<>]/g, '').replace(/\s+/g, ' ').trim().slice(0, 20);
 const FRIST = +process.env.PUG_FRIST || 600000;
-if (PASSWORT.length < 12) console.warn('Das Passwort ist kurz. Für den Betrieb im Internet mindestens zwölf Zeichen wählen, die niemand errät.');
+
 
 const sende = (ws, d) => ws?.readyState === 1 && ws.send(JSON.stringify(d));
 const spiel = id => KATALOG.find(s => s.id === id);
@@ -71,7 +74,7 @@ function stand(r) {
   const offen = { ...d, leute: leute.map(({ name, farbe, da, steine }) => ({ name, farbe, da, steine })) };
   for (const ws of r.tafeln) sende(ws, offen);
   const s = r.spiel && spiel(r.spiel);
-  const ueben = s?.ueben && (s.extern ? { extern: s.ueben } : { url: `/spiele/${s.datei}.html`, funktion: s.ueben[0], wert: s.ueben[1], leicht: r.leicht });
+  const ueben = s?.datei !== 'Schatzkammer' && s?.ueben && (s.extern ? { extern: s.ueben } : { url: `/spiele/${s.datei}.html`, funktion: s.ueben[0], wert: s.ueben[1], leicht: r.leicht });
   for (const p of r.leute.values()) sende(p.ws, { t: 'lobby', ich: { name: p.name, farbe: p.farbe }, anzahl: leute.length, spiel: s?.name, ueben, ton: r.ton });
 }
 // Klassenspiele: Der Server führt die Partie. Jedes Regelmodul liefert neu, start, zug, takt, sicht, tafel, dazu, da und weg (KI-039).
@@ -93,13 +96,13 @@ function crewStand(r, alle) {
 function startNachricht(r) {
   const s = spiel(r.spiel), m = s.modi.find(x => x[0] === r.modus);
   if (s.crew) return { t: 'start', halt: r.halt, crew: true, url: `/spiele/${s.datei}.html`, leicht: r.leicht };
-  return { t: 'start', halt: r.halt, extern: s.extern, url: s.datei && `/spiele/${s.datei}.html`, funktion: m?.[2], wert: m?.[3], leicht: r.leicht };
+  return { t: 'start', halt: r.halt, extern: s.extern, url: s.datei && `/spiele/${s.datei}.html`, funktion: m?.[2], wert: m?.[3], zweiterWert: m?.[4], leicht: r.leicht };
 }
 // Sitzung vollständig beenden. Verbindungsreferenzen lösen, bevor der Raum verworfen wird.
-function trenne(ws, nachricht) {
+function trenne(ws, nachricht, abgelaufen) {
   if (!ws) return;
   ws.loese();
-  sende(ws, { t: nachricht });
+  sende(ws, { t: nachricht, abgelaufen });
   if (ws.readyState === 1) ws.close(4000, nachricht);
 }
 function leerePerson(p) {
@@ -123,13 +126,6 @@ const server = http.createServer(async (req, res) => {
   let url;
   try { url = new URL(req.url, 'http://x'); } catch { res.writeHead(400, kopf); return res.end(); }
   if (url.pathname === '/healthz') { res.writeHead(200, kopf); return res.end('ok'); }
-  if (url.pathname === '/qr.svg') {
-    const code = url.searchParams.get('r');
-    if (!raeume.has(code)) { res.writeHead(404, kopf); return res.end(); }
-    const proto = req.headers['x-forwarded-proto'] || 'http';
-    res.writeHead(200, { ...kopf, 'Content-Type': TYP['.svg'], 'Cache-Control': 'no-store' });
-    return res.end(await QRCode.toString(`${proto}://${req.headers.host}/?r=${code}`, { type: 'svg', margin: 1 }));
-  }
   const datei = DATEIEN.get(url.pathname);
   if (!datei) { res.writeHead(404, kopf); return res.end('Nicht gefunden'); }
   fs.readFile(datei, (e, d) => {
@@ -142,7 +138,11 @@ const server = http.createServer(async (req, res) => {
       d = Buffer.from(html);
     }
     const art = { ...kopf, 'Content-Type': TYP[path.extname(datei)] };
-    if (url.pathname === '/lernpass') art['Content-Security-Policy'] = "frame-ancestors 'none'";
+    if (datei.endsWith('.html')) {
+      const spielseite = url.pathname.startsWith('/spiele/');
+      art['X-Frame-Options'] = spielseite ? 'SAMEORIGIN' : 'DENY';
+      art['Content-Security-Policy'] = "base-uri 'none'; object-src 'none'; form-action 'self'; frame-ancestors " + (spielseite ? "'self'" : "'none'");
+    }
     // Die 3D-Bibliothek macht Spiele groß. Gepackt bleibt rund ein Viertel, das zählt bei 30 iPads in einem WLAN.
     if (!/\bgzip\b/.test(req.headers['accept-encoding'] || '') || d.length < 2000) { res.writeHead(200, art); return res.end(d); }
     if (gepackt.get(datei)?.roh.equals(d) !== true) gepackt.set(datei, { roh: d, zip: gzipSync(d) });
@@ -152,30 +152,37 @@ const server = http.createServer(async (req, res) => {
 });
 
 // Nur Seiten dieser Adresse dürfen sich verbinden
-const eigene = ({ origin, req }) => { if (!origin) return true; try { const h = new URL(origin).host; return h === req.headers.host || h === req.headers['x-forwarded-host']; } catch { return false; } };
+const eigene = ({ origin }) => zugelassen(origin, ORIGIN, server.address().port);
 const wss = new WebSocketServer({ server, path: '/ws', maxPayload: 2048, verifyClient: eigene });
-wss.on('connection', ws => {
+wss.on('connection', (ws, req) => {
+  const basis = ORIGIN || req.headers.origin;
   let raum = null, ich = null, leitung = false, zaehler = 0, sekunde = 0;
   let tafel = false, wartet = false, fehler = 0;
   ws.lebt = true;
   ws.loese = () => {
     if (raum) { raum.bindungen.delete(ws); raum.lehrkraefte.delete(ws); raum.tafeln.delete(ws); }
     if (ich?.ws === ws) ich.ws = null;
-    raum = ich = null; leitung = tafel = false;
+    ws.sitzung = null; raum = ich = null; leitung = tafel = false;
   };
   // Wer sich nach zehn Minuten nirgends angemeldet hat, hält keine Verbindung offen
   setTimeout(() => { if (!raum) ws.close(); }, FRIST).unref();
-  // Falsche Angaben kosten Zeit, sperren aber nur diese eine Verbindung und nie andere Lehrkräfte
-  function falsch(text) {
+  function falsch(text, art = 'anmelden') {
+    grenzen.get(art)?.zaehle();
     wartet = true;
     setTimeout(() => { wartet = false; sende(ws, { t: 'fehler', text }); if (++fehler >= 5) ws.close(); }, 1000).unref();
   }
   function einlassen(r, art, token) {
-    if (!token) sitzungen.set(token = crypto.randomBytes(24).toString('hex'), { code: r.code, art });
+    if (!token) sitzungen.set(token = crypto.randomBytes(24).toString('hex'), { code: r.code, art, bis: Date.now() + DAUER });
+    ws.sitzung = sitzungen.get(token);
     raum = r; leitung = art === 'leitung'; tafel = !leitung; r.bindungen.add(ws);
     (leitung ? r.lehrkraefte : r.tafeln).add(ws); if (leitung) r.seit = Date.now();
     sende(ws, { t: 'angemeldet', token, katalog: KATALOG, texte: leitung ? TEXTE : [], pin: leitung ? r.pin : undefined });
     stand(r); crewStand(r, true);
+    // Nur an die angemeldete Ansicht. Ein Raumschluss während der Berechnung bricht die Ausgabe ab.
+    const link = basis + '/?r=' + r.code;
+    QRCode.toDataURL(link, { margin: 2, width: 400 }).then(src => {
+      if (raum === r) sende(ws, { t: 'qr', src, link });
+    }).catch(() => { if (raum === r) sende(ws, { t: 'fehler', text: 'Bitte verwende den Beitrittslink.' }); });
   }
   // Ohne diese Zeile beendet eine einzige zu große Nachricht den ganzen Server
   ws.on('error', () => ws.terminate());
@@ -188,6 +195,21 @@ wss.on('connection', ws => {
     // Alle Felder sind Text, Zahl oder Wahrheitswert. Verschachteltes wird verworfen.
     if (!m || typeof m !== 'object' || Object.values(m).some(x => x && typeof x === 'object')) return;
 
+    if (ws.sitzung && ws.sitzung.bis <= Date.now()) return ablauf();
+    if (wartet) return;
+    if (!raum && grenzen.get(m.t)?.voll()) {
+      // R-15 / KI-107: Auch bei anhaltenden Fehlern gültige Zugänge annehmen.
+      // Genau ein wartender Versuch pro Verbindung. Kein erneutes Einreihen.
+      wartet = true;
+      setTimeout(() => {
+        wartet = false;
+        if (ws.readyState === 1 && !raum) bearbeite(m);
+      }, 1000).unref();
+      return;
+    }
+    bearbeite(m);
+  });
+  function bearbeite(m) {
     if (m.t === 'anmelden') {
       if (wartet || raum) return;
       const nachname = sauber(m.nachname);
@@ -212,26 +234,29 @@ wss.on('connection', ws => {
     if (m.t === 'tafel') {
       if (wartet || raum) return;
       const code = String(m.code ?? '').toUpperCase().replace(/[^A-Z0-9]/g, ''), r = code && [...raeume.values()].find(x => x.tafelCode && x.tafelBis > Date.now() && gleich(code, x.tafelCode));
-      if (!r) return falsch('Dieser Tafel-Code gilt nicht (mehr). Hole auf dem iPad einen neuen.');
+      if (!r) return falsch('Dieser Tafel-Code gilt nicht (mehr). Hole auf dem iPad einen neuen.', 'tafel');
       r.tafelCode = null;
       return einlassen(r, 'tafel');
     }
     if (m.t === 'weiter') {
       if (raum || wartet) return;
       const x = sitzungen.get(m.token), r = raeume.get(x?.code);
-      return r ? einlassen(r, x.art, m.token) : sende(ws, { t: 'abgemeldet' });
+      return r && x.bis > Date.now() ? einlassen(r, x.art, m.token) : sende(ws, { t: 'abgemeldet', abgelaufen: true });
     }
 
     if (m.t === 'beitreten') {
       const r = raeume.get(String(m.raum).toUpperCase()), name = sauber(m.name);
       if (leitung || tafel || wartet) return;
       if (raum && raum !== r) return;
-      if (!r) return m.wieder === true ? trenne(ws, 'ende') : falsch('Diesen Raum gibt es nicht. Scanne den QR-Code noch einmal.');
+      if (!r) {
+        if (m.wieder === true) { grenzen.get('beitreten').zaehle(); return trenne(ws, 'ende'); }
+        return falsch('Diesen Raum gibt es nicht. Scanne den QR-Code noch einmal.', 'beitreten');
+      }
       if (!name) return sende(ws, { t: 'fehler', text: 'Bitte gib einen Namen ein.' });
       let p = [...r.leute.values()].find(x => x.kennung === m.kennung);
       if (raum && ich !== p) return;
       // Eine automatische Wiederverbindung darf keinen gelöschten Platz neu anlegen.
-      if (!p && m.wieder === true) return trenne(ws, 'entfernt');
+      if (!p && m.wieder === true) { grenzen.get('beitreten').zaehle(); return trenne(ws, 'entfernt'); }
       if (!p) {
         if (r.leute.size >= 40) return sende(ws, { t: 'fehler', text: 'Der Raum ist voll.' });
         p = { id: zufall(6), kennung: String(m.kennung).slice(0, 40), steine: 0, richtig: 0, fragen: 0 };
@@ -294,6 +319,7 @@ wss.on('connection', ws => {
       r.laeuft = false; r.halt = false;
       for (const p of r.leute.values()) sende(p.ws, { t: 'zurueck' });
     } else if (m.t === 'effekt' && ['halt', 'weiter', 'jubel', 'text'].includes(m.art)) {
+      if (m.art === 'text' && (!Number.isInteger(m.nr) || m.nr < 0 || m.nr >= TEXTE.length)) return;
       if (m.art === 'halt') r.halt = true;
       if (m.art === 'weiter') r.halt = false;
       const d = { t: 'effekt', art: m.art, text: m.art === 'text' ? TEXTE[m.nr] : undefined };
@@ -313,7 +339,7 @@ wss.on('connection', ws => {
       return;
     }
     stand(r);
-  });
+  }
   ws.on('close', () => {
     const r = raum, person = ich, warLeitung = leitung, warTafel = tafel, warPerson = person?.ws === ws;
     ws.loese();
@@ -331,16 +357,33 @@ setInterval(() => {
   for (const r of raeume.values()) if (r.partie && !r.halt && (R(r).takt(r.partie, ms) || schlag % 40 === 0)) crewStand(r);
 }, 250).unref();
 
+function ablauf(jetzt = Date.now()) {
+  for (const [k, x] of sitzungen) if (jetzt >= x.bis) sitzungen.delete(k);
+  for (const ws of wss.clients) {
+    if (!ws.sitzung) continue;
+    const { bis, art, code } = ws.sitzung;
+    const r = raeume.get(code);
+    if (jetzt >= bis) {
+      trenne(ws, 'abgemeldet', true);
+      if (r && art === 'leitung') r.seit = jetzt;
+      if (r && art === 'tafel') stand(r);
+    } else if (bis - jetzt <= 300000 && !ws.gewarnt) {
+      ws.gewarnt = true;
+      sende(ws, { t: 'frist' });
+    }
+  }
+}
 function verlasseneRaeumeLoeschen(jetzt = Date.now()) {
   for (const r of raeume.values()) if (!r.lehrkraefte.size && jetzt - r.seit > 2 * 3600e3) schliesse(r);
 }
 setInterval(() => {
   for (const ws of wss.clients) { if (!ws.lebt) ws.terminate(); else { ws.lebt = false; ws.ping(); } }
+  ablauf();
   verlasseneRaeumeLoeschen();
 }, 15000).unref();
 
 // Nur Modulzugriff für lokale Tests, keine zusätzliche HTTP-Schnittstelle.
-export { server, wss, raeume, sitzungen, verlasseneRaeumeLoeschen };
+export { server, wss, raeume, sitzungen, grenzen, ablauf, verlasseneRaeumeLoeschen };
 
-server.listen(PORT, '0.0.0.0', () => console.log(`PUG arcade: http://0.0.0.0:${PORT}/lehrkraft`));
-
+server.listen(Number(PORT), ORIGIN ? '0.0.0.0' : '127.0.0.1', () =>
+  console.log('PUG arcade: ' + (ORIGIN || 'http://localhost:' + server.address().port) + '/lehrkraft'));

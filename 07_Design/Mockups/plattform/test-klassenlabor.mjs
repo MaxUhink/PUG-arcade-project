@@ -18,6 +18,9 @@ try {
  await login(lk);
  await lk.getByRole('button',{name:/Klassenlabor/}).click();
  await lk.locator('#adresse').waitFor();
+  const zeittext=()=>lk.locator('#einstellungen').innerText();
+  assert.match(await zeittext(),/höchstens 15 Minuten Spielzeit/);
+  assert.doesNotMatch(await zeittext(),/ohne Zeitdruck/i);
  const link=await lk.textContent('#adresse');
  const leute=await Promise.all([[820,1180],[1024,768]].map(async([w,h],i)=>{
   const p=await seite(w,h,'reduce');await p.goto(link);await p.fill('#name','Komet '+i);

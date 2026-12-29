@@ -5,7 +5,7 @@ import { once } from 'node:events';
 import { randomBytes } from 'node:crypto';
 import { chromium } from 'playwright';
 process.env.LEHRKRAFT_PASSWORT=randomBytes(24).toString('hex');process.env.PORT='0';
-const {server,wss}=await import('./server.mjs');
+const {server,wss,sitzungen,ablauf}=await import('./server.mjs');
 if(!server.listening)await once(server,'listening');
 const root='http://localhost:'+server.address().port;
 const b=await chromium.launch(process.env.CHROMIUM_PFAD?{executablePath:process.env.CHROMIUM_PFAD,args:['--no-sandbox','--disable-dev-shm-usage']}:{});
@@ -82,6 +82,18 @@ try{
   await lk.waitForFunction(()=>station?.phase==='spiel');await t.waitForFunction(()=>station?.phase==='spiel');
   await k.frameLocator('iframe').locator('#zuend').waitFor();
   await lk.click('#aus');await Promise.all([leitungFrei(lk,'TestCrew','pug-leitung'),leitungFrei(t,'TestStern','pug-tafel'),kindFrei(k,'TestStern')]);
+  // Zeitablauf betrifft nur dieses Gerät. Die PIN öffnet denselben Raum.
+  await lk.fill('#nn','TestFrist');await lk.fill('#pw',process.env.LEHRKRAFT_PASSWORT);await lk.click('#los');
+  await lk.getByRole('button',{name:/Kernradar/}).click();await lk.locator('#adresse').waitFor();
+  const vorher=await lk.evaluate(()=>({pin,code:raum.code,token:merk.lies()}));
+  const bis=sitzungen.get(vorher.token).bis;
+  ablauf(bis-300000);await lk.getByText(/Deine Sitzung endet/).waitFor();
+  ablauf(bis);await lk.getByText(/Sitzung abgelaufen/).waitFor();
+  await leitungFrei(lk,'TestFrist','pug-leitung');
+  await lk.fill('#nn','TestFrist');await lk.fill('#pw',process.env.LEHRKRAFT_PASSWORT);await lk.click('#los');
+  await lk.fill('#pin',vorher.pin);await lk.click('#los');await lk.locator('#adresse').waitFor();
+  assert.equal(await lk.evaluate(()=>raum.code),vorher.code);
+  await lk.click('#aus');await leitungFrei(lk,'TestFrist','pug-leitung');
   assert.deepEqual(fehler,[]);
   console.log('Browserprüfung bestanden: Einzelspiel, Sternenschmiede, Tafel, Entfernung, Offline-Rückkehr, neuer Raum und Demo.');
 }finally{await b.close();for(const ws of wss.clients)ws.terminate();await new Promise(r=>wss.close(r));await new Promise(r=>server.close(r));}

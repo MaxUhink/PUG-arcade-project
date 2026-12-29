@@ -8,7 +8,7 @@ const UHR = 'data:text/javascript,' + encodeURIComponent('const echt=Date.now;le
 const server = spawn(process.execPath, ['--import', UHR, new URL('server.mjs', import.meta.url).pathname], { env: { ...process.env, PORT, LEHRKRAFT_PASSWORT: PW, PUG_FRIST: 6000 }, stdio: ['ignore', 'pipe', 'inherit', 'ipc'] });
 const vorstellen = ms => new Promise(r => { server.once('message', r); server.send(ms); });
 await new Promise(r => server.stdout.once('data', r));
-const auf = (origin) => new Promise((ok, nein) => { const ws = new WebSocket(`ws://localhost:${PORT}/ws`, origin ? { origin } : {}), post = []; ws.zu = false;
+const auf = (origin) => new Promise((ok, nein) => { const ws = new WebSocket(`ws://localhost:${PORT}/ws`, { origin: origin === undefined ? 'http://localhost:' + PORT : origin }), post = []; ws.zu = false;
   ws.on('message', d => post.push(JSON.parse(d))); ws.on('close', () => (ws.zu = true)); ws.on('error', nein);
   ws.on('open', () => ok({ ws, post, sag: d => ws.send(JSON.stringify(d)), letzte: t => post.filter(m => m.t === t).at(-1),
     async bis(t, ms = 2500) { const ab = post.length, ende = Date.now() + ms; while (Date.now() < ende) { const m = post.slice(ab).find(m => m.t === t); if (m) return m; await warte(10); } throw Error(`Keine Nachricht ${t}: ${JSON.stringify(post.at(-1))}`); } })); });
@@ -47,6 +47,7 @@ try {
   // Pause: kein Zähler ändert sich
   a.sag({ t: 'start' }); await a.bis('raum'); a.sag({ t: 'effekt', art: 'halt' }); await a.bis('raum'); k.sag({ t: 'antwort', ok: true }); k.sag({ t: 'stand', steine: 5 }); await warte(150); assert.equal(a.letzte('raum').fragen, 0); assert.equal(a.letzte('raum').leute[0].steine, 0);
   // Fremde Seiten dürfen sich nicht verbinden, eigene schon
+  await assert.rejects(auf(''));
   await assert.rejects(auf('https://example.org')); (await auf(`http://localhost:${PORT}`)).ws.close();
   // Nach dem Schließen sind alle Sitzungen ungültig
   a.sag({ t: 'schliessen' }); await a.bis('abgemeldet'); assert(t.letzte('abgemeldet')); const w = await auf(); w.sag({ t: 'weiter', token: a.antwort.token }); await w.bis('abgemeldet');

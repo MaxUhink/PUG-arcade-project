@@ -849,7 +849,7 @@ function frage(q,kopf,knopf,fertig,artNachweis='spiel'){const a=mix(q[2].map((x,
 function kopfLogo(){const st=!!$('dc').querySelector('.start');$('dc').classList.toggle('blatt',!st);if($('dlg')){$('dlg').classList.toggle('start',st);$('dlg').style.backgroundImage=st?`url(${BILD.held})`:''}const g=!!$('dc').querySelector('.voll'),l=$('logo');l.src=g?LOGO:'data:image/svg+xml;base64,'+KREIS;l.className=g?'':'klein';l.alt=g?'Peter-Ustinov-Gesamtschule Monheim am Rhein':''}
 // Läuft das Spiel in der Plattform, meldet es Fortschritt und Antworten und lässt sich anhalten. Allein geöffnet passiert nichts.
 function melde(d){if(parent!==window)try{parent.postMessage(d,location.origin)}catch{}}
-addEventListener('message',e=>{if(e.source!==parent||parent===window||e.data?.pug!=='halt')return;typeof halten==='function'?halten():$('pause')?.click()});
+addEventListener('message',e=>{if(e.source!==parent||parent===window||e.origin==='null'||e.origin!==location.origin||e.data?.pug!=='halt')return;typeof halten==='function'?halten():$('pause')?.click()});
 // Fortschritt mit acht PUG-Steinen, neue Steine springen auf
 let steinStand=0;
 function steine(n,text){melde({pug:'stand',steine:n});document.querySelectorAll('#steine path').forEach((x,i)=>x.setAttribute('class',i>=n?'aus':i>=steinStand?'frisch':''));steinStand=n;$('steine').setAttribute('aria-label',text)}

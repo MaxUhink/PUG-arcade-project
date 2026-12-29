@@ -20,7 +20,8 @@ try {
   assert.equal(await lk.locator('.kacheln button').count(), 10);
   await lk.getByRole('button', { name: /^Schalendreher(?! ·)/ }).click(); await lk.locator('#qr').waitFor();
   const link = await lk.textContent('#adresse'), code = link.split('=')[1];
-  assert.equal((await lk.request.get(`${URL_}/qr.svg?r=${code}`)).status(), 200);
+  assert.equal((await lk.request.get(`${URL_}/qr.svg?r=${code}`)).status(), 404);
+  await lk.waitForFunction(()=>document.querySelector('#qr').src.startsWith('data:image/png;base64,') && document.querySelector('#qr').naturalWidth > 0);
   const s1 = await seite(390, 800), s2 = await seite(1024, 768);
   for (const [p, n] of [[s1, 'Mia'], [s2, 'Mia']]) { await p.goto(link); await p.fill('#name', n); await p.click('#form .big'); await p.locator('#warten').waitFor(); }
   await lk.getByText('2 dabei').waitFor();
@@ -73,11 +74,30 @@ try {
   assert.equal(await s2.evaluate(() => JSON.stringify({ ...localStorage, ...sessionStorage })).then(x => x.includes(sc)), false);
   await s2.getByRole('button', { name: 'Zum Warteraum' }).click();
   // Alle weiteren Modi laden ohne Fehler
-  for (const [spiel, modus, probe] of [['Atomwerft', 'Frachtflug', 'Fülle die letzte Lücke'], ['Atomwerft', 'Dock 18', null], ['Atomwerft', 'Messgerät weg!', 'Reichen dir die Zahlen'], ['Atomwerft', 'Funkschatten', 'derselben Frequenz'], ['Schalendreher', 'Reise von H bis Ar', null], ['Kernradar', 'Direkt starten', 'Level 1 von 5'], ['Elementrennen', null, null], ['Periodensystem', 'Element-Detektiv', 'Das verschwundene Kästchen'], ['Schatzkammer', null, 'Schatz']]) {
+  for (const [spiel, modus, probe] of [['Atomwerft', 'Frachtflug', 'Fülle die letzte Lücke'], ['Atomwerft', 'Dock 18', null], ['Atomwerft', 'Messgerät weg!', 'Reichen dir die Zahlen'], ['Atomwerft', 'Funkschatten', 'derselben Frequenz'], ['Schalendreher', 'Reise von H bis Ar', null], ['Kernradar', 'Direkt starten', 'Level 1 von 5'], ['Elementrennen', null, null], ['Elementrennen', 'Rätsel-Rennen', null], ['Elementrennen', 'Profi-Rennen', null], ['Elementrennen', 'Mit Zielanzeige', null], ['Periodensystem', 'Element-Detektiv', 'Das verschwundene Kästchen'], ['Schatzkammer', null, 'Schatz']]) {
     await lk.click('#zurueck'); await lk.getByRole('button', { name: new RegExp('^' + spiel + '(?! ·)') }).click();
     if (modus) await lk.getByRole('button', { name: modus, exact: true }).click();
+    const rennen = spiel === 'Elementrennen' && modus;
+    const pruefeModus = async p => {
+      await p.locator('iframe').waitFor();
+      const f = p.frames().at(-1);
+      await f.waitForFunction(() => typeof S !== 'undefined' && S && typeof mode !== 'undefined' && mode !== 'menu');
+      assert.deepEqual(await f.evaluate(() => [S.profi, S.raetsel]), [modus === 'Profi-Rennen', modus === 'Rätsel-Rennen']);
+    };
+    if (rennen) {
+      await lk.waitForFunction(m => raum.modus === m, {'Rätsel-Rennen':'raetsel','Profi-Rennen':'profi','Mit Zielanzeige':'etappen'}[modus]);
+      await lk.getByRole('button',{name:'Demo auf diesem Gerät'}).click();
+      await pruefeModus(lk);
+      await lk.getByRole('button',{name:'Demo beenden'}).click();
+    }
+    if (spiel === 'Schatzkammer') {
+      await s1.waitForFunction(()=>document.querySelector('#info').textContent.includes('Schatzkammer'));
+      assert(await s1.locator('#ueben').isHidden());
+      assert(await s1.locator('#schatz').isVisible());
+    }
     await lk.getByRole('button', { name: 'Spiel starten' }).click(); await s1.locator('iframe').waitFor();
     await s1.waitForTimeout(400);
+    if (rennen) await pruefeModus(s1);
     if (probe) assert.match(await s1.frameLocator('iframe').locator('body').innerText(), new RegExp(probe), `${spiel} ${modus}`);
     await shot(s1, `5-${spiel}-${modus}`);
     await lk.getByRole('button', { name: 'Zurück zur Lobby' }).click(); await s1.locator('#warten').waitFor();

@@ -1,8 +1,8 @@
-// R-34 · Claude · 27.12.2026 · NODE_PATH=$(npm root -g) node 06_Projektergebnisse/tests/test_ton.mjs
+// R-34 · Claude · 27.12.2026 · node 06_Projektergebnisse/tests/test_ton.mjs
 // Misst Stücke und Geräusche und prüft Tonknopf, Ereignisse und Zurücktreten der Musik in allen neun Spielen.
 // Gemessen wird nur, ob es technisch stimmt. Ob es schön klingt, muss ein Mensch hören.
 import {createRequire} from 'node:module';import fs from 'node:fs';import path from 'node:path';import assert from 'node:assert/strict';import {pathToFileURL} from 'node:url';
-const {chromium}=createRequire(process.env.NODE_PATH+'/x.js')('playwright'),M=path.resolve('07_Design/Mockups');
+const {chromium}=createRequire(import.meta.url)('playwright'),M=path.resolve('07_Design/Mockups');
 const b=await chromium.launch();
 async function klang(teil){const p=await b.newPage();await p.setContent('<!doctype html><body></body>');await p.addScriptTag({content:fs.readFileSync(M+'/gemeinsam/ton.js','utf8')+';globalThis.Ton=Ton'});
  return p.evaluate(async teil=>{
@@ -22,7 +22,9 @@ console.log(laut.map(([n,x])=>n+' '+x.toFixed(1)).join(' · '));console.log('Kla
 const SPIELE={
  Elementrennen:{start:'#go',weiter:'.popup [data-zu]',tu:async p=>{await p.evaluate(()=>take('p'));await p.evaluate(()=>take('n'));await p.click('#L')},soll:['start','proton','neutron','wisch']},
  Schalendreher:{start:'#b1',tu:async p=>{await p.evaluate(()=>{mode='run';schiessen()});await p.waitForTimeout(1200);await p.evaluate(()=>{mode='run';neueSchale()})},soll:['start','schuss']},
- Kernradar:{start:'#b1',weiter:'#dc .big',tu:async p=>{await p.evaluate(()=>schuss('l',.2));await p.waitForTimeout(2200)},soll:['start','strahl','ablenkung']},
+ Kernradar:{start:'#b1',weiter:'#dc .big',tu:async p=>{await p.evaluate(()=>schuss('l',.2));
+   // Der Ton erklingt bei der Landung. Die Flugzeit hängt von den tatsächlich gerenderten Bildern ab.
+   await p.waitForFunction(()=>A?.flug===null,null,{timeout:20000})},soll:['start','strahl','ablenkung']},
  Atomwerft:{start:'#a0',tu:async p=>{await p.evaluate(()=>dockStart(false));await p.evaluate(()=>dockShell(9));await p.evaluate(()=>dockShell(1))},soll:['start','falsch','schale']},
  Modellstudio:{start:'#b0',tu:async p=>{await p.click('[data-v] >> nth=0');await p.click('#los')},soll:['karte','strom']},
  Sternenschmiede:{start:'#b1',tu:async p=>{await p.click('[data-p=kern] [data-d="1"]')},soll:['start','hebel']},
@@ -37,7 +39,7 @@ await Promise.all(Object.entries(SPIELE).map(async([n,s])=>{const k=await b.newC
   const m=await knopf.boundingBox();assert(m.width>=44&&m.height>=44);assert.equal(await stufe(),2);
   await knopf.tap();assert.equal(await stufe(),1);assert.match(await knopf.getAttribute('aria-label'),/Nur Geräusche/);await knopf.tap();assert.equal(await stufe(),0);
   if(n!=='Labor-Expedition'){await auf();assert.equal(await stufe(),0,'Wahl bleibt gespeichert')}else assert.equal(await p.evaluate(()=>localStorage.length),0);
-  await p.locator(oben).first().tap();assert.equal(await stufe(),2);await p.waitForTimeout(250);assert.equal(await p.evaluate(()=>Ton.zustand),'running');
+  await p.locator(oben).first().tap();assert.equal(await stufe(),2);await p.waitForFunction(()=>Ton.zustand==='running');
   await p.click(s.start);if(s.weiter)await p.click(s.weiter);await p.waitForTimeout(150);await s.tu(p);await p.waitForTimeout(400);
   const g=await p.evaluate(()=>GEHOERT);for(const x of s.soll)assert(g.includes(x),`${n}: ${x} fehlt in ${g}`);
   assert.equal(await p.evaluate(()=>Ton.stueck),s.stueck||n);if(n!=='Schatzkammer')assert(await p.locator('.tonknopf:visible').count()>=1,'Tonknopf auch im Spiel');

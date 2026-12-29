@@ -1,9 +1,9 @@
 // R-23 · Claude · 26.12.2026 · Übung in zwei Hälften, alle fünf Spiele, Chromium
-// Aufruf: NODE_PATH=$(npm root -g) node 06_Projektergebnisse/tests/test_uebungshaelften.mjs
+// Aufruf: node 06_Projektergebnisse/tests/test_uebungshaelften.mjs
 import assert from 'node:assert/strict';
 import {createRequire} from 'node:module';
 import {fileURLToPath} from 'node:url';
-const {chromium}=createRequire(process.env.NODE_PATH+'/')('playwright');
+const {chromium}=createRequire(import.meta.url)('playwright');
 const ordner=fileURLToPath(new URL('../../07_Design/Mockups/',import.meta.url));
 const browser=await chromium.launch();
 for(const spiel of ['Atomwerft','Elementrennen','Schalendreher','Kernradar','Sternenschmiede']) for(const [w,h] of [[390,800],[1024,768]]){
