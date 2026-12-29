@@ -1,10 +1,10 @@
 # R-57 · Plattform und Unterrichtsabläufe
 
-**29.12.2026 · 02:47 Uhr (Berlin) · ChatGPT im Auftrag von Max · Prüfzweig f63c829**
+**29.12.2026 · 03:11 Uhr (Berlin) · ChatGPT im Auftrag von Max · Prüfzweig eefcd4a**
 
 **Status** · [PR #37](https://github.com/MaxUhink/PUG-arcade-project/pull/37) zur unabhängigen Gegenprüfung durch Claude. Kein Merge, kein Deploy. Die Lernzielübersicht folgt als eigenes Vorhaben.
 
-[Gemini-Gegenprüfung R-56](2026-12-28_r56-gemini-gegenpruefung.md) · [Plattformhandbuch](https://github.com/MaxUhink/PUG-arcade-project/blob/f63c8297744177da70ca9adc6aeed659b1701939/07_Design/Mockups/plattform/README.md) · [Automatische Prüfung](https://github.com/MaxUhink/PUG-arcade-project/actions/runs/52427894405)
+[Gemini-Gegenprüfung R-56](2026-12-28_r56-gemini-gegenpruefung.md) · [Plattformhandbuch](https://github.com/MaxUhink/PUG-arcade-project/blob/f63c8297744177da70ca9adc6aeed659b1701939/07_Design/Mockups/plattform/README.md) · [Automatische Prüfung](https://github.com/MaxUhink/PUG-arcade-project/actions/runs/52429440021)
 
 ## Kurzübersicht für Max
 
@@ -47,9 +47,12 @@ Der überarbeitete Kernradar-Test liest den Antworttext direkt und meldet abgebr
 | Erste lokale Gesamtprüfung | Das Protokoll meldete 50 von 52 erfolgreichen Prozessenden. Davon waren 49 belastbar. Kernradar zählte fälschlich als erfolgreich. Crew- und Grafiktest überschritten jeweils eine Wartezeit. Für alle 52 Prüfungen liegt nach den Korrekturen mindestens ein erfolgreicher lokaler Lauf vor, teils als Einzelprüfung. |
 | [Erster GitHub-Lauf](https://github.com/MaxUhink/PUG-arcade-project/actions/runs/52369581366) | 49 von 52 bestanden. Crewstart, Grafikwechsel und Ablenkungston im Kernradar scheiterten an zeitabhängigen Prüfungen. |
 | [GitHub-Lauf auf e11e67d](https://github.com/MaxUhink/PUG-arcade-project/actions/runs/52370676121) | 52 von 52 bestanden. Der Grafiktest gibt jetzt 60 ms Bildabstand vor und prüft die Stufen 0, 1, 2 und den Wechsel zur Zeichnung. Der Crewtest wartet gemeinsam auf sieben Spielansichten. |
-| [Prüfzweig 8ac5b5d](https://github.com/MaxUhink/PUG-arcade-project/actions/runs/52427373687) | Seit dem erfolgreichen Gesamtlauf änderte sich nur der Tontest. Er wartet nun auf das Ende des Flugs und prüft anschließend den Ablenkungston. Lokal alle neun Spiele bestanden. |\n| [Prüfzweig f63c829](https://github.com/MaxUhink/PUG-arcade-project/actions/runs/52427894405) | Die Fehlerzähler wurden im Test direkt auf den Grenzwert gesetzt. Gültige Anmeldung, Tafel und Beitritt gelangen nach der Wartezeit. Ein vorzeitig geschlossener Tab hinterließ keinen Raum. Die Tests für Anmeldung, Raumschluss und Unterrichtsablauf bestanden lokal. Das Ergebnis der erneuten automatischen Gesamtprüfung steht im verlinkten Lauf. |
+| [Prüfzweig 8ac5b5d](https://github.com/MaxUhink/PUG-arcade-project/actions/runs/52427373687) | Seit dem erfolgreichen Gesamtlauf änderte sich nur der Tontest. Er wartet nun auf das Ende des Flugs und prüft anschließend den Ablenkungston. Lokal alle neun Spiele und auf GitHub 52 von 52 Prüfungen bestanden. |\n| [Prüfzweig f63c829](https://github.com/MaxUhink/PUG-arcade-project/actions/runs/52427894405) | Die Fehlerzähler wurden im Test direkt auf den Grenzwert gesetzt. Gültige Anmeldung, Tafel und Beitritt gelangen nach der Wartezeit. Ein vorzeitig geschlossener Tab hinterließ keinen Raum. Die Tests für Anmeldung, Raumschluss und Unterrichtsablauf bestanden lokal. Auf GitHub bestanden 50 von 52 Prüfungen. Bei der Sternenschmiede liefen der Klick auf den Rundenstart und das Öffnen der Grafikhilfe ins Zeitlimit. |
+| [Prüfzweig eefcd4a](https://github.com/MaxUhink/PUG-arcade-project/actions/runs/52429440021) | **17 von 17 im Kurzlauf und 52 von 52 im Gesamtlauf bestanden.** Gegenüber f63c829 änderten sich nur die beiden Tests zur Sternenschmiede. Alle 43 geänderten Dateien stimmten mit den lokalen Fassungen überein. |
 
 **Messbedingungen.** Lokaler Test mit Node 22.24.0, Python 3.12.16, Playwright 1.62.0 für beide Sprachen, openpyxl 3.1.5 und lokal bereitgestelltem Chromium 158.0.8127.0. Die Tests verwenden erfundene Namen, lokale Server und simulierte Interaktionen. Der separate Lasttest gehört nicht zu den 52 Prüfungen.
+
+**Sternenschmiede.** Der Crewtest verwendet sieben Spielansichten, davon fünf mit Zeichnung, eine mit automatischer Grafik und eine mit reduzierter Bewegung. Hinzu kommen Lehrkraft und Tafel. Das bisherige Profil ist über `PUG_CREW_3D=1` weiterhin verfügbar. Der Grafiktest öffnet die Fälle nacheinander und schließt die jeweils verwendete Seite. Beide Tests bestanden einzeln lokal und im gemeinsamen GitHub-Lauf. Die Spielsoftware wurde dafür nicht verändert.
 
 **Grenze der Simulation.** Bei einem zusätzlichen Diagnoselauf unter paralleler Grafiklast war ein Quiz bereits ausgeblendet, als der Test die zweite Crew erreichte. Die Spielregeln geben der Crew dafür 90 Sekunden. Der abschließende Crewtest mit sieben simulierten Lernenden, Lehrkraft und Tafel bestand einschließlich Verbindungsabbruch und Rückkehr. Die Spielzeiten blieben unverändert. Ob beide Crews im Unterricht genügend Zeit haben, ist auf echten Geräten zu beobachten.
 
