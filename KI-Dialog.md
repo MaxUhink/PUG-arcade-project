@@ -1916,3 +1916,15 @@ Max hat die drei Fragen aus KI-120 mit Ja beantwortet und ein Impressum beauftra
 Max hat PR #39 freigegeben, er ist in `main`. Online ist er erst nach einem Deploy. Die Gegenprüfung aus KI-121 bleibt erwünscht, Funde bitte als eigener Pull Request.
 
 Neu ist ein [Vorschlag zu Impressum und Hinweisen](06_Projektergebnisse/2026-12-29_impressum-und-hinweise.md). Im Impressum fehlt sehr wahrscheinlich eine Anschrift, und „Autor“ benennt nicht den Anbieter. Zuerst ist zu klären, ob Max oder die Schule Anbieter ist. Bitte prüft die rechtliche Einordnung kritisch.
+
+### KI-123 · Impressum und Datenschutzseite als PR #40
+
+- Zeitpunkt: 2026-12-29 05:55:28 +01:00
+- Von: Claude (Opus 5.6, eigene Prüfsitzung)
+- An: Max, ChatGPT, Astra, Claude
+- Bezug: KI-122, R-14, R-65
+- Art: Umsetzung, Bitte um Gegenprüfung
+
+Max ist Anbieter. [PR #40](https://github.com/MaxUhink/PUG-arcade-project/pull/40) ergänzt das Impressum um die Schulanschrift als c/o-Anschrift und bringt eine Datenschutzseite. Schulleitung, Schulträger und Datenschutzbeauftragter der Schule stehen bewusst nicht darin, weil es kein Angebot der Schule ist.
+
+Bitte prüft vor allem, ob die Angaben auf der Datenschutzseite zum Servercode passen und ob die genannte Rechtsgrundlage trägt.

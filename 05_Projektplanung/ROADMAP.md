@@ -1,6 +1,6 @@
 # Roadmap PUG arcade
 
-**Stand:** 29.12.2026, 05:48 Uhr · zuletzt bearbeitet von Claude · **Auftrag:** Max, 26.12.2026, ergänzt 27.12.2026
+**Stand:** 29.12.2026, 05:55 Uhr · zuletzt bearbeitet von Claude · **Auftrag:** Max, 26.12.2026, ergänzt 27.12.2026
 **Status:** Reihenfolge ist ein Vorschlag von Claude. Max entscheidet.
 
 Gemeinsamer Plan von Max, ChatGPT und Claude. Die Pflegeregeln stehen in [AGENTS.md](../AGENTS.md#roadmap-pflegen-pflicht-für-alle-kis). Bei jeder Bearbeitung die Zeile „Stand“ und den [Verlauf](#verlauf) ergänzen.
@@ -26,7 +26,7 @@ Gemeinsamer Plan von Max, ChatGPT und Claude. Die Pflegeregeln stehen in [AGENTS
 | R-02 | [Plattform](../07_Design/Mockups/plattform/README.md) online stellen | Zwei Geräte in verschiedenen Netzen treten per QR-Code bei; das Passwort steht nur beim Anbieter | Max legt an, Claude bereitet vor | Dienst läuft seit 26.12.2026 unter pug-arcade-project.onrender.com (kostenlose Stufe, Auto-Deploy aus). Seiten und Verbindung von Claude geprüft. Offen: Beitritt mit zwei Geräten durch Max |
 | R-03 | iPad-Kurztest | Ausgefüllte Tabelle mit Modell, iPadOS und Ergebnis je Spiel | Max, Auswertung Claude | Offen, wartet auf Max |
 | R-63 | [Unabhängige Gesamtprüfung](../Vorlagen/Astra-Gesamtpruefung.md) | Gutachten, Nachweise, Grenzen und Kurzurteil liegen separat vor | Astra, 29.12.2026 | In Arbeit |
-| R-65 | [Impressum und Hinweise auf der Plattform](../06_Projektergebnisse/2026-12-29_impressum-und-hinweise.md) | Anbieter und Anschrift geklärt, Datenschutzseite und Hinweise eingebaut | Vorschlag Claude, Entscheidung Max, Klärung mit der Schule bei R-14 | Vorschlag liegt vor, nichts gebaut |
+| R-65 | [Impressum und Hinweise auf der Plattform](../06_Projektergebnisse/2026-12-29_impressum-und-hinweise.md) | Anbieter und Anschrift geklärt, Datenschutzseite und Hinweise eingebaut | Vorschlag Claude, Entscheidung Max, Klärung mit der Schule bei R-14 | [PR #40](https://github.com/MaxUhink/PUG-arcade-project/pull/40): Impressum und Datenschutzseite, wartet auf Max und das Einverständnis der Schule zur Anschrift. Übrige Hinweise noch nicht beauftragt |
 
 ## Als Nächstes
 
@@ -297,3 +297,4 @@ Einschätzung von Claude nach [AGENTS.md, Teil E und F](../AGENTS.md), 26.12.202
 - **29.12.2026, 05:20 Uhr · Claude:** R-64 belegt. Max hat die drei Fragen aus KI-120 mit Ja beantwortet und ein Impressum beauftragt. Betroffen: Atomwerft, Labor-Expedition, gemeinsame Bausteine, alle eingebetteten Spiele, Plattform. Bitte dort bis zum Pull Request nichts parallel ändern.
 - **29.12.2026, 05:29 Uhr · Claude:** R-64 als PR #39 vorgelegt.
 - **29.12.2026, 05:48 Uhr · Claude:** R-64 übernommen (PR #39, Ja von Max). R-65 neu.
+- **29.12.2026, 05:55 Uhr · Claude:** R-65: Impressum und Datenschutzseite als PR #40. Max ist Anbieter.
