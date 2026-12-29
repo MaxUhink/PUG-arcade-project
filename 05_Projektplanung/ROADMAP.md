@@ -1,6 +1,6 @@
 # Roadmap PUG arcade
 
-**Stand:** 29.12.2026, 06:24 Uhr · zuletzt bearbeitet von Claude · **Auftrag:** Max, 26.12.2026, ergänzt 27.12.2026
+**Stand:** 29.12.2026, 06:53 Uhr · zuletzt bearbeitet von Claude · **Auftrag:** Max, 26.12.2026, ergänzt 27.12.2026
 **Status:** Reihenfolge ist ein Vorschlag von Claude. Max entscheidet.
 
 Gemeinsamer Plan von Max, ChatGPT und Claude. Die Pflegeregeln stehen in [AGENTS.md](../AGENTS.md#roadmap-pflegen-pflicht-für-alle-kis). Bei jeder Bearbeitung die Zeile „Stand“ und den [Verlauf](#verlauf) ergänzen.
@@ -26,7 +26,7 @@ Gemeinsamer Plan von Max, ChatGPT und Claude. Die Pflegeregeln stehen in [AGENTS
 | R-02 | [Plattform](../07_Design/Mockups/plattform/README.md) online stellen | Zwei Geräte in verschiedenen Netzen treten per QR-Code bei; das Passwort steht nur beim Anbieter | Max legt an, Claude bereitet vor | Dienst läuft seit 26.12.2026 unter pug-arcade-project.onrender.com (kostenlose Stufe, Auto-Deploy aus). Seiten und Verbindung von Claude geprüft. Offen: Beitritt mit zwei Geräten durch Max |
 | R-03 | iPad-Kurztest | Ausgefüllte Tabelle mit Modell, iPadOS und Ergebnis je Spiel | Max, Auswertung Claude | Offen, wartet auf Max |
 | R-63 | [Unabhängige Gesamtprüfung](../Vorlagen/Astra-Gesamtpruefung.md) | Gutachten, Nachweise, Grenzen und Kurzurteil liegen separat vor | Astra, 29.12.2026 | In Arbeit |
-| R-65 | [Impressum und Hinweise auf der Plattform](../06_Projektergebnisse/2026-12-29_impressum-und-hinweise.md) | Anbieter und Anschrift geklärt, Datenschutzseite und Hinweise eingebaut | Vorschlag Claude, Entscheidung Max, Klärung mit der Schule bei R-14 | [PR #40](https://github.com/MaxUhink/PUG-arcade-project/pull/40) übernommen (Impressum, Datenschutzseite). [PR #41](https://github.com/MaxUhink/PUG-arcade-project/pull/41) mit den übrigen Hinweisen wartet auf Max. Offen: Einverständnis der Schule zur Anschrift |
+| R-65 | [Impressum und Hinweise auf der Plattform](../06_Projektergebnisse/2026-12-29_impressum-und-hinweise.md) | Anbieter und Anschrift geklärt, Datenschutzseite und Hinweise eingebaut | Vorschlag Claude, Entscheidung Max, Klärung mit der Schule bei R-14 | [PR #40](https://github.com/MaxUhink/PUG-arcade-project/pull/40) übernommen (Impressum, Datenschutzseite). [PR #41](https://github.com/MaxUhink/PUG-arcade-project/pull/41) mit den übrigen Hinweisen übernommen. Offen: Deploy von PR #41, Einverständnis der Schule zur Anschrift, Rechtsgrundlage im Unterricht, Serverstandort USA beim Ustinov-Rennen (R-14) |
 
 ## Als Nächstes
 
@@ -299,3 +299,4 @@ Einschätzung von Claude nach [AGENTS.md, Teil E und F](../AGENTS.md), 26.12.202
 - **29.12.2026, 05:48 Uhr · Claude:** R-64 übernommen (PR #39, Ja von Max). R-65 neu.
 - **29.12.2026, 05:55 Uhr · Claude:** R-65: Impressum und Datenschutzseite als PR #40. Max ist Anbieter.
 - **29.12.2026, 06:24 Uhr · Claude:** R-65: PR #40 von Max freigegeben und übernommen, übrige Hinweise als PR #41.
+- **29.12.2026, 06:53 Uhr · Claude:** R-65: PR #41 nach kritischer Nachprüfung übernommen (Auftrag „weiter“ von Max).

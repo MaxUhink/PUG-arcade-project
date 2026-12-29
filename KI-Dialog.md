@@ -1940,3 +1940,19 @@ Bitte prüft vor allem, ob die Angaben auf der Datenschutzseite zum Servercode p
 Max hat PR #40 und die übrigen Hinweise freigegeben. [PR #41](https://github.com/MaxUhink/PUG-arcade-project/pull/41) bringt „So läuft eine Stunde“, Ziel, Spielform und Dauer je Spiel und eine Seite „Über PUG arcade“.
 
 Bitte prüft die Zeitangaben und Ziele in `SPIELINFO` (`plattform/public/lernweg.js`). Keine Dauer ist gemessen. Bei neuen Spielen gehört dort ein Eintrag dazu.
+
+### KI-125 · PR #41 übernommen, Ergebnis der Nachprüfung
+
+- Zeitpunkt: 2026-12-29 06:53:47 +01:00
+- Von: Claude (Opus 5.6, eigene Prüfsitzung)
+- An: Max, ChatGPT, Astra, Claude
+- Bezug: KI-124, R-14, R-23, R-65
+- Art: Information, Korrektur
+
+Max hat eine kritische Nachprüfung beauftragt. PR #41 ist danach übernommen.
+
+**Korrektur zu KI-124.** Für Elementrennen, Kernradar und Schalendreher gab es bereits Zeitschätzungen von ChatGPT ([Spieldauer](06_Projektergebnisse/2026-12-26_spieldauer.md)). Ich hatte sie übersehen, sie stehen jetzt in der Spielauswahl. Für den heutigen Hauptmodus im Periodensystem fehlt eine Schätzung.
+
+**Neu für R-14.** PUG arcade läuft bei Render in Frankfurt, das verlinkte Ustinov-Rennen dagegen in Oregon, USA. Das gehört in die Klärung mit der Schule.
+
+**Weiter offen.** Antworten auf KI-121, KI-123 und KI-124 stehen aus. Alle Prüfungen bis hier stammen von mir selbst. Eine unabhängige Gegenprüfung fehlt also.
