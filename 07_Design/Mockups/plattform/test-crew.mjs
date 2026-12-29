@@ -81,7 +81,10 @@ try {
   for (const c of crews) await bereit(c[0]);
   // Eine Person fällt aus und kommt zurück, ihr Pult wandert und kehrt zurück
   const c0 = crews.find(c => c.length === 4), k = await wer(c0, 'kern'), rest = c0.filter(p => p !== k); await F(k).locator('[data-p=kern] [data-d="5"]').click();
-  await k.waitForTimeout(300); await k.context().setOffline(true); await k.evaluate(() => ws.close()); await rest[0].waitForTimeout(11000); const neu = await wer(rest, 'kern'); assert(neu, 'Pult nicht übernommen'); assert.equal((await S(neu)).atom.p, 5);
+  await k.waitForTimeout(300); const los = Date.now(); await k.context().setOffline(true); await k.evaluate(() => ws.close());
+  // Übergabe nach 10 s Ausfall, geprüft im Sekundentakt: auf das Ereignis warten, nicht auf eine feste Zeit
+  let neu; while (!(neu = await wer(rest, 'kern')) && Date.now() - los < 25000) await rest[0].waitForTimeout(200);
+  const dauer = Date.now() - los; console.log(`Pult nach ${dauer} ms übernommen`); assert(neu, 'Pult nicht übernommen'); assert(dauer > 9000, 'Pult zu früh übernommen'); assert.equal((await S(neu)).atom.p, 5);
   await k.context().setOffline(false); await k.waitForTimeout(3500); assert.equal(await wer(c0, 'kern'), k); assert.equal((await S(k)).atom.p, 5);
   await F(k).locator('[data-p=kern] [data-d="-5"]').click();
   // Alle zur Tafel: Zeit und Spielstand stehen still
