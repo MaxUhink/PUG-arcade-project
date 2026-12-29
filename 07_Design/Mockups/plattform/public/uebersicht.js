@@ -4,9 +4,9 @@ const SPIELE = [
   ['Elementrennen', 'Elementrennen', 'Protonen, Neutronen, Elektronen im Rennen'],
   ['Schalendreher', 'Schalendreher', 'Elektronen auf Schalen und Periodensystem'],
   ['Kernradar', 'Kernradar', 'Den unsichtbaren Atomkern finden'],
-  ['Atomwerft', 'Atomwerft', 'Teilchen, Schalen und Elementfamilien'],
+  ['Atomwerft', 'Atomwerft', 'Fehlende Teilchenzahlen erschließen'],
   ['Periodensystem', 'Periodensystem', 'Als Element-Detektiv die Karte aufdecken'],
-  ['Labor-Expedition', 'Labor-Expedition', 'Virtueller Versuch mit eigenem Protokoll'],
+  ['Labor-Expedition', 'Labor-Expedition', 'Die gestörte Blindprobe: Reichen die Belege?'],
   ['Sternenschmiede', 'Sternenschmiede', 'Atome bauen, hier als Übung für eine Person'],
   ['Modellstudio', 'Modellstudio', 'Atommodelle prüfen, hier als Übung'],
   ['Schatzkammer', 'Schatzkammer', 'Mit gesammelten Edelsteinen üben']

@@ -36,6 +36,12 @@ Zentrale Wissensbasis für Planung, Ideen, Konzepte, Design und dokumentierte Pr
 
 Dieses Repository ist öffentlich (Max, 26.12.2026). Übungsfragen und bereits eingesetzte Kontrollfragen samt Lösungen dürfen ausdrücklich öffentlich bleiben (Max, 26.12.2026). Über die Veröffentlichung der konkreten Auswahl einer künftig benoteten Kontrolle entscheidet Max; siehe [E-002](08_Entscheidungen/E-002-lernzielkontrolle.md). Keine personenbezogenen Schülerdaten, Zugangsdaten, internen Schulunterlagen oder nicht zur Veröffentlichung freigegebenen Bilder ablegen. Fremde Designreferenzen möglichst verlinken; nur eigene oder entsprechend lizenzierte Bilder hochladen.
 
+## Impressum
+
+Autor: Maximilian Uhink  
+E-Mail: max.uhink@peter-ustinov-gesamtschule-monheim.de  
+Stand 2026
+
 ## Projektstatus
 
 Die vorhandenen Inhalte sind ein erster Arbeitsstand. Entwürfe und offene Vorschläge sind keine verbindlich beschlossenen Anforderungen.

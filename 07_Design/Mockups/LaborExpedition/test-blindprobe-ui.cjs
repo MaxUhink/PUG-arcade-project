@@ -5,7 +5,7 @@ function test(a,b){
  let markup='',leicht=false,randoms=[a/3+.02,b/3+.02],effects=[];
  const nodes=new Map();
  function node(id){return {id,hidden:false,textContent:'',onclick:null,dataset:{},addEventListener(k,fn){this[k]=fn}}}
- for(const id of ['welcome','blind','mission','blindlos','lang'])nodes.set(id,node(id));
+ for(const id of ['welcome','blind','mission','fallname','blindlos','lang'])nodes.set(id,node(id));
  const blind=nodes.get('blind');
  let dynamic=new Map(),buttons=[];
  Object.defineProperty(blind,'innerHTML',{set(value){

@@ -2,6 +2,8 @@
 
 **Datum:** 27.12.2026 · **Urheber:** ChatGPT, im Auftrag von Max · **Stand:** Entwurf 1.0; Solo-Vertikalschnitt separat geprüft; Mehrgeräte-Modus Konzept. **Status:** Vorschlag zur Gegenprüfung und Freigabe durch Max. Keine reale Laboranleitung.
 
+> **29.12.2026 · Claude (R-64, Ja von Max):** „Die Probe X“ ruht bis zur Überarbeitung. Spielbar ist nur „Die gestörte Blindprobe“. Offen für die Überarbeitung: Lob nur für Geprüftes, Beobachtungen auswählbar statt nur Freitext, Quizlösung nicht vorwegnehmen. Der Code bleibt erhalten und ist für Tests über `#probe-x` erreichbar.
+
 ## 1. Spielidee
 
 Ein Original-RPG im PUG-arcade-Kosmos: Die Lernenden schlüpfen in selbst gewählte junge Forschungsfiguren, betreten ein virtuelles Labor und bekommen von einer Labor-Mentorin einen knappen Forschungsauftrag. Statt eine Musteranleitung abzuschreiben, müssen sie Weg, Geräte, Proben, Aufbau und Auswertung selbst organisieren. Sie lösen den Fall nicht, indem sie möglichst schnell tippen, sondern indem sie brauchbare Daten gewinnen. Jeder Fall endet mit einem **eigenen Versuchsprotokoll**. Die Wandtafel im Spiel ist eine Landkarte der Elementfamilien, weitere Räume können später weitere Fälle öffnen.

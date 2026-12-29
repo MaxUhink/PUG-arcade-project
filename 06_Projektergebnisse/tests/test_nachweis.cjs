@@ -3,7 +3,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),fs=r
 const ORT=path.resolve(__dirname,'../../07_Design/Mockups'),AUS=process.argv[2]||fs.mkdtempSync(path.join(os.tmpdir(),'nachweis-'));
 // Spielende je Spiel über die spieleigene Abschlussfunktion
 const ENDE={
- Atomwerft:`finish('Dock 18','7 von 8 Sternen',T('Lange Fassung.','Kurze Fassung.'),()=>{})`,
+ Atomwerft:`finish('Das verschwundene Messgerät','20 von 27 Strom gespart',T('Lange Fassung.','Kurze Fassung.'),()=>{})`,
  Elementrennen:`start();finish()`,
  Kernradar:`start();ende()`,
  Schalendreher:`start('reise');ende()`,

@@ -37,10 +37,30 @@ Damit Hilfen, Farben und Einfache Sprache in allen Spielen gleich bleiben, stehe
 | `popup(html)` | Fenster über dem Spiel. Knöpfe mit `data-zu` schließen es |
 | `mal(g, name, x, y, b, h)`, `pic(name)` | Gerendertes Bild auf ein Canvas zeichnen |
 | `konfetti(n)` | Jubel, bei reduzierter Bewegung aus |
-| `schatzKiste(runde)` | Truhe für die Abschlussseite, öffnet je Runde einmal |
+| `schatzKiste(runde)` | Truhe für die Abschlussseite, öffnet je Runde einmal nach gelöster Schlüsselaufgabe |
+| `schluesselAufgabe(weiter)` | Aufgabe vor der Truhe, siehe [unten](#schlüsselaufgabe) |
 | `schatzCode(name, bits)`, `schatzLesen(name, code)` | Code erzeugen und prüfen |
 
 `#msg` wird automatisch zur farbigen Hinweisblase. Welche Bilder ein Spiel braucht, steht in `BILDER` in [aktualisiere_spiele.py](../../../09_Quizfragen/aktualisiere_spiele.py). Welche Ziele es vergibt, steht in `FUNDORT`.
+
+### Schlüsselaufgabe
+
+**29.12.2026 · Claude (R-64, Ja von Max).** Die Aufgaben stehen in `SA_AUFGABE`, die Zuordnung zum Spiel in `SA_SPIEL`.
+
+| Spiel | Aufgabe |
+|---|---|
+| Elementrennen | Protonen, Neutronen und Elektronen aus Ordnungszahl und Massenzahl |
+| Atomwerft | Kernteilchen aus Elektronenzahl und Massenzahl |
+| Schalendreher | Elektronen auf drei Schalen verteilen |
+| Sternenschmiede | zwei Plätze zu Elektronenverteilungen finden |
+| Periodensystem | zwei Elemente nach Familie und Periode finden |
+| Kernradar | vier Beobachtungen einer Deutung zuordnen |
+| Modellstudio | vier Aussagen einem Atommodell zuordnen |
+
+- Nach einem Fehler folgen Lösung, Merksatz und eine neue Aufgabe. „Später“ lässt die Truhe zu, sie bleibt auf der Abschlussseite erreichbar.
+- Zufälliges Ausfüllen trifft bei Kernradar in etwa 1 von 80 Versuchen, bei den anderen Spielen seltener. Unmöglich ist es nicht.
+- F, Al, P und S kommen nicht vor, weil die Lernzielkontrolle nach ihnen fragt.
+- Die Runde selbst lässt sich weiterhin durchtippen. Die Aufgabe sichert nur die Belohnung.
 
 **Schatzcode:** acht Zeichen. Darin stehen die 22 Ziele und eine Prüfsumme, in die der Vorname eingeht. Großschreibung, Akzente, Leerzeichen und Ziffern im Namen zählen nicht. Der Name wird nicht gespeichert.
 
