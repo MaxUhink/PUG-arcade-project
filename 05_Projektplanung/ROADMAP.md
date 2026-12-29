@@ -1,6 +1,6 @@
 # Roadmap PUG arcade
 
-**Stand:** 29.12.2026, 07:34 Uhr · zuletzt bearbeitet von Claude · **Auftrag:** Max, 26.12.2026, ergänzt 27.12.2026
+**Stand:** 29.12.2026, 07:50 Uhr · zuletzt bearbeitet von Claude · **Auftrag:** Max, 26.12.2026, ergänzt 27.12.2026
 **Status:** Reihenfolge ist ein Vorschlag von Claude. Max entscheidet.
 
 Gemeinsamer Plan von Max, ChatGPT und Claude. Die Pflegeregeln stehen in [AGENTS.md](../AGENTS.md#roadmap-pflegen-pflicht-für-alle-kis). Bei jeder Bearbeitung die Zeile „Stand“ und den [Verlauf](#verlauf) ergänzen.
@@ -18,6 +18,7 @@ Gemeinsamer Plan von Max, ChatGPT und Claude. Die Pflegeregeln stehen in [AGENTS
 | R-13 | Notenschlüssel in der Fachkonferenz bestätigen | Beschlossen unter diesem Vorbehalt. Ergebnis kommt in [E-002](../08_Entscheidungen/E-002-lernzielkontrolle.md). |
 | R-11 | Probeimport in Quiz Academy | Das Importformat wurde nie mit einem echten Konto getestet. Fertig, wenn 22 Fragen richtig angezeigt werden, Fehler hier vermerken. |
 | R-19 | Löschen der 18 alten Arbeitszweige erlauben | Aufräumen, eilt nicht |
+| R-66 | Über [PR #42](https://github.com/MaxUhink/PUG-arcade-project/pull/42) entscheiden: Verbesserungen am Kernradar aus dem [Werkzeugtest](../06_Projektergebnisse/2026-12-29_design-werkzeuge-test.md) | Änderung an einem bestehenden Spiel. Teile lassen sich einzeln übernehmen |
 
 ## Jetzt
 
@@ -27,6 +28,7 @@ Gemeinsamer Plan von Max, ChatGPT und Claude. Die Pflegeregeln stehen in [AGENTS
 | R-03 | iPad-Kurztest | Ausgefüllte Tabelle mit Modell, iPadOS und Ergebnis je Spiel | Max, Auswertung Claude | Offen, wartet auf Max |
 | R-63 | [Unabhängige Gesamtprüfung](../Vorlagen/Astra-Gesamtpruefung.md) | Gutachten, Nachweise, Grenzen und Kurzurteil liegen separat vor | Astra, 29.12.2026 | In Arbeit |
 | R-65 | [Impressum und Hinweise auf der Plattform](../06_Projektergebnisse/2026-12-29_impressum-und-hinweise.md) | Anbieter und Anschrift geklärt, Datenschutzseite und Hinweise eingebaut | Vorschlag Claude, Entscheidung Max, Klärung mit der Schule bei R-14 | [PR #40](https://github.com/MaxUhink/PUG-arcade-project/pull/40) übernommen (Impressum, Datenschutzseite). [PR #41](https://github.com/MaxUhink/PUG-arcade-project/pull/41) mit den übrigen Hinweisen übernommen. Offen: Deploy von PR #41, Einverständnis der Schule zur Anschrift, Rechtsgrundlage im Unterricht, Serverstandort USA beim Ustinov-Rennen (R-14) |
+| R-66 | [Drei Design-Werkzeuge testen](../06_Projektergebnisse/2026-12-29_design-werkzeuge-test.md) | Bericht liegt vor, Max hat über die Vorschläge entschieden | Claude, Entscheidung Max | Test abgeschlossen, [PR #42](https://github.com/MaxUhink/PUG-arcade-project/pull/42) offen. iPad-Prüfung bei R-03 |
 
 ## Als Nächstes
 
@@ -301,3 +303,4 @@ Einschätzung von Claude nach [AGENTS.md, Teil E und F](../AGENTS.md), 26.12.202
 - **29.12.2026, 06:24 Uhr · Claude:** R-65: PR #40 von Max freigegeben und übernommen, übrige Hinweise als PR #41.
 - **29.12.2026, 06:53 Uhr · Claude:** R-65: PR #41 nach kritischer Nachprüfung übernommen (Auftrag „weiter“ von Max).
 - **29.12.2026, 07:34 Uhr · Claude:** [Einschätzung zu acht Design-Werkzeugen](../04_Technik/2026-12-29_design-werkzeuge.md) abgelegt. Keine Änderung der Reihenfolge.
+- **29.12.2026, 07:50 Uhr · Claude:** R-66 neu (Auftrag Max): Impeccable, Skills von Emil Kowalski und Oil UI am Kernradar getestet, Vorschläge als PR #42.

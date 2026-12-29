@@ -36,6 +36,7 @@ Code: [PUG-arcade](https://github.com/MaxUhink/PUG-arcade), öffentlich. Bis zum
 
 - [Werkzeuge und Konnektoren](2026-12-28_konnektoren.md) · Claude · 28.12.2026 · Empfehlung
 - [Acht Design-Werkzeuge aus einem Video](2026-12-29_design-werkzeuge.md) · Claude · 29.12.2026 · Empfehlung, nichts installiert
+- [Test von drei dieser Werkzeuge am Kernradar](../06_Projektergebnisse/2026-12-29_design-werkzeuge-test.md) · Claude · 29.12.2026 · Vorschläge in [PR #42](https://github.com/MaxUhink/PUG-arcade-project/pull/42)
 
 ## Lokale Fortsetzung ohne Konto
 
