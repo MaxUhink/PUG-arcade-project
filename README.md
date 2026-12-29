@@ -38,7 +38,8 @@ Dieses Repository ist öffentlich (Max, 26.12.2026). Übungsfragen und bereits e
 
 ## Impressum
 
-Autor: Maximilian Uhink  
+Anbieter und Autor: Maximilian Uhink  
+c/o Peter-Ustinov-Gesamtschule, Falkenstraße 8, 40789 Monheim am Rhein  
 E-Mail: max.uhink@peter-ustinov-gesamtschule-monheim.de  
 Stand 2026
 

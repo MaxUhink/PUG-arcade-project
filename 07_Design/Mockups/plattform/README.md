@@ -6,6 +6,8 @@
 Lehrkraft meldet sich mit Nachname und gemeinsamem Passwort an, wählt ein Spiel, zeigt auf der digitalen Tafel QR-Code und Link. Die Klasse tritt in einer Lobby mit Namen bei. Vor dem Start gibt es Modi und Einstellungen, je nach Spiel Farbe oder Skin. Ustinov-Rennen 3D kommt als fertiges Spiel ohne Lerninhalte dazu.
 
 ## Stand
+**29.12.2026, 05:55 Uhr (Claude, R-65).** Impressum mit Anbieter und Anschrift, neue Seite `/datenschutz`, beide in jeder Fußzeile der Plattform.
+
 **29.12.2026, 05:28 Uhr (Claude, R-64).** Neue Seite `/impressum`, verlinkt auf allen Seiten der Plattform. In der Atomwerft gibt es nur noch den Modus „Messgerät weg!“, die Freie Wahl bleibt.
 
 **Version 0.2, 26.12.2026 · 02:06 Uhr.** Maßstab ist [AGENTS.md, Teil E](../../../AGENTS.md).

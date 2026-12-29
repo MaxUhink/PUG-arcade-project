@@ -55,3 +55,12 @@ Nicht in Spiele oder Startseite gehören lange Rechtstexte. Lernende lesen sie n
 
 ## Grenzen
 Gelesen wurden automatische Zusammenfassungen der verlinkten Quellen, nicht jeder Wortlaut. Die Dauer der Spiele ist nur geschätzt, solange niemand damit gespielt hat. Die endgültige rechtliche Prüfung liegt bei der Schule.
+
+## Nachtrag, Version 2
+
+**29.12.2026, 05:55 Uhr · Claude.** Max ist Anbieter (Antwort vom 29.12.2026) und hat die Schulwebsite als Quelle genannt.
+
+- **Übernommen:** Schulname und Anschrift aus dem [Impressum der Schule](https://pug.monheim.de/infos/impressum), als c/o-Anschrift.
+- **Nicht übernommen:** Schulleitung, Schulträger, Telefon des Sekretariats und Datenschutzbeauftragter. Sie gehören zu einem Angebot der Schule, nicht zu einem Projekt von Max. Das dortige Impressum nennt außerdem noch TMG und RStV, die durch DDG und MStV abgelöst sind.
+- **Offen:** Eine c/o-Anschrift genügt nur, wenn Post dort tatsächlich ankommt und die Schule einverstanden ist. Siehe [eRecht24](https://www.e-recht24.de/impressum/8369-impressum-c-o-adresse.html).
+- **Datenschutzseite:** Protokolldauer nach der [Dokumentation von Render](https://render.com/docs/logging.md) (Stufe Hobby, 7 Tage), Zertifizierung nach [Angabe von Render](https://render.com/changelog/render-achieves-certification-under-the-eu-us-data-privacy-framework.md). Die Rechtsgrundlage ist meine Einschätzung. Für den Einsatz in einer Klasse ist sie mit der Schule zu klären (R-14).

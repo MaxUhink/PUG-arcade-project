@@ -30,7 +30,7 @@ try{
     if(a.plaetze&&(a.plaetze.length!==2||a.plaetze.some(([,[p,g]])=>p<1||p>3||g<1||g>8||p===1&&g!==8)))return 'Platz';
     if(!SCHATZ[a.z]||!a.loesung||/undefined|NaN/.test(JSON.stringify(a)))return JSON.stringify(a)}return 'ok'});
   assert.equal(r,'ok',name);
-  await p.locator('.mehr>summary').first().click();assert((await p.locator('.mehr .impressum').innerText()).includes(ADRESSE));
+  await p.locator('.mehr>summary').first().click();assert((await p.locator('.mehr .impressum').innerText()).includes('Falkenstraße 8'));
   // Jeder Edelstein bleibt erreichbar
   assert.equal(await p.evaluate(()=>SZ.every(z=>Object.values(FUNDORT).some(l=>l.includes(z)))),true);await p.close()}));
  // Wahllose Antworten öffnen die Truhe höchstens selten (gerechnet, nicht getippt)
@@ -41,7 +41,7 @@ try{
  assert.equal(await a.locator('.los button').count(),1);await a.locator('.mehr>summary').click();await a.locator('#freies-dock').click();await a.locator('.frei').waitFor();await a.close();
  for(const [w,h] of [[1080,810],[810,1080]]){const l=await neu('Labor-Expedition',w,h);
   assert.equal(await l.locator('#start').isVisible(),false);await l.locator('.crew summary').click();assert.equal(await l.locator('#teamlos').isVisible(),false);assert(await l.locator('#blindteam').isVisible());
-  assert((await l.locator('.impressum').innerText()).includes(ADRESSE));if(bild)await l.screenshot({path:`${bild}/r64-labor-${w}.png`});
+  assert((await l.locator('.impressum').innerText()).includes('Falkenstraße 8'));if(bild)await l.screenshot({path:`${bild}/r64-labor-${w}.png`});
   await l.locator('#blindlos').click();await l.locator('#b-notiz').waitFor();await l.close()}
  const x=await neu('Labor-Expedition',1024,768,'#probe-x');assert(await x.locator('#start').isVisible());await x.close();
  assert.deepEqual(fehler,[]);console.log('R-64: Schlüsselaufgabe in 7 Spielen, Atomwerft, Labor und Impressum in Ordnung. Raten in Kernradar öffnet mit',(quote*100).toFixed(1),'%');
