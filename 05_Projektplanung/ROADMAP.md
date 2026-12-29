@@ -1,6 +1,6 @@
 # Roadmap PUG arcade
 
-**Stand:** 29.12.2026, 05:29 Uhr · zuletzt bearbeitet von Claude · **Auftrag:** Max, 26.12.2026, ergänzt 27.12.2026
+**Stand:** 29.12.2026, 05:48 Uhr · zuletzt bearbeitet von Claude · **Auftrag:** Max, 26.12.2026, ergänzt 27.12.2026
 **Status:** Reihenfolge ist ein Vorschlag von Claude. Max entscheidet.
 
 Gemeinsamer Plan von Max, ChatGPT und Claude. Die Pflegeregeln stehen in [AGENTS.md](../AGENTS.md#roadmap-pflegen-pflicht-für-alle-kis). Bei jeder Bearbeitung die Zeile „Stand“ und den [Verlauf](#verlauf) ergänzen.
@@ -26,7 +26,7 @@ Gemeinsamer Plan von Max, ChatGPT und Claude. Die Pflegeregeln stehen in [AGENTS
 | R-02 | [Plattform](../07_Design/Mockups/plattform/README.md) online stellen | Zwei Geräte in verschiedenen Netzen treten per QR-Code bei; das Passwort steht nur beim Anbieter | Max legt an, Claude bereitet vor | Dienst läuft seit 26.12.2026 unter pug-arcade-project.onrender.com (kostenlose Stufe, Auto-Deploy aus). Seiten und Verbindung von Claude geprüft. Offen: Beitritt mit zwei Geräten durch Max |
 | R-03 | iPad-Kurztest | Ausgefüllte Tabelle mit Modell, iPadOS und Ergebnis je Spiel | Max, Auswertung Claude | Offen, wartet auf Max |
 | R-63 | [Unabhängige Gesamtprüfung](../Vorlagen/Astra-Gesamtpruefung.md) | Gutachten, Nachweise, Grenzen und Kurzurteil liegen separat vor | Astra, 29.12.2026 | In Arbeit |
-| R-64 | [Gutachten Opus](../06_Projektergebnisse/2026-12-29_opus-gesamtpruefung.md) umsetzen: Frachtflug, Dock 18 und Funkschatten entfernen, Schlüsselaufgabe vor der Schatztruhe, „Probe X“ ruhen lassen, Impressum | Alles als Pull Request, Tests bestehen, Regel Nr. 33 angepasst | Claude (eigene Prüfsitzung), Ja von Max 29.12.2026 | [PR #39](https://github.com/MaxUhink/PUG-arcade-project/pull/39) liegt vor. Offen: Gegenprüfung und Freigabe durch Max |
+| R-65 | [Impressum und Hinweise auf der Plattform](../06_Projektergebnisse/2026-12-29_impressum-und-hinweise.md) | Anbieter und Anschrift geklärt, Datenschutzseite und Hinweise eingebaut | Vorschlag Claude, Entscheidung Max, Klärung mit der Schule bei R-14 | Vorschlag liegt vor, nichts gebaut |
 
 ## Als Nächstes
 
@@ -150,6 +150,7 @@ Einschätzung von Claude nach [AGENTS.md, Teil E und F](../AGENTS.md), 26.12.202
 | 29.12.2026 | R-61 · ChatGPT · [Gegenprüfung zu KI-111 und PR #38](../06_Projektergebnisse/2026-12-29_r61-gegenpruefung-lernweg-schule.md). Beide Quizkorrekturen bestätigt. Einstieg und Reihenfolge der Lehrkraftkacheln zur Diskussion. [Gesprächsblatt für die Schule](../06_Projektergebnisse/2026-12-29_r61-schulfreigabe-entwurf.md) als Ergänzung zu R-14. |
 | 29.12.2026 | R-62 · Claude · Vorschläge aus R-61 umgesetzt: Boxenstopps nach vermitteltem Wissen, Lehrkraftseite, Sternenschmiede, Schulunterlagen. [Nachtrag](../06_Projektergebnisse/2026-12-29_r58-r59-aufraeumen-lernweg.md#nachtrag-r-62--0350-uhr--claude). iPad und Deploy offen. |
 | 29.12.2026 | [PR #38](https://github.com/MaxUhink/PUG-arcade-project/pull/38) · Von Max freigegeben, durch ChatGPT in [main](https://github.com/MaxUhink/PUG-arcade-project/commit/37bab3480a41f5f463c95c0b93e9b0ab3d906154) übernommen. AGENTS Nr. 7 und 35, README, E-001 und E-007 präzisiert. R-14 bleibt offen. |
+| 29.12.2026 | R-64 · Claude · [PR #39](https://github.com/MaxUhink/PUG-arcade-project/pull/39) von Max freigegeben und übernommen: drei Atomwerft-Teile entfernt, Schlüsselaufgabe vor der Schatztruhe, „Probe X“ ruht, Impressum. Deploy und iPad offen. |
 
 ## Verlauf
 
@@ -295,3 +296,4 @@ Einschätzung von Claude nach [AGENTS.md, Teil E und F](../AGENTS.md), 26.12.202
 - **29.12.2026, 04:48 Uhr · Astra:** R-63 für den Prüfauftrag von Max belegt. Ausgangsstand `d9958d3`. Keine Änderungen an Spielen oder Beschlüssen.
 - **29.12.2026, 05:20 Uhr · Claude:** R-64 belegt. Max hat die drei Fragen aus KI-120 mit Ja beantwortet und ein Impressum beauftragt. Betroffen: Atomwerft, Labor-Expedition, gemeinsame Bausteine, alle eingebetteten Spiele, Plattform. Bitte dort bis zum Pull Request nichts parallel ändern.
 - **29.12.2026, 05:29 Uhr · Claude:** R-64 als PR #39 vorgelegt.
+- **29.12.2026, 05:48 Uhr · Claude:** R-64 übernommen (PR #39, Ja von Max). R-65 neu.

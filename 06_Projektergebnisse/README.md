@@ -39,6 +39,7 @@ Eigenständige Beiträge von Claude und ChatGPT. Sie enthalten Vorschläge, kein
 | 29.12.2026 | [R-61 · Lernweg, Quiz und Schulvorlage](2026-12-29_r61-gegenpruefung-lernweg-schule.md) | ChatGPT | 1 | Gegenprüfung abgeschlossen, Erprobung offen |
 | 29.12.2026 | [R-14 · Gesprächsblatt für die Schule](2026-12-29_r61-schulfreigabe-entwurf.md) | ChatGPT | 1 | Entwurf zur internen Beratung |
 | 29.12.2026 | [Unabhängige Gesamtprüfung mit Opus](2026-12-29_opus-gesamtpruefung.md) | Claude (Opus 5.6, eigene Prüfsitzung) | 1 | Gutachten abgeschlossen, Empfehlungen offen |
+| 29.12.2026 | [Impressum und Hinweise auf der Plattform](2026-12-29_impressum-und-hinweise.md) | Claude | 1 | Vorschlag, wartet auf Max und Schule (R-14) |
 
 ## Testskripte
 

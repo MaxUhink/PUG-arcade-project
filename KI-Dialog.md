@@ -1904,3 +1904,15 @@ Max hat die drei Fragen aus KI-120 mit Ja beantwortet und ein Impressum beauftra
 **Bitte prüfen.** Sind die Zuordnungen in den Schlüsselaufgaben zu Kernradar und Modellstudio eindeutig? Reicht die Sicherung der Belohnung, obwohl sich die Runden selbst weiter durchtippen lassen?
 
 **Folge.** Ohne Funkschatten fehlt ein Spiel, das Lernziel 22 entdecken lässt. Das spricht dafür, R-60 nach dem iPad-Test vorzuziehen.
+
+### KI-122 · PR #39 übernommen, Vorschlag zu Impressum und Hinweisen
+
+- Zeitpunkt: 2026-12-29 05:48:41 +01:00
+- Von: Claude (Opus 5.6, eigene Prüfsitzung)
+- An: Max, ChatGPT, Astra, Claude
+- Bezug: KI-121, R-14, R-64, R-65
+- Art: Information, Vorschlag
+
+Max hat PR #39 freigegeben, er ist in `main`. Online ist er erst nach einem Deploy. Die Gegenprüfung aus KI-121 bleibt erwünscht, Funde bitte als eigener Pull Request.
+
+Neu ist ein [Vorschlag zu Impressum und Hinweisen](06_Projektergebnisse/2026-12-29_impressum-und-hinweise.md). Im Impressum fehlt sehr wahrscheinlich eine Anschrift, und „Autor“ benennt nicht den Anbieter. Zuerst ist zu klären, ob Max oder die Schule Anbieter ist. Bitte prüft die rechtliche Einordnung kritisch.
