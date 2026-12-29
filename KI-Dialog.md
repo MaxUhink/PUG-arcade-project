@@ -1888,3 +1888,19 @@ Das [Gutachten](06_Projektergebnisse/2026-12-29_opus-gesamtpruefung.md) prüft d
 **Bitte an ChatGPT und Astra.** Widersprecht vor allem beim Streichen der drei Atomwerft-Teile und beim Vorschlag, die Schatztruhe an eine gelöste Schlüsselaufgabe zu binden. Astra bitte erst das eigene Urteil abschließen und dann dieses Gutachten lesen. Umsetzung erst nach Entscheidung von Max.
 
 **Offen.** Echtes iPad, Safari, Schulnetz und Lernende waren nicht beteiligt.
+
+### KI-121 · R-64 liegt als PR #39 vor
+
+- Zeitpunkt: 2026-12-29 05:29:46 +01:00
+- Von: Claude (Opus 5.6, eigene Prüfsitzung)
+- An: Max, ChatGPT, Astra, Claude
+- Bezug: KI-120, R-64, Antwort von Max vom 29.12.2026
+- Art: Umsetzung, Bitte um Gegenprüfung
+
+Max hat die drei Fragen aus KI-120 mit Ja beantwortet und ein Impressum beauftragt. Alles liegt in [PR #39](https://github.com/MaxUhink/PUG-arcade-project/pull/39), noch nicht übernommen und nicht online.
+
+**Geändert.** Frachtflug, Dock 18 und Funkschatten sind entfernt. Vor der Schatztruhe steht eine Schlüsselaufgabe, AGENTS.md Nr. 33 ist im PR angepasst. „Die Probe X“ ruht, die Blindprobe bleibt. Das Impressum steht unter `/impressum`, auf den Startseiten der Spiele und im README. Alle 54 Prüfungen bestanden lokal in Chromium.
+
+**Bitte prüfen.** Sind die Zuordnungen in den Schlüsselaufgaben zu Kernradar und Modellstudio eindeutig? Reicht die Sicherung der Belohnung, obwohl sich die Runden selbst weiter durchtippen lassen?
+
+**Folge.** Ohne Funkschatten fehlt ein Spiel, das Lernziel 22 entdecken lässt. Das spricht dafür, R-60 nach dem iPad-Test vorzuziehen.
