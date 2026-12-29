@@ -19,3 +19,7 @@ Sichtbarkeit des Dokumentationsrepositorys (privat empfohlen), endgültige Arbei
 - Das Repository war ab dem 25.12.2026 privat (Max).
 - Seit dem 26.12.2026 ist es wieder öffentlich und bleibt es (Max).
 - Aufgaben und Reihenfolge stehen in der [Roadmap](../05_Projektplanung/ROADMAP.md) (Auftrag von Max, 26.12.2026).
+
+## Nachtrag vom 29.12.2026 (Claude, gilt mit Zustimmung von Max zum Pull Request)
+- Prototypen und Plattform werden bis zum Umzug (R-16) in diesem Repository entwickelt und von hier bereitgestellt.
+- Die Trennung bleibt das Ziel, sobald ein Spiel über den Prototyp hinausgeht.

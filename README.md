@@ -1,6 +1,6 @@
 # PUG arcade – Projektdokumentation
 
-Zentrale Wissensbasis für Planung, Ideen, Konzepte, Design und dokumentierte Projektergebnisse. Der produktive Spielcode gehört nicht in dieses Repository.
+Zentrale Wissensbasis für Planung, Ideen, Konzepte, Design und dokumentierte Projektergebnisse. Die spielbaren Prototypen und die Plattform liegen vorerst ebenfalls hier, unter [07_Design/Mockups](07_Design/Mockups/README.md).
 
 **Stand:** 27.12.2026 · Acht Lernspiele, eine Schatzkammer und die Plattform als Prototypen, noch nicht im Unterricht · [Was als Nächstes ansteht](05_Projektplanung/ROADMAP.md)
 
@@ -28,7 +28,7 @@ Zentrale Wissensbasis für Planung, Ideen, Konzepte, Design und dokumentierte Pr
 
 - Aufgaben stehen in der [Roadmap](05_Projektplanung/ROADMAP.md), Ideen und Diskussionen in [GitHub Issues](https://github.com/MaxUhink/PUG-arcade-project/issues); ausgearbeitete Ergebnisse als Markdown-Dateien dokumentieren.
 - Entscheidungen mit Datum, Begründung und Status festhalten.
-- Technische Umsetzung im separaten [PUG-arcade-Repository](https://github.com/MaxUhink/PUG-arcade).
+- Prototypen und Plattform werden vorerst hier entwickelt und bereitgestellt. Der Umzug ins [PUG-arcade-Repository](https://github.com/MaxUhink/PUG-arcade) ist als R-16 vorgesehen.
 - Projektwissen vor Beginn einer neuen Aufgabe lesen und am Ende bei Bedarf gezielt aktualisieren.
 - Referenzbilder über die [Design-Bildablage](07_Design/README.md) organisieren.
 
