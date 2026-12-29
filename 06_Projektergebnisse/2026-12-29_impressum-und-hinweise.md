@@ -77,3 +77,4 @@ Gelesen wurden automatische Zusammenfassungen der verlinkten Quellen, nicht jede
 - **Datenschutzseite ergänzt:** Umgang mit E-Mails, Einwilligung für den freiwilligen Speicher, Name und Klasse im Ergebnisnachweis, offene Rechtsgrundlage im Unterricht.
 - **Schlüsselaufgabe Kernradar:** Ein Satz war schon eine Deutung und keine Beobachtung. Er ist ersetzt, die Frage ist genauer gestellt.
 - **Schlüsselaufgaben nachgerechnet:** 100.000 zufällige Aufgaben zu Teilchen, Schalen, Plätzen und Familien gegen eine getrennt angelegte Tabelle, keine Abweichung.
+- **Hosting in Render nachgesehen:** PUG arcade läuft in Frankfurt, kostenlose Stufe, Auto-Deploy aus. Das verlinkte Ustinov-Rennen (PUG-race) läuft dagegen in Oregon, USA. Das steht jetzt auf der Datenschutzseite und gehört zur Klärung mit der Schule (R-14).
