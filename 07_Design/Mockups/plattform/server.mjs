@@ -196,8 +196,20 @@ wss.on('connection', (ws, req) => {
     if (!m || typeof m !== 'object' || Object.values(m).some(x => x && typeof x === 'object')) return;
 
     if (ws.sitzung && ws.sitzung.bis <= Date.now()) return ablauf();
-    if (!raum && !wartet && grenzen.get(m.t)?.voll())
-      return falsch('Viele Fehlversuche. Bitte in 30 Sekunden erneut versuchen.', null);
+    if (wartet) return;
+    if (!raum && grenzen.get(m.t)?.voll()) {
+      // R-15 / KI-107: Auch bei anhaltenden Fehlern gültige Zugänge annehmen.
+      // Genau ein wartender Versuch pro Verbindung. Kein erneutes Einreihen.
+      wartet = true;
+      setTimeout(() => {
+        wartet = false;
+        if (ws.readyState === 1 && !raum) bearbeite(m);
+      }, 1000).unref();
+      return;
+    }
+    bearbeite(m);
+  });
+  function bearbeite(m) {
     if (m.t === 'anmelden') {
       if (wartet || raum) return;
       const nachname = sauber(m.nachname);
@@ -327,7 +339,7 @@ wss.on('connection', (ws, req) => {
       return;
     }
     stand(r);
-  });
+  }
   ws.on('close', () => {
     const r = raum, person = ich, warLeitung = leitung, warTafel = tafel, warPerson = person?.ws === ws;
     ws.loese();
@@ -371,7 +383,7 @@ setInterval(() => {
 }, 15000).unref();
 
 // Nur Modulzugriff für lokale Tests, keine zusätzliche HTTP-Schnittstelle.
-export { server, wss, raeume, sitzungen, ablauf, verlasseneRaeumeLoeschen };
+export { server, wss, raeume, sitzungen, grenzen, ablauf, verlasseneRaeumeLoeschen };
 
 server.listen(Number(PORT), ORIGIN ? '0.0.0.0' : '127.0.0.1', () =>
   console.log('PUG arcade: ' + (ORIGIN || 'http://localhost:' + server.address().port) + '/lehrkraft'));

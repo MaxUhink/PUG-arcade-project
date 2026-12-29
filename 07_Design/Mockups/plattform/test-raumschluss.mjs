@@ -5,12 +5,12 @@ import { randomBytes } from 'node:crypto';
 import { WebSocket } from 'ws';
 process.env.LEHRKRAFT_PASSWORT = randomBytes(24).toString('hex');
 process.env.PORT = '0';
-const { server, wss, raeume, sitzungen, ablauf, verlasseneRaeumeLoeschen } = await import('./server.mjs');
+const { server, wss, raeume, sitzungen, grenzen, ablauf, verlasseneRaeumeLoeschen } = await import('./server.mjs');
 if (!server.listening) await once(server, 'listening');
 const root = 'http://localhost:' + server.address().port;
 const warte = ms => new Promise(r => setTimeout(r, ms));
 async function bis(f, beschreibung) {
-  for (let i=0; i<200; i++) { const v=f(); if(v)return v; await warte(10); }
+  for (let i=0; i<400; i++) { const v=f(); if(v)return v; await warte(10); }
   throw Error(beschreibung);
 }
 async function klient() {
@@ -98,4 +98,22 @@ try {
   await Promise.all([geschlossen(bt,'abgemeldet'),geschlossen(bk,'ende')]);
   assert.equal(raeume.size,0);assert.equal(sitzungen.size,0);assert.deepEqual(Object.keys(rb),[]);
   console.log('Entfernung offline, automatische Bereinigung nach zwei Stunden – OK');
+  // KI-107: Überlast im Test direkt simulieren, ohne Anmeldeversuche zu erzeugen.
+  for (const zaehler of grenzen.values()) {
+    for(let i=0;i<100 && !zaehler.voll();i++)zaehler.zaehle();
+    assert(zaehler.voll());
+  }
+  const seitDruck=performance.now(), neu=await leitung('TestVerzoegerung');
+  assert(performance.now()-seitDruck>=900);
+  const [tafelNeu,kindNeu]=await Promise.all([tafel(neu),beitritt(neu.code,'Test','lokal')]);
+  assert(performance.now()-seitDruck>=1800);
+  assert(tafelNeu.token && kindNeu.letzte('drin'));
+  // Wer den Tab während der Wartezeit schließt, hinterlässt keinen Raum.
+  const abbruch=await klient();
+  abbruch.sag(anmeldung('Abbruch'));await abbruch.weg();await warte(1100);
+  assert.equal(raeume.size,1);
+  neu.sag({t:'schliessen'});
+  await Promise.all([geschlossen(neu,'abgemeldet'),geschlossen(tafelNeu,'abgemeldet'),geschlossen(kindNeu,'ende')]);
+  assert.equal(raeume.size,0);
+  console.log('Volle Fehlerzähler: gültige Leitung, Tafel und Beitritt nach Wartezeit sowie Abbruch ohne Raum geprüft.');
 } finally {for(const ws of wss.clients)ws.terminate();await new Promise(r=>wss.close(r));await new Promise(r=>server.close(r));}
