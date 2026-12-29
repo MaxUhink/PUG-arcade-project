@@ -83,4 +83,6 @@ input[type=text],input[type=password]{border:1px solid #9DB3C9;border-radius:18p
 .mehr a{display:inline-block;padding:12px 0;font-weight:700}
 /* R-59 · Stationen des Lernwegs in der Spieleauswahl */
 .kacheln .station{grid-column:1/-1;padding:14px 20px;border-radius:20px;background:#fff;color:var(--ink)}.kacheln .station h2{margin:0;font-size:24px}.kacheln .station p{margin:4px 0 0;font-size:18px}
-.fuss{max-width:1100px;margin:auto;padding:0 max(16px,4%) 24px}.fuss a{display:inline-flex;align-items:center;min-height:44px;margin-right:24px;color:var(--ink)}
+.fuss{max-width:1100px;margin:auto;padding:0 max(16px,4%) 24px}.fuss a{display:inline-flex;align-items:center;min-height:44px;margin:12px 12px 0 0;padding:0 14px;border-radius:12px;background:#fff;color:var(--ink)}
+/* Hinweise auf der Plattform (R-65) */
+.spielinfo{display:block;font-size:16px;margin-top:6px;color:var(--ink)}.kacheln .spielinfo{padding:0 16px}#ablauf{margin-top:24px}.daten ol{padding-left:1.4em}.kurz{font-size:18px;line-height:1.5}.kurz a{display:inline-block;padding:10px 0}

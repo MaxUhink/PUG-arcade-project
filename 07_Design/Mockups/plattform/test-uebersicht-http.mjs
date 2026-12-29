@@ -16,7 +16,7 @@ try {
     const r=await fetch(url+name);assert.equal(r.status,200,name);
     assert((await r.arrayBuffer()).byteLength>0,name);
   }
-  for(const pfad of ['/','/tafel','/lehrkraft','/lernpass','/solo','/demo','/impressum','/datenschutz']){
+  for(const pfad of ['/','/tafel','/lehrkraft','/lernpass','/solo','/demo','/impressum','/datenschutz','/ueber']){
     const res=await fetch(url+pfad);
     assert.equal(res.headers.get('x-frame-options'),'DENY');
     assert.match(res.headers.get('content-security-policy'),/frame-ancestors 'none'/);
@@ -31,6 +31,9 @@ try {
   const datenschutz=await (await fetch(url+'/datenschutz')).text();
   for(const teil of ['Maximilian Uhink','Falkenstraße 8','Render Services','poststelle@ldi.nrw.de','href="/impressum"'])assert(datenschutz.includes(teil),teil);
   for(const seite of ['/','/tafel','/lehrkraft','/lernpass','/solo','/demo'])assert((await (await fetch(url+seite)).text()).includes('href="/datenschutz"'),seite);
+  for(const seite of ['/','/tafel','/lehrkraft','/lernpass','/solo','/demo'])assert((await (await fetch(url+seite)).text()).includes('href="/ueber"'),seite);
+  const ueber=await (await fetch(url+'/ueber')).text();for(const teil of ['Prototyp','Wikimedia Commons','SIL Open Font License','three.js','mailto:'])assert(ueber.includes(teil),teil);
+  assert((await (await fetch(url+'/lehrkraft')).text()).includes('So läuft eine Stunde'));
   for(const datei of ['eintritt.js','lehrkraft.js','fluechtig.js']){
     const res=await fetch(url+'/'+datei);assert.equal(res.status,200);new Script(await res.text());
   }

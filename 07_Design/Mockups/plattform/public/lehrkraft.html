@@ -14,12 +14,24 @@
 <p class="mehr" id="demolink"><a href="/demo" target="_blank" rel="noopener">Alle Spiele ohne Anmeldung ausprobieren</a></p>
 <form id="tform" hidden><label for="tc">Tafel-Code</label><input id="tc" type="text" autocomplete="off" autocapitalize="characters" maxlength="8" required><p>Den Code zeigt das iPad der Lehrkraft unter „Tafel verbinden“.</p><div class="row"><button class="big">Tafel anzeigen</button></div></form></section>
 <section id="uebersicht" hidden><h1 id="hallo"></h1><div class="kacheln" id="kacheln"></div></section>
+<section id="ablauf"><details class="daten"><summary>So läuft eine Stunde</summary>
+<ol><li><b>Vorher:</b> Seite einmal öffnen. Nach einer Pause braucht der Server bis zu einer Minute.</li>
+<li><b>Raum öffnen:</b> anmelden und ein Spiel wählen. Mit „Demo auf diesem Gerät“ probierst du es aus.</li>
+<li><b>Klasse holen:</b> Die Lernenden scannen den QR-Code und geben ihren Vornamen ein.</li>
+<li><b>Spielen:</b> „Spiel starten“ tippen. Mit „Alle zur Tafel“ hältst du alle Geräte an.</li>
+<li><b>Abschluss:</b> Ergebnisse besprechen, dann „Raum schließen“. Damit werden alle Namen gelöscht.</li></ol>
+<p><b>Das brauchst du:</b> ein iPad je Person ab iPadOS 15.4, ein Gerät für dich und Internet. Eine digitale Tafel ist hilfreich, aber nicht nötig. Du verbindest sie nach der Anmeldung mit „Tafel verbinden“.</p>
+<p><b>Wenn etwas hakt</b></p>
+<ul><li><b>Verbindung unterbrochen:</b> Seite offen lassen, sie verbindet sich selbst neu.</li>
+<li><b>Tab geschlossen:</b> QR-Code noch einmal scannen. Einen doppelten Eintrag entfernst du mit ✕.</li>
+<li><b>Du wechselst das Gerät:</b> mit Nachname, Passwort und Raum-PIN zurück in deinen Raum. Die PIN vorher notieren.</li></ul>
+<p>Die Ergebnisse sind zum Üben gedacht, nicht für Noten. Mit einer Klasse erst spielen, wenn die Schule zugestimmt hat.</p></details></section>
 <section id="lobby" hidden><button id="zurueck">‹ Spielübersicht</button><h1 id="titel"></h1>
 <div class="zwei"><div><div class="qr"><img id="qr" alt="QR-Code zum Beitreten"></div><p class="adresse" id="adresse"></p><button id="kopieren">Link kopieren</button></div>
 <div><div id="klasse"></div><div id="einstellungen"></div><h2 id="zahl"></h2><ul class="leute" id="leute"></ul><div class="row" id="knoepfe"></div></div></div></section>
 <p class="fehler" id="fehler" role="status"></p>
 </main>
-<footer class="fuss"><a href="/impressum">Impressum</a><a href="/datenschutz">Datenschutz</a></footer>
+<footer class="fuss"><a href="/impressum">Impressum</a><a href="/datenschutz">Datenschutz</a><a href="/ueber">Über PUG arcade</a></footer>
 
 <script src="/fluechtig.js"></script><script src="/ton.js"></script><script src="/effekte.js"></script><script src="/raumbereinigung.js"></script><script src="/drei.js"></script><script src="/station-3d.js"></script><script src="/station.js"></script><script src="/studio.js"></script>
 <script src="/lernweg.js"></script><script src="/lehrkraft.js"></script></body></html>

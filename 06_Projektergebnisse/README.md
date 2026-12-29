@@ -39,24 +39,25 @@ Eigenständige Beiträge von Claude und ChatGPT. Sie enthalten Vorschläge, kein
 | 29.12.2026 | [R-61 · Lernweg, Quiz und Schulvorlage](2026-12-29_r61-gegenpruefung-lernweg-schule.md) | ChatGPT | 1 | Gegenprüfung abgeschlossen, Erprobung offen |
 | 29.12.2026 | [R-14 · Gesprächsblatt für die Schule](2026-12-29_r61-schulfreigabe-entwurf.md) | ChatGPT | 1 | Entwurf zur internen Beratung |
 | 29.12.2026 | [Unabhängige Gesamtprüfung mit Opus](2026-12-29_opus-gesamtpruefung.md) | Claude (Opus 5.6, eigene Prüfsitzung) | 1 | Gutachten abgeschlossen, Empfehlungen offen |
-| 29.12.2026 | [Impressum und Hinweise auf der Plattform](2026-12-29_impressum-und-hinweise.md) | Claude | 1 | Vorschlag, wartet auf Max und Schule (R-14) |
+| 29.12.2026 | [Impressum und Hinweise auf der Plattform](2026-12-29_impressum-und-hinweise.md) | Claude | 4 | umgesetzt, Anschrift und Rechtsgrundlage mit der Schule offen (R-14) |
 
 ## Testskripte
 
 | Skript | Prüft |
 |---|---|
+| [test_r64.mjs](tests/test_r64.mjs) | Schlüsselaufgabe in sieben Spielen, Atomwerft ohne entfernte Teile, ruhende Probe X, Impressum |
 | [test_r58.mjs](tests/test_r58.mjs) | Meldung auf zu alten Geräten in neun Spielen, 36 Bildnachweise |
 | [test-solospeicher.mjs](../07_Design/Mockups/plattform/test-solospeicher.mjs), [test-uebersicht-http.mjs](../07_Design/Mockups/plattform/test-uebersicht-http.mjs) | Solospeicher mit Widerruf, Löschung und HTTP-Auslieferung der Spiele |
 | [test_r35.mjs](tests/test_r35.mjs) | Labor-Tischteam, Musik beim Schreiben, Schatzkammer und Freies Dock |
 | [test-labor.cjs](../07_Design/Mockups/LaborExpedition/test-labor.cjs), [test-labor-browser.mjs](../07_Design/Mockups/LaborExpedition/test-labor-browser.mjs) | Labor-RPG: Logik, fünf Beobachtungen, Protokolldownload, drei Bildschirmgrößen, Offline-HTML |
 | [test_elementrennen.mjs](tests/test_elementrennen.mjs) | Elementrennen 6: Etappen, Zielanzeige, Abstände, simulierte Fahrweisen |
-| [test_atomwerft.mjs](tests/test_atomwerft.mjs) | Atomwerft im neuen Aussehen, alle drei Spiele und Schatztruhe |
+| [test_atomwerft.mjs](tests/test_atomwerft.mjs) | Atomwerft im neuen Aussehen, Messgerät, Freies Dock und Schatztruhe |
 | [test-farben.mjs](../07_Design/Mockups/plattform/test-farben.mjs) | 36 Kombinationen, Übungsleiste und reduzierte Bewegung |
 | [test-klassenlabor.mjs](../07_Design/Mockups/plattform/test-klassenlabor.mjs) | R-24 mit Schüssen, Platzwahl, Quiz und Auftragswechsel |
 | [test_r07.mjs](tests/test_r07.mjs) | Gemeinsames Periodensystem, 1–40 Sitzungen und lokaler HTTP-Test |
 | [test_r04.mjs](tests/test_r04.mjs) | Sternenschmiede, Massenzahl als einziger Hinweis und Fehlermeldungen |
 | [test_r05.mjs](tests/test_r05.mjs) | Modellbahnen, Zeitlupe und Übungspools in vier Spielen |
-| [test_atomwerft.py](tests/test_atomwerft.py) | Atomwerft v3, alle drei Spiele |
+| [test_atomwerft.py](tests/test_atomwerft.py) | Atomwerft, Übungsfunk und Ansichten |
 | [test_uebungshaelften.mjs](tests/test_uebungshaelften.mjs) | Übung in zwei Teilen in allen fünf Spielen, jedes Ziel genau einmal |
 | [test_kernradar.js](tests/test_kernradar.js) | Kernradar mit schließendem und blindem Spieler |
 | [test_kernradar_tastatur.js](tests/test_kernradar_tastatur.js) | Kernradar vollständig ohne Finger und Maus |
