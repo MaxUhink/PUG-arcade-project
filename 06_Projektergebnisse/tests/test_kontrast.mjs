@@ -43,7 +43,7 @@ const b=await chromium.launch(),funde=new Map(),gelesen={};
 await Promise.all(spiele.map(async(spiel,nr)=>{
  let z=nr*7919+(+process.env.SAMEN||17);const zufall=n=>(z=(z*1103515245+12345)%2147483648)%n;
  const p=await b.newPage({viewport:{width:+process.env.BREITE||1024,height:768},reducedMotion:'reduce'});p.setDefaultTimeout(1500);p.on('dialog',d=>d.dismiss());
- const laden=async()=>{await p.goto(new URL('../../07_Design/Mockups/'+spiel+'.html',import.meta.url).href);await p.waitForTimeout(400)};
+ const laden=async()=>{await p.goto(new URL('../../07_Design/Mockups/'+spiel+'.html',import.meta.url).href+(spiel==='Labor-Expedition'?'#probe-x':''));await p.waitForTimeout(400)};
  await laden();let texte=new Set();
  for(let i=0;i<SCHRITTE;i++){
   if(i&&i%25===0)await laden();

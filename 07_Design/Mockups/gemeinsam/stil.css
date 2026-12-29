@@ -92,4 +92,9 @@ button{border-radius:16px;box-shadow:0 4px 0 #C5D3DE;transition:transform .08s,b
 .lernband>div:last-child:nth-child(3){grid-column:auto}
 @media(max-width:540px){.lernband{grid-template-columns:1fr}.lernband>div{display:flex;padding:7px;gap:12px;align-items:center;justify-content:flex-start}.lernband strong{min-width:34%;font-size:18px}.lernband span{text-align:left}.lernraster span{letter-spacing:0}}
 .ps .ps-legende{font-size:16px;line-height:1.35;color:var(--ink);text-align:left}
+/* Schlüsselaufgabe vor der Truhe und Impressum (R-64) */
+.fenster select{font:inherit;width:100%;min-height:50px;padding:8px 12px;border:3px solid var(--sky);border-radius:14px;background:#fff;color:var(--ink)}
+.schluessel .rueck,.schluessel .merk{text-align:left;font-size:17px}
+.saplan{display:grid;grid-template-columns:20px repeat(8,minmax(0,1fr));gap:4px;align-items:center;text-align:center}.saplan button{min-height:48px;padding:0;border-radius:10px}
+.impressum{font-size:16px;overflow-wrap:anywhere;user-select:text;-webkit-user-select:text}
 /* STIL-ENDE */

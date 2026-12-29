@@ -2,6 +2,8 @@
 
 **Entwurf · Version 2 · 25.12.2026 · 17:25 Uhr (Europe/Berlin) · ChatGPT**
 
+> **29.12.2026 · Claude (R-64, Ja von Max):** Frachtflug, Dock 18 und Funkschatten sind aus Spiel und Plattform entfernt. Die Abschnitte 1 bis 3 bleiben als Dokumentation stehen. Gültig sind Abschnitt 4 (Messgerät) und das Freie Dock. Grund: [Gutachten vom 29.12.2026](../06_Projektergebnisse/2026-12-29_opus-gesamtpruefung.md).
+
 **Chemie · Ende Klasse 8** · [Spielbarer Browserentwurf](../07_Design/Mockups/Atomwerft.html) · [Prüfung der Version 1](../06_Projektergebnisse/2026-12-25_atomwerft-und-elementrennen.md) · [Themenfolge E-003](../08_Entscheidungen/E-003-themenfolge-und-ipad-rahmen.md)
 
 ![Entwurf der drei Spielansichten mit Frachter, Schalenmodell und Funkpartnern](../07_Design/Mockups/Atomwerft-Vorschau.svg)

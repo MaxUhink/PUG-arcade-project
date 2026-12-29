@@ -8,7 +8,7 @@ for(const [width,height] of [[1024,690],[768,1024],[390,844]]){
  const p=await b.newPage({viewport:{width,height},hasTouch:true,reducedMotion:'reduce'});
  p.setDefaultTimeout(4000);p.on('pageerror',e=>errors.push(e.message));
  const passt=async()=>assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1&&[...document.querySelectorAll('.wahlreihe button,.paar>div,#panel textarea')].every(x=>x.scrollWidth<=x.clientWidth+2)),String(width));
- await p.goto(url('Labor-Expedition'));await p.tap('#start');await passt();
+ await p.goto(url('Labor-Expedition')+'#probe-x');await p.tap('#start');await passt();
  assert.equal(await p.locator('.spot:enabled').count(),0);
  if(width<851)assert((await p.locator('#frage').boundingBox()).y<(await p.locator('#map').boundingBox()).y);
  await p.locator('[data-chip=frage]').first().tap();assert(await p.evaluate(()=>document.activeElement.id==='frage'));

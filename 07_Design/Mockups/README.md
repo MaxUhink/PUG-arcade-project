@@ -4,16 +4,18 @@ Eigene UI-Entwürfe und Prototyp-Screenshots; Versionsnummer und Datum im Datein
 
 ## Aktuelle spielbare Entwürfe
 
+**29.12.2026, 05:28 Uhr · Claude · R-64, Ja von Max** · Vor der Schatztruhe steht in allen Spielen mit Truhe eine [Schlüsselaufgabe](gemeinsam/README.md#schlüsselaufgabe). Jede Startseite nennt unter „Mehr“ das Impressum, die Plattform zusätzlich unter `/impressum`.
+
 **28.12.2026, 03:33 Uhr · ChatGPT · R-52** · [PDF-Nachweise je Runde](gemeinsam/README.md#runden-im-nachweis--r-52) in allen acht Lernspielen und der Schatzkammer. Die Blindprobe und die Lernpass-Übung haben nun ebenfalls einen PDF-Abschluss. Schul-iPad und Scobees offen.
 
 Stand 27.12.2026, 14:28 Uhr (Claude). Alle acht Lernspiele, die Schatzkammer und die Lobby haben [Musik und Geräusche](#ton-in-allen-spielen). Die Spiele verwenden das gemeinsame PUG-Design mit den eingebetteten Schriften Bitter und Atkinson Hyperlegible. Bei der Labor-Expedition sind Schatztruhe und Klassenspiel-Anbindung noch offen; Demo und Solo sind angebunden. Die Tabelle nennt die aktuelle Fassung, die Abschnitte darunter dokumentieren den Verlauf. [Zweitprüfung und Änderungen](../../06_Projektergebnisse/2026-12-27_r35-spiele-und-ton.md).
 
 | Spiel | Fassung | Beschreibung |
 |---|---|---|
-| [Labor-Expedition](Labor-Expedition.html) | 0.11 | [Labor-RPG, solo oder im Tischteam](#labor-expedition) |
+| [Labor-Expedition](Labor-Expedition.html) | 0.12 | Die gestörte Blindprobe, solo oder im Tischteam. [„Die Probe X“](#labor-expedition) ruht seit 29.12.2026 bis zur Überarbeitung (R-64) |
 | [Modellstudio](Modellstudio.html) | 0.3 | [Klassenspiel für 3er-Teams](#modellstudio) |
 | [Sternenschmiede](Sternenschmiede.html) | 0.8 | [Klassenspiel für 4er-Crews](#sternenschmiede) |
-| [Atomwerft](Atomwerft.html) | 4.6 | [Messgerät weg!](#atomwerft-44-messgerät-weg), Freies Dock, [Frachtflug, Dock 18, Funkschatten](#überarbeitung-nach-der-gesamtprüfung) |
+| [Atomwerft](Atomwerft.html) | 5.0 | [Messgerät weg!](#atomwerft-44-messgerät-weg) und Freies Dock. Frachtflug, Dock 18 und Funkschatten am 29.12.2026 entfernt (R-64) |
 | [Elementrennen](Elementrennen.html) | 7.3 | Boxenstopps fragen nur Eingeführtes (R-62). [Neun Etappen, Teilchenwaage, Rätsel-Rennen](#überarbeitung-nach-der-gesamtprüfung) |
 | [Schalendreher](Schalendreher.html) | 2.3 | [Reise und Aufträge](#schalendreher-version-2) |
 | [Kernradar](Kernradar.html) | 2.2 | [fünf Level](#kernradar) |

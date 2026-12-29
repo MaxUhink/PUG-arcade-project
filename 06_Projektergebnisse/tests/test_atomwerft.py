@@ -24,14 +24,8 @@ with sync_playwright() as pw:
   p.locator('.schalter').tap()
   assert e("leicht && document.body.classList.contains('leicht')")
   p.locator('#a0').tap()
-  p.get_by_role('button',name='Ohne Zeitdruck').tap()
-  assert e("mode==='flight' && state.i===0")
-  assert e("Array.from(document.querySelectorAll('.stats b')).every(b=>b.getBoundingClientRect().width>0)")
-  p.locator('.hi summary').tap()
-  for i in [1,2,0]:p.locator('.stufe').nth(i).tap()
-  e("steer(state.options.findIndex(x=>x[0]!==state.missing||x[1]!==state.qty))")
-  assert e("state.wrong && !state.done")
-  # correct full six flights, quizzes correct.
+  assert e("mode==='messMenu'")
+  # Übungsfragen beantworten
   def quiz(correct=True):
    q=e("currentQuiz")
    opts=p.locator('.ans button')
@@ -42,34 +36,8 @@ with sync_playwright() as pw:
    else: raise Exception((q, [opts.nth(k).locator('span').inner_text() for k in range(4)]))
    if not correct: p.locator('.ans button:enabled').first.click()  # zweiter Versuch (R-54)
    p.locator('#nx').click()
-  for i in range(6):
-   assert e("mode==='flight' && state.i")==i
-   e("steer(state.options.findIndex(x=>x[0]===state.missing&&x[1]===state.qty))")
-   assert e("state.done")
-   p.get_by_role('button',name='Nächster Flug →' if i<5 else 'Auswertung →').click()
-   if e("mode")=='quizPlay':quiz()
-  assert e("mode==='end' && state.stars===5 && $('logo').src===LOGO")
-  # Dock complete, including predecessor/family prompts
-  e("dockStart(false)")
-  for i in range(8):
-   assert e("state.i")==i
-   e("dockShell(shells(state.z).length)")
-   if e("state.phase===3"):
-    e("Array.from(root.querySelectorAll('button[data-act]')).find(b=>b.textContent===sy[state.predecessor?state.z-1:state.z-8]+' · Z = '+(state.predecessor?state.z-1:state.z-8)).click()")
-   assert e("state.phase===1")
-   rect=e("Array.from(document.querySelectorAll('.pse button:not(:disabled)')).map(b=>b.getBoundingClientRect().width)")
-   assert min(rect)>=44,rect
-   e("dockLand(shells(state.z).length,group(state.z))")
-   p.get_by_role('button',name='Weiter →' if i<7 else 'Auswertung →').click()
-   if e("mode")=='quizPlay':quiz()
-  assert e("mode==='end' && state.stars===8")
-  # Memory: all pairs and two quiz stops
-  e("pairStart(true)")
-  for i in range(6):
-   e("(()=>{let a=range(12).find(i=>!state.paired.includes(i)),g=group(state.cards[a]),b=range(12).find(i=>i!==a&&group(state.cards[i])===g);flip(a);flip(b);tune(g)})()")
-   p.get_by_role('button',name='Wechseln →' if i<5 else 'Auswertung →').click()
-   if e("mode")=='quizPlay':quiz()
-  assert e("mode==='end' && state.paired.length===12")
+  e('home()')
+  p.locator('.mehr > summary').first.tap()
   # KI-051: echte Menüs, beide Reihenfolgen, Ausstieg und neuer Einstieg.
   def tippe(name):
    p.get_by_role('button',name=name,exact=True).first.tap()
@@ -103,27 +71,18 @@ with sync_playwright() as pw:
    elif nr==1 and not pause:
     assert not p.locator('button').filter(has_text='Weiter:').count()
   assert gesehen==set(e('BASIS'))
-  # Switch in live sprint and verify pause, help, accessible abort.
-  e("flyStart(true)");p.wait_for_timeout(120)
-  p.locator('.hi summary').tap();p.wait_for_timeout(100)
-  assert e("state.paused")
-  before=e("state.time")
-  p.wait_for_timeout(200)
-  assert e("state.time")==before
-  p.get_by_role('button',name='Weiter',exact=True).click()
-  p.wait_for_timeout(120)
-  assert e("state.time")<before
+  # Laufendes Spiel: Schalter, abgebrochene und bestätigte Rückkehr
+  e("messStart(427)")
   p.locator('.schalter').tap()
-  assert e("state.paused")
   p.locator('#mn').click()
   assert not p.locator('#sicher').is_hidden()
   p.locator('#abbruchNein').click()
-  assert e("mode==='flight'")
+  assert e("mode==='mess'")
   p.locator('#mn').click();p.locator('#ja').click()
   assert e("mode==='home'")
   assert not errors,errors
   assert not net,net
-  print(w,h,'Flüge 5/6 (absichtlicher Fehler); Dock 8/8; 6 Paare; 2 × 11 Ziele geprüft; Sprint/Hilfe/Schalter/Abbruch OK')
+  print(w,h,'2 × 11 Ziele geprüft; Schalter/Abbruch OK')
   p.close()
 
 with sync_playwright() as pw:
@@ -153,17 +112,10 @@ with sync_playwright() as pw:
  }''')
  print('Poolfragen mit falscher Antwort und richtiger Folgevariante:',result)
  assert result==136
- # Random dock routes: all correct placement fields selectable, including H / He.
- e('''() => {for(let j=0;j<12;j++){dockStart(true);for(let i=0;i<8;i++){
- dockShell(shells(state.z).length);if(state.phase===3){let t=state.predecessor?state.z-1:state.z-8;[...root.querySelectorAll('button[data-act]')].find(b=>b.textContent===sy[t]+' · Z = '+t).click()}
- let button=[...document.querySelectorAll('.pse button:not(:disabled)')].find(b=>b.getAttribute('aria-label')==='Periode '+shells(state.z).length+', Hauptgruppe '+roman[group(state.z)]);if(!button)throw Error('Missing target '+state.z);button.click();state.i++;dockNext();
- }if(state.stars!==8)throw Error('Dock stars');}}''')
- assert not errors,errors
- print('12 zufällige Dock-Routen vollständig geprüft')
  # Check horizontal page width at supported tablet and mobile sizes.
  for w,h in [(390,844),(768,1024),(1024,768),(1180,820)]:
   p.set_viewport_size({'width':w,'height':h})
-  for name in ['home()','flyStart(false)','dockStart(false)','pairStart(false)','uebRunde(0,true)']:
+  for name in ['home()','messMenu()','messStart(427)','freiesDock()','uebRunde(0,true)']:
    e(name)
    assert e("document.documentElement.scrollWidth <= innerWidth+1"),(w,name,e("document.documentElement.scrollWidth"))
  print('Keine horizontale Seitenüberbreite in 20 Ansichten')

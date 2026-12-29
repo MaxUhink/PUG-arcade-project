@@ -74,7 +74,7 @@ Das Programm prüft nur die Form. Ob eine Frage fachlich stimmt, muss ein Mensch
 
 | Spiel | Wann kommt die Frage? | Was bringt die richtige Antwort? | Lernziele |
 |---|---|---|---|
-| [Labor-Expedition 0.4](../07_Design/Mockups/Labor-Expedition.html) (Solo und Tischteam, 27.12.2026, ChatGPT) | zwei Fragen nach Auswertung der Flammenfärbung | Rückmeldung, Fall bleibt abschließbar | 04 (P-04a), 22 (P-22e); PSE-Hilfe/Schatz/Wiederholung noch offen |
+| [Labor-Expedition, Probe X](../07_Design/Mockups/Labor-Expedition.html) (Solo und Tischteam, 27.12.2026, ChatGPT) | ruht seit 29.12.2026 (R-64); zwei Fragen nach Auswertung der Flammenfärbung | Rückmeldung, Fall bleibt abschließbar | 04 (P-04a), 22 (P-22e); PSE-Hilfe/Schatz/Wiederholung noch offen |
 | [Elementrennen v5](../07_Design/Mockups/Elementrennen.html) (**eingebaut**) | Boxenstopp nach jedem zweiten Atom, die Uhr steht | fünf Sekunden Turbo | 01, 02, 04, 12–17, 19–23 |
 | [Schalendreher](../07_Design/Mockups/Schalendreher.html) (eingebaut) | wenn eine Schale voll ist, sonst zwischen zwei Aufträgen | zehn Sekunden Zeitlupe | 01, 15, 19–22 |
 | [Klassenlabor](../07_Design/Mockups/Schalendreher.html) (R-24) | vor Auftrag 1, 3, 5 usw., bei Fehler erneut dasselbe Ziel bevorzugt | zehn Sekunden Zeitlupe oder Tipp bei „Orten“ | Bauen 15, 19 · Orten und Ableiten 02, 20, 21 |
@@ -83,9 +83,7 @@ Das Programm prüft nur die Form. Ob eine Frage fachlich stimmt, muss ein Mensch
 | Elementlinge | bevor ein Ei schlüpft | ein Hinweis auf den fehlenden Elementling | 03–08, 22 |
 | Elementhotel | Zimmertelefon zwischen zwei Schichten | die Warteschlange beruhigt sich | 02–04, 21 |
 | Das falsche Atom | Gruppenfrage vor der Abstimmung, alle beraten gemeinsam | eine weitere wahre Aussage wird gezeigt | 20, 22 |
-| [Frachtflug](../07_Design/Mockups/Atomwerft.html) (**eingebaut**) | nach Flug 2 und 4 | nächster Fehler kostet keinen Stern | 12–17, 23 |
-| Dock 18 (**eingebaut**) | nach Landung 2, 5 und 7 | Schutzschild für den nächsten Fehler | 01, 02, 04, 19–22 |
-| Funkschatten (**eingebaut**) | nach Paar 2 und 4, gemeinsam | eine weitere Karte bis zum ersten Tipp aufdecken | 04–07, 22 |
+| [Atomwerft, Messgerät](../07_Design/Mockups/Atomwerft.html) (**eingebaut**) | „Bordfunk“ nach Auftrag 3 und 6 | Rückmeldung, danach geht es weiter | 14–17 |
 | [Sternenschmiede](../07_Design/Mockups/Sternenschmiede.html) | geplant nach jedem zweiten Atom; bisher nur Basisrunde im Menü | ein kostenloser Zündversuch | 02, 04, 12, 14–17, 19–22 |
 | Karten- und Papierspiele | eine Frage nach jeder Runde | erster Zug in der nächsten Runde | je nach Spiel |
 

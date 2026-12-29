@@ -8,7 +8,7 @@ let farbe=FARBEN[Math.floor(Math.random()*6)],ws,drin=null,crew=null,rahmen=null
 // R-08 · Die lokale Spielansicht braucht keine Namen oder zusätzlichen Serverdaten.
 const formen=['M12 2 23 22H1Z','M12 1 23 12 12 23 1 12Z','M3 3H21V21H3Z','M6 3H18L23 12 18 21H6L1 12Z','M12 1 15 8 23 9 17 15 19 23 12 19 5 23 7 15 1 9 9 8Z','M12 2A10 10 0 1 1 12 22A10 10 0 1 1 12 2Z'];
 const motive={
- Atomwerft:['Frachtflug','M2 12H20M12 4 21 12 12 20M2 6H7M2 18H7','flug'],
+ Atomwerft:['Messgerät','M2 12H20M12 4 21 12 12 20M2 6H7M2 18H7','flug'],
  Elementrennen:['Zielspur','M5 22V3H20L16 8 20 13H5','sprint'],
  Modellstudio:['Ausstellung','M3 21H21M6 21V15H18V21M12 3A5 5 0 1 0 12 13A5 5 0 1 0 12 3','scan'],
  Kernradar:['Radar','M12 2A10 10 0 1 0 22 12M12 12 21 3M12 7A5 5 0 1 0 17 12','scan'],

@@ -24,7 +24,7 @@ try {
     await p.getByText('aufgebraucht').waitFor(); assert(await p.locator('[data-w="neu"]').isDisabled());
     await p.locator('#b-text').tap(); await bild('fall3'); await p.getByText('Ist X sicher bekannt?').waitFor();
     await urteil('offen', 'spur'); await p.locator('#b-text').tap(); await p.getByText('Fall 3 von 3').waitFor(); await p.locator('#b-weiter').tap(); await p.getByText('4 von 4').waitFor(); await passt(); await bild('ende');
-    await p.locator('#b-zurueck').tap(); await p.locator('#start').waitFor();
+    await p.locator('#b-zurueck').tap(); await p.locator('#blindlos').waitFor();
     assert.equal(await p.evaluate(() => Object.keys(localStorage).length), 0);
   }
   assert.deepEqual(fehler, []); console.log('Blindprobe-Browsertest bestanden.');

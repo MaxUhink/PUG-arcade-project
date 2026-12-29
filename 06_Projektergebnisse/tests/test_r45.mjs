@@ -6,7 +6,7 @@ try{
  for(const [width,height] of [[1024,690],[768,1024],[390,750],[1280,720]]){
  const p=await b.newPage({viewport:{width,height},hasTouch:true,reducedMotion:'reduce'});p.setDefaultTimeout(4000);
  p.on('pageerror',e=>err.push(e.message));p.on('request',r=>{if(/^http/.test(r.url()))err.push(r.url())});
- await p.goto(url);await p.tap('#a3');await p.tap('#messTafel');
+ await p.goto(url);await p.tap('#a0');await p.tap('#messTafel');
  const shot=async n=>{if(process.env.PUG_BILDER)await p.screenshot({path:process.env.PUG_BILDER+'/'+n+width+'.png'})};
  await shot('karte');
  assert.equal(await p.inputValue('#tafelNr'),'427');

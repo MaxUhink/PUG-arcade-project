@@ -2,6 +2,8 @@
 (() => {
 'use strict';
 const L=globalThis.LaborRegeln,coords=globalThis.LaborKarte,$=id=>document.getElementById(id);
+// R-64: „Die Probe X“ ruht bis zur Überarbeitung. Nur Tests öffnen sie mit #probe-x.
+if(location.hash==='#probe-x'){document.querySelectorAll('[data-probe-x]').forEach(e=>e.hidden=false);$('mission').textContent=$('fallname').textContent='Die Probe X';$('fallsatz').textContent='Ein Etikett fehlt. Erforsche die Probe und löse den Laborfall!';$('blindlos').textContent='Die gestörte Blindprobe';$('blindlos').className=$('blindteam').className=''}
 const names={start:'Eingang',sicherheit:'Schutz',material:'Geräte',proben:'Proben',bank:'Experiment',protokoll:'Protokoll',mitte:'Mittelgang',links:'Gang links',rechts:'Gang rechts',linksoben:'Gang links oben',rechtsoben:'Gang rechts oben'};
 const graph={start:['mitte'],mitte:['start','links','rechts','bank'],links:['mitte','sicherheit','linksoben'],rechts:['mitte','protokoll','rechtsoben'],linksoben:['links','material'],rechtsoben:['rechts','proben'],sicherheit:['links'],material:['linksoben'],proben:['rechtsoben'],bank:['mitte'],protokoll:['rechts']};
 const destinations=['sicherheit','material','proben','bank','protokoll'];

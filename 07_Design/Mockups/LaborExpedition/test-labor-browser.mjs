@@ -8,7 +8,7 @@ const bros=await chromium.launch(process.env.CHROMIUM_PFAD?{executablePath:proce
 try{
  const ctx=await bros.newContext({viewport:{width:1024,height:768},hasTouch:true,locale:'de-DE',reducedMotion:'reduce',acceptDownloads:true});
  const p=await ctx.newPage();p.on('pageerror',e=>errors.push(e.message));p.on('request',r=>requests.push([r.method(),r.url()]));p.on('console',m=>{if(m.type()==='error')errors.push(m.text())});
- await p.goto(targetUrl);await p.locator('#start').waitFor();
+ await p.goto(targetUrl+'#probe-x');await p.locator('#start').waitFor();
  const shot=async n=>{if(process.env.PUG_BILDER)await p.screenshot({path:join(process.env.PUG_BILDER,n+'.png'),fullPage:true})};
  const sizing=async()=>{let r=await p.evaluate(()=>({overflow:document.documentElement.scrollWidth-innerWidth,small:[...document.querySelectorAll('button')].filter(e=>e.offsetParent&&(e.offsetWidth<44||e.offsetHeight<44)).map(e=>[e.textContent,e.offsetWidth,e.offsetHeight])}));assert(r.overflow<=0,JSON.stringify(r));assert.deepEqual(r.small,[])};
  await shot('01-start');await sizing();await p.locator('#start').tap();await p.locator('#frage').fill('Welche Probe ist X?');await p.locator('#hypothese').fill('Ich vermute Natrium, weil ich eine gelbe Flamme erwarte.');

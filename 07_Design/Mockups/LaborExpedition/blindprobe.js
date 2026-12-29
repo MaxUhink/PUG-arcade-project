@@ -146,7 +146,7 @@ function zeigen(){
  };
 }
 function start(team){Nachweis.start();notiz='';torFehler=0;s=team||neu([Math.floor(Math.random()*3),Math.floor(Math.random()*3)]);rueckblick=null;wahl=grund=meldung='';mischen();root.Ton?.eff('start');$('welcome').hidden=true;$('blind').hidden=false;$('mission').textContent='Die gestörte Blindprobe';zeigen();scrollTo(0,0)}
-function ende(){$('blind').hidden=true;$('welcome').hidden=false;$('mission').textContent='Die Probe X'}
+function ende(){$('blind').hidden=true;$('welcome').hidden=false;$('mission').textContent=$('fallname').textContent}
 $('blindlos').onclick=()=>start(null);
 if($('blindteam'))$('blindteam').onclick=()=>{
  const [size,role]=$('teamwahl').value.split('').map(Number),team=tisch($('fallnr').value.trim(),size,role);

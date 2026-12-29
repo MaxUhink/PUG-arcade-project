@@ -18,7 +18,7 @@ const browser=await chromium.launch(),errors=[];
 const load=async(name,width=1024)=>{
  const p=await browser.newPage({viewport:{width,height:width===768?1024:768},hasTouch:true,reducedMotion:'reduce'});p.setDefaultTimeout(5000);
  p.on('pageerror',e=>errors.push(e.message));p.on('request',r=>{if(/^https?:/.test(r.url()))errors.push(r.url())});
- await p.goto(url(name));return p
+ await p.goto(url(name)+(name==='Labor-Expedition'?'#probe-x':''));return p
 };
 try{
  for(const width of [390,768,1024]){

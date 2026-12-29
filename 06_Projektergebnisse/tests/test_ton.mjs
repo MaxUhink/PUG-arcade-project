@@ -25,14 +25,14 @@ const SPIELE={
  Kernradar:{start:'#b1',weiter:'#dc .big',tu:async p=>{await p.evaluate(()=>schuss('l',.2));
    // Der Ton erklingt bei der Landung. Die Flugzeit hängt von den tatsächlich gerenderten Bildern ab.
    await p.waitForFunction(()=>A?.flug===null,null,{timeout:20000})},soll:['start','strahl','ablenkung']},
- Atomwerft:{start:'#a0',tu:async p=>{await p.evaluate(()=>dockStart(false));await p.evaluate(()=>dockShell(9));await p.evaluate(()=>dockShell(1))},soll:['start','falsch','schale']},
+ Atomwerft:{start:'#a0',tu:async p=>{await p.evaluate(()=>messStart(427));await p.evaluate(()=>{const a=state.liste[0];messWahl(a.zahlen.find(x=>x!==a.atom[a.ziel]));messWahl(a.atom[a.ziel])})},soll:['start','falsch','flug']},
  Modellstudio:{start:'#b0',tu:async p=>{await p.click('[data-v] >> nth=0');await p.click('#los')},soll:['karte','strom']},
  Sternenschmiede:{start:'#b1',tu:async p=>{await p.click('[data-p=kern] [data-d="1"]')},soll:['start','hebel']},
  Periodensystem:{start:'#b0',tu:async p=>{await p.click('#t [data-z="9"]');await p.waitForTimeout(200);await p.click('#t [data-z="7"]')},soll:['start','falsch','richtig']},
  Schatzkammer:{start:'[data-regeln]',tu:async p=>{await p.click('[data-zu]')},soll:['auf']},
  'Labor-Expedition':{start:'#start',tu:async()=>{},soll:['start'],stueck:'Labor'}};
 await Promise.all(Object.entries(SPIELE).map(async([n,s])=>{const k=await b.newContext({viewport:{width:1024,height:768},hasTouch:true}),p=await k.newPage(),netz=[];p.setDefaultTimeout(9000);p.on('pageerror',x=>assert.fail(n+': '+x.message));p.on('request',r=>/^(file|data|blob):/.test(r.url())||netz.push(r.url()));
- const auf=async()=>{await p.goto(pathToFileURL(M+'/'+n+'.html').href);await p.evaluate(()=>{const o=Ton.eff;globalThis.GEHOERT=[];Ton.eff=(x,w)=>{const v=Ton.gespielt;o(x,w);if(Ton.gespielt>v)GEHOERT.push(x)}})};
+ const auf=async()=>{await p.goto(pathToFileURL(M+'/'+n+'.html').href+(n==='Labor-Expedition'?'#probe-x':''));await p.evaluate(()=>{const o=Ton.eff;globalThis.GEHOERT=[];Ton.eff=(x,w)=>{const v=Ton.gespielt;o(x,w);if(Ton.gespielt>v)GEHOERT.push(x)}})};
  try{await auf();// Der Knopf der Startseite liegt über dem Knopf des Spielfelds
   const oben='#dlg:not([hidden]) .tonknopf:visible, .lab-controls .tonknopf',knopf=p.locator(oben).first(),stufe=()=>p.evaluate(()=>Ton.stufe);
   assert.equal(await p.evaluate(()=>Ton.zustand),'noch keiner','Ton darf nicht vor der ersten Berührung beginnen');

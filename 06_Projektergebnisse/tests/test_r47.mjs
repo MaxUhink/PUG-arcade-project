@@ -1,7 +1,7 @@
 import {chromium} from 'playwright';
 import assert from 'node:assert/strict';
 const b=await chromium.launch(),err=[];
-const url=new URL('../../07_Design/Mockups/Labor-Expedition.html',import.meta.url).href;
+const url=new URL('../../07_Design/Mockups/Labor-Expedition.html',import.meta.url).href+'#probe-x';
 try{
  for(const [width,height] of [[1024,690],[768,1024],[390,750]]){
  const p=await b.newPage({viewport:{width,height},hasTouch:true,reducedMotion:'reduce'});p.setDefaultTimeout(5000);
