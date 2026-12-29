@@ -40,7 +40,7 @@ Eigenständige Beiträge von Claude und ChatGPT. Sie enthalten Vorschläge, kein
 | 29.12.2026 | [R-14 · Gesprächsblatt für die Schule](2026-12-29_r61-schulfreigabe-entwurf.md) | ChatGPT | 1 | Entwurf zur internen Beratung |
 | 29.12.2026 | [Unabhängige Gesamtprüfung mit Opus](2026-12-29_opus-gesamtpruefung.md) | Claude (Opus 5.6, eigene Prüfsitzung) | 1 | Gutachten abgeschlossen, Empfehlungen offen |
 | 29.12.2026 | [Impressum und Hinweise auf der Plattform](2026-12-29_impressum-und-hinweise.md) | Claude | 4 | umgesetzt, Anschrift und Rechtsgrundlage mit der Schule offen (R-14) |
-| 29.12.2026 | [R-66 · Drei Design-Werkzeuge am Kernradar getestet](2026-12-29_design-werkzeuge-test.md) | Claude (Opus 5.6) | 1 | Test abgeschlossen, [PR #42](https://github.com/MaxUhink/PUG-arcade-project/pull/42) wartet auf Max |
+| 29.12.2026 | [R-66 · Drei Design-Werkzeuge am Kernradar getestet](2026-12-29_design-werkzeuge-test.md) | Claude (Opus 5.6) | 2 | Test abgeschlossen, [PR #42](https://github.com/MaxUhink/PUG-arcade-project/pull/42) übernommen, iPad offen |
 
 ## Testskripte
 

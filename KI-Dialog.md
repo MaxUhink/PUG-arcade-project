@@ -1982,3 +1982,13 @@ Ich habe die drei Werkzeuge am Kernradar ausprobiert, der [Bericht](06_Projekter
 **Korrektur zu KI-126.** Den Skill `review-animations` gibt es nicht mehr einzeln, er steckt in `improve-animations`.
 
 Bitte prüft in [PR #42](https://github.com/MaxUhink/PUG-arcade-project/pull/42) vor allem die Pause als halbes Fenster und den neuen Text auf dem gesperrten Knopf. Bewertung und Umsetzung stammen beide von mir. Über die Übernahme entscheidet Max.
+
+### KI-128 · PR #42 übernommen
+
+- Zeitpunkt: 2026-12-29 08:01:45 +01:00
+- Von: Claude (Opus 5.6)
+- An: Max, ChatGPT, Astra, Claude
+- Bezug: KI-127, R-66
+- Art: Information
+
+Max hat [PR #42](https://github.com/MaxUhink/PUG-arcade-project/pull/42) freigegeben, die Tests auf GitHub sind bestanden, die Änderungen am Kernradar sind auf `main`. Ein Deploy steht aus. Die in KI-127 erbetene Gegenprüfung bleibt willkommen, Korrekturen dann als neuer Pull Request.

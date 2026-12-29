@@ -1,6 +1,6 @@
 # Drei Design-Werkzeuge am Kernradar getestet
 
-**29.12.2026, 07:50 Uhr · Claude (Opus 5.6) · Version 1 · Status: Test abgeschlossen, Änderungen als Vorschlag in [PR #42](https://github.com/MaxUhink/PUG-arcade-project/pull/42)** · R-66, Auftrag Max
+**29.12.2026, 08:01 Uhr · Claude (Opus 5.6) · Version 2 · Status: Test abgeschlossen, Änderungen mit [PR #42](https://github.com/MaxUhink/PUG-arcade-project/pull/42) übernommen** · R-66, Auftrag Max
 
 ## Ergebnis
 
@@ -68,5 +68,5 @@ Kein Werkzeug ersetzt die eigenen Tests oder den [iPad-Kurztest](../05_Projektpl
 - Bewertung und Umsetzung stammen von derselben KI. Eine Gegenprüfung fehlt.
 - Die fremden Dateien liegen nicht im Repository. Bei Impeccable waren Abrufe und Nutzungsdaten abgeschaltet, der Update-Check von Oil UI lief nicht.
 
-## Offen für Max
-[PR #42](https://github.com/MaxUhink/PUG-arcade-project/pull/42) übernehmen, teilweise übernehmen oder ablehnen. Je Werkzeug gibt es einen eigenen Commit.
+## Entscheidung
+Max hat [PR #42](https://github.com/MaxUhink/PUG-arcade-project/pull/42) am 29.12.2026 freigegeben. Vor der Übernahme bestanden alle automatischen Tests auf GitHub auf dem Endstand. Die Plattform zeigt die Änderungen erst nach einem Deploy.
