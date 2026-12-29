@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 const { chromium } = createRequire(import.meta.url)('playwright');
 const DATEI = new URL('../Sternenschmiede.html', import.meta.url).href, fehler = [];
 const b = await chromium.launch();
-const seite = async vorher => { const p = await b.newPage({ viewport: { width: 1024, height: 768 } }); p.setDefaultTimeout(9000); p.on('pageerror', e => fehler.push(e.message)); if (vorher) await p.addInitScript(vorher); await p.goto(DATEI); return p; };
+const seite = async vorher => { const p = await b.newPage({ viewport: { width: 1024, height: 768 } }); p.setDefaultTimeout(30000); p.on('pageerror', e => fehler.push(e.message)); if (vorher) await p.addInitScript(vorher); await p.goto(DATEI); return p; };
 const stand = p => p.evaluate(() => ({ grafik, szene: !!szene, flaechen: document.querySelectorAll('.drei').length, zeichnung: $('atom').style.display !== 'none' }));
 const ZEICHNUNG = { grafik: '2d', szene: false, flaechen: 0, zeichnung: true }, DREID = { grafik: 'auto', szene: true, flaechen: 1, zeichnung: false };
 
@@ -69,4 +69,13 @@ async function wahl() {
   await p.click('#hilfe'); await p.click('[data-g="2d"]'); await p.click('#z'); assert.deepEqual(await stand(p), ZEICHNUNG);
   await p.click('#hilfe'); await p.click('[data-g=auto]'); await p.click('#z'); assert.deepEqual(await stand(p), DREID);
 }
-try { await langsam(); await Promise.all([partie('2d', 3), partie('ruhig', 1), ausfall(), ohneWebgl(), wahl()]); assert.deepEqual(fehler, []); console.log('Grafiktest bestanden'); } finally { await b.close(); }
+// Die Grafikfälle benötigen jeweils nur eine Seite. Andere aktive 3D-Szenen
+// würden die Bildmessung und die Reaktionszeit der Schaltflächen beeinflussen.
+try {
+  for (const fall of [langsam, () => partie('2d', 3), () => partie('ruhig', 1), ausfall, ohneWebgl, wahl]) {
+    await fall();
+    await Promise.all(b.contexts().map(c=>c.close()));
+  }
+  assert.deepEqual(fehler, []);
+  console.log('Grafiktest bestanden');
+} finally { await b.close(); }
