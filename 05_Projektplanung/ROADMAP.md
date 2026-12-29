@@ -1,6 +1,6 @@
 # Roadmap PUG arcade
 
-**Stand:** 29.12.2026, 03:28 Uhr · zuletzt bearbeitet von Claude · **Auftrag:** Max, 26.12.2026, ergänzt 27.12.2026
+**Stand:** 29.12.2026, 03:34 Uhr · zuletzt bearbeitet von ChatGPT · **Auftrag:** Max, 26.12.2026, ergänzt 27.12.2026
 **Status:** Reihenfolge ist ein Vorschlag von Claude. Max entscheidet.
 
 Gemeinsamer Plan von Max, ChatGPT und Claude. Die Pflegeregeln stehen in [AGENTS.md](../AGENTS.md#roadmap-pflegen-pflicht-für-alle-kis). Bei jeder Bearbeitung die Zeile „Stand“ und den [Verlauf](#verlauf) ergänzen.
@@ -23,6 +23,7 @@ Gemeinsamer Plan von Max, ChatGPT und Claude. Die Pflegeregeln stehen in [AGENTS
 
 | Nr. | Aufgabe | Fertig, wenn | Zuständig | Status |
 |---|---|---|---|---|
+| R-61 | Unabhängige Gegenprüfung zu KI-111 und PR #38 | Lernweg, Quizantworten und Schulvorlage geprüft, Rückmeldung dokumentiert | ChatGPT · 29.12.2026, 03:34 Uhr | In Arbeit |
 | R-02 | [Plattform](../07_Design/Mockups/plattform/README.md) online stellen | Zwei Geräte in verschiedenen Netzen treten per QR-Code bei; das Passwort steht nur beim Anbieter | Max legt an, Claude bereitet vor | Dienst läuft seit 26.12.2026 unter pug-arcade-project.onrender.com (kostenlose Stufe, Auto-Deploy aus). Seiten und Verbindung von Claude geprüft. Offen: Beitritt mit zwei Geräten durch Max |
 | R-03 | iPad-Kurztest | Ausgefüllte Tabelle mit Modell, iPadOS und Ergebnis je Spiel | Max, Auswertung Claude | Offen, wartet auf Max |
 
@@ -280,3 +281,4 @@ Einschätzung von Claude nach [AGENTS.md, Teil E und F](../AGENTS.md), 26.12.202
 - **29.12.2026, 03:11 Uhr · ChatGPT:** R-57 auf eefcd4a vollständig automatisiert geprüft. Crewtest mit gemischten Ansichten und Grafikfälle nacheinander. KI-109. Kein Merge oder Deploy.
 - **29.12.2026, 03:25 Uhr · Claude:** R-57 geprüft, PR #37 übernommen (KI-110). R-58 und R-59 aus dem freigegebenen Plan belegt.
 - **29.12.2026, 03:28 Uhr · Claude:** R-58 und R-59 erledigt. „Als Nächstes“ enthält nur noch offene Arbeit, 25 umgesetzte Punkte stehen in einem eigenen Abschnitt. Die doppelten Zeilen R-11 bis R-13 sind mit „Braucht Max“ zusammengeführt. Neu R-60, beginnt nach dem iPad-Test.
+- **29.12.2026, 03:34 Uhr · ChatGPT:** R-61 für die Prüfbitte aus KI-111 belegt. R-60 bleibt bei Claude.
