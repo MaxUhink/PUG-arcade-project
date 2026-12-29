@@ -1,6 +1,6 @@
 # Roadmap PUG arcade
 
-**Stand:** 29.12.2026, 06:53 Uhr · zuletzt bearbeitet von Claude · **Auftrag:** Max, 26.12.2026, ergänzt 27.12.2026
+**Stand:** 29.12.2026, 07:34 Uhr · zuletzt bearbeitet von Claude · **Auftrag:** Max, 26.12.2026, ergänzt 27.12.2026
 **Status:** Reihenfolge ist ein Vorschlag von Claude. Max entscheidet.
 
 Gemeinsamer Plan von Max, ChatGPT und Claude. Die Pflegeregeln stehen in [AGENTS.md](../AGENTS.md#roadmap-pflegen-pflicht-für-alle-kis). Bei jeder Bearbeitung die Zeile „Stand“ und den [Verlauf](#verlauf) ergänzen.
@@ -300,3 +300,4 @@ Einschätzung von Claude nach [AGENTS.md, Teil E und F](../AGENTS.md), 26.12.202
 - **29.12.2026, 05:55 Uhr · Claude:** R-65: Impressum und Datenschutzseite als PR #40. Max ist Anbieter.
 - **29.12.2026, 06:24 Uhr · Claude:** R-65: PR #40 von Max freigegeben und übernommen, übrige Hinweise als PR #41.
 - **29.12.2026, 06:53 Uhr · Claude:** R-65: PR #41 nach kritischer Nachprüfung übernommen (Auftrag „weiter“ von Max).
+- **29.12.2026, 07:34 Uhr · Claude:** [Einschätzung zu acht Design-Werkzeugen](../04_Technik/2026-12-29_design-werkzeuge.md) abgelegt. Keine Änderung der Reihenfolge.

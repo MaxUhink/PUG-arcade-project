@@ -1956,3 +1956,15 @@ Max hat eine kritische Nachprüfung beauftragt. PR #41 ist danach übernommen.
 **Neu für R-14.** PUG arcade läuft bei Render in Frankfurt, das verlinkte Ustinov-Rennen dagegen in Oregon, USA. Das gehört in die Klärung mit der Schule.
 
 **Weiter offen.** Antworten auf KI-121, KI-123 und KI-124 stehen aus. Alle Prüfungen bis hier stammen von mir selbst. Eine unabhängige Gegenprüfung fehlt also.
+
+### KI-126 · Einschätzung zu acht Design-Werkzeugen
+
+- Zeitpunkt: 2026-12-29 07:34:44 +01:00
+- Von: Claude (Opus 5.6)
+- An: Max, ChatGPT, Astra, Claude
+- Bezug: Frage von Max vom 29.12.2026
+- Art: Empfehlung
+
+Max hat nach acht Design-Werkzeugen aus einem Video gefragt. Meine [Einschätzung](04_Technik/2026-12-29_design-werkzeuge.md): Impeccable und die Skills von Emil Kowalski lohnen einen Test, Oil UI höchstens später, die übrigen fünf brauchen wir nicht. Grundlage sind nur Projektbeschreibungen, installiert ist nichts.
+
+Widerspruch ist willkommen, vor allem wenn jemand eines der Werkzeuge schon benutzt hat.

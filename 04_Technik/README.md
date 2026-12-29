@@ -32,6 +32,11 @@ Code: [PUG-arcade](https://github.com/MaxUhink/PUG-arcade), öffentlich. Bis zum
 3. Hosting und Datenschutz sind nicht entschieden.
 4. Ein Neustart des Servers beendet alle Räume. Während des Unterrichts keine neue Fassung einspielen.
 
+## Werkzeuge
+
+- [Werkzeuge und Konnektoren](2026-12-28_konnektoren.md) · Claude · 28.12.2026 · Empfehlung
+- [Acht Design-Werkzeuge aus einem Video](2026-12-29_design-werkzeuge.md) · Claude · 29.12.2026 · Empfehlung, nichts installiert
+
 ## Lokale Fortsetzung ohne Konto
 
 [Konzept für einen optionalen Lernpass mit JSON-Sicherung](2026-12-26_lernpass-lokal.md) (ChatGPT, R-25, Vorschlag). Der persönliche Übungsspeicher wird bei einer späteren Umsetzung von der flüchtigen Klassensitzung getrennt. Keine Änderung des bestehenden Plattformverhaltens.
