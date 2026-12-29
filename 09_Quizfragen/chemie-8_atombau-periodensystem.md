@@ -39,7 +39,7 @@ Für Aufgaben zum Schalenmodell betrachten wir neutrale Atome im Grundzustand. D
 | 01 | Ordnungsprinzip des Periodensystems nennen | Ordnungszahl, Protonenzahl | S. 207, 226 | leicht | Periodensystem | Elementrennen |
 | 02 | Perioden und Hauptgruppen unterscheiden | Periode, Hauptgruppe | S. 206–207 | leicht | Periodensystem | Schalendreher |
 | 03 | Metalle, Halbmetalle und Nichtmetalle im Periodensystem finden | Metall, Halbmetall, Nichtmetall | S. 206 | leicht | Periodensystem | – |
-| 04 | Elementfamilien benennen und der Hauptgruppe zuordnen | Alkalimetalle, Erdalkalimetalle, Halogene, Edelgase | S. 206, 208–214, 228 | leicht | Periodensystem | Atomwerft |
+| 04 | Elementfamilien benennen und der Hauptgruppe zuordnen | Alkalimetalle, Erdalkalimetalle, Halogene, Edelgase | S. 206, 208–214, 228 | leicht | Periodensystem | – |
 | 05 | Eigenschaften der Alkalimetalle beschreiben | Alkalimetall, reaktionsfreudig | S. 208–209 | leicht | Periodensystem | – |
 | 06 | Eigenschaften der Halogene beschreiben | Halogen, Salzbildner | S. 212–213 | leicht | Periodensystem | – |
 | 07 | Reaktionsträgheit der Edelgase kennen und nutzen | Edelgas, reaktionsträge | S. 214, 223 | leicht | Periodensystem | – |
@@ -48,7 +48,7 @@ Für Aufgaben zum Schalenmodell betrachten wir neutrale Atome im Grundzustand. D
 | 10 | Den Streuversuch beschreiben und deuten | Streuversuch, Alpha-Teilchen, Goldfolie | S. 216–217 | mittel | Kernradar | Modellstudio |
 | 11 | Kern und Hülle vergleichen | Atomkern, Atomhülle | S. 217–218 | leicht | Kernradar | Modellstudio |
 | 12 | Ladung der drei Elementarteilchen nennen | Proton, Neutron, Elektron | S. 220 | leicht | Elementrennen | Kernradar |
-| 13 | Ort und Masse der Elementarteilchen nennen | Kernbaustein, Atommasseneinheit u | S. 220 | leicht | Elementrennen | Modellstudio, Atomwerft |
+| 13 | Ort und Masse der Elementarteilchen nennen | Kernbaustein, Atommasseneinheit u | S. 220 | leicht | Elementrennen | Modellstudio |
 | 14 | Element an der Protonenzahl erkennen | Protonenzahl, Ordnungszahl, Kernladungszahl | S. 221, 226 | leicht | Elementrennen | Atomwerft |
 | 15 | Elektronenzahl im neutralen Atom bestimmen | elektrisch neutral | S. 220–221 | leicht | Elementrennen | Schalendreher, Atomwerft, Sternenschmiede |
 | 16 | Massenzahl berechnen | Massenzahl | S. 220–221 | leicht | Elementrennen | Atomwerft, Sternenschmiede |
@@ -56,7 +56,7 @@ Für Aufgaben zum Schalenmodell betrachten wir neutrale Atome im Grundzustand. D
 | 19 | Schalenbesetzung und Beginn einer neuen Periode erkennen | Elektronenschale, K-, L-, M-Schale, Periodenwechsel | S. 222, 226 | leicht | Schalendreher | – |
 | 20 | Außenelektronen bestimmen | Außenschale, Außenelektron, Valenzelektron | S. 222–223 | leicht | Schalendreher | Sternenschmiede |
 | 21 | Platz im Periodensystem aus dem Atombau ableiten | Schalenzahl, Hauptgruppennummer | S. 226–227 | mittel | Schalendreher | Sternenschmiede |
-| 22 | Ähnlichkeit in einer Elementfamilie mit Außenelektronen erklären | Edelgaskonfiguration, chemische Verwandtschaft | S. 223, 226 | anspruchsvoll | Atomwerft | Sternenschmiede |
+| 22 | Ähnlichkeit in einer Elementfamilie mit Außenelektronen erklären | Edelgaskonfiguration, chemische Verwandtschaft | S. 223, 226 | anspruchsvoll | Sternenschmiede | – |
 | 23 | Wichtige Elemente und ihre Symbole kennen | Elementsymbol | S. 206, 226 | leicht | Periodensystem | Elementrennen |
 | *18* | *Zusatz: Isotope erklären* | *Isotop* | *S. 221* | *keine Kontrollfrage* | *kein eigenes Spiel* | *–* |
 | *24* | *Zusatz: Stoffmenge und Mol kennenlernen* | *Stoffmenge, Mol* | *S. 219* | *keine Kontrollfrage* | *kein eigenes Spiel* | *–* |

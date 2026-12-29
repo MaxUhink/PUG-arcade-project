@@ -16,12 +16,12 @@ const lernwegOrdnen = (liste, datei) => {
   return [...stationen, { titel: 'Weitere Spiele', frage: '', spiele: rest }].filter(s => s.spiele.length);
 };
 // R-65 · Kurzangaben je Spiel. Schlüssel ist der Dateiname, bei „klassenlabor“ die Kennung aus dem Katalog.
-// ziel für alle, klasse für die Lehrkraftseite, solo für /solo und /demo. Zeiten sind Schätzungen aus den Konzepten, wo keine vorliegt, steht keine.
+// ziel für alle, klasse für die Lehrkraftseite, solo für /solo und /demo. Zeiten sind Schätzungen aus den Konzepten und 06_Projektergebnisse/2026-12-26_spieldauer.md, keine ist gemessen. Wo keine zum heutigen Spiel passt, steht keine.
 const SPIELINFO = {
-  Elementrennen: { ziel: 'Teilchen eines Atoms bestimmen', klasse: 'Alle am eigenen iPad', solo: 'Allein' },
-  Kernradar: { ziel: 'Aus dem Streuversuch auf den Kern schließen', klasse: 'Alle am eigenen iPad', solo: 'Allein' },
+  Elementrennen: { ziel: 'Teilchen eines Atoms bestimmen', klasse: 'Alle am eigenen iPad · etwa 5 bis 12 Minuten', solo: 'Allein · etwa 5 bis 12 Minuten' },
+  Kernradar: { ziel: 'Aus dem Streuversuch auf den Kern schließen', klasse: 'Alle am eigenen iPad · etwa 5 bis 13 Minuten', solo: 'Allein · etwa 5 bis 13 Minuten' },
   Modellstudio: { ziel: 'Atommodelle mit Beobachtungen prüfen', klasse: 'Teams zu dritt · je nach Modus etwa 5 bis 15 Minuten', solo: 'Allein, in der Klasse zu dritt' },
-  Schalendreher: { ziel: 'Elektronen auf Schalen verteilen', klasse: 'Alle am eigenen iPad', solo: 'Allein' },
+  Schalendreher: { ziel: 'Elektronen auf Schalen verteilen', klasse: 'Alle am eigenen iPad · je nach Modus etwa 2 bis 11 Minuten', solo: 'Allein · je nach Modus etwa 2 bis 11 Minuten' },
   klassenlabor: { ziel: 'Den Platz im Periodensystem herleiten', klasse: 'Ganze Klasse · höchstens 15 Minuten', solo: '' },
   Periodensystem: { ziel: 'Elemente ordnen und Familien erkennen', klasse: 'Alle am eigenen iPad', solo: 'Allein' },
   Atomwerft: { ziel: 'Fehlende Teilchenzahlen begründen', klasse: 'Alle am eigenen iPad · etwa 8 bis 12 Minuten', solo: 'Allein · etwa 8 bis 12 Minuten' },

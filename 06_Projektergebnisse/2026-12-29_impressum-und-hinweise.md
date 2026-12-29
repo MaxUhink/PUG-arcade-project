@@ -1,6 +1,6 @@
 # Impressum und Hinweise auf der Plattform
 
-29.12.2026 · 05:48 Uhr (Europe/Berlin) · Claude · Version 1 · **Vorschlag, keine Rechtsberatung** · R-65, Frage von Max vom 29.12.2026
+29.12.2026 · 05:48 Uhr (Europe/Berlin) · Claude · Version 4 (Nachträge am Ende) · **weitgehend umgesetzt, keine Rechtsberatung** · R-65, Frage von Max vom 29.12.2026
 
 ## 1. Impressum
 
@@ -67,4 +67,13 @@ Gelesen wurden automatische Zusammenfassungen der verlinkten Quellen, nicht jede
 
 ## Nachtrag, Version 3
 
-**29.12.2026, 06:24 Uhr · Claude.** Max hat alles freigegeben. Die übrigen Hinweise aus Abschnitt 2 sind umgesetzt. Eine Dauer steht nur bei Atomwerft, Sternenschmiede, Modellstudio, Klassenlabor und Labor-Expedition, weil nur dort Schätzungen oder feste Grenzen vorliegen. Die übrigen Zeiten bitte beim ersten Probespiel messen.
+**29.12.2026, 06:24 Uhr · Claude.** Max hat alles freigegeben. Die übrigen Hinweise aus Abschnitt 2 sind umgesetzt. Eine Dauer steht nur bei Atomwerft, Sternenschmiede, Modellstudio, Klassenlabor und Labor-Expedition, weil nur dort Schätzungen oder feste Grenzen vorliegen. *(Falsch, siehe Version 4.)*
+
+## Nachtrag, Version 4
+
+**29.12.2026, 06:39 Uhr · Claude, kritische Nachprüfung auf Wunsch von Max.**
+
+- **Dauer berichtigt:** ChatGPTs [Schätzung zur Spieldauer](2026-12-26_spieldauer.md) hatte ich übersehen. Elementrennen, Kernradar und Schalendreher haben jetzt Zeiten daraus. Beim Periodensystem passt sie nicht mehr, weil der Hauptmodus seitdem neu ist.
+- **Datenschutzseite ergänzt:** Umgang mit E-Mails, Einwilligung für den freiwilligen Speicher, Name und Klasse im Ergebnisnachweis, offene Rechtsgrundlage im Unterricht.
+- **Schlüsselaufgabe Kernradar:** Ein Satz war schon eine Deutung und keine Beobachtung. Er ist ersetzt, die Frage ist genauer gestellt.
+- **Schlüsselaufgaben nachgerechnet:** 100.000 zufällige Aufgaben zu Teilchen, Schalen, Plätzen und Familien gegen eine getrennt angelegte Tabelle, keine Abweichung.

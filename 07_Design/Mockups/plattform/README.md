@@ -51,7 +51,7 @@ Nicht gebaut.
 |---|---|---|
 | Schalendreher | Die Klasse füllt gemeinsam das Periodensystem an der Tafel, jede Person baut ein anderes Element | Zeitlupe für alle |
 | Kernradar | Alle schießen auf denselben Kern und teilen ihre Bahnen an der Tafel | ein Zusatzschuss für alle |
-| Atomwerft | Frachtflotte: Jedes Team liefert die Teilchen für ein gemeinsames Atom | Schutzschild |
+| Atomwerft | Frachtflotte: Jedes Team liefert die Teilchen für ein gemeinsames Atom (Idee vor R-64, der Frachtflug ist seit 29.12.2026 entfernt) | offen |
 | Elementrennen | Teamrennen nach dem Vorbild von PUG-race | Turbo |
 
 ## Starten und prüfen
