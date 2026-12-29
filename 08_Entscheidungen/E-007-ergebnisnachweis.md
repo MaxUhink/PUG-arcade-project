@@ -9,7 +9,7 @@ Lernende können nach einem Spiel mit möglichst einem Klick ein Dokument mit Vo
 ## Umsetzung (Claude)
 
 - PDF, A4, im Gerät erzeugt, ohne Server und ohne Bibliothek. Dateiname `PUG_<Spiel>_<Nachname>_<Vorname>.pdf`.
-- Name und Klasse werden weder gespeichert noch übertragen.
+- Der PDF-Dialog speichert Name und Klasse nicht und sendet sie nicht an den Spielserver. Im PDF stehen beide, im Dateinamen Vor- und Nachname. Speichern, Teilen und Abgeben erzeugen Kopien.
 - Ist das Spiel als Anhang ohne Download-Rechte eingebettet (z. B. laut R-50 in Scobees), wird der Nachweis nur angezeigt, für ein Bildschirmfoto.
 
 ## Grenzen und offen
